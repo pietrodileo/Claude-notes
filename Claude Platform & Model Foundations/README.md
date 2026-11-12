@@ -6,6 +6,8 @@ Fonte: [corso originale su Anthropic Skilljar](https://anthropic-partners.skillj
 
 Estratto il 11 novembre 2026. Testo originale in inglese, organizzato in 10 lezioni e 14 schermate.
 
+[📖 Glossario di tutti i moduli](../GLOSSARY.md)
+
 ## Capitoli
 
 | N. | Capitolo | Letture |

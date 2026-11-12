@@ -8,6 +8,8 @@ Testo originale in inglese, estratto il 11 novembre 2026.
 
 Fonte: [corso originale su Anthropic Skilljar](https://anthropic-partners.skilljar.com/path/claude-certified-associate-foundations/evaluating-validating-claudes-output/486637/scorm/38okzl3o5djsl).
 
+[📖 Glossario di tutti i moduli](../GLOSSARY.md)
+
 ## Capitoli
 
 | N. | Capitolo | Letture |
