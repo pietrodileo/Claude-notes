@@ -12,12 +12,20 @@ Materiale di studio del percorso **Claude Certified Associate – Foundations**,
 | --- | --- |
 | 1 | [Claude Platform & Model Foundations](Claude%20Platform%20%26%20Model%20Foundations/README.md) |
 | 2 | [Prompting & Task Execution](Prompting%20%26%20Task%20Execution/README.md) |
-| 3 | [Evaluating & Validating Claude's Output](Evaluating%20%26%20Validating%20Claude%27s%20Output/README.md) |
+| 3 | [Evaluating & Validating Claude's Output](Evaluating%20%26%20Validating%20Claude's%20Output/README.md) |
 | 4 | [Workflow Integration & Solution Design](Workflow%20Integration%20%26%20Solution%20Design/README.md) |
 | 5 | [Configuration & Knowledge Management](Configuration%20%26%20Knowledge%20Management/README.md) |
 | 6 | [Governance, Risk & Responsible Use](Governance%2C%20Risk%20%26%20Responsible%20Use/README.md) |
 | 7 | [Troubleshooting & Optimization](Troubleshooting%20%26%20Optimization/README.md) |
 | 8 | [Course Summary & Next Steps](Course%20Summary%20%26%20Next%20Steps/README.md) |
+
+## Additional study guide
+
+[AI Fluency — Framework & Foundations](study-diagrams/AI-Fluency-Framework-and-Foundations/full-course/INDEX.md) — eight diagrams, each embedded in its own Markdown study page with an expanded explanation and course references.
+
+The AI Fluency study guide is based on the course material by Rick Dakan, Joseph Feller, and Anthropic. It is a derivative study aid, not official Anthropic material; the source course is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+
+## Note sul materiale
 
 I capitoli conservano il testo originale in inglese; il glossario contiene definizioni di studio in italiano, termini originali e tooltip trascritti dal corso. Gli indici dei moduli riportano fonti e note di esportazione.
 
