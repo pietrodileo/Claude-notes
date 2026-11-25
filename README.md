@@ -19,6 +19,12 @@ Materiale di studio del percorso **Claude Certified Associate – Foundations**,
 | 7 | [Troubleshooting & Optimization](Troubleshooting%20%26%20Optimization/README.md) |
 | 8 | [Course Summary & Next Steps](Course%20Summary%20%26%20Next%20Steps/README.md) |
 
+## Altri corsi
+
+- [AI Fluency: Framework & Foundations](AI%20Fluency%20-%20Framework%20%26%20Foundations/README.md)
+- [Claude 101](Claude%20101/README.md) — 5 sezioni, 13 lezioni e riferimenti alla valutazione finale.
+- [Introduction to Claude Cowork](Introduction%20to%20Claude%20Cowork/README.md) — 4 moduli, 14 lezioni, 7 video con trascrizioni o schede visive ed esempi delle attività.
+
 ## Additional study guide
 
 [AI Fluency — Framework & Foundations](study-diagrams/AI-Fluency-Framework-and-Foundations/full-course/INDEX.md) — eight diagrams, each embedded in its own Markdown study page with an expanded explanation and course references.

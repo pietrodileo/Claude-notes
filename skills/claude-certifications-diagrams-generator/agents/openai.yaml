@@ -1,0 +1,4 @@
+interface:
+  display_name: "Claude Certifications Diagrams Generator"
+  short_description: "Source-grounded Claude course study images"
+  default_prompt: "Use $claude-certifications-diagrams-generator to create a source-grounded collection of English study images for the supplied Claude course lesson."
