@@ -25,9 +25,11 @@ Materiale di studio del percorso **Claude Certified Associate – Foundations**,
 - [Claude 101](Claude%20101/README.md) — 5 sezioni, 13 lezioni e riferimenti alla valutazione finale.
 - [Introduction to Claude Cowork](Introduction%20to%20Claude%20Cowork/README.md) — 4 moduli, 14 lezioni, 7 video con trascrizioni o schede visive ed esempi delle attività.
 
-## Additional study guide
+## Additional study guides
 
-[AI Fluency — Framework & Foundations](study-diagrams/AI-Fluency-Framework-and-Foundations/full-course/INDEX.md) — eight diagrams, each embedded in its own Markdown study page with an expanded explanation and course references.
+- [AI Fluency — Framework & Foundations](study-diagrams/AI-Fluency-Framework-and-Foundations/full-course/INDEX.md) — eight diagrams, each embedded in its own Markdown study page with an expanded explanation and course references.
+- [Claude 101](study-diagrams/Claude-101/full-course/INDEX.md) — 10 illustrated study diagrams.
+- [Introduction to Claude Cowork](study-diagrams/Introduction-to-Claude-Cowork/full-course/INDEX.md) — 12 illustrated study diagrams.
 
 The AI Fluency study guide is based on the course material by Rick Dakan, Joseph Feller, and Anthropic. It is a derivative study aid, not official Anthropic material; the source course is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 

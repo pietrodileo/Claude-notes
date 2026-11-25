@@ -6,6 +6,8 @@ Testo originale in inglese, estratto il **15 novembre 2026** e organizzato in Ma
 
 Fonte: [Claude 101 su Anthropic Skilljar](https://anthropic-partners.skilljar.com/claude-101).
 
+[**Illustrated study guide**](../study-diagrams/Claude-101/full-course/INDEX.md) — 10 visual summaries of the course.
+
 ## Lezioni
 
 | N. | Sezione | Letture |

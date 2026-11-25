@@ -9,6 +9,7 @@ Documentazione estratta il **18 novembre 2026** da [Anthropic Skilljar](https://
 ## Da dove iniziare
 
 - [Guida di studio integrata](GUIDA-STUDIO.md) — concetti, collegamenti tra lezioni, esempi dei video e differenze di versione.
+- [Tavole illustrate](../study-diagrams/Introduction-to-Claude-Cowork/full-course/INDEX.md) — 12 sintesi visive del corso.
 - [Video: trascrizioni e schede visive](video/README.md) — tutti e sette i video, con copertura dichiarata.
 - Le lezioni seguenti conservano il testo del corso, gli obiettivi, i prompt, le riflessioni e le attività.
 
