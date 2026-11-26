@@ -1,42 +1,15 @@
 # Claude notes
 
-Materiale di studio del percorso **Claude Certified Associate – Foundations**, organizzato per modulo in Markdown.
+Materiale di studio per le certificazioni Claude, organizzato per percorso.
 
-**8 moduli · 73 schermate · Glossario di 106 voci**
+## Certificazioni
 
-[📖 Glossario: termini evidenziati, definizioni e riferimenti](GLOSSARY.md)
-
-## Moduli
-
-| Modulo | Materiale |
+| Percorso | Materiale |
 | --- | --- |
-| 1 | [Claude Platform & Model Foundations](Claude%20Platform%20%26%20Model%20Foundations/README.md) |
-| 2 | [Prompting & Task Execution](Prompting%20%26%20Task%20Execution/README.md) |
-| 3 | [Evaluating & Validating Claude's Output](Evaluating%20%26%20Validating%20Claude's%20Output/README.md) |
-| 4 | [Workflow Integration & Solution Design](Workflow%20Integration%20%26%20Solution%20Design/README.md) |
-| 5 | [Configuration & Knowledge Management](Configuration%20%26%20Knowledge%20Management/README.md) |
-| 6 | [Governance, Risk & Responsible Use](Governance%2C%20Risk%20%26%20Responsible%20Use/README.md) |
-| 7 | [Troubleshooting & Optimization](Troubleshooting%20%26%20Optimization/README.md) |
-| 8 | [Course Summary & Next Steps](Course%20Summary%20%26%20Next%20Steps/README.md) |
+| [Claude Certified Associate – Foundations](Claude%20Certified%20Associate%20-%20Foundations/README.md) | AI Fluency, Claude 101, Introduction to Claude Cowork, corso preparatorio in 8 moduli, glossario e tavole illustrate. |
 
-## Altri corsi
+Ogni certificazione ha una cartella dedicata con il proprio indice e i materiali di studio. I futuri percorsi potranno essere aggiunti accanto a quello Associate – Foundations.
 
-- [AI Fluency: Framework & Foundations](AI%20Fluency%20-%20Framework%20%26%20Foundations/README.md)
-- [Claude 101](Claude%20101/README.md) — 5 sezioni, 13 lezioni e riferimenti alla valutazione finale.
-- [Introduction to Claude Cowork](Introduction%20to%20Claude%20Cowork/README.md) — 4 moduli, 14 lezioni, 7 video con trascrizioni o schede visive ed esempi delle attività.
+## Strumenti condivisi
 
-## Additional study guides
-
-- [AI Fluency — Framework & Foundations](study-diagrams/AI-Fluency-Framework-and-Foundations/full-course/INDEX.md) — eight diagrams, each embedded in its own Markdown study page with an expanded explanation and course references.
-- [Claude 101](study-diagrams/Claude-101/full-course/INDEX.md) — 10 illustrated study diagrams.
-- [Introduction to Claude Cowork](study-diagrams/Introduction-to-Claude-Cowork/full-course/INDEX.md) — 12 illustrated study diagrams.
-
-The AI Fluency study guide is based on the course material by Rick Dakan, Joseph Feller, and Anthropic. It is a derivative study aid, not official Anthropic material; the source course is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
-
-## Note sul materiale
-
-I capitoli conservano il testo originale in inglese; il glossario contiene definizioni di studio in italiano, termini originali e tooltip trascritti dal corso. Gli indici dei moduli riportano fonti e note di esportazione.
-
-Il materiale comprende esempi, esercizi e quiz ove presenti, con collegamenti per la navigazione. Le attività sono statiche, non registrano punteggi e non attestano il completamento sulla piattaforma. Non sono incluse copie HTML.
-
-Le descrizioni di prodotto e le informazioni sull’esame riflettono il materiale estratto e possono cambiare; non sono state aggiornate rispetto alle specifiche correnti.
+- [Skill per generare diagrammi di studio](skills/claude-certifications-diagrams-generator/SKILL.md).
