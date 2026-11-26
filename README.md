@@ -7,8 +7,9 @@ Materiale di studio per le certificazioni Claude, organizzato per percorso.
 | Percorso | Materiale |
 | --- | --- |
 | [Claude Certified Associate – Foundations](Claude%20Certified%20Associate%20-%20Foundations/README.md) | AI Fluency, Claude 101, Introduction to Claude Cowork, corso preparatorio in 8 moduli, glossario e tavole illustrate. |
+| [Claude Certified Developer – Foundations](Claude%20Certified%20Developer%20-%20Foundations/README.md) | Corso preparatorio in 5 moduli, 108 schermate, esempi di codice, esercizi, quiz e glossari. |
 
-Ogni certificazione ha una cartella dedicata con il proprio indice e i materiali di studio. I futuri percorsi potranno essere aggiunti accanto a quello Associate – Foundations.
+Ogni certificazione ha una cartella dedicata con il proprio indice e i materiali di studio.
 
 ## Strumenti condivisi
 

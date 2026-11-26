@@ -1,0 +1,293 @@
+<main id="main">
+
+<!-- ============ S01 · ORIENTATION ============ -->
+<section class="screen active" id="S01">
+  <div class="screen-meta"><span class="tag tag-module">Module 1</span><span>Orientation</span><span>·</span><span>2 min</span></div>
+  <h1 class="screen-title">What you will be able to do by the end</h1>
+  <p class="lede">Before you write a line of code against Claude, it helps to know what the words mean.</p>
+  <p>This module introduces the model fundamentals and the technical foundations that the rest of the Developer course assumes you already have.</p>
+
+  <h2 class="section-h">By the end of this module, you will be able to:</h2>
+  <ul class="objective-list">
+    <li><span class="lo-num">1</span>Explain what a token is, how the context window works as a fixed budget, why sampling makes outputs vary, and what non-determinism means for testing and evals.</li>
+    <li><span class="lo-num">2</span>Describe the Claude model family and its capability tiers, and distinguish choosing a model from enabling a reasoning mode such as extended thinking.</li>
+    <li><span class="lo-num">3</span>Choose between zero-shot, one-shot, and multi-shot prompting, and weigh the cost and quality trade-off of adding examples.</li>
+    <li><span class="lo-num">4</span>Describe how a developer accesses Claude: SDK versus raw REST, synchronous versus streaming responses, and asynchronous patterns for high-volume work.</li>
+  </ul>
+
+  <div class="callout callout-neutral">
+    <div class="callout-label">Disclaimer / Notice for Educational Content</div>
+    <p>We built this Developer course Module 1: MSO Foundations to help you get real work done with Claude. Treat it as educational content. It doesn't constitute legal, financial, or other professional advice, so adapt what you learn to your own situation. Our products and services evolve quickly, so certain content may contain errors or be outdated; remember to verify on Anthropic’s website or docs. Examples and scenarios used in the course are illustrative and often fictitious. If the course material mentions a company or product, it doesn't mean Anthropic endorses them, they endorse Anthropic, or that we're affiliated. Also note your use of Anthropic products and services is covered by our terms, policies and documentation; if anything in this course conflicts with them, they control.</p>
+  </div>
+</section>
+
+<!-- ============ S02 · TOKENS, CONTEXT, SAMPLING, NON-DETERMINISM ============ -->
+<section class="screen" id="S02">
+  <div class="screen-meta"><span class="tag tag-teaching">Teaching</span><span>How LLMs Behave</span><span>·</span><span>12 min</span></div>
+  <h1 class="screen-title">How LLMs behave: tokens, context, sampling, non-determinism</h1>
+
+  <div class="tabs" id="tabsS02">
+    <div class="tab-strip">
+      <button class="tab-btn active" data-tab="s02-1" tabindex="0" role="button">Tokens</button>
+      <button class="tab-btn" data-tab="s02-2" tabindex="0" role="button">Context Window</button>
+      <button class="tab-btn" data-tab="s02-3" tabindex="0" role="button">Sampling</button>
+      <button class="tab-btn" data-tab="s02-4" tabindex="0" role="button">Non-determinism</button>
+    </div>
+    <div class="tab-panel active" id="s02-1">
+      <h3 class="sub-h" style="margin-top:0;">Tokens: the unit of input, output, and cost</h3>
+      <p>Claude does not read characters or words directly. It reads <strong>tokens</strong>, and the characters-per-token average depends on the tokenizer of the model at hand and differs between model generations. Treat any chars-per-token rule of thumb as model-dependent and confirm current tokenizer behavior at build time. Everything the model processes is counted in tokens: your prompt, the conversation history, tool definitions, tool results, and the response the model generates. Tokens are the unit of both pricing and budget, so when you estimate what a feature costs or whether an input fits, you are counting tokens, not words. A useful habit is to think in tokens, since that is the unit the API bills in and the context window measures.</p>
+    </div>
+    <div class="tab-panel" id="s02-2">
+      <h3 class="sub-h" style="margin-top:0;">The context window: a fixed budget</h3>
+      <p>The <strong>context window</strong> is the total number of tokens the model can take in for a single request. It holds everything at once: the system prompt, the full conversation so far, any documents you inject, every tool result, and the model output. It is a fixed budget with two distinct edge behaviors. A request whose input is already larger than the window is rejected with a validation error before generation begins. A request that fits on input can still reach the ceiling during generation. Current models then stop and return the output generated so far with a model_context_window_exceeded stop reason rather than raising an error. Either way, keeping a long session running requires the application to trim or summarize history before each call. In development, the window rarely fills because test inputs are short. In production, on the other hand, longer inputs and more turns fill the window faster. This is the failure Module 2 explores in detail.</p>
+    </div>
+    <div class="tab-panel" id="s02-3">
+      <h3 class="sub-h" style="margin-top:0;">Sampling: why the same prompt can give different answers</h3>
+      <p>A language model does not pick one fixed next token. At each step it produces a probability distribution over possible next tokens and then <strong>samples</strong> from it. Settings, such as <span class="term" tabindex="0" data-tip="A setting that shapes the probability distribution the model samples from. A lower temperature concentrates probability on the most likely tokens and makes output more repeatable; a higher temperature spreads it out and makes output more varied.">temperature</span>, shape that distribution: a lower temperature concentrates probability on the most likely tokens and makes output more repeatable, while a higher temperature spreads it out and makes output more varied. Because the choice is sampled rather than fixed, the same prompt run twice can return different wording even when both answers are correct. This is a property of how the model generates. Note that sampling controls are model-dependent: the newest Claude models do not accept non-default sampling parameters. Setting temperature, top_p, or top_k returns a 400 error, and behavior on those models is steered through prompting instead. Even where temperature is accepted, temperature 0 makes outputs more repeatable but does not guarantee identical outputs across calls. Confirm current parameter support in the API reference at build time.</p>
+    </div>
+    <div class="tab-panel" id="s02-4">
+      <h3 class="sub-h" style="margin-top:0;">Non-determinism: what it means for testing and evals</h3>
+      <p><strong>Non-determinism</strong> is the primary consequence of sampling: identical inputs do not guarantee identical outputs. That changes how you test a Claude feature. A test that asserts the exact text of a response will be inconsistent, because the model can express the same correct answer many ways. Instead, assert on the property that must hold: a required field is present, a value is in range, the structure parses. When you need to judge meaning rather than structure, use an <span class="term" tabindex="0" data-tip="An evaluation that uses a model to judge whether a response's meaning meets a rubric, used when you need to judge meaning rather than structure.">eval with a model-graded judge</span>. This is why the course treats evals as the standard for knowing a feature is correct, and why Module 3 builds that capability.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S03 · MODEL OPTIONS AND REASONING MODES ============ -->
+<section class="screen" id="S03">
+  <div class="screen-meta"><span class="tag tag-teaching">Teaching</span><span>Models &amp; Reasoning</span><span>·</span><span>10 min</span></div>
+  <h1 class="screen-title">Model options and reasoning modes</h1>
+
+  <div class="tabs" id="tabsS03">
+    <div class="tab-strip">
+      <button class="tab-btn active" data-tab="s03-1" tabindex="0" role="button">The Model Family</button>
+      <button class="tab-btn" data-tab="s03-2" tabindex="0" role="button">Reasoning Modes</button>
+      <button class="tab-btn" data-tab="s03-3" tabindex="0" role="button">How They Work Together</button>
+    </div>
+    <div class="tab-panel active" id="s03-1">
+      <h3 class="sub-h" style="margin-top:0;">The Claude model family</h3>
+      <p>Claude is a family of models that currently spans four tiers: Fable, Opus, Sonnet, and Haiku. Each model represents a different tradeoff across cost, latency, and capability. Sonnet is the balanced default for most production workloads. Haiku is built for speed and cost efficiency on tasks that fit its capability envelope. Opus handles demanding work above the Sonnet envelope, and Fable is the most capable tier, built for the most demanding reasoning, coding, and agentic work where maximum intelligence is the priority. The practical default is to start with Sonnet, move up a tier only when an eval shows the current tier missing your quality bar, and move down to Haiku only when an eval shows the quality drop is acceptable for the task. Confirm the current model lineup and identifiers against platform.claude.com/docs at build time, since the Claude family is evolving.</p>
+    </div>
+    <div class="tab-panel" id="s03-2">
+      <h3 class="sub-h" style="margin-top:0;">Reasoning modes are a separate setting from model choice</h3>
+      <p>Choosing which model to run is one decision. Whether the model reasons before answering is a separate decision you make per call. On current models the reasoning mode is adaptive thinking: the model decides when and how much to think, and you tune depth with an effort setting rather than a fixed token budget (the older budget_tokens control is deprecated and, on the newest model generations, returns a 400 error). Thinking content is omitted from responses by default on the newest models. Request summarized display when you need to show it. Reasoning earns its cost on hard, multi-step problems and is wasted on lookups and classification. The key point for this module is that the two levers compose: model choice picks the family member, while the reasoning mode is configured per request. Per-model defaults differ (some of the newest models think adaptively by default or always), so confirm the current thinking defaults for your model at build time.</p>
+    </div>
+    <div class="tab-panel" id="s03-3">
+      <h3 class="sub-h" style="margin-top:0;">How the two work together</h3>
+      <p>Because model choice and reasoning mode are independent, each can be set separately. A capable model with reasoning off is fast and direct, while a smaller model with reasoning on spends more tokens to think. The most demanding tasks pair a capable model with a higher effort setting. Module 2 teaches the mechanics of enabling reasoning and handling the thinking blocks it returns. The decision of which model to run, weighed against cost, latency, and quality, is taken up in Module 4.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S04 · PROMPTING MODES ============ -->
+<section class="screen" id="S04">
+  <div class="screen-meta"><span class="tag tag-teaching">Teaching</span><span>Prompting Modes</span><span>·</span><span>8 min</span></div>
+  <h1 class="screen-title">Prompting modes: zero-shot, one-shot, multi-shot</h1>
+
+  <div class="tabs" id="tabsS04">
+    <div class="tab-strip">
+      <button class="tab-btn active" data-tab="s04-1" tabindex="0" role="button">The Three Modes</button>
+      <button class="tab-btn" data-tab="s04-2" tabindex="0" role="button">Cost &amp; Quality Trade-off</button>
+      <button class="tab-btn" data-tab="s04-3" tabindex="0" role="button">Mode &amp; Model Choice</button>
+    </div>
+    <div class="tab-panel active" id="s04-1">
+      <h3 class="sub-h" style="margin-top:0;">The three modes</h3>
+      <p>Separate from how you word a prompt is how many worked examples you give the model inside it. <strong>Zero-shot</strong> gives the instruction and no examples: you describe the task and ask for the result. <strong>One-shot</strong> adds one example of the input paired with the desired output. <strong>Multi-shot</strong>, also called few-shot, includes several such examples. The examples are not training data; they sit in the prompt and show the model the exact shape of the answer you want, which a description alone often fails to pin down.</p>
+    </div>
+    <div class="tab-panel" id="s04-2">
+      <h3 class="sub-h" style="margin-top:0;">The cost and quality trade-off</h3>
+      <p>Each example you add costs tokens on every call and consumes context budget, so the choice trades quality against cost. Reach for zero-shot when the task is simple and the output shape is obvious. Move to one-shot or multi-shot when the output has a specific structure, casing, or edge case that a description keeps missing. Often one or two correct examples usually fix the issue faster than another paragraph of instructions. The general discipline, which Module 2 reinforces, is to add the smallest amount of prompt that produces a reliable result.</p>
+    </div>
+    <div class="tab-panel" id="s04-3">
+      <h3 class="sub-h" style="margin-top:0;">Mode choice interacts with model choice</h3>
+      <p>Prompting mode and model choice are related levers. A more capable model often succeeds zero-shot on a task where a smaller model needs a few examples to match the structure, so adding examples can let a cheaper model do the job. The two decisions are worth making together: try the simplest model and the fewest examples that meet your eval, and add capability or examples only where the eval says you need them.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S05 · TECHNICAL SUBSTRATE ============ -->
+<section class="screen" id="S05">
+  <div class="screen-meta"><span class="tag tag-teaching">Teaching</span><span>Technical Substrate</span><span>·</span><span>12 min</span></div>
+  <h1 class="screen-title">The technical substrate: SDKs, REST, streaming, async</h1>
+
+  <div class="tabs" id="tabsS05">
+    <div class="tab-strip">
+      <button class="tab-btn active" data-tab="s05-1" tabindex="0" role="button">SDK vs. REST</button>
+      <button class="tab-btn" data-tab="s05-2" tabindex="0" role="button">Sync, Streaming &amp; Real-time</button>
+      <button class="tab-btn" data-tab="s05-3" tabindex="0" role="button">Async for High-Volume Work</button>
+    </div>
+    <div class="tab-panel active" id="s05-1">
+      <h3 class="sub-h" style="margin-top:0;">How a developer reaches Claude: SDK versus raw REST</h3>
+      <p>At its core, Claude is reached over an HTTP REST API: your code sends a request to an endpoint with your API key and a JSON body, and reads a JSON response back. You can call that endpoint directly with any HTTP client. More commonly you use an official SDK, available for Python and TypeScript among others, which is a thin convenience layer over the same REST API. It handles authentication, request construction, retries, and response parsing so you write less boilerplate. The SDK and raw REST reach the same API and the same model. The SDK saves you from assembling requests by hand. Module 2 builds against the SDK and the Messages API, which sits on this same foundation.</p>
+    </div>
+    <div class="tab-panel" id="s05-2">
+      <h3 class="sub-h" style="margin-top:0;">Synchronous, streaming, and real-time responses</h3>
+      <p>A <strong>synchronous</strong> request is the simplest pattern: you send the request and wait for the complete response to come back in one piece, then act on it. That is fine for short responses and backend jobs where no one is waiting. When a response is long or a user is watching, <strong>streaming</strong> sends the response in pieces as the model generates it. Output appears immediately rather than after a blank-screen wait, and your code reassembles the pieces into the final message. Claude exposes streaming over the same HTTP connection using server-sent events. Module 2 teaches how to consume a stream safely and recover when it is interrupted.</p>
+    </div>
+    <div class="tab-panel" id="s05-3">
+      <h3 class="sub-h" style="margin-top:0;">Asynchronous patterns for high-volume work</h3>
+      <p>Two patterns address high-volume work, and they solve different problems.</p>
+      <p>The Python SDK exposes an async client (<span class="term" tabindex="0" data-tip="The async client exposed by the Python SDK. Uses non-blocking async/await to make API calls without tying up your application thread while the request returns in real time.">AsyncAnthropic</span>) that uses non-blocking async/await to make API calls without tying up your application thread. In the TypeScript SDK the standard Anthropic client is Promise-based, so you await calls directly. There is no separate async client class. Either way the request still returns in real time, but your application can handle other work while it waits. This is the right pattern when you need concurrency without blocking.</p>
+      <p>The <span class="term" tabindex="0" data-tip="A separate pattern for bulk offline workloads: submit a large set of requests in one call, receive an identifier, and poll for completion. Can take up to 24 hours and runs at a lower per-token cost.">Message Batches API</span> is a separate pattern for bulk offline workloads. You submit a large set of requests in one call, receive an identifier, and poll for completion. Batch jobs can take up to 24 hours to complete and run at a lower per-token cost in exchange for that latency. This suits offline pipelines, evaluation runs, and bulk jobs where no user is waiting on each result and cost matters more than turnaround time.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S06 · MODULE QUIZ ============ -->
+<section class="screen" id="S06">
+  <div class="screen-meta"><span class="tag tag-checkpoint tag-quiz">Quiz</span><span>Module 1</span><span>·</span><span>5 min</span></div>
+  <h1 class="screen-title">Module quiz</h1>
+  <p>Try it now. Here are some multiple-choice questions to test your understanding of the course so far.</p>
+  <div id="s06Quiz"><div class="quiz-q"><div class="quiz-q-num">Question 1</div><div class="quiz-q-text">A teammate says two identical prompts must return identical text. What is the most accurate response?</div>
+      <div class="mc-opts"><div class="mc-opt" data-qi="0" data-oi="0" tabindex="0" role="button"><span class="mc-opt-letter">A</span><span class="mc-opt-label">That is true, the model is deterministic.</span></div><div class="mc-opt" data-qi="0" data-oi="1" tabindex="0" role="button"><span class="mc-opt-letter">B</span><span class="mc-opt-label">Not necessarily, the model samples each next token from a probability distribution, so wording can vary even when both answers are correct.</span></div><div class="mc-opt" data-qi="0" data-oi="2" tabindex="0" role="button"><span class="mc-opt-letter">C</span><span class="mc-opt-label">That is only true if streaming is off.</span></div><div class="mc-opt" data-qi="0" data-oi="3" tabindex="0" role="button"><span class="mc-opt-letter">D</span><span class="mc-opt-label">That is only true on the largest model.</span></div></div>
+      <div class="rationale" id="ratS060"></div></div><div class="quiz-q"><div class="quiz-q-num">Question 2</div><div class="quiz-q-text">Which statement best separates model choice from reasoning mode?</div>
+      <div class="mc-opts"><div class="mc-opt" data-qi="1" data-oi="0" tabindex="0" role="button"><span class="mc-opt-letter">A</span><span class="mc-opt-label">They are the same setting.</span></div><div class="mc-opt" data-qi="1" data-oi="1" tabindex="0" role="button"><span class="mc-opt-letter">B</span><span class="mc-opt-label">Extended thinking is a different model.</span></div><div class="mc-opt" data-qi="1" data-oi="2" tabindex="0" role="button"><span class="mc-opt-letter">C</span><span class="mc-opt-label">Model choice picks which member of the family runs; extended thinking is a per-call setting that any supporting model can run with on or off.</span></div><div class="mc-opt" data-qi="1" data-oi="3" tabindex="0" role="button"><span class="mc-opt-letter">D</span><span class="mc-opt-label">Reasoning mode is fixed per account.</span></div></div>
+      <div class="rationale" id="ratS061"></div></div><div class="quiz-q"><div class="quiz-q-num">Question 3</div><div class="quiz-q-text">A short, well-specified classification task returns the right answer zero-shot. What does adding three examples most likely do?</div>
+      <div class="mc-opts"><div class="mc-opt" data-qi="2" data-oi="0" tabindex="0" role="button"><span class="mc-opt-letter">A</span><span class="mc-opt-label">Improves accuracy substantially.</span></div><div class="mc-opt" data-qi="2" data-oi="1" tabindex="0" role="button"><span class="mc-opt-letter">B</span><span class="mc-opt-label">Adds token cost on every call for little or no gain.</span></div><div class="mc-opt" data-qi="2" data-oi="2" tabindex="0" role="button"><span class="mc-opt-letter">C</span><span class="mc-opt-label">Changes the model being used.</span></div><div class="mc-opt" data-qi="2" data-oi="3" tabindex="0" role="button"><span class="mc-opt-letter">D</span><span class="mc-opt-label">Disables sampling.</span></div></div>
+      <div class="rationale" id="ratS062"></div></div><div class="quiz-q"><div class="quiz-q-num">Question 4</div><div class="quiz-q-text">You must process thousands of inputs offline at the lowest cost. Which shape fits?</div>
+      <div class="mc-opts"><div class="mc-opt" data-qi="3" data-oi="0" tabindex="0" role="button"><span class="mc-opt-letter">A</span><span class="mc-opt-label">Synchronous calls in a loop.</span></div><div class="mc-opt" data-qi="3" data-oi="1" tabindex="0" role="button"><span class="mc-opt-letter">B</span><span class="mc-opt-label">Streaming.</span></div><div class="mc-opt" data-qi="3" data-oi="2" tabindex="0" role="button"><span class="mc-opt-letter">C</span><span class="mc-opt-label">Batch submission with polling.</span></div><div class="mc-opt" data-qi="3" data-oi="3" tabindex="0" role="button"><span class="mc-opt-letter">D</span><span class="mc-opt-label">A larger context window.</span></div></div>
+      <div class="rationale" id="ratS063"></div></div></div>
+  <div class="btn-row">
+    <button class="submit-btn" id="submitS06" disabled="">Submit quiz</button>
+    <button class="skip-btn" id="skipS06">Skip for now</button>
+  </div>
+  <div class="feedback" id="fbS06" aria-live="polite"></div>
+</section>
+
+<!-- ============ S07 · EXERCISE: PREDICT THE BEHAVIOR ============ -->
+<section class="screen" id="S07">
+  <div class="screen-meta"><span class="tag tag-checkpoint tag-exercise">Exercise</span><span>Predict the Behavior</span><span>·</span><span>6 min</span></div>
+  <h1 class="screen-title">Exercise: predict the behavior</h1>
+  <p>Try it now. Each scenario below presents a configuration drawn from one of this module’s four foundations, sampling, prompting mode, request shape, and the context budget. For each one, select the answer that predicts the correct behavior and identifies the reason why. Partial credit is available when you answer three of four correctly.</p>
+  <div id="s07Quiz"><div class="quiz-q"><div class="quiz-q-num">Scenario 1</div><div class="quiz-q-text">Consider a classification task run at temperature 0 versus the same task run at a high temperature. Predict how the outputs differ across repeated runs.</div>
+      <div class="mc-opts"><div class="mc-opt" data-qi="0" data-oi="0" tabindex="0" role="button"><span class="mc-opt-letter">A</span><span class="mc-opt-label">At a low temperature, the model concentrates probability on the most likely tokens, so repeated runs return the same label far more consistently, though never with guaranteed determinism, even at temperature 0. At a high temperature, the distribution spreads out, so wording and even the chosen label can vary. For a classifier you want the low-temperature, repeatable behavior.</span></div><div class="mc-opt" data-qi="0" data-oi="1" tabindex="0" role="button"><span class="mc-opt-letter">B</span><span class="mc-opt-label">Both configurations return identical output every run, because temperature only affects response length, not which tokens are chosen.</span></div><div class="mc-opt" data-qi="0" data-oi="2" tabindex="0" role="button"><span class="mc-opt-letter">C</span><span class="mc-opt-label">The high-temperature run is more accurate, because spreading the distribution lets the model consider more of the correct answers.</span></div><div class="mc-opt" data-qi="0" data-oi="3" tabindex="0" role="button"><span class="mc-opt-letter">D</span><span class="mc-opt-label">Temperature has no effect on a classification task, because classification always returns a fixed label regardless of sampling.</span></div></div>
+      <div class="rationale" id="ratS070"></div></div><div class="quiz-q"><div class="quiz-q-num">Scenario 2</div><div class="quiz-q-text">Consider a task that keeps returning output in the wrong structure under a zero-shot prompt. Predict what changes if you switch to multi-shot.</div>
+      <div class="mc-opts"><div class="mc-opt" data-qi="1" data-oi="0" tabindex="0" role="button"><span class="mc-opt-letter">A</span><span class="mc-opt-label">Switching to multi-shot retrains the model on the new structure, so the change is permanent across every future call once the examples are sent.</span></div><div class="mc-opt" data-qi="1" data-oi="1" tabindex="0" role="button"><span class="mc-opt-letter">B</span><span class="mc-opt-label">Adding two or three correct input-output examples shows the model the exact structure to match, which usually fixes a structure problem that more instruction text did not. The cost is extra tokens on every call, so add the fewest examples that make the output reliable.</span></div><div class="mc-opt" data-qi="1" data-oi="2" tabindex="0" role="button"><span class="mc-opt-letter">C</span><span class="mc-opt-label">Multi-shot will not help a structure problem; only raising the temperature changes the shape of the output.</span></div><div class="mc-opt" data-qi="1" data-oi="3" tabindex="0" role="button"><span class="mc-opt-letter">D</span><span class="mc-opt-label">Multi-shot lowers the token cost per call, because examples let the model produce shorter responses.</span></div></div>
+      <div class="rationale" id="ratS071"></div></div><div class="quiz-q"><div class="quiz-q-num">Scenario 3</div><div class="quiz-q-text">Consider a pipeline that must process 50,000 documents overnight with no user waiting. Predict which request shape fits and why.</div>
+      <div class="mc-opts"><div class="mc-opt" data-qi="2" data-oi="0" tabindex="0" role="button"><span class="mc-opt-letter">A</span><span class="mc-opt-label">A synchronous loop fits best, because calling the API once per document is the simplest pattern and avoids the overhead of submitting a batch.</span></div><div class="mc-opt" data-qi="2" data-oi="1" tabindex="0" role="button"><span class="mc-opt-letter">B</span><span class="mc-opt-label">Streaming fits best, because sending the response in pieces lets the pipeline start processing each document sooner.</span></div><div class="mc-opt" data-qi="2" data-oi="2" tabindex="0" role="button"><span class="mc-opt-letter">C</span><span class="mc-opt-label">The batch pattern fits: submit the requests in a batch and poll for completion, accepting longer latency for a lower per-token cost. A synchronous loop would hit rate limits and tie up the application, and streaming buys nothing because no user is watching.</span></div><div class="mc-opt" data-qi="2" data-oi="3" tabindex="0" role="button"><span class="mc-opt-letter">D</span><span class="mc-opt-label">A larger context window fits best, because fitting all 50,000 documents into one request avoids making repeated calls.</span></div></div>
+      <div class="rationale" id="ratS072"></div></div><div class="quiz-q"><div class="quiz-q-num">Scenario 4</div><div class="quiz-q-text">Consider a long multi-turn agent session whose context window keeps filling. Predict the symptoms and name the budget at fault.</div>
+      <div class="mc-opts"><div class="mc-opt" data-qi="3" data-oi="0" tabindex="0" role="button"><span class="mc-opt-letter">A</span><span class="mc-opt-label">The model silently drops the oldest turns to make room, so the session continues but quietly loses early context without any error.</span></div><div class="mc-opt" data-qi="3" data-oi="1" tabindex="0" role="button"><span class="mc-opt-letter">B</span><span class="mc-opt-label">The context window is a fixed token budget; as history and tool results accumulate it fills. An input that is already oversized is rejected with an error before generation, while a request that fits on input but reaches the ceiling mid-generation comes back with truncated output and a model_context_window_exceeded stop reason. The symptom is a session that ran fine in testing failing once inputs grow, which is why the application must trim or summarize history.</span></div><div class="mc-opt" data-qi="3" data-oi="2" tabindex="0" role="button"><span class="mc-opt-letter">C</span><span class="mc-opt-label">The symptom is slower sampling, and the budget at fault is the temperature setting, which must be lowered as the session grows.</span></div><div class="mc-opt" data-qi="3" data-oi="3" tabindex="0" role="button"><span class="mc-opt-letter">D</span><span class="mc-opt-label">There is no fixed budget; the window expands automatically to hold whatever history accumulates, so a long session never fails for this reason.</span></div></div>
+      <div class="rationale" id="ratS073"></div></div></div>
+  <div class="btn-row">
+    <button class="submit-btn" id="submitS07" disabled="">Submit</button>
+    <button class="skip-btn" id="skipS07">Skip for now</button>
+  </div>
+  <div class="feedback" id="fbS07" aria-live="polite"></div>
+</section>
+
+<!-- ============ S08 · RECAP ============ -->
+<section class="screen" id="S08">
+  <div class="screen-meta"><span class="tag tag-module">Recap</span><span>Five Takeaways</span><span>·</span><span>2 min</span></div>
+  <h1 class="screen-title">Recap: five takeaways</h1>
+
+  <div class="recap-item">
+    <span class="rn">1</span>
+    <div><h4>Tokens are the unit of input, output, and cost.</h4><p>Think and budget in tokens rather than words, since that is what the API meters and the context window measures.</p></div>
+  </div>
+  <div class="recap-item">
+    <span class="rn">2</span>
+    <div><h4>The context window is a fixed token budget that holds the whole request at once.</h4><p>An oversized input errors before generation, while hitting the ceiling mid-generation returns truncated output with a model_context_window_exceeded stop reason, so managing history is the application's job.</p></div>
+  </div>
+  <div class="recap-item">
+    <span class="rn">3</span>
+    <div><h4>Sampling makes generation non-deterministic.</h4><p>The same prompt can return different wording on each run, so testing on exact text is unreliable. This is what evals are built for.</p></div>
+  </div>
+  <div class="recap-item">
+    <span class="rn">4</span>
+    <div><h4>Model choice and reasoning mode are separate, composable levers.</h4><p>Pick the smallest model and the simplest reasoning and prompting that meet your eval and add capability only where the eval says you need it.</p></div>
+  </div>
+  <div class="recap-item">
+    <span class="rn">5</span>
+    <div><h4>A developer reaches Claude over a REST API, usually through an SDK.</h4><p>Choose between synchronous, streaming, async/await, or batch based on whether a user is waiting and whether the workload is real-time or bulk offline.</p></div>
+  </div>
+
+  <p style="margin-top:24px;"><strong>What comes next:</strong> Module 2 puts these foundations to work across prompting craft, tool schemas, streaming, context engineering, and agent construction.</p>
+
+  <div class="panel" style="margin-top:28px;">
+    <p style="font-family:var(--font-heading);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--c-ink-mid);margin:0 0 10px;">Sources</p>
+    <p style="margin:0;font-size:14px;color:var(--c-ink-mid);">Claude 101 (Skilljar), Building with the Claude API (Skilljar), AI Fluency: Framework &amp; Foundations (Skilljar), <a href="https://platform.claude.com/docs" target="_blank" rel="noopener" style="color:var(--c-primary);text-decoration:underline;">platform.claude.com/docs</a>. Verify product specifics at publish time.</p>
+  </div>
+
+  <div class="finish-banner">
+    <h2>You can now speak the shared vocabulary of the Developer course.</h2>
+    <p>Tokens, context, sampling, model tiers, prompting modes, and the transport mechanics of the API now have names, so the rest of the course can build on them directly.</p>
+  </div>
+</section>
+
+<!-- ============ CERT · MODULE COMPLETE ============ -->
+<section class="screen" id="CERT">
+  <div class="screen-meta"><span class="tag tag-module">Module Complete</span><span>Developer Path</span><span>·</span><span>2 min</span></div>
+  <h1 class="screen-title">Congrats! You’ve successfully completed this module.</h1>
+  <p style="font-size:16px;color:var(--c-ink-mid);margin:0 0 24px;max-width:600px;">You can now explain tokens, the context window, sampling, and non-determinism, distinguish model choice from reasoning mode, choose the right prompting mode for the job, and describe how a developer reaches Claude over SDKs, REST, streaming, and async patterns. <strong>These foundations are the shared vocabulary the rest of the Developer course builds on.</strong></p>
+
+  <!-- checkpoint counter badge -->
+  <div id="certBadge" style="display:inline-flex;align-items:center;gap:12px;background:var(--c-primary-tint);border:1px solid var(--c-primary);border-radius:999px;padding:10px 20px;margin:0 0 32px;">
+    <span id="certCount" style="font-family:var(--font-heading);font-size:28px;font-weight:700;color:var(--c-primary-hover);line-height:1;">0</span>
+    <span style="font-size:14px;color:var(--c-ink-mid);" id="certCountLabel">of ? checkpoints passed</span>
+  </div>
+
+  <!-- Developer module journey list -->
+  <div style="border:1px solid var(--c-border);border-radius:12px;overflow:hidden;margin:0 0 32px;">
+    <div id="cert-row-m1" style="display:flex;align-items:center;gap:16px;padding:16px 20px;background:var(--c-primary-tint);border-bottom:1px solid var(--c-border);">
+      <div style="width:40px;height:40px;border-radius:50%;background:var(--c-primary);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <span id="cert-badge-m1" style="font-family:var(--font-heading);font-size:13px;font-weight:700;color:#fff;">M1</span>
+      </div>
+      <div style="flex:1;min-width:0;">
+        <p style="margin:0 0 2px;font-weight:600;font-size:14px;color:var(--c-ink);">MSO Foundations</p>
+        <p style="margin:0;font-size:12px;color:var(--c-ink-mid);">Tokens, context, sampling, model tiers, prompting modes, and the technical substrate.</p>
+      </div>
+      <span style="flex-shrink:0;font-family:var(--font-heading);font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;border:1.5px solid var(--c-primary-hover);color:var(--c-primary-hover);border-radius:999px;padding:3px 10px;white-space:nowrap;">You Are Here</span>
+    </div>
+    <div id="cert-row-m2" style="display:flex;align-items:center;gap:16px;padding:14px 20px;border-bottom:1px solid var(--c-border);">
+      <div style="width:40px;height:40px;border-radius:50%;background:var(--c-border);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <span id="cert-badge-m2" style="font-family:var(--font-heading);font-size:13px;font-weight:700;color:var(--c-ink-mid);">M2</span>
+      </div>
+      <div style="flex:1;min-width:0;">
+        <p style="margin:0 0 2px;font-weight:600;font-size:14px;color:var(--c-ink-mid);">Production-Grade Prompting, Agents &amp; Tool-use</p>
+        <p style="margin:0;font-size:12px;color:var(--c-ink-mid);">Prompting craft, extended thinking, tool schemas, streaming, context engineering, and agent construction.</p>
+      </div>
+      <span style="flex-shrink:0;font-family:var(--font-heading);font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;background:var(--c-primary);color:#fff;border-radius:999px;padding:3px 10px;white-space:nowrap;">Up Next</span>
+    </div>
+    <div id="cert-row-m3" style="display:flex;align-items:center;gap:16px;padding:14px 20px;border-bottom:1px solid var(--c-border);">
+      <div style="width:40px;height:40px;border-radius:50%;background:var(--c-border);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <span id="cert-badge-m3" style="font-family:var(--font-heading);font-size:13px;font-weight:700;color:var(--c-ink-mid);">M3</span>
+      </div>
+      <div style="flex:1;min-width:0;">
+        <p style="margin:0 0 2px;font-weight:600;font-size:14px;color:var(--c-ink-mid);">Claude Code, MCP &amp; Integration</p>
+        <p style="margin:0;font-size:12px;color:var(--c-ink-mid);">Permission modes, durable project context, plugin packaging, and MCP integration without leaking credentials.</p>
+      </div>
+    </div>
+    <div id="cert-row-m4" style="display:flex;align-items:center;gap:16px;padding:14px 20px;border-bottom:1px solid var(--c-border);">
+      <div style="width:40px;height:40px;border-radius:50%;background:var(--c-border);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <span id="cert-badge-m4" style="font-family:var(--font-heading);font-size:13px;font-weight:700;color:var(--c-ink-mid);">M4</span>
+      </div>
+      <div style="flex:1;min-width:0;">
+        <p style="margin:0 0 2px;font-weight:600;font-size:14px;color:var(--c-ink-mid);">Production Engineering, Evals, and Security</p>
+        <p style="margin:0;font-size:12px;color:var(--c-ink-mid);">Evals, tracing, failure handling, cost and orchestration budgets, and security boundaries that hold in production.</p>
+      </div>
+    </div>
+    <div id="cert-row-m5" style="display:flex;align-items:center;gap:16px;padding:14px 20px;">
+      <div style="width:40px;height:40px;border-radius:50%;background:var(--c-border);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <span id="cert-badge-m5" style="font-family:var(--font-heading);font-size:13px;font-weight:700;color:var(--c-ink-mid);">M5</span>
+      </div>
+      <div style="flex:1;min-width:0;">
+        <p style="margin:0 0 2px;font-weight:600;font-size:14px;color:var(--c-ink-mid);">Accelerators and IP Contribution</p>
+        <p style="margin:0;font-size:12px;color:var(--c-ink-mid);">Package accelerators, prepare verifiable contributions, choose deployment platforms, and mark trust boundaries.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- action buttons -->
+  <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 24px;">
+    <button class="submit-btn" onclick="goTo(0)">Review module</button>
+    <button class="skip-btn" id="certStartOver">Start over</button>
+    <a id="certNextModule" href="" style="display:none;font-family:var(--font-heading);font-size:14px;font-weight:600;background:var(--c-accent-blue);color:#fff;text-decoration:none;border-radius:8px;padding:12px 24px;">Start Module 2 →</a>
+    <a id="certReturnHome" href="" style="display:none;font-family:var(--font-heading);font-size:14px;font-weight:600;color:var(--c-ink-mid);text-decoration:underline;padding:12px 4px;font-size:13px;">Return to course home</a>
+  </div>
+
+  <!-- SCORM completion trigger (hidden) -->
+  <div class="finish-banner" style="display:none" aria-hidden="true">
+    <h2>Module 1 complete.</h2>
+  </div>
+</section>
+
+</main>

@@ -1,0 +1,31 @@
+[
+  {
+    "module": "Production-Grade Prompting, Agents & Tool Use",
+    "media": [],
+    "links": []
+  },
+  {
+    "module": "MSO Foundations",
+    "links": [],
+    "media": [],
+    "screenCount": 9
+  },
+  {
+    "module": "Claude Code, MCP & Integration",
+    "links": [],
+    "media": [],
+    "screenCount": 22
+  },
+  {
+    "module": "Production Engineering, Evals & Security",
+    "links": [],
+    "media": [],
+    "screenCount": 23
+  },
+  {
+    "module": "Accelerators & IP Contribution",
+    "links": [],
+    "media": [],
+    "screenCount": 25
+  }
+]
