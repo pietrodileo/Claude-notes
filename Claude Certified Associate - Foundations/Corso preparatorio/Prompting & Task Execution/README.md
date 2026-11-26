@@ -12,6 +12,15 @@ Fonte: [corso originale su Anthropic Skilljar](https://anthropic-partners.skillj
 
 [📖 Glossario di tutti i moduli](../GLOSSARY.md)
 
+## Tavole illustrate e glossario
+
+[Glossario del modulo](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/GLOSSARY-GUIDE.md#module-2) · [Piano e prompt delle tavole](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/INDEX.md#module-2)
+
+- [05 · Build a five-component prompt](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/05-m02-build-five-component-prompts.md) — prompt pronto; immagine da generare.
+- [06 · Decompose dependent work](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/06-m02-decompose-dependent-work.md) — prompt pronto; immagine da generare.
+- [07 · Iterate on the failed component](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/07-m02-iterate-on-the-failed-component.md) — prompt pronto; immagine da generare.
+- [08 · Adapt control and latitude](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/08-m02-adapt-control-and-latitude.md) — prompt pronto; immagine da generare.
+
 ## Capitoli
 
 | N. | Capitolo | Letture |

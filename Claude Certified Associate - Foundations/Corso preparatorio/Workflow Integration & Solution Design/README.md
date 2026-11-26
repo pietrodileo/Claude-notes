@@ -12,6 +12,14 @@ Fonte: [corso originale su Anthropic Skilljar](https://anthropic-partners.skillj
 
 [📖 Glossario di tutti i moduli](../GLOSSARY.md)
 
+## Tavole illustrate e glossario
+
+[Glossario del modulo](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/GLOSSARY-GUIDE.md#module-4) · [Piano e prompt delle tavole](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/INDEX.md#module-4)
+
+- [13 · Extract requirements and plan on evidence](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/13-m04-extract-requirements-and-plan.md) — prompt pronto; immagine da generare.
+- [14 · Map delegation and review gates](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/14-m04-map-delegation-and-review-gates.md) — prompt pronto; immagine da generare.
+- [15 · Iterate solutions and communicate limits](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/15-m04-iterate-solutions-and-communicate-limits.md) — prompt pronto; immagine da generare.
+
 ## Capitoli
 
 | N. | Capitolo | Letture |

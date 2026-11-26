@@ -10,6 +10,15 @@ Estratto il 11 novembre 2026. Testo originale in inglese, organizzato in 10 lezi
 
 [📖 Glossario di tutti i moduli](../GLOSSARY.md)
 
+## Tavole illustrate e glossario
+
+[Glossario del modulo](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/GLOSSARY-GUIDE.md#module-1) · [Piano e prompt delle tavole](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/INDEX.md#module-1)
+
+- [01 · Choose the working entry point](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/01-m01-choose-entry-points.md) — prompt pronto; immagine da generare.
+- [02 · Combine the capability layers](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/02-m01-combine-capability-layers.md) — prompt pronto; immagine da generare.
+- [03 · Match the model to the task](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/03-m01-match-model-to-task.md) — prompt pronto; immagine da generare.
+- [04 · Manage context and continuity](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/04-m01-manage-context-and-memory.md) — prompt pronto; immagine da generare.
+
 ## Capitoli
 
 | N. | Capitolo | Letture |

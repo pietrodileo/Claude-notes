@@ -12,6 +12,15 @@ Fonte: [corso originale su Anthropic Skilljar](https://anthropic-partners.skillj
 
 [📖 Glossario di tutti i moduli](../GLOSSARY.md)
 
+## Tavole illustrate e glossario
+
+[Glossario del modulo](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/GLOSSARY-GUIDE.md#module-6) · [Piano e prompt delle tavole](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/INDEX.md#module-6)
+
+- [19 · Screen use cases and define the gate](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/19-m06-screen-use-cases-and-define-gates.md) — prompt pronto; immagine da generare.
+- [20 · Vet Skills and session reach](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/20-m06-vet-skills-and-session-reach.md) — prompt pronto; immagine da generare.
+- [21 · Classify data before processing](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/21-m06-classify-data-before-processing.md) — prompt pronto; immagine da generare.
+- [22 · Audit real usage and check fairness](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/22-m06-audit-usage-and-check-fairness.md) — prompt pronto; immagine da generare.
+
 ## Capitoli
 
 | N. | Capitolo | Letture |

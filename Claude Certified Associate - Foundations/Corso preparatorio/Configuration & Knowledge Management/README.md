@@ -12,6 +12,14 @@ Fonte: [corso originale su Anthropic Skilljar](https://anthropic-partners.skillj
 
 [📖 Glossario di tutti i moduli](../GLOSSARY.md)
 
+## Tavole illustrate e glossario
+
+[Glossario del modulo](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/GLOSSARY-GUIDE.md#module-5) · [Piano e prompt delle tavole](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/INDEX.md#module-5)
+
+- [16 · Put configuration in the right place](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/16-m05-put-configuration-in-the-right-place.md) — prompt pronto; immagine da generare.
+- [17 · Write precise instructions; know connector limits](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/17-m05-write-instructions-and-bound-connectors.md) — prompt pronto; immagine da generare.
+- [18 · Maintain the configured baseline](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/18-m05-maintain-the-configured-baseline.md) — prompt pronto; immagine da generare.
+
 ## Capitoli
 
 | N. | Capitolo | Letture |

@@ -12,6 +12,15 @@ Fonte: [corso originale su Anthropic Skilljar](https://anthropic-partners.skillj
 
 [📖 Glossario di tutti i moduli](../GLOSSARY.md)
 
+## Tavole illustrate e glossario
+
+[Glossario del modulo](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/GLOSSARY-GUIDE.md#module-3) · [Piano e prompt delle tavole](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/INDEX.md#module-3)
+
+- [09 · Evaluate accuracy and completeness](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/09-m03-evaluate-and-triage.md) — prompt pronto; immagine da generare.
+- [10 · Spot failures and ground claims](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/10-m03-spot-failures-and-ground-claims.md) — prompt pronto; immagine da generare.
+- [11 · Set human review thresholds](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/11-m03-set-human-review-thresholds.md) — prompt pronto; immagine da generare.
+- [12 · Choose reliable outputs and edit for use](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/12-m03-choose-reliable-output-and-edit.md) — prompt pronto; immagine da generare.
+
 ## Capitoli
 
 | N. | Capitolo | Letture |

@@ -6,6 +6,12 @@
 
 [📖 Glossario: termini evidenziati, definizioni e riferimenti](GLOSSARY.md)
 
+## Tavole illustrate e glossario
+
+- [Piano delle 26 tavole e prompt completi](../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/INDEX.md) — immagini da generare con Luna; testo e stile già specificati.
+- [Glossario per modulo e tavola](../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/GLOSSARY-GUIDE.md) — rimandi alle 106 voci del glossario condiviso.
+- [Istruzioni per Luna](../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/GENERATION-HANDOFF.md).
+
 ## Moduli
 
 | Modulo | Materiale |

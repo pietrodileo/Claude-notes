@@ -12,6 +12,14 @@ Fonte: [corso originale su Anthropic Skilljar](https://anthropic-partners.skillj
 
 [📖 Glossario di tutti i moduli](../GLOSSARY.md)
 
+## Tavole illustrate e glossario
+
+[Glossario del modulo](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/GLOSSARY-GUIDE.md#module-7) · [Piano e prompt delle tavole](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/INDEX.md#module-7)
+
+- [23 · Diagnose before changing tools](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/23-m07-diagnose-before-changing-tools.md) — prompt pronto; immagine da generare.
+- [24 · Capture feedback as configuration](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/24-m07-capture-feedback-as-configuration.md) — prompt pronto; immagine da generare.
+- [25 · Measure workflow improvement](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/25-m07-measure-workflow-improvement.md) — prompt pronto; immagine da generare.
+
 ## Capitoli
 
 | N. | Capitolo | Letture |

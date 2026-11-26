@@ -6,6 +6,8 @@ Termini originali in inglese, con definizioni di studio in italiano e collegamen
 
 Copertura: tutti gli otto moduli estratti. I moduli 7 e 8 non contengono termini con definizione a comparsa; le loro nuove voci sono sintesi dei concetti delle lezioni. Per i termini ripetuti, la voce riunisce i significati dei diversi moduli. Le descrizioni delle funzioni seguono il materiale del corso; disponibilità e comportamento del prodotto possono cambiare.
 
+[Tavole illustrate: termini per modulo e immagine](../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/GLOSSARY-GUIDE.md) · [Indice del corso preparatorio](README.md)
+
 ## Navigazione
 
 [Termini evidenziati](#termini-evidenziati-nel-corso) · [Le quattro competenze](#le-quattro-competenze) · [Termini A-Z](#termini-a-z) · [Indice per modulo](#indice-per-modulo) · [Definizioni originali a comparsa](#definizioni-originali-a-comparsa)
