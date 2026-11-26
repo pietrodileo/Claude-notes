@@ -2,7 +2,7 @@
 
 Module 7: **Troubleshooting & Optimization**. Topic: **Diagnose before changing tools**.
 
-**Status: prompt prepared; image not generated; visual QA pending.**
+**Status: generated; visually inspected. Accepted output: [23-m07-diagnose-before-changing-tools.png](../23-m07-diagnose-before-changing-tools.png).**
 
 ## Reference images to attach — style only
 

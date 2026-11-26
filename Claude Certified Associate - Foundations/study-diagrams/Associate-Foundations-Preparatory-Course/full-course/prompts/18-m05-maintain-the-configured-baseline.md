@@ -2,7 +2,7 @@
 
 Module 5: **Configuration & Knowledge Management**. Topic: **Maintain the configured baseline**.
 
-**Status: prompt prepared; image not generated; visual QA pending.**
+**Status: generated; visually inspected. Accepted output: [18-m05-maintain-the-configured-baseline.png](../18-m05-maintain-the-configured-baseline.png).**
 
 ## Reference images to attach — style only
 

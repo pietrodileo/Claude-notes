@@ -16,9 +16,9 @@ Fonte: [corso originale su Anthropic Skilljar](https://anthropic-partners.skillj
 
 [Glossario del modulo](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/GLOSSARY-GUIDE.md#module-5) · [Piano e prompt delle tavole](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/INDEX.md#module-5)
 
-- [16 · Put configuration in the right place](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/16-m05-put-configuration-in-the-right-place.md) — prompt pronto; immagine da generare.
-- [17 · Write precise instructions; know connector limits](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/17-m05-write-instructions-and-bound-connectors.md) — prompt pronto; immagine da generare.
-- [18 · Maintain the configured baseline](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/18-m05-maintain-the-configured-baseline.md) — prompt pronto; immagine da generare.
+- **16 · Put configuration in the right place:** [tavola illustrata](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/16-m05-put-configuration-in-the-right-place.png) · [prompt](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/16-m05-put-configuration-in-the-right-place.md) — generata e verificata visivamente.
+- **17 · Write precise instructions; know connector limits:** [tavola illustrata](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/17-m05-write-instructions-and-bound-connectors.png) · [prompt](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/17-m05-write-instructions-and-bound-connectors.md) — generata e verificata visivamente.
+- **18 · Maintain the configured baseline:** [tavola illustrata](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/18-m05-maintain-the-configured-baseline.png) · [prompt](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/18-m05-maintain-the-configured-baseline.md) — generata e verificata visivamente.
 
 ## Capitoli
 

@@ -16,9 +16,9 @@ Fonte: [corso originale su Anthropic Skilljar](https://anthropic-partners.skillj
 
 [Glossario del modulo](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/GLOSSARY-GUIDE.md#module-7) · [Piano e prompt delle tavole](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/INDEX.md#module-7)
 
-- [23 · Diagnose before changing tools](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/23-m07-diagnose-before-changing-tools.md) — prompt pronto; immagine da generare.
-- [24 · Capture feedback as configuration](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/24-m07-capture-feedback-as-configuration.md) — prompt pronto; immagine da generare.
-- [25 · Measure workflow improvement](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/25-m07-measure-workflow-improvement.md) — prompt pronto; immagine da generare.
+- **23 · Diagnose before changing tools:** [tavola illustrata](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/23-m07-diagnose-before-changing-tools.png) · [prompt](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/23-m07-diagnose-before-changing-tools.md) — generata e verificata visivamente.
+- **24 · Capture feedback as configuration:** [tavola illustrata](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/24-m07-capture-feedback-as-configuration.png) · [prompt](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/24-m07-capture-feedback-as-configuration.md) — generata e verificata visivamente.
+- **25 · Measure workflow improvement:** [tavola illustrata](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/25-m07-measure-workflow-improvement.png) · [prompt](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/25-m07-measure-workflow-improvement.md) — generata e verificata visivamente.
 
 ## Capitoli
 

@@ -2,7 +2,7 @@
 
 Module 1: **Claude Platform & Model Foundations**. Topic: **Manage context and continuity**.
 
-**Status: prompt prepared; image not generated; visual QA pending.**
+**Status: generated; visually inspected; accepted v2 revision. Accepted output: [04-m01-manage-context-and-memory-v2.png](../04-m01-manage-context-and-memory-v2.png).**
 
 ## Reference images to attach — style only
 
@@ -28,7 +28,7 @@ Use a consistent two-line title bar if necessary: Spell ASSOCIATE FOUNDATIONS ex
 
 ## Output and composition
 
-- Save output beside the collection index as `04-m01-manage-context-and-memory.png`, preserving the actual format returned by the generator.
+- Save output beside the collection index as `04-m01-manage-context-and-memory-v2.png` (accepted revision; original render retained), preserving the actual format returned by the generator.
 - One complete image, landscape 3:2; use the highest suitable supported resolution.
 - Visible copy: approximately **192 words**, including title and footer.
 - **Layout:** A long conversation shown as a finite tray, with three labeled intervention choices beneath it. A summary bridges an old thread to a new one. Separate curated Memory and knowledge shelves from conversation context.

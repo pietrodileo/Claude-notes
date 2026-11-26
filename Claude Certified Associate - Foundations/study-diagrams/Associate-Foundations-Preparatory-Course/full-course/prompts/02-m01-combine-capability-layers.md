@@ -2,7 +2,7 @@
 
 Module 1: **Claude Platform & Model Foundations**. Topic: **Combine the capability layers**.
 
-**Status: prompt prepared; image not generated; visual QA pending.**
+**Status: generated; visually inspected; accepted v2 revision. Accepted output: [02-m01-combine-capability-layers-v2.png](../02-m01-combine-capability-layers-v2.png).**
 
 ## Reference images to attach — style only
 
@@ -28,7 +28,7 @@ Use a consistent two-line title bar if necessary: Spell ASSOCIATE FOUNDATIONS ex
 
 ## Output and composition
 
-- Save output beside the collection index as `02-m01-combine-capability-layers.png`, preserving the actual format returned by the generator.
+- Save output beside the collection index as `02-m01-combine-capability-layers-v2.png` (accepted revision; original render retained), preserving the actual format returned by the generator.
 - One complete image, landscape 3:2; use the highest suitable supported resolution.
 - Visible copy: approximately **175 words**, including title and footer.
 - **Layout:** Four independent labeled blocks feed a report workspace: Project context, Skill procedure, Code Execution, and Memory. Keep Skills outside the Project boundary. Bottom regulatory-report example with a human review gate.

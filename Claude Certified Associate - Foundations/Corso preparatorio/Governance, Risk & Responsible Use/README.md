@@ -16,10 +16,10 @@ Fonte: [corso originale su Anthropic Skilljar](https://anthropic-partners.skillj
 
 [Glossario del modulo](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/GLOSSARY-GUIDE.md#module-6) · [Piano e prompt delle tavole](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/INDEX.md#module-6)
 
-- [19 · Screen use cases and define the gate](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/19-m06-screen-use-cases-and-define-gates.md) — prompt pronto; immagine da generare.
-- [20 · Vet Skills and session reach](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/20-m06-vet-skills-and-session-reach.md) — prompt pronto; immagine da generare.
-- [21 · Classify data before processing](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/21-m06-classify-data-before-processing.md) — prompt pronto; immagine da generare.
-- [22 · Audit real usage and check fairness](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/22-m06-audit-usage-and-check-fairness.md) — prompt pronto; immagine da generare.
+- **19 · Screen use cases and define the gate:** [tavola illustrata](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/19-m06-screen-use-cases-and-define-gates.png) · [prompt](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/19-m06-screen-use-cases-and-define-gates.md) — generata e verificata visivamente.
+- **20 · Vet Skills and session reach:** [tavola illustrata](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/20-m06-vet-skills-and-session-reach.png) · [prompt](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/20-m06-vet-skills-and-session-reach.md) — generata e verificata visivamente.
+- **21 · Classify data before processing:** [tavola illustrata](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/21-m06-classify-data-before-processing.png) · [prompt](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/21-m06-classify-data-before-processing.md) — generata e verificata visivamente.
+- **22 · Audit real usage and check fairness:** [tavola illustrata](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/22-m06-audit-usage-and-check-fairness.png) · [prompt](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/22-m06-audit-usage-and-check-fairness.md) — generata e verificata visivamente.
 
 ## Capitoli
 

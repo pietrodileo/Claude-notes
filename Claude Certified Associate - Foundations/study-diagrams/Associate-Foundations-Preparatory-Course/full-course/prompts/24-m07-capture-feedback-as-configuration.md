@@ -2,7 +2,7 @@
 
 Module 7: **Troubleshooting & Optimization**. Topic: **Capture feedback as configuration**.
 
-**Status: prompt prepared; image not generated; visual QA pending.**
+**Status: generated; visually inspected. Accepted output: [24-m07-capture-feedback-as-configuration.png](../24-m07-capture-feedback-as-configuration.png).**
 
 ## Reference images to attach — style only
 

@@ -2,7 +2,7 @@
 
 Module 3: **Evaluating & Validating Claude's Output**. Topic: **Set human review thresholds**.
 
-**Status: prompt prepared; image not generated; visual QA pending.**
+**Status: generated; visually inspected. Accepted output: [11-m03-set-human-review-thresholds.png](../11-m03-set-human-review-thresholds.png).**
 
 ## Reference images to attach — style only
 

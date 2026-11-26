@@ -14,10 +14,10 @@ Estratto il 11 novembre 2026. Testo originale in inglese, organizzato in 10 lezi
 
 [Glossario del modulo](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/GLOSSARY-GUIDE.md#module-1) · [Piano e prompt delle tavole](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/INDEX.md#module-1)
 
-- [01 · Choose the working entry point](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/01-m01-choose-entry-points.md) — prompt pronto; immagine da generare.
-- [02 · Combine the capability layers](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/02-m01-combine-capability-layers.md) — prompt pronto; immagine da generare.
-- [03 · Match the model to the task](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/03-m01-match-model-to-task.md) — prompt pronto; immagine da generare.
-- [04 · Manage context and continuity](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/04-m01-manage-context-and-memory.md) — prompt pronto; immagine da generare.
+- **01 · Choose the working entry point:** [tavola illustrata](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/01-m01-choose-entry-points.png) · [prompt](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/01-m01-choose-entry-points.md) — generata e verificata visivamente.
+- **02 · Combine the capability layers:** [tavola illustrata](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/02-m01-combine-capability-layers-v2.png) · [prompt](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/02-m01-combine-capability-layers.md) — generata e verificata visivamente.
+- **03 · Match the model to the task:** [tavola illustrata](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/03-m01-match-model-to-task-v2.png) · [prompt](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/03-m01-match-model-to-task.md) — generata e verificata visivamente.
+- **04 · Manage context and continuity:** [tavola illustrata](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/04-m01-manage-context-and-memory-v2.png) · [prompt](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/04-m01-manage-context-and-memory.md) — generata e verificata visivamente.
 
 ## Capitoli
 

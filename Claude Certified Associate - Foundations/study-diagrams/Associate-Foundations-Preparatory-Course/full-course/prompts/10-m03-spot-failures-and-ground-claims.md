@@ -2,7 +2,7 @@
 
 Module 3: **Evaluating & Validating Claude's Output**. Topic: **Spot failures and ground claims**.
 
-**Status: prompt prepared; image not generated; visual QA pending.**
+**Status: generated; visually inspected. Accepted output: [10-m03-spot-failures-and-ground-claims.png](../10-m03-spot-failures-and-ground-claims.png).**
 
 ## Reference images to attach — style only
 

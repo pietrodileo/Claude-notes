@@ -2,7 +2,7 @@
 
 Module 7: **Troubleshooting & Optimization**. Topic: **Measure workflow improvement**.
 
-**Status: prompt prepared; image not generated; visual QA pending.**
+**Status: generated; visually inspected. Accepted output: [25-m07-measure-workflow-improvement.png](../25-m07-measure-workflow-improvement.png).**
 
 ## Reference images to attach — style only
 

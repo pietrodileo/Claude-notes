@@ -2,7 +2,7 @@
 
 Module 6: **Governance, Risk & Responsible Use**. Topic: **Vet Skills and session reach**.
 
-**Status: prompt prepared; image not generated; visual QA pending.**
+**Status: generated; visually inspected. Accepted output: [20-m06-vet-skills-and-session-reach.png](../20-m06-vet-skills-and-session-reach.png).**
 
 ## Reference images to attach — style only
 

@@ -2,7 +2,7 @@
 
 Module 2: **Prompting & Task Execution**. Topic: **Adapt control and latitude**.
 
-**Status: prompt prepared; image not generated; visual QA pending.**
+**Status: generated; visually inspected. Accepted output: [08-m02-adapt-control-and-latitude.png](../08-m02-adapt-control-and-latitude.png).**
 
 ## Reference images to attach — style only
 

@@ -2,7 +2,7 @@
 
 Module 6: **Governance, Risk & Responsible Use**. Topic: **Classify data before processing**.
 
-**Status: prompt prepared; image not generated; visual QA pending.**
+**Status: generated; visually inspected. Accepted output: [21-m06-classify-data-before-processing.png](../21-m06-classify-data-before-processing.png).**
 
 ## Reference images to attach — style only
 

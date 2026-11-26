@@ -2,7 +2,7 @@
 
 Module 4: **Workflow Integration & Solution Design**. Topic: **Map delegation and review gates**.
 
-**Status: prompt prepared; image not generated; visual QA pending.**
+**Status: generated; visually inspected. Accepted output: [14-m04-map-delegation-and-review-gates.png](../14-m04-map-delegation-and-review-gates.png).**
 
 ## Reference images to attach — style only
 

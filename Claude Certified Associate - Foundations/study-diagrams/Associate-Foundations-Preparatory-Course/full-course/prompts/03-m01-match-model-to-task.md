@@ -2,7 +2,7 @@
 
 Module 1: **Claude Platform & Model Foundations**. Topic: **Match the model to the task**.
 
-**Status: prompt prepared; image not generated; visual QA pending.**
+**Status: generated; visually inspected; accepted v2 revision. Accepted output: [03-m01-match-model-to-task-v2.png](../03-m01-match-model-to-task-v2.png).**
 
 ## Reference images to attach — style only
 
@@ -28,7 +28,7 @@ Use a consistent two-line title bar if necessary: Spell ASSOCIATE FOUNDATIONS ex
 
 ## Output and composition
 
-- Save output beside the collection index as `03-m01-match-model-to-task.png`, preserving the actual format returned by the generator.
+- Save output beside the collection index as `03-m01-match-model-to-task-v2.png` (accepted revision; original render retained), preserving the actual format returned by the generator.
 - One complete image, landscape 3:2; use the highest suitable supported resolution.
 - Visible copy: approximately **179 words**, including title and footer.
 - **Layout:** Three aligned comparison columns with a batch of labeled documents, a professional draft, and a multi-source analysis. A bottom selection strip weighs structure, depth, speed, volume, and usage. No performance chart or invented benchmark.

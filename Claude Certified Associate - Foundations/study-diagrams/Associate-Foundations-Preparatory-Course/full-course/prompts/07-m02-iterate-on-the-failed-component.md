@@ -2,7 +2,7 @@
 
 Module 2: **Prompting & Task Execution**. Topic: **Iterate on the failed component**.
 
-**Status: prompt prepared; image not generated; visual QA pending.**
+**Status: generated; visually inspected. Accepted output: [07-m02-iterate-on-the-failed-component.png](../07-m02-iterate-on-the-failed-component.png).**
 
 ## Reference images to attach — style only
 

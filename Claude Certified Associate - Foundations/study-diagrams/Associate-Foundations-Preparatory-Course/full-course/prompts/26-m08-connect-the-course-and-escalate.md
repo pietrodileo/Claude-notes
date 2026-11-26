@@ -2,7 +2,7 @@
 
 Module 8: **Course Summary & Next Steps**. Topic: **Connect the course and know your boundary**.
 
-**Status: prompt prepared; image not generated; visual QA pending.**
+**Status: generated; visually inspected. Accepted output: [26-m08-connect-the-course-and-escalate.png](../26-m08-connect-the-course-and-escalate.png).**
 
 ## Reference images to attach — style only
 

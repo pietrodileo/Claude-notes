@@ -2,7 +2,7 @@
 
 Module 5: **Configuration & Knowledge Management**. Topic: **Put configuration in the right place**.
 
-**Status: prompt prepared; image not generated; visual QA pending.**
+**Status: generated; visually inspected. Accepted output: [16-m05-put-configuration-in-the-right-place.png](../16-m05-put-configuration-in-the-right-place.png).**
 
 ## Reference images to attach — style only
 

@@ -16,7 +16,7 @@ Fonte: [corso originale su Anthropic Skilljar](https://anthropic-partners.skillj
 
 [Glossario del modulo](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/GLOSSARY-GUIDE.md#module-8) · [Piano e prompt delle tavole](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/INDEX.md#module-8)
 
-- [26 · Connect the course and know your boundary](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/26-m08-connect-the-course-and-escalate.md) — prompt pronto; immagine da generare.
+- **26 · Connect the course and know your boundary:** [tavola illustrata](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/26-m08-connect-the-course-and-escalate.png) · [prompt](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/26-m08-connect-the-course-and-escalate.md) — generata e verificata visivamente.
 
 ## Capitoli
 

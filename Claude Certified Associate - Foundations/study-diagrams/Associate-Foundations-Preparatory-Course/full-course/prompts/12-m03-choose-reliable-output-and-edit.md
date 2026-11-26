@@ -2,7 +2,7 @@
 
 Module 3: **Evaluating & Validating Claude's Output**. Topic: **Choose reliable outputs and edit for use**.
 
-**Status: prompt prepared; image not generated; visual QA pending.**
+**Status: generated; visually inspected; accepted v2 revision. Accepted output: [12-m03-choose-reliable-output-and-edit-v2.png](../12-m03-choose-reliable-output-and-edit-v2.png).**
 
 ## Reference images to attach — style only
 
@@ -28,7 +28,7 @@ Use a consistent two-line title bar if necessary: Spell ASSOCIATE FOUNDATIONS ex
 
 ## Output and composition
 
-- Save output beside the collection index as `12-m03-choose-reliable-output-and-edit.png`, preserving the actual format returned by the generator.
+- Save output beside the collection index as `12-m03-choose-reliable-output-and-edit-v2.png` (accepted revision; original render retained), preserving the actual format returned by the generator.
 - One complete image, landscape 3:2; use the highest suitable supported resolution.
 - Visible copy: approximately **192 words**, including title and footer.
 - **Layout:** Left: purpose-to-format comparison, with executed calculation visibly separate from a formatted table. Right: three editing passes and two audience cards sharing the same 18-percent source figure. Bottom input-curation tray.

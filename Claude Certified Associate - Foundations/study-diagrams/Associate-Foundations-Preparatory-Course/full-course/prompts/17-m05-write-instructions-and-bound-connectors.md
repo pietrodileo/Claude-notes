@@ -2,7 +2,7 @@
 
 Module 5: **Configuration & Knowledge Management**. Topic: **Write precise instructions; know connector limits**.
 
-**Status: prompt prepared; image not generated; visual QA pending.**
+**Status: generated; visually inspected. Accepted output: [17-m05-write-instructions-and-bound-connectors.png](../17-m05-write-instructions-and-bound-connectors.png).**
 
 ## Reference images to attach — style only
 

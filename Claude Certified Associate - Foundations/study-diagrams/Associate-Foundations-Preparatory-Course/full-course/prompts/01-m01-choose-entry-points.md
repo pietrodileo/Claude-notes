@@ -2,7 +2,7 @@
 
 Module 1: **Claude Platform & Model Foundations**. Topic: **Choose the working entry point**.
 
-**Status: prompt prepared; image not generated; visual QA pending.**
+**Status: generated; visually inspected. Accepted output: [01-m01-choose-entry-points.png](../01-m01-choose-entry-points.png).**
 
 ## Reference images to attach — style only
 

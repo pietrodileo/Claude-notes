@@ -2,7 +2,7 @@
 
 Module 3: **Evaluating & Validating Claude's Output**. Topic: **Evaluate accuracy and completeness**.
 
-**Status: prompt prepared; image not generated; visual QA pending.**
+**Status: generated; visually inspected. Accepted output: [09-m03-evaluate-and-triage.png](../09-m03-evaluate-and-triage.png).**
 
 ## Reference images to attach — style only
 

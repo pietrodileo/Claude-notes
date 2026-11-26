@@ -2,7 +2,7 @@
 
 Module 2: **Prompting & Task Execution**. Topic: **Decompose dependent work**.
 
-**Status: prompt prepared; image not generated; visual QA pending.**
+**Status: generated; visually inspected. Accepted output: [06-m02-decompose-dependent-work.png](../06-m02-decompose-dependent-work.png).**
 
 ## Reference images to attach — style only
 

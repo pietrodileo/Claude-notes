@@ -2,7 +2,7 @@
 
 Module 4: **Workflow Integration & Solution Design**. Topic: **Iterate solutions and communicate limits**.
 
-**Status: prompt prepared; image not generated; visual QA pending.**
+**Status: generated; visually inspected. Accepted output: [15-m04-iterate-solutions-and-communicate-limits.png](../15-m04-iterate-solutions-and-communicate-limits.png).**
 
 ## Reference images to attach — style only
 

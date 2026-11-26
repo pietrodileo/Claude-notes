@@ -16,9 +16,9 @@ Fonte: [corso originale su Anthropic Skilljar](https://anthropic-partners.skillj
 
 [Glossario del modulo](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/GLOSSARY-GUIDE.md#module-4) · [Piano e prompt delle tavole](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/INDEX.md#module-4)
 
-- [13 · Extract requirements and plan on evidence](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/13-m04-extract-requirements-and-plan.md) — prompt pronto; immagine da generare.
-- [14 · Map delegation and review gates](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/14-m04-map-delegation-and-review-gates.md) — prompt pronto; immagine da generare.
-- [15 · Iterate solutions and communicate limits](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/15-m04-iterate-solutions-and-communicate-limits.md) — prompt pronto; immagine da generare.
+- **13 · Extract requirements and plan on evidence:** [tavola illustrata](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/13-m04-extract-requirements-and-plan.png) · [prompt](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/13-m04-extract-requirements-and-plan.md) — generata e verificata visivamente.
+- **14 · Map delegation and review gates:** [tavola illustrata](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/14-m04-map-delegation-and-review-gates.png) · [prompt](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/14-m04-map-delegation-and-review-gates.md) — generata e verificata visivamente.
+- **15 · Iterate solutions and communicate limits:** [tavola illustrata](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/15-m04-iterate-solutions-and-communicate-limits.png) · [prompt](../../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/prompts/15-m04-iterate-solutions-and-communicate-limits.md) — generata e verificata visivamente.
 
 ## Capitoli
 

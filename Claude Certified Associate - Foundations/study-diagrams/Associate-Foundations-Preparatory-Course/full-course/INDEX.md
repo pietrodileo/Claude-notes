@@ -1,10 +1,10 @@
 # Associate Foundations — preparatory-course study diagrams
 
-**Production plan: 26 complete prompts across 8 modules. Images: 0/26 generated. Visual QA: pending.**
+**Production complete: 26 prompts across 8 modules. Images: 26/26 generated and visually inspected. Pages 02, 03, 04, and 12 use accepted v2 revisions.**
 
-[Preparatory course](../../../Corso%20preparatorio/README.md) · [Shared glossary: 106 entries](../../../Corso%20preparatorio/GLOSSARY.md) · [Glossary by module and diagram](GLOSSARY-GUIDE.md) · [Complete prompt collection](generation-prompts.md) · [Luna generation handoff](GENERATION-HANDOFF.md)
+[Preparatory course](../../../Corso%20preparatorio/README.md) · [Shared glossary: 106 entries](../../../Corso%20preparatorio/GLOSSARY.md) · [Glossary by module and diagram](GLOSSARY-GUIDE.md) · [Complete prompt collection](generation-prompts.md) · [Generation record](GENERATION-HANDOFF.md)
 
-The set summarizes the supplied course files extracted on 11–12 November 2026. The source describes a June 2026 product/blueprint frame; these are dated study summaries, not current product documentation, verified exam specifications, or official Anthropic artwork. Text and composition are specified; generated-image quality has not been checked because no images have been requested yet.
+The set summarizes the supplied course files extracted on 11–12 November 2026. The source describes a June 2026 product/blueprint frame; these are dated study summaries, not current product documentation, verified exam specifications, or official Anthropic artwork. Text and composition are specified; all 26 images have been generated and visually inspected. The accepted v2 revisions are linked below.
 
 The page count follows conceptual complexity. Modules 1–3 and 6 each have four diagrams; Modules 4, 5, and 7 have three each; Module 8 has one synthesis page. Completion screens and quiz administration are not illustrated. Existing course cases and explanations inform the prompts; no new mock exam questions are introduced.
 
@@ -12,34 +12,34 @@ The page count follows conceptual complexity. Modules 1–3 and 6 each have four
 
 | Page | Module | Topic and complete prompt | Visible words | Intended output | Status |
 | --- | --- | --- | --- | --- | --- |
-| 01/26 | M1 | [Choose the working entry point](prompts/01-m01-choose-entry-points.md) | 179 | `01-m01-choose-entry-points.png` | Prompt ready; image pending |
-| 02/26 | M1 | [Combine the capability layers](prompts/02-m01-combine-capability-layers.md) | 175 | `02-m01-combine-capability-layers.png` | Prompt ready; image pending |
-| 03/26 | M1 | [Match the model to the task](prompts/03-m01-match-model-to-task.md) | 179 | `03-m01-match-model-to-task.png` | Prompt ready; image pending |
-| 04/26 | M1 | [Manage context and continuity](prompts/04-m01-manage-context-and-memory.md) | 192 | `04-m01-manage-context-and-memory.png` | Prompt ready; image pending |
-| 05/26 | M2 | [Build a five-component prompt](prompts/05-m02-build-five-component-prompts.md) | 185 | `05-m02-build-five-component-prompts.png` | Prompt ready; image pending |
-| 06/26 | M2 | [Decompose dependent work](prompts/06-m02-decompose-dependent-work.md) | 178 | `06-m02-decompose-dependent-work.png` | Prompt ready; image pending |
-| 07/26 | M2 | [Iterate on the failed component](prompts/07-m02-iterate-on-the-failed-component.md) | 194 | `07-m02-iterate-on-the-failed-component.png` | Prompt ready; image pending |
-| 08/26 | M2 | [Adapt control and latitude](prompts/08-m02-adapt-control-and-latitude.md) | 181 | `08-m02-adapt-control-and-latitude.png` | Prompt ready; image pending |
-| 09/26 | M3 | [Evaluate accuracy and completeness](prompts/09-m03-evaluate-and-triage.md) | 172 | `09-m03-evaluate-and-triage.png` | Prompt ready; image pending |
-| 10/26 | M3 | [Spot failures and ground claims](prompts/10-m03-spot-failures-and-ground-claims.md) | 186 | `10-m03-spot-failures-and-ground-claims.png` | Prompt ready; image pending |
-| 11/26 | M3 | [Set human review thresholds](prompts/11-m03-set-human-review-thresholds.md) | 176 | `11-m03-set-human-review-thresholds.png` | Prompt ready; image pending |
-| 12/26 | M3 | [Choose reliable outputs and edit for use](prompts/12-m03-choose-reliable-output-and-edit.md) | 192 | `12-m03-choose-reliable-output-and-edit.png` | Prompt ready; image pending |
-| 13/26 | M4 | [Extract requirements and plan on evidence](prompts/13-m04-extract-requirements-and-plan.md) | 189 | `13-m04-extract-requirements-and-plan.png` | Prompt ready; image pending |
-| 14/26 | M4 | [Map delegation and review gates](prompts/14-m04-map-delegation-and-review-gates.md) | 188 | `14-m04-map-delegation-and-review-gates.png` | Prompt ready; image pending |
-| 15/26 | M4 | [Iterate solutions and communicate limits](prompts/15-m04-iterate-solutions-and-communicate-limits.md) | 195 | `15-m04-iterate-solutions-and-communicate-limits.png` | Prompt ready; image pending |
-| 16/26 | M5 | [Put configuration in the right place](prompts/16-m05-put-configuration-in-the-right-place.md) | 179 | `16-m05-put-configuration-in-the-right-place.png` | Prompt ready; image pending |
-| 17/26 | M5 | [Write precise instructions; know connector limits](prompts/17-m05-write-instructions-and-bound-connectors.md) | 187 | `17-m05-write-instructions-and-bound-connectors.png` | Prompt ready; image pending |
-| 18/26 | M5 | [Maintain the configured baseline](prompts/18-m05-maintain-the-configured-baseline.md) | 191 | `18-m05-maintain-the-configured-baseline.png` | Prompt ready; image pending |
-| 19/26 | M6 | [Screen use cases and define the gate](prompts/19-m06-screen-use-cases-and-define-gates.md) | 193 | `19-m06-screen-use-cases-and-define-gates.png` | Prompt ready; image pending |
-| 20/26 | M6 | [Vet Skills and session reach](prompts/20-m06-vet-skills-and-session-reach.md) | 189 | `20-m06-vet-skills-and-session-reach.png` | Prompt ready; image pending |
-| 21/26 | M6 | [Classify data before processing](prompts/21-m06-classify-data-before-processing.md) | 197 | `21-m06-classify-data-before-processing.png` | Prompt ready; image pending |
-| 22/26 | M6 | [Audit real usage and check fairness](prompts/22-m06-audit-usage-and-check-fairness.md) | 189 | `22-m06-audit-usage-and-check-fairness.png` | Prompt ready; image pending |
-| 23/26 | M7 | [Diagnose before changing tools](prompts/23-m07-diagnose-before-changing-tools.md) | 195 | `23-m07-diagnose-before-changing-tools.png` | Prompt ready; image pending |
-| 24/26 | M7 | [Capture feedback as configuration](prompts/24-m07-capture-feedback-as-configuration.md) | 198 | `24-m07-capture-feedback-as-configuration.png` | Prompt ready; image pending |
-| 25/26 | M7 | [Measure workflow improvement](prompts/25-m07-measure-workflow-improvement.md) | 180 | `25-m07-measure-workflow-improvement.png` | Prompt ready; image pending |
-| 26/26 | M8 | [Connect the course and know your boundary](prompts/26-m08-connect-the-course-and-escalate.md) | 199 | `26-m08-connect-the-course-and-escalate.png` | Prompt ready; image pending |
+| 01/26 | M1 | [Choose the working entry point](prompts/01-m01-choose-entry-points.md) | 179 | [01-m01-choose-entry-points.png](01-m01-choose-entry-points.png) | Generated; visually inspected |
+| 02/26 | M1 | [Combine the capability layers](prompts/02-m01-combine-capability-layers.md) | 175 | [02-m01-combine-capability-layers-v2.png](02-m01-combine-capability-layers-v2.png) | Generated; visually inspected; accepted v2 |
+| 03/26 | M1 | [Match the model to the task](prompts/03-m01-match-model-to-task.md) | 179 | [03-m01-match-model-to-task-v2.png](03-m01-match-model-to-task-v2.png) | Generated; visually inspected; accepted v2 |
+| 04/26 | M1 | [Manage context and continuity](prompts/04-m01-manage-context-and-memory.md) | 192 | [04-m01-manage-context-and-memory-v2.png](04-m01-manage-context-and-memory-v2.png) | Generated; visually inspected; accepted v2 |
+| 05/26 | M2 | [Build a five-component prompt](prompts/05-m02-build-five-component-prompts.md) | 185 | [05-m02-build-five-component-prompts.png](05-m02-build-five-component-prompts.png) | Generated; visually inspected |
+| 06/26 | M2 | [Decompose dependent work](prompts/06-m02-decompose-dependent-work.md) | 178 | [06-m02-decompose-dependent-work.png](06-m02-decompose-dependent-work.png) | Generated; visually inspected |
+| 07/26 | M2 | [Iterate on the failed component](prompts/07-m02-iterate-on-the-failed-component.md) | 194 | [07-m02-iterate-on-the-failed-component.png](07-m02-iterate-on-the-failed-component.png) | Generated; visually inspected |
+| 08/26 | M2 | [Adapt control and latitude](prompts/08-m02-adapt-control-and-latitude.md) | 181 | [08-m02-adapt-control-and-latitude.png](08-m02-adapt-control-and-latitude.png) | Generated; visually inspected |
+| 09/26 | M3 | [Evaluate accuracy and completeness](prompts/09-m03-evaluate-and-triage.md) | 172 | [09-m03-evaluate-and-triage.png](09-m03-evaluate-and-triage.png) | Generated; visually inspected |
+| 10/26 | M3 | [Spot failures and ground claims](prompts/10-m03-spot-failures-and-ground-claims.md) | 186 | [10-m03-spot-failures-and-ground-claims.png](10-m03-spot-failures-and-ground-claims.png) | Generated; visually inspected |
+| 11/26 | M3 | [Set human review thresholds](prompts/11-m03-set-human-review-thresholds.md) | 176 | [11-m03-set-human-review-thresholds.png](11-m03-set-human-review-thresholds.png) | Generated; visually inspected |
+| 12/26 | M3 | [Choose reliable outputs and edit for use](prompts/12-m03-choose-reliable-output-and-edit.md) | 192 | [12-m03-choose-reliable-output-and-edit-v2.png](12-m03-choose-reliable-output-and-edit-v2.png) | Generated; visually inspected; accepted v2 |
+| 13/26 | M4 | [Extract requirements and plan on evidence](prompts/13-m04-extract-requirements-and-plan.md) | 189 | [13-m04-extract-requirements-and-plan.png](13-m04-extract-requirements-and-plan.png) | Generated; visually inspected |
+| 14/26 | M4 | [Map delegation and review gates](prompts/14-m04-map-delegation-and-review-gates.md) | 188 | [14-m04-map-delegation-and-review-gates.png](14-m04-map-delegation-and-review-gates.png) | Generated; visually inspected |
+| 15/26 | M4 | [Iterate solutions and communicate limits](prompts/15-m04-iterate-solutions-and-communicate-limits.md) | 195 | [15-m04-iterate-solutions-and-communicate-limits.png](15-m04-iterate-solutions-and-communicate-limits.png) | Generated; visually inspected |
+| 16/26 | M5 | [Put configuration in the right place](prompts/16-m05-put-configuration-in-the-right-place.md) | 179 | [16-m05-put-configuration-in-the-right-place.png](16-m05-put-configuration-in-the-right-place.png) | Generated; visually inspected |
+| 17/26 | M5 | [Write precise instructions; know connector limits](prompts/17-m05-write-instructions-and-bound-connectors.md) | 187 | [17-m05-write-instructions-and-bound-connectors.png](17-m05-write-instructions-and-bound-connectors.png) | Generated; visually inspected |
+| 18/26 | M5 | [Maintain the configured baseline](prompts/18-m05-maintain-the-configured-baseline.md) | 191 | [18-m05-maintain-the-configured-baseline.png](18-m05-maintain-the-configured-baseline.png) | Generated; visually inspected |
+| 19/26 | M6 | [Screen use cases and define the gate](prompts/19-m06-screen-use-cases-and-define-gates.md) | 193 | [19-m06-screen-use-cases-and-define-gates.png](19-m06-screen-use-cases-and-define-gates.png) | Generated; visually inspected |
+| 20/26 | M6 | [Vet Skills and session reach](prompts/20-m06-vet-skills-and-session-reach.md) | 189 | [20-m06-vet-skills-and-session-reach.png](20-m06-vet-skills-and-session-reach.png) | Generated; visually inspected |
+| 21/26 | M6 | [Classify data before processing](prompts/21-m06-classify-data-before-processing.md) | 197 | [21-m06-classify-data-before-processing.png](21-m06-classify-data-before-processing.png) | Generated; visually inspected |
+| 22/26 | M6 | [Audit real usage and check fairness](prompts/22-m06-audit-usage-and-check-fairness.md) | 189 | [22-m06-audit-usage-and-check-fairness.png](22-m06-audit-usage-and-check-fairness.png) | Generated; visually inspected |
+| 23/26 | M7 | [Diagnose before changing tools](prompts/23-m07-diagnose-before-changing-tools.md) | 195 | [23-m07-diagnose-before-changing-tools.png](23-m07-diagnose-before-changing-tools.png) | Generated; visually inspected |
+| 24/26 | M7 | [Capture feedback as configuration](prompts/24-m07-capture-feedback-as-configuration.md) | 198 | [24-m07-capture-feedback-as-configuration.png](24-m07-capture-feedback-as-configuration.png) | Generated; visually inspected |
+| 25/26 | M7 | [Measure workflow improvement](prompts/25-m07-measure-workflow-improvement.md) | 180 | [25-m07-measure-workflow-improvement.png](25-m07-measure-workflow-improvement.png) | Generated; visually inspected |
+| 26/26 | M8 | [Connect the course and know your boundary](prompts/26-m08-connect-the-course-and-escalate.md) | 199 | [26-m08-connect-the-course-and-escalate.png](26-m08-connect-the-course-and-escalate.png) | Generated; visually inspected |
 
-Intended output names are plain text until their files exist. Do not mark an image generated, visually inspected, or source-verified merely because its prompt exists.
+The table links to each accepted image. Pages marked v2 point to the corrected revision; earlier renders are retained. “Visually inspected” records artwork review and does not mean current product claims are independently verified.
 
 ## Module coverage and provenance
 
@@ -125,4 +125,4 @@ Intended output names are plain text until their files exist. Do not mark an ima
 
 ## Verification record
 
-Content was planned against local lesson text, exercises, quiz explanations, and the shared glossary. Exact source files and their section headings are listed in every prompt. The actual existing AI Fluency, Claude 101, and Cowork artwork was visually inspected for style; AI Fluency and Claude 101 images are attached-input references in every prompt. No web enrichment or current-product verification was performed. No image generation or image QA has been performed for this collection.
+Content was planned against local lesson text, exercises, quiz explanations, and the shared glossary. Exact source files and their section headings are listed in every prompt. The actual existing AI Fluency, Claude 101, and Cowork artwork was visually inspected for style; AI Fluency and Claude 101 images are attached-input references in every prompt. No web enrichment or current-product verification was performed. All 26 images were generated with the same visual references and visually inspected for copy, qualifications, arrows, safe margins, and legibility. Accepted v2 revisions are used for pages 02, 03, 04, and 12; original renders are retained beside them. Visual inspection does not establish current-product accuracy.

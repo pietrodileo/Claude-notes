@@ -2,7 +2,7 @@
 
 Module 6: **Governance, Risk & Responsible Use**. Topic: **Audit real usage and check fairness**.
 
-**Status: prompt prepared; image not generated; visual QA pending.**
+**Status: generated; visually inspected. Accepted output: [22-m06-audit-usage-and-check-fairness.png](../22-m06-audit-usage-and-check-fairness.png).**
 
 ## Reference images to attach — style only
 

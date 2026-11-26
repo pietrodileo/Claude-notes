@@ -2,7 +2,7 @@
 
 Module 2: **Prompting & Task Execution**. Topic: **Build a five-component prompt**.
 
-**Status: prompt prepared; image not generated; visual QA pending.**
+**Status: generated; visually inspected. Accepted output: [05-m02-build-five-component-prompts.png](../05-m02-build-five-component-prompts.png).**
 
 ## Reference images to attach — style only
 

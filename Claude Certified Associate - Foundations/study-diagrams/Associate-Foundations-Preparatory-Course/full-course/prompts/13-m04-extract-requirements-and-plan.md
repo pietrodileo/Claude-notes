@@ -2,7 +2,7 @@
 
 Module 4: **Workflow Integration & Solution Design**. Topic: **Extract requirements and plan on evidence**.
 
-**Status: prompt prepared; image not generated; visual QA pending.**
+**Status: generated; visually inspected. Accepted output: [13-m04-extract-requirements-and-plan.png](../13-m04-extract-requirements-and-plan.png).**
 
 ## Reference images to attach — style only
 

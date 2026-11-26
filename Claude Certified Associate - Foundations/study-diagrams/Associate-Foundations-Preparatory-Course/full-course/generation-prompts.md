@@ -1,14 +1,14 @@
 # Associate Foundations preparatory course — complete generation prompts
 
-**26 prompts prepared. No images generated. Visual QA pending.**
+**26 prompts completed. Images: 26/26 generated and visually inspected. Accepted v2 revisions: pages 02, 03, 04, and 12.**
 
-Use the [collection index](INDEX.md) and [Luna handoff](GENERATION-HANDOFF.md). Each specification below includes the full art direction, exact copy, layout, two style references, source map, glossary links, and QA instructions. Standalone copies are in `prompts/`.
+Use the [collection index](INDEX.md) and [Generation record](GENERATION-HANDOFF.md). Each specification below includes the full art direction, exact copy, layout, two style references, source map, glossary links, and QA instructions. Standalone copies are in `prompts/`.
 
 # Complete image-generation prompt — Associate Foundations 01/26
 
 Module 1: **Claude Platform & Model Foundations**. Topic: **Choose the working entry point**.
 
-**Status: prompt prepared; image not generated; visual QA pending.**
+**Status: generated; visually inspected. Accepted output: [01-m01-choose-entry-points.png](01-m01-choose-entry-points.png).**
 
 ## Reference images to attach — style only
 
@@ -102,7 +102,7 @@ Compare the actual image with VISIBLE COPY and the source map. Check exact spell
 
 Module 1: **Claude Platform & Model Foundations**. Topic: **Combine the capability layers**.
 
-**Status: prompt prepared; image not generated; visual QA pending.**
+**Status: generated; visually inspected; accepted v2 revision. Accepted output: [02-m01-combine-capability-layers-v2.png](02-m01-combine-capability-layers-v2.png).**
 
 ## Reference images to attach — style only
 
@@ -128,7 +128,7 @@ Use a consistent two-line title bar if necessary: Spell ASSOCIATE FOUNDATIONS ex
 
 ## Output and composition
 
-- Save output beside the collection index as `02-m01-combine-capability-layers.png`, preserving the actual format returned by the generator.
+- Save output beside the collection index as `02-m01-combine-capability-layers-v2.png` (accepted revision; original render retained), preserving the actual format returned by the generator.
 - One complete image, landscape 3:2; use the highest suitable supported resolution.
 - Visible copy: approximately **175 words**, including title and footer.
 - **Layout:** Four independent labeled blocks feed a report workspace: Project context, Skill procedure, Code Execution, and Memory. Keep Skills outside the Project boundary. Bottom regulatory-report example with a human review gate.
@@ -198,7 +198,7 @@ Compare the actual image with VISIBLE COPY and the source map. Check exact spell
 
 Module 1: **Claude Platform & Model Foundations**. Topic: **Match the model to the task**.
 
-**Status: prompt prepared; image not generated; visual QA pending.**
+**Status: generated; visually inspected; accepted v2 revision. Accepted output: [03-m01-match-model-to-task-v2.png](03-m01-match-model-to-task-v2.png).**
 
 ## Reference images to attach — style only
 
@@ -224,7 +224,7 @@ Use a consistent two-line title bar if necessary: Spell ASSOCIATE FOUNDATIONS ex
 
 ## Output and composition
 
-- Save output beside the collection index as `03-m01-match-model-to-task.png`, preserving the actual format returned by the generator.
+- Save output beside the collection index as `03-m01-match-model-to-task-v2.png` (accepted revision; original render retained), preserving the actual format returned by the generator.
 - One complete image, landscape 3:2; use the highest suitable supported resolution.
 - Visible copy: approximately **179 words**, including title and footer.
 - **Layout:** Three aligned comparison columns with a batch of labeled documents, a professional draft, and a multi-source analysis. A bottom selection strip weighs structure, depth, speed, volume, and usage. No performance chart or invented benchmark.
@@ -293,7 +293,7 @@ Compare the actual image with VISIBLE COPY and the source map. Check exact spell
 
 Module 1: **Claude Platform & Model Foundations**. Topic: **Manage context and continuity**.
 
-**Status: prompt prepared; image not generated; visual QA pending.**
+**Status: generated; visually inspected; accepted v2 revision. Accepted output: [04-m01-manage-context-and-memory-v2.png](04-m01-manage-context-and-memory-v2.png).**
 
 ## Reference images to attach — style only
 
@@ -319,7 +319,7 @@ Use a consistent two-line title bar if necessary: Spell ASSOCIATE FOUNDATIONS ex
 
 ## Output and composition
 
-- Save output beside the collection index as `04-m01-manage-context-and-memory.png`, preserving the actual format returned by the generator.
+- Save output beside the collection index as `04-m01-manage-context-and-memory-v2.png` (accepted revision; original render retained), preserving the actual format returned by the generator.
 - One complete image, landscape 3:2; use the highest suitable supported resolution.
 - Visible copy: approximately **192 words**, including title and footer.
 - **Layout:** A long conversation shown as a finite tray, with three labeled intervention choices beneath it. A summary bridges an old thread to a new one. Separate curated Memory and knowledge shelves from conversation context.
@@ -388,7 +388,7 @@ Compare the actual image with VISIBLE COPY and the source map. Check exact spell
 
 Module 2: **Prompting & Task Execution**. Topic: **Build a five-component prompt**.
 
-**Status: prompt prepared; image not generated; visual QA pending.**
+**Status: generated; visually inspected. Accepted output: [05-m02-build-five-component-prompts.png](05-m02-build-five-component-prompts.png).**
 
 ## Reference images to attach — style only
 
@@ -481,7 +481,7 @@ Compare the actual image with VISIBLE COPY and the source map. Check exact spell
 
 Module 2: **Prompting & Task Execution**. Topic: **Decompose dependent work**.
 
-**Status: prompt prepared; image not generated; visual QA pending.**
+**Status: generated; visually inspected. Accepted output: [06-m02-decompose-dependent-work.png](06-m02-decompose-dependent-work.png).**
 
 ## Reference images to attach — style only
 
@@ -575,7 +575,7 @@ Compare the actual image with VISIBLE COPY and the source map. Check exact spell
 
 Module 2: **Prompting & Task Execution**. Topic: **Iterate on the failed component**.
 
-**Status: prompt prepared; image not generated; visual QA pending.**
+**Status: generated; visually inspected. Accepted output: [07-m02-iterate-on-the-failed-component.png](07-m02-iterate-on-the-failed-component.png).**
 
 ## Reference images to attach — style only
 
@@ -669,7 +669,7 @@ Compare the actual image with VISIBLE COPY and the source map. Check exact spell
 
 Module 2: **Prompting & Task Execution**. Topic: **Adapt control and latitude**.
 
-**Status: prompt prepared; image not generated; visual QA pending.**
+**Status: generated; visually inspected. Accepted output: [08-m02-adapt-control-and-latitude.png](08-m02-adapt-control-and-latitude.png).**
 
 ## Reference images to attach — style only
 
@@ -765,7 +765,7 @@ Compare the actual image with VISIBLE COPY and the source map. Check exact spell
 
 Module 3: **Evaluating & Validating Claude's Output**. Topic: **Evaluate accuracy and completeness**.
 
-**Status: prompt prepared; image not generated; visual QA pending.**
+**Status: generated; visually inspected. Accepted output: [09-m03-evaluate-and-triage.png](09-m03-evaluate-and-triage.png).**
 
 ## Reference images to attach — style only
 
@@ -859,7 +859,7 @@ Compare the actual image with VISIBLE COPY and the source map. Check exact spell
 
 Module 3: **Evaluating & Validating Claude's Output**. Topic: **Spot failures and ground claims**.
 
-**Status: prompt prepared; image not generated; visual QA pending.**
+**Status: generated; visually inspected. Accepted output: [10-m03-spot-failures-and-ground-claims.png](10-m03-spot-failures-and-ground-claims.png).**
 
 ## Reference images to attach — style only
 
@@ -955,7 +955,7 @@ Compare the actual image with VISIBLE COPY and the source map. Check exact spell
 
 Module 3: **Evaluating & Validating Claude's Output**. Topic: **Set human review thresholds**.
 
-**Status: prompt prepared; image not generated; visual QA pending.**
+**Status: generated; visually inspected. Accepted output: [11-m03-set-human-review-thresholds.png](11-m03-set-human-review-thresholds.png).**
 
 ## Reference images to attach — style only
 
@@ -1052,7 +1052,7 @@ Compare the actual image with VISIBLE COPY and the source map. Check exact spell
 
 Module 3: **Evaluating & Validating Claude's Output**. Topic: **Choose reliable outputs and edit for use**.
 
-**Status: prompt prepared; image not generated; visual QA pending.**
+**Status: generated; visually inspected; accepted v2 revision. Accepted output: [12-m03-choose-reliable-output-and-edit-v2.png](12-m03-choose-reliable-output-and-edit-v2.png).**
 
 ## Reference images to attach — style only
 
@@ -1078,7 +1078,7 @@ Use a consistent two-line title bar if necessary: Spell ASSOCIATE FOUNDATIONS ex
 
 ## Output and composition
 
-- Save output beside the collection index as `12-m03-choose-reliable-output-and-edit.png`, preserving the actual format returned by the generator.
+- Save output beside the collection index as `12-m03-choose-reliable-output-and-edit-v2.png` (accepted revision; original render retained), preserving the actual format returned by the generator.
 - One complete image, landscape 3:2; use the highest suitable supported resolution.
 - Visible copy: approximately **192 words**, including title and footer.
 - **Layout:** Left: purpose-to-format comparison, with executed calculation visibly separate from a formatted table. Right: three editing passes and two audience cards sharing the same 18-percent source figure. Bottom input-curation tray.
@@ -1149,7 +1149,7 @@ Compare the actual image with VISIBLE COPY and the source map. Check exact spell
 
 Module 4: **Workflow Integration & Solution Design**. Topic: **Extract requirements and plan on evidence**.
 
-**Status: prompt prepared; image not generated; visual QA pending.**
+**Status: generated; visually inspected. Accepted output: [13-m04-extract-requirements-and-plan.png](13-m04-extract-requirements-and-plan.png).**
 
 ## Reference images to attach — style only
 
@@ -1241,7 +1241,7 @@ Compare the actual image with VISIBLE COPY and the source map. Check exact spell
 
 Module 4: **Workflow Integration & Solution Design**. Topic: **Map delegation and review gates**.
 
-**Status: prompt prepared; image not generated; visual QA pending.**
+**Status: generated; visually inspected. Accepted output: [14-m04-map-delegation-and-review-gates.png](14-m04-map-delegation-and-review-gates.png).**
 
 ## Reference images to attach — style only
 
@@ -1334,7 +1334,7 @@ Compare the actual image with VISIBLE COPY and the source map. Check exact spell
 
 Module 4: **Workflow Integration & Solution Design**. Topic: **Iterate solutions and communicate limits**.
 
-**Status: prompt prepared; image not generated; visual QA pending.**
+**Status: generated; visually inspected. Accepted output: [15-m04-iterate-solutions-and-communicate-limits.png](15-m04-iterate-solutions-and-communicate-limits.png).**
 
 ## Reference images to attach — style only
 
@@ -1429,7 +1429,7 @@ Compare the actual image with VISIBLE COPY and the source map. Check exact spell
 
 Module 5: **Configuration & Knowledge Management**. Topic: **Put configuration in the right place**.
 
-**Status: prompt prepared; image not generated; visual QA pending.**
+**Status: generated; visually inspected. Accepted output: [16-m05-put-configuration-in-the-right-place.png](16-m05-put-configuration-in-the-right-place.png).**
 
 ## Reference images to attach — style only
 
@@ -1526,7 +1526,7 @@ Compare the actual image with VISIBLE COPY and the source map. Check exact spell
 
 Module 5: **Configuration & Knowledge Management**. Topic: **Write precise instructions; know connector limits**.
 
-**Status: prompt prepared; image not generated; visual QA pending.**
+**Status: generated; visually inspected. Accepted output: [17-m05-write-instructions-and-bound-connectors.png](17-m05-write-instructions-and-bound-connectors.png).**
 
 ## Reference images to attach — style only
 
@@ -1620,7 +1620,7 @@ Compare the actual image with VISIBLE COPY and the source map. Check exact spell
 
 Module 5: **Configuration & Knowledge Management**. Topic: **Maintain the configured baseline**.
 
-**Status: prompt prepared; image not generated; visual QA pending.**
+**Status: generated; visually inspected. Accepted output: [18-m05-maintain-the-configured-baseline.png](18-m05-maintain-the-configured-baseline.png).**
 
 ## Reference images to attach — style only
 
@@ -1718,7 +1718,7 @@ Compare the actual image with VISIBLE COPY and the source map. Check exact spell
 
 Module 6: **Governance, Risk & Responsible Use**. Topic: **Screen use cases and define the gate**.
 
-**Status: prompt prepared; image not generated; visual QA pending.**
+**Status: generated; visually inspected. Accepted output: [19-m06-screen-use-cases-and-define-gates.png](19-m06-screen-use-cases-and-define-gates.png).**
 
 ## Reference images to attach — style only
 
@@ -1811,7 +1811,7 @@ Compare the actual image with VISIBLE COPY and the source map. Check exact spell
 
 Module 6: **Governance, Risk & Responsible Use**. Topic: **Vet Skills and session reach**.
 
-**Status: prompt prepared; image not generated; visual QA pending.**
+**Status: generated; visually inspected. Accepted output: [20-m06-vet-skills-and-session-reach.png](20-m06-vet-skills-and-session-reach.png).**
 
 ## Reference images to attach — style only
 
@@ -1909,7 +1909,7 @@ Compare the actual image with VISIBLE COPY and the source map. Check exact spell
 
 Module 6: **Governance, Risk & Responsible Use**. Topic: **Classify data before processing**.
 
-**Status: prompt prepared; image not generated; visual QA pending.**
+**Status: generated; visually inspected. Accepted output: [21-m06-classify-data-before-processing.png](21-m06-classify-data-before-processing.png).**
 
 ## Reference images to attach — style only
 
@@ -2002,7 +2002,7 @@ Compare the actual image with VISIBLE COPY and the source map. Check exact spell
 
 Module 6: **Governance, Risk & Responsible Use**. Topic: **Audit real usage and check fairness**.
 
-**Status: prompt prepared; image not generated; visual QA pending.**
+**Status: generated; visually inspected. Accepted output: [22-m06-audit-usage-and-check-fairness.png](22-m06-audit-usage-and-check-fairness.png).**
 
 ## Reference images to attach — style only
 
@@ -2099,7 +2099,7 @@ Compare the actual image with VISIBLE COPY and the source map. Check exact spell
 
 Module 7: **Troubleshooting & Optimization**. Topic: **Diagnose before changing tools**.
 
-**Status: prompt prepared; image not generated; visual QA pending.**
+**Status: generated; visually inspected. Accepted output: [23-m07-diagnose-before-changing-tools.png](23-m07-diagnose-before-changing-tools.png).**
 
 ## Reference images to attach — style only
 
@@ -2194,7 +2194,7 @@ Compare the actual image with VISIBLE COPY and the source map. Check exact spell
 
 Module 7: **Troubleshooting & Optimization**. Topic: **Capture feedback as configuration**.
 
-**Status: prompt prepared; image not generated; visual QA pending.**
+**Status: generated; visually inspected. Accepted output: [24-m07-capture-feedback-as-configuration.png](24-m07-capture-feedback-as-configuration.png).**
 
 ## Reference images to attach — style only
 
@@ -2288,7 +2288,7 @@ Compare the actual image with VISIBLE COPY and the source map. Check exact spell
 
 Module 7: **Troubleshooting & Optimization**. Topic: **Measure workflow improvement**.
 
-**Status: prompt prepared; image not generated; visual QA pending.**
+**Status: generated; visually inspected. Accepted output: [25-m07-measure-workflow-improvement.png](25-m07-measure-workflow-improvement.png).**
 
 ## Reference images to attach — style only
 
@@ -2383,7 +2383,7 @@ Compare the actual image with VISIBLE COPY and the source map. Check exact spell
 
 Module 8: **Course Summary & Next Steps**. Topic: **Connect the course and know your boundary**.
 
-**Status: prompt prepared; image not generated; visual QA pending.**
+**Status: generated; visually inspected. Accepted output: [26-m08-connect-the-course-and-escalate.png](26-m08-connect-the-course-and-escalate.png).**
 
 ## Reference images to attach — style only
 

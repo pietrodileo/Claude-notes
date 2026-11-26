@@ -33,7 +33,7 @@ Questa cartella raccoglie i tre corsi di base, il corso preparatorio, il glossar
 
 ## Tavole illustrate
 
-- [Corso preparatorio — piano e prompt di 26 tavole](study-diagrams/Associate-Foundations-Preparatory-Course/full-course/INDEX.md) — 8 moduli; immagini da generare con Luna. [Glossario per modulo e tavola](study-diagrams/Associate-Foundations-Preparatory-Course/full-course/GLOSSARY-GUIDE.md).
+- [Corso preparatorio — piano e prompt di 26 tavole](study-diagrams/Associate-Foundations-Preparatory-Course/full-course/INDEX.md) — 8 moduli; immagini generate e verificate visivamente. [Glossario per modulo e tavola](study-diagrams/Associate-Foundations-Preparatory-Course/full-course/GLOSSARY-GUIDE.md).
 
 - [AI Fluency — Framework & Foundations](study-diagrams/AI-Fluency-Framework-and-Foundations/full-course/INDEX.md) — eight diagrams, each embedded in its own Markdown study page with an expanded explanation and course references.
 - [Claude 101](study-diagrams/Claude-101/full-course/INDEX.md) — 10 illustrated study diagrams.

@@ -2,7 +2,7 @@
 
 Module 6: **Governance, Risk & Responsible Use**. Topic: **Screen use cases and define the gate**.
 
-**Status: prompt prepared; image not generated; visual QA pending.**
+**Status: generated; visually inspected. Accepted output: [19-m06-screen-use-cases-and-define-gates.png](../19-m06-screen-use-cases-and-define-gates.png).**
 
 ## Reference images to attach — style only
 

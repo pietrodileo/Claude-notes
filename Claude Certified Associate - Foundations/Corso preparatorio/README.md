@@ -8,9 +8,9 @@
 
 ## Tavole illustrate e glossario
 
-- [Piano delle 26 tavole e prompt completi](../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/INDEX.md) — immagini da generare con Luna; testo e stile già specificati.
+- [Indice delle 26 tavole e prompt completi](../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/INDEX.md) — immagini generate e verificate visivamente.
 - [Glossario per modulo e tavola](../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/GLOSSARY-GUIDE.md) — rimandi alle 106 voci del glossario condiviso.
-- [Istruzioni per Luna](../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/GENERATION-HANDOFF.md).
+- [Registro di generazione](../study-diagrams/Associate-Foundations-Preparatory-Course/full-course/GENERATION-HANDOFF.md).
 
 ## Moduli
 
