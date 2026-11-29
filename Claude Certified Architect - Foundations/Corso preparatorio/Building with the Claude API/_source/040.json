@@ -1,0 +1,83 @@
+{
+  "section": "Tool use with Claude",
+  "title": "Fine grained tool calling",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/313160",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1752775508%2F06_-_011.1_-_Fine_Grained_Tool_Calling_01.1752775507859.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1752775508%2F06_-_011.1_-_Fine_Grained_Tool_Calling_02.1752775508676.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1752775509%2F06_-_011.1_-_Fine_Grained_Tool_Calling_08.1752775509598.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1752775510%2F06_-_011.1_-_Fine_Grained_Tool_Calling_10.1752775510417.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1752775511%2F06_-_011.1_-_Fine_Grained_Tool_Calling_11.1752775511555.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1752775512%2F06_-_011.1_-_Fine_Grained_Tool_Calling_13.1752775512126.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/313160#"
+    },
+    {
+      "text": "003_tool_streaming.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic/assets/1762979649/003_tool_streaming.ipynb"
+    },
+    {
+      "text": "003_tool_streaming_completed.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic/assets/1762979649/003_tool_streaming_completed.ipynb"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_aAOMIPU7_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>When you combine tool use with streaming in Claude, you get real-time updates as the AI generates tool arguments. This creates a more responsive user experience, but there are some important details to understand about how it works behind the scenes.</p>\n<h2>Basic Tool Streaming</h2>\n<p>With streaming enabled, Claude sends back different types of events as it processes your request. You're already familiar with events like <code>ContentBlockDelta</code> for regular text generation. For tool use, you'll also need to handle a new event type called <code>InputJsonEvent</code>.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1752775508%2F06_-_011.1_-_Fine_Grained_Tool_Calling_01.1752775507859.png\"/>\n<p>Each <code>InputJsonEvent</code> contains two key properties:</p>\n<ul>\n<li><strong>partial_json</strong> - A chunk of JSON representing part of the tool arguments</li>\n<li><strong>snapshot</strong> - The cumulative JSON built up from all chunks received so far</li>\n</ul>\n<p>Here's how you handle these events in your streaming pipeline:</p>\n<pre><code>for chunk in stream:\n    if chunk.type == \"input_json\":\n        # Process the partial JSON chunk\n        print(chunk.partial_json)\n        # Or use the complete snapshot so far\n        current_args = chunk.snapshot\n</code></pre>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1752775508%2F06_-_011.1_-_Fine_Grained_Tool_Calling_02.1752775508676.png\"/>\n<h2>How JSON Validation Works</h2>\n<p>Here's where things get interesting. The Anthropic API doesn't immediately send you every chunk as Claude generates it. Instead, it buffers chunks and validates them first.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1752775509%2F06_-_011.1_-_Fine_Grained_Tool_Calling_08.1752775509598.png\"/>\n<p>The API waits for complete top-level key-value pairs before sending anything. For example, if your tool expects this structure:</p>\n<pre><code>{\n  \"abstract\": \"This paper presents a novel...\",\n  \"meta\": {\n    \"word_count\": 847,\n    \"review\": \"This paper introduces QuanNet...\"\n  }\n}</code></pre>\n<p>The API will:</p>\n<ol>\n<li>Wait until the entire <code>abstract</code> value is complete</li>\n<li>Validate that key-value pair against your schema</li>\n<li>Send all the buffered chunks for <code>abstract</code> at once</li>\n<li>Repeat the process for the <code>meta</code> object</li>\n</ol>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1752775510%2F06_-_011.1_-_Fine_Grained_Tool_Calling_10.1752775510417.png\"/>\n<p>This validation process explains why you see delays followed by bursts of text, even with streaming enabled. The chunks are being held back until a complete, valid top-level key-value pair is ready.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1752775511%2F06_-_011.1_-_Fine_Grained_Tool_Calling_11.1752775511555.png\"/>\n<h2>Fine-Grained Tool Calling</h2>\n<p>If you need faster, more granular streaming - perhaps to show users immediate updates or start processing partial results quickly - you can enable fine-grained tool calling.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1752775512%2F06_-_011.1_-_Fine_Grained_Tool_Calling_13.1752775512126.png\"/>\n<p>Fine-grained tool calling does one main thing: it disables JSON validation on the API side. This means:</p>\n<ul>\n<li>You get chunks as soon as Claude generates them</li>\n<li>No buffering delays between top-level keys</li>\n<li>More traditional streaming behavior</li>\n<li><strong>Critical:</strong> JSON validation is disabled - your code must handle invalid JSON</li>\n</ul>\n<p>Enable it by adding <code>fine_grained=True</code> to your API call:</p>\n<pre><code>run_conversation(\n    messages, \n    tools=[save_article_schema], \n    fine_grained=True\n)</code></pre>\n<p>With fine-grained tool calling, you might receive a <code>word_count</code> value much earlier in the stream, without waiting for the entire <code>meta</code> object to be completed.</p>\n<h2>Handling Invalid JSON</h2>\n<p>When using fine-grained tool calling, Claude might generate invalid JSON like <code>\"word_count\": undefined</code> instead of a proper number. Your application needs to handle these cases gracefully:</p>\n<pre><code>try:\n    parsed_args = json.loads(chunk.snapshot)\nexcept json.JSONDecodeError:\n    # Handle invalid JSON appropriately\n    print(\"Received invalid JSON, continuing...\")\n</code></pre>\n<p>Without fine-grained tool calling, the API's validation would catch this error and potentially wrap problematic values in strings, which might not match your expected schema.</p>\n<h2>When to Use Fine-Grained Tool Calling</h2>\n<p>Consider enabling fine-grained tool calling when:</p>\n<ul>\n<li>You need to show users real-time progress on tool argument generation</li>\n<li>You want to start processing partial tool results as quickly as possible</li>\n<li>The buffering delays negatively impact your user experience</li>\n<li>You're comfortable implementing robust JSON error handling</li>\n</ul>\n<p>For most applications, the default behavior with validation is perfectly adequate. But when you need that extra responsiveness, fine-grained tool calling gives you the control to get chunks as fast as Claude can generate them.</p>\n</div>\n</div>\n<div>\n<h4 class=\"sj-text-downloads\"><span>Downloads</span></h4>\n<ul class=\"no-bullet\">\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic/assets/1762979649/003_tool_streaming.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>003_tool_streaming.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic/assets/1762979649/003_tool_streaming_completed.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>003_tool_streaming_completed.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n</ul>\n</div>\n",
+  "videoIds": [
+    "botr_aAOMIPU7_Akyo8gQO_div",
+    "botr_aAOMIPU7_Akyo8gQO_div_jwpsrv",
+    "botr_aAOMIPU7_Akyo8gQO_div_gapro",
+    "botr_aAOMIPU7_Akyo8gQO_div_related"
+  ],
+  "duration": 656.7,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/FoiOeWlF.srt",
+    "https://cdn.jwplayer.com/tracks/5X5iSXan.srt",
+    "https://cdn.jwplayer.com/tracks/0izEqnCK.srt",
+    "https://cdn.jwplayer.com/tracks/GU64gcCl.srt",
+    "https://cdn.jwplayer.com/tracks/KREgEeiV.srt",
+    "https://cdn.jwplayer.com/tracks/g0Mgs2xQ.srt",
+    "https://cdn.jwplayer.com/tracks/MnUyb1re.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/5X5iSXan.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

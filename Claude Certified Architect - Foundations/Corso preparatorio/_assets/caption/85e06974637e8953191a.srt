@@ -1,0 +1,659 @@
+1
+00:00:00,000 --> 00:00:02,520
+ In this video, we're gonna take a look at another technique
+
+2
+00:00:02,520 --> 00:00:05,200
+ for improving the accuracy of our rag pipeline.
+
+3
+00:00:05,200 --> 00:00:07,720
+ This technique is known as contextual retrieval.
+
+4
+00:00:07,720 --> 00:00:10,400
+ The idea here is that whenever we take our original source
+
+5
+00:00:10,400 --> 00:00:12,520
+ document and split it up into chunks,
+
+6
+00:00:12,520 --> 00:00:15,280
+ each individual chunk no longer contains context
+
+7
+00:00:15,280 --> 00:00:17,360
+ of the original document.
+
+8
+00:00:17,360 --> 00:00:19,440
+ Contextual retrieval aims to fix this
+
+9
+00:00:19,440 --> 00:00:21,320
+ by adding in a pre-processing step
+
+10
+00:00:21,320 --> 00:00:25,640
+ before we insert each text chunk into our retriever database.
+
+11
+00:00:25,640 --> 00:00:27,640
+ So we're going to take each individual chunk
+
+12
+00:00:27,640 --> 00:00:30,880
+ that we have produced and our original source document
+
+13
+00:00:30,880 --> 00:00:33,960
+ and place it into this prompt and then send it off to Claude.
+
+14
+00:00:33,960 --> 00:00:35,920
+ This prompt, as you can read, is gonna ask Claude
+
+15
+00:00:35,920 --> 00:00:38,400
+ to take a look at this individual text chunk
+
+16
+00:00:38,400 --> 00:00:41,040
+ and the contents of the overall source document.
+
+17
+00:00:41,040 --> 00:00:43,440
+ We then ask Claude to write out a little bit of text
+
+18
+00:00:43,440 --> 00:00:47,080
+ to situate or kind of place or add some context
+
+19
+00:00:47,080 --> 00:00:49,120
+ to the individual text chunk.
+
+20
+00:00:49,120 --> 00:00:50,880
+ We're then going to repeat this process
+
+21
+00:00:50,880 --> 00:00:54,600
+ for each text chunk we have over here on the left-hand side.
+
+22
+00:00:54,600 --> 00:00:57,960
+ So as an example of the output we might get from this,
+
+23
+00:00:57,960 --> 00:00:59,800
+ let's imagine that we put in section one,
+
+24
+00:00:59,800 --> 00:01:01,200
+ software engineering right here,
+
+25
+00:01:01,200 --> 00:01:04,360
+ which includes a mention to that 2023 incident.
+
+26
+00:01:04,360 --> 00:01:05,760
+ And there's also a similar mention
+
+27
+00:01:05,760 --> 00:01:09,480
+ down inside of section two, cybersecurity analysis.
+
+28
+00:01:09,480 --> 00:01:11,800
+ The added context that Claude might generate
+
+29
+00:01:11,800 --> 00:01:13,160
+ could look like this.
+
+30
+00:01:13,160 --> 00:01:14,960
+ Might say something like this is a section
+
+31
+00:01:14,960 --> 00:01:17,200
+ from a larger report and this section
+
+32
+00:01:17,200 --> 00:01:18,960
+ includes a mention of this incident
+
+33
+00:01:18,960 --> 00:01:22,400
+ and that incident is also mentioned in this other section.
+
+34
+00:01:22,400 --> 00:01:24,360
+ So now we're taking this input chunk
+
+35
+00:01:24,360 --> 00:01:28,200
+ and adding some additional ties to the larger document.
+
+36
+00:01:28,200 --> 00:01:30,960
+ Once Claude generates this extra little bit of context,
+
+37
+00:01:30,960 --> 00:01:33,160
+ we're then going to join together that context
+
+38
+00:01:33,160 --> 00:01:35,320
+ with this input text into something
+
+39
+00:01:35,320 --> 00:01:38,200
+ that we're referred to as our contextualized chunk.
+
+40
+00:01:38,200 --> 00:01:41,520
+ So right here is the extra context that Claude generated
+
+41
+00:01:41,520 --> 00:01:44,320
+ and out here is the original chunk text.
+
+42
+00:01:44,320 --> 00:01:46,400
+ We will then use this contextualized chunk
+
+43
+00:01:46,400 --> 00:01:48,080
+ as the input to our vector index
+
+44
+00:01:48,080 --> 00:01:50,240
+ and our BM25 index as well.
+
+45
+00:01:50,240 --> 00:01:52,000
+ Now right away a very common problem
+
+46
+00:01:52,000 --> 00:01:54,280
+ that you're probably going to run into,
+
+47
+00:01:54,280 --> 00:01:55,960
+ your original source document right here,
+
+48
+00:01:55,960 --> 00:01:57,680
+ we're saying that we want to take all the text
+
+49
+00:01:57,680 --> 00:01:58,960
+ out of that original document
+
+50
+00:01:58,960 --> 00:02:00,520
+ and put it into a single prompt
+
+51
+00:02:00,520 --> 00:02:02,240
+ and then send that off to Claude.
+
+52
+00:02:02,240 --> 00:02:04,640
+ In many cases, this original source document
+
+53
+00:02:04,640 --> 00:02:08,040
+ might be simply too large to fit into Claude by itself.
+
+54
+00:02:08,040 --> 00:02:09,240
+ If you're in that scenario,
+
+55
+00:02:09,240 --> 00:02:11,200
+ don't worry, there's still a way we can make use
+
+56
+00:02:11,200 --> 00:02:12,560
+ of contextual retrieval.
+
+57
+00:02:12,560 --> 00:02:14,160
+ If our source document is too large
+
+58
+00:02:14,160 --> 00:02:17,120
+ to fit into a single prompt, here's what we might do.
+
+59
+00:02:17,120 --> 00:02:18,200
+ Let's imagine that we are trying
+
+60
+00:02:18,200 --> 00:02:20,600
+ to contextualize chunk nine down here.
+
+61
+00:02:20,600 --> 00:02:22,960
+ So this is the one that we really want to feed into Claude
+
+62
+00:02:22,960 --> 00:02:25,880
+ and ideally we would provide the original source document
+
+63
+00:02:25,880 --> 00:02:27,160
+ in its entirety.
+
+64
+00:02:27,160 --> 00:02:29,480
+ But instead we might decide to include some of the chunks
+
+65
+00:02:29,480 --> 00:02:31,080
+ from the very start of the document.
+
+66
+00:02:31,080 --> 00:02:33,000
+ So maybe chunks one, two, and three right here.
+
+67
+00:02:33,000 --> 00:02:36,200
+ And then some of the chunks right before chunk nine.
+
+68
+00:02:36,200 --> 00:02:38,440
+ The idea here is that the starter chunks
+
+69
+00:02:38,440 --> 00:02:40,480
+ at the very top of the document provide
+
+70
+00:02:40,480 --> 00:02:43,360
+ possibly a summary or an abstract
+
+71
+00:02:43,360 --> 00:02:44,800
+ or something to kind of explain
+
+72
+00:02:44,800 --> 00:02:46,840
+ what the entire document is about.
+
+73
+00:02:46,840 --> 00:02:48,920
+ And then the chunks right before chunk nine
+
+74
+00:02:48,920 --> 00:02:52,200
+ are going to provide some context for chunk nine itself.
+
+75
+00:02:52,200 --> 00:02:53,560
+ And chunk four, five, and six,
+
+76
+00:02:53,560 --> 00:02:55,320
+ while they might be important,
+
+77
+00:02:55,320 --> 00:02:56,480
+ they're probably not going to provide
+
+78
+00:02:56,480 --> 00:02:58,960
+ quite as much context as all the others
+
+79
+00:02:58,960 --> 00:03:01,680
+ that we might include for chunk nine.
+
+80
+00:03:01,680 --> 00:03:03,160
+ So this is how we can significantly
+
+81
+00:03:03,160 --> 00:03:05,880
+ pair down the amount of text we're going to push into Claude
+
+82
+00:03:05,880 --> 00:03:09,320
+ to provide this context when trying to contextualize chunk nine.
+
+83
+00:03:09,320 --> 00:03:10,160
+ Now once again,
+
+84
+00:03:10,160 --> 00:03:11,720
+ let's take a look at a Jupyter notebook
+
+85
+00:03:11,720 --> 00:03:14,320
+ to get a better idea of how this stuff works.
+
+86
+00:03:14,320 --> 00:03:15,280
+ All right, so back over here,
+
+87
+00:03:15,280 --> 00:03:19,560
+ I've opened up a new notebook called 007_contextual.
+
+88
+00:03:19,560 --> 00:03:21,760
+ We still have a ton of helper code.
+
+89
+00:03:21,760 --> 00:03:23,200
+ And then I've added in a new cell
+
+90
+00:03:23,200 --> 00:03:25,760
+ with a function named add context.
+
+91
+00:03:25,760 --> 00:03:28,400
+ This function is going to take in a single text chunk
+
+92
+00:03:28,400 --> 00:03:30,600
+ that we're trying to generate some context for
+
+93
+00:03:30,600 --> 00:03:32,120
+ and some source text.
+
+94
+00:03:32,120 --> 00:03:35,400
+ So that would be the text from the original source document.
+
+95
+00:03:35,400 --> 00:03:37,240
+ We're then going to ask Claude
+
+96
+00:03:37,240 --> 00:03:40,440
+ to write out some succinct context to kind of place
+
+97
+00:03:40,440 --> 00:03:41,400
+ or give us a better idea
+
+98
+00:03:41,400 --> 00:03:44,200
+ of what this particular text chunk is really all about
+
+99
+00:03:44,200 --> 00:03:46,200
+ in the context of the larger document.
+
+100
+00:03:46,200 --> 00:03:49,000
+ We're then going to get back our response.
+
+101
+00:03:49,000 --> 00:03:51,680
+ We're going to add together whatever response we got
+
+102
+00:03:51,680 --> 00:03:54,880
+ with the original text chunk and return it.
+
+103
+00:03:54,880 --> 00:03:56,080
+ So I'm going to run that cell
+
+104
+00:03:56,080 --> 00:03:58,520
+ and I've already ran all the cells above it.
+
+105
+00:03:58,520 --> 00:04:00,440
+ Now let's test this out really quickly.
+
+106
+00:04:00,440 --> 00:04:04,800
+ So I'm going to chunk the source document like so.
+
+107
+00:04:04,800 --> 00:04:06,960
+ I'm going to add in a new cell right here
+
+108
+00:04:06,960 --> 00:04:11,960
+ and I'm going to call add context with chunks at five
+
+109
+00:04:11,960 --> 00:04:15,800
+ and the report text.
+
+110
+00:04:15,800 --> 00:04:17,160
+ And let's see what we get out.
+
+111
+00:04:17,160 --> 00:04:19,800
+ All right, here's my output.
+
+112
+00:04:19,800 --> 00:04:21,280
+ Now this might look like a lot,
+
+113
+00:04:21,280 --> 00:04:24,120
+ but remember this is both the added context,
+
+114
+00:04:24,120 --> 00:04:25,880
+ which is really just that part right there,
+
+115
+00:04:25,880 --> 00:04:28,160
+ plus the text from the original chunk.
+
+116
+00:04:28,160 --> 00:04:31,640
+ So section two software engineering right there.
+
+117
+00:04:31,640 --> 00:04:33,880
+ So in this case, our added context says,
+
+118
+00:04:33,880 --> 00:04:37,160
+ this is a chunk of section two from this larger report
+
+119
+00:04:37,160 --> 00:04:39,200
+ and it is following the methodology
+
+120
+00:04:39,200 --> 00:04:41,440
+ and it's before financial analysis
+
+121
+00:04:41,440 --> 00:04:43,160
+ and it is a part of a larger report
+
+122
+00:04:43,160 --> 00:04:45,880
+ that covers 10 separate research domains.
+
+123
+00:04:45,880 --> 00:04:48,560
+ So I would say this is some pretty effective context.
+
+124
+00:04:48,560 --> 00:04:50,360
+ It really gives us a better idea
+
+125
+00:04:50,360 --> 00:04:53,440
+ of what this individual section is a part of,
+
+126
+00:04:53,440 --> 00:04:55,680
+ kind of the nature of the surrounding report
+
+127
+00:04:55,680 --> 00:04:57,480
+ or the surrounding document around it.
+
+128
+00:04:57,480 --> 00:05:01,960
+ All right, so next up in the next cell down,
+
+129
+00:05:01,960 --> 00:05:05,000
+ I'm going to still create my two indexes and the retriever.
+
+130
+00:05:05,000 --> 00:05:07,800
+ And then here's where things start to get interesting.
+
+131
+00:05:07,800 --> 00:05:11,280
+ So again, if we have a really large source document
+
+132
+00:05:11,280 --> 00:05:13,400
+ where we can't fit everything into a single prompt,
+
+133
+00:05:13,400 --> 00:05:15,880
+ we might use this little extra strategy
+
+134
+00:05:15,880 --> 00:05:17,920
+ where we include just some starter chunks
+
+135
+00:05:17,920 --> 00:05:19,520
+ and then chunks from right before the chunk
+
+136
+00:05:19,520 --> 00:05:20,880
+ that we're trying to situate.
+
+137
+00:05:20,880 --> 00:05:23,800
+ That's what this code right here does.
+
+138
+00:05:23,800 --> 00:05:26,120
+ I've got some configurable variables right here.
+
+139
+00:05:26,120 --> 00:05:28,040
+ So we are going to try to take two chunks
+
+140
+00:05:28,040 --> 00:05:29,560
+ from the very start of the report
+
+141
+00:05:29,560 --> 00:05:31,520
+ and then two chunks from right before the chunk
+
+142
+00:05:31,520 --> 00:05:33,720
+ that we are trying to contextualize.
+
+143
+00:05:33,720 --> 00:05:34,880
+ I've then got some code to make sure
+
+144
+00:05:34,880 --> 00:05:37,240
+ we don't get any duplicates or anything like that.
+
+145
+00:05:37,240 --> 00:05:40,080
+ I'm going to get all that context from the report,
+
+146
+00:05:40,080 --> 00:05:41,860
+ join it together and then pass it off
+
+147
+00:05:41,860 --> 00:05:44,760
+ to the add context function with the chunk
+
+148
+00:05:44,760 --> 00:05:46,720
+ that we're currently operating on.
+
+149
+00:05:46,720 --> 00:05:48,800
+ Once we get back that contextualized chunk,
+
+150
+00:05:48,800 --> 00:05:51,040
+ we will add it into our retriever.
+
+151
+00:05:51,040 --> 00:05:52,560
+ So I'm going to run this.
+
+152
+00:05:52,560 --> 00:05:55,120
+ This will take a while to complete
+
+153
+00:05:55,120 --> 00:05:56,480
+ because we are generating context
+
+154
+00:05:56,480 --> 00:05:58,800
+ for every section inside of our report.
+
+155
+00:05:58,800 --> 00:06:01,840
+ But once it is done, we can then go down and test it out.
+
+156
+00:06:01,840 --> 00:06:04,760
+ Now in this case, using the same query right here
+
+157
+00:06:04,760 --> 00:06:08,040
+ of what did the engineering team do with incident 2023,
+
+158
+00:06:08,040 --> 00:06:10,360
+ we're probably still going to get some really good output
+
+159
+00:06:10,360 --> 00:06:12,080
+ because we already had good output.
+
+160
+00:06:12,080 --> 00:06:14,720
+ But you can imagine that by including this extra context,
+
+161
+00:06:14,720 --> 00:06:17,200
+ if we add a much more complex document
+
+162
+00:06:17,200 --> 00:06:19,520
+ with individual text chunks or sections
+
+163
+00:06:19,520 --> 00:06:22,360
+ that have a lot more ties between the overall document,
+
+164
+00:06:22,360 --> 00:06:25,320
+ well, then I would expect this contextual retrieval technique
+
+165
+00:06:25,320 --> 00:06:26,920
+ to give me some better accuracy.

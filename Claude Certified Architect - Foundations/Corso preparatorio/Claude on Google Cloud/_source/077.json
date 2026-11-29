@@ -1,0 +1,45 @@
+{
+  "section": "Anthropic apps - Claude Code and computer use",
+  "title": "Claude Code setup",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289232",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [],
+  "links": [],
+  "videos": [
+    {
+      "id": "botr_Ys0tsZy4_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "",
+  "videoIds": [
+    "botr_Ys0tsZy4_Akyo8gQO_div",
+    "botr_Ys0tsZy4_Akyo8gQO_div_jwpsrv",
+    "botr_Ys0tsZy4_Akyo8gQO_div_gapro",
+    "botr_Ys0tsZy4_Akyo8gQO_div_related"
+  ],
+  "duration": 91.0666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/gO3OQsFF.srt",
+    "https://cdn.jwplayer.com/tracks/s6Kr0K2c.srt",
+    "https://cdn.jwplayer.com/tracks/BDGqzwCx.srt",
+    "https://cdn.jwplayer.com/tracks/zdzr0QVn.srt",
+    "https://cdn.jwplayer.com/tracks/pV0pGfoD.srt",
+    "https://cdn.jwplayer.com/tracks/nBy62l0O.srt",
+    "https://cdn.jwplayer.com/tracks/4zjRjOYQ.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/gO3OQsFF.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

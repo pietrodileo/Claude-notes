@@ -1,0 +1,71 @@
+{
+  "section": "Model Context Protocol",
+  "title": "Project setup",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289199",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 439px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621130%2F09_-_003_-_Project_Setup_04.1748621130536.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621131%2F09_-_003_-_Project_Setup_07.1748621131329.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621132%2F09_-_003_-_Project_Setup_14.1748621131900.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289199#"
+    },
+    {
+      "text": "cli_project.zip\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748560110/cli_project.zip"
+    },
+    {
+      "text": "cli_project_COMPLETE.zip\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748560110/cli_project_COMPLETE.zip"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_IZNls7TY_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>We're going to build a CLI-based chatbot that demonstrates how MCP clients and servers work together. This hands-on project will give you practical experience with both sides of the MCP architecture.</p>\n<h2>What We're Building</h2>\n<p>Our chatbot will allow users to interact with a collection of documents through natural language. The system consists of two main components:</p>\n<ul>\n<li>An MCP client that handles user interactions and communicates with Claude</li>\n<li>An MCP server that provides tools for reading and updating documents</li>\n</ul>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621130%2F09_-_003_-_Project_Setup_04.1748621130536.png\"/>\n<p>The server will expose two tools to Claude:</p>\n<ul>\n<li>Tool to read a document's contents</li>\n<li>Tool to update a document's contents</li>\n</ul>\n<p>All documents are stored in memory for simplicity - they include files like document.pdf, spreadsheet.xlsx, report.txt, and spec.md.</p>\n<h2>Important Architecture Note</h2>\n<p>In real-world projects, you typically implement either an MCP client or an MCP server, not both. You might build:</p>\n<ul>\n<li>Just an MCP server to expose your service's capabilities to AI models</li>\n<li>Just an MCP client to connect to existing MCP servers built by other developers</li>\n</ul>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621131%2F09_-_003_-_Project_Setup_07.1748621131329.png\"/>\n<p>We're building both components in this project purely for educational purposes - to understand how they communicate and work together.</p>\n<h2>Project Setup</h2>\n<p>Download the CLI_project.zip file attached to this video and extract it to your preferred development directory. Open your code editor in the project folder.</p>\n<h2>Configuration</h2>\n<p>The project includes a README.md file with detailed setup instructions. You'll need to:</p>\n<ol>\n<li>Add your Anthropic API key to the .env file</li>\n<li>Install dependencies using either UV (recommended) or pip</li>\n</ol>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621132%2F09_-_003_-_Project_Setup_14.1748621131900.png\"/>\n<p>The .env file should contain:</p>\n<pre><code>ANTHROPIC_API_KEY=\"your-api-key-here\"</code></pre>\n<h2>Running the Project</h2>\n<p>Once setup is complete, navigate to your project directory in the terminal and run:</p>\n<pre><code># If using UV (recommended)\nuv run main.py\n\n# If using standard Python\npython main.py</code></pre>\n<p>You should see a chat prompt appear. Test it by asking a simple question like \"what's 1+1?\" to verify everything is working correctly.</p>\n<p>The starter project already includes basic chat functionality with Claude. In the following videos, we'll add MCP server capabilities and document management features to create a fully functional document-aware chatbot.</p>\n</div>\n</div>\n<div>\n<h4 class=\"sj-text-downloads\"><span>Downloads</span></h4>\n<ul class=\"no-bullet\">\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748560110/cli_project.zip\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>cli_project.zip</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748560110/cli_project_COMPLETE.zip\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>cli_project_COMPLETE.zip</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n</ul>\n</div>\n",
+  "videoIds": [
+    "botr_IZNls7TY_Akyo8gQO_div",
+    "botr_IZNls7TY_Akyo8gQO_div_jwpsrv",
+    "botr_IZNls7TY_Akyo8gQO_div_gapro",
+    "botr_IZNls7TY_Akyo8gQO_div_related"
+  ],
+  "duration": 189.1666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/cvYlni6w.srt",
+    "https://cdn.jwplayer.com/tracks/UOIEUcb6.srt",
+    "https://cdn.jwplayer.com/tracks/mZjOSAQw.srt",
+    "https://cdn.jwplayer.com/tracks/UCuShZSE.srt",
+    "https://cdn.jwplayer.com/tracks/BFQpBGUk.srt",
+    "https://cdn.jwplayer.com/tracks/th79wDX9.srt",
+    "https://cdn.jwplayer.com/tracks/8uSf3grK.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/cvYlni6w.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

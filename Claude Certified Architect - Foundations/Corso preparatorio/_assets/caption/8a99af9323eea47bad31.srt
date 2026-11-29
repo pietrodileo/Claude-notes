@@ -1,0 +1,799 @@
+1
+00:00:00,000 --> 00:00:02,480
+ To get you some hands-on experience with Claude Code,
+
+2
+00:00:02,480 --> 00:00:04,680
+ I created a small project for us to work on.
+
+3
+00:00:04,680 --> 00:00:06,640
+ You should find the source for this project in
+
+4
+00:00:06,640 --> 00:00:08,400
+ a zip file attached to this lecture.
+
+5
+00:00:08,400 --> 00:00:10,560
+ I would encourage you to download this zip,
+
+6
+00:00:10,560 --> 00:00:12,360
+ extract its contents, and then start up
+
+7
+00:00:12,360 --> 00:00:14,880
+ your code editor inside of this new project directory.
+
+8
+00:00:14,880 --> 00:00:17,440
+ I've already opened up the project inside of my editor.
+
+9
+00:00:17,440 --> 00:00:18,920
+ Once you have the project open,
+
+10
+00:00:18,920 --> 00:00:21,360
+ you might be tempted to look through the project contents,
+
+11
+00:00:21,360 --> 00:00:23,120
+ and maybe go through a little bit of setup,
+
+12
+00:00:23,120 --> 00:00:25,600
+ which is described inside the readme file.
+
+13
+00:00:25,600 --> 00:00:28,040
+ But before you do, there's something important I would
+
+14
+00:00:28,040 --> 00:00:30,720
+ like you to understand about Claude Code.
+
+15
+00:00:30,720 --> 00:00:35,000
+ Claude Code is not a tool that is just going to write code for you.
+
+16
+00:00:35,000 --> 00:00:36,720
+ Naturally, it absolutely can,
+
+17
+00:00:36,720 --> 00:00:39,040
+ but that's not the only thing that Claude Code is about.
+
+18
+00:00:39,040 --> 00:00:41,600
+ Instead, you really want to view Claude Code as
+
+19
+00:00:41,600 --> 00:00:45,280
+ another engineer who's working on this project alongside you.
+
+20
+00:00:45,280 --> 00:00:48,240
+ Every task that you would normally go through on a normal project
+
+21
+00:00:48,240 --> 00:00:50,760
+ can really be fully delegated off to Claude.
+
+22
+00:00:50,760 --> 00:00:54,160
+ So this includes everything from initially setting up a project,
+
+23
+00:00:54,160 --> 00:00:57,680
+ to designing new features, to deployment, and to support.
+
+24
+00:00:57,680 --> 00:00:59,560
+ As we go through this project,
+
+25
+00:00:59,560 --> 00:01:03,320
+ we're going to leverage Claude heavily to aid us in various steps.
+
+26
+00:01:03,320 --> 00:01:06,040
+ We will use Claude to set up the project for us,
+
+27
+00:01:06,040 --> 00:01:08,960
+ to plan out a new feature, to write tests and code,
+
+28
+00:01:08,960 --> 00:01:11,240
+ and then later on, on a slightly different project,
+
+29
+00:01:11,240 --> 00:01:14,400
+ I'll show you how we can use Claude Code to automatically discover
+
+30
+00:01:14,400 --> 00:01:16,960
+ and fix errors in a production environment.
+
+31
+00:01:16,960 --> 00:01:18,520
+ So let's get to it.
+
+32
+00:01:18,520 --> 00:01:21,280
+ Back inside my editor, I'm going to open up my terminal,
+
+33
+00:01:21,280 --> 00:01:25,720
+ and then launch Claude Code inside there by executing Claude.
+
+34
+00:01:25,720 --> 00:01:27,400
+ Then, once I have this open,
+
+35
+00:01:27,400 --> 00:01:29,440
+ I'm going to put in my first directive to Claude.
+
+36
+00:01:29,440 --> 00:01:33,360
+ I'm going to ask it to read the contents of the README file,
+
+37
+00:01:33,360 --> 00:01:36,680
+ and go through any setup directions that are listed inside of here.
+
+38
+00:01:36,680 --> 00:01:39,560
+ I will ask Claude to read the contents of the README file
+
+39
+00:01:39,560 --> 00:01:42,000
+ and execute these setup directions listed in it.
+
+40
+00:01:42,000 --> 00:01:45,160
+ Claude will then use a variety of different tools to read that file
+
+41
+00:01:45,160 --> 00:01:47,160
+ and then execute a series of different commands.
+
+42
+00:01:47,160 --> 00:01:49,080
+ It will create a new virtual environment,
+
+43
+00:01:49,080 --> 00:01:51,840
+ activate the environment, and then install some dependencies.
+
+44
+00:01:51,840 --> 00:01:54,280
+ Once that is complete, we are going to run a command
+
+45
+00:01:54,280 --> 00:01:57,280
+ that will help Claude get a better understanding of our project.
+
+46
+00:01:57,280 --> 00:02:00,040
+ We're going to do so by running the init command.
+
+47
+00:02:00,040 --> 00:02:02,650
+ This is a command that we're going to execute inside of Claude Code
+
+48
+00:02:02,650 --> 00:02:03,280
+ itself.
+
+49
+00:02:03,280 --> 00:02:04,840
+ When you execute this command,
+
+50
+00:02:04,840 --> 00:02:07,160
+ Claude will automatically scan your code base
+
+51
+00:02:07,160 --> 00:02:09,560
+ to understand your project's general architecture,
+
+52
+00:02:09,560 --> 00:02:11,360
+ coding style, and so on.
+
+53
+00:02:11,360 --> 00:02:13,960
+ Once complete, Claude will write all of its findings
+
+54
+00:02:13,960 --> 00:02:17,200
+ into a special file named Claude.md.
+
+55
+00:02:17,200 --> 00:02:19,400
+ Whenever we run Claude again in the future,
+
+56
+00:02:19,400 --> 00:02:22,760
+ this file will be automatically included as context.
+
+57
+00:02:22,760 --> 00:02:25,680
+ Just so you know, there are three different Claude files.
+
+58
+00:02:25,680 --> 00:02:27,200
+ Project, local, and user.
+
+59
+00:02:27,200 --> 00:02:29,320
+ We're going to see some references to these in a minute,
+
+60
+00:02:29,320 --> 00:02:31,520
+ so we'll discuss what they're all about then.
+
+61
+00:02:31,520 --> 00:02:33,160
+ Whenever you run this init command,
+
+62
+00:02:33,160 --> 00:02:36,000
+ you can also optionally add in some special directions
+
+63
+00:02:36,000 --> 00:02:38,280
+ for some areas for Claude to focus on.
+
+64
+00:02:38,280 --> 00:02:39,640
+ So let's try this out right now
+
+65
+00:02:39,640 --> 00:02:42,240
+ and see what is generated for our project.
+
+66
+00:02:42,240 --> 00:02:43,680
+ I'm going to run the init command,
+
+67
+00:02:43,680 --> 00:02:46,440
+ and when I do, I'm going to pass in some special instructions.
+
+68
+00:02:46,440 --> 00:02:48,760
+ I'm going to ask Claude to include some detailed notes
+
+69
+00:02:48,760 --> 00:02:50,520
+ on defining MCP tools.
+
+70
+00:02:52,760 --> 00:02:54,720
+ Once it is all done, I'm going to take a look
+
+71
+00:02:54,720 --> 00:02:57,480
+ at the newly generated Claude.md file.
+
+72
+00:02:57,480 --> 00:03:00,440
+ So this is a summary of what Claude thinks of our code base.
+
+73
+00:03:00,440 --> 00:03:02,560
+ At the top, it will list out some important commands
+
+74
+00:03:02,560 --> 00:03:04,240
+ that it might need to run in the future.
+
+75
+00:03:04,240 --> 00:03:06,200
+ We'll get some listing around our coding style
+
+76
+00:03:06,200 --> 00:03:07,760
+ that we've used inside this project,
+
+77
+00:03:07,760 --> 00:03:09,520
+ and then as I specially requested,
+
+78
+00:03:09,520 --> 00:03:11,240
+ it also included some information
+
+79
+00:03:11,240 --> 00:03:13,320
+ around defining MCP tools.
+
+80
+00:03:13,320 --> 00:03:14,520
+ As I mentioned a moment ago,
+
+81
+00:03:14,520 --> 00:03:17,080
+ this file is going to be included as context for Claude
+
+82
+00:03:17,080 --> 00:03:19,840
+ in any follow-up request we make in the future.
+
+83
+00:03:19,840 --> 00:03:22,040
+ Now, projects change over time.
+
+84
+00:03:22,040 --> 00:03:23,560
+ We might change our coding style
+
+85
+00:03:23,560 --> 00:03:25,520
+ or add in some additional commands.
+
+86
+00:03:25,520 --> 00:03:26,600
+ So if that ever happens,
+
+87
+00:03:26,600 --> 00:03:29,240
+ we can very easily manually edit this file,
+
+88
+00:03:29,240 --> 00:03:32,200
+ or we can choose to rerun the init command.
+
+89
+00:03:32,200 --> 00:03:33,640
+ If you rerun this command,
+
+90
+00:03:33,640 --> 00:03:36,880
+ Claude will update the contents of the Claude.md file.
+
+91
+00:03:36,880 --> 00:03:39,160
+ Finally, as a very small shortcut,
+
+92
+00:03:39,160 --> 00:03:42,680
+ we can put in a pound and then type in some specific note
+
+93
+00:03:42,680 --> 00:03:45,520
+ that we want to be appended into the contents of that file.
+
+94
+00:03:45,520 --> 00:03:46,680
+ So we can use this as a tool
+
+95
+00:03:46,680 --> 00:03:49,240
+ to give very specific small directions to Claude
+
+96
+00:03:49,240 --> 00:03:51,640
+ that will be included in all follow-up requests.
+
+97
+00:03:51,640 --> 00:03:53,720
+ So for me, I might add in a direction here
+
+98
+00:03:53,720 --> 00:03:58,560
+ that says something like always apply appropriate types
+
+99
+00:03:58,560 --> 00:04:01,320
+ to function arcs.
+
+100
+00:04:01,320 --> 00:04:02,760
+ If I run that, I'll then be asked
+
+101
+00:04:02,760 --> 00:04:04,960
+ where I want to add this little note.
+
+102
+00:04:04,960 --> 00:04:06,640
+ This is where we see that project memory,
+
+103
+00:04:06,640 --> 00:04:08,880
+ local memory, and user memory appear.
+
+104
+00:04:08,880 --> 00:04:10,960
+ In my case, this is a note that I want to be shared
+
+105
+00:04:10,960 --> 00:04:12,800
+ with everyone who is working on this project,
+
+106
+00:04:12,800 --> 00:04:14,800
+ so I will add it to project memory.
+
+107
+00:04:14,800 --> 00:04:16,760
+ Once I add that in,
+
+108
+00:04:16,760 --> 00:04:19,560
+ I can then check the contents of my Claude.md file,
+
+109
+00:04:19,560 --> 00:04:21,720
+ and either somewhere under a code style
+
+110
+00:04:21,720 --> 00:04:23,200
+ or perhaps at the very bottom,
+
+111
+00:04:23,200 --> 00:04:25,760
+ I'll probably see whatever note I just added in.
+
+112
+00:04:25,760 --> 00:04:28,800
+ At this point, we have added a new file to our project,
+
+113
+00:04:28,800 --> 00:04:31,200
+ and this project is being managed by Git.
+
+114
+00:04:31,200 --> 00:04:33,360
+ So normally, we would open up our terminal,
+
+115
+00:04:33,360 --> 00:04:36,000
+ stage this new file that we just created into Git
+
+116
+00:04:36,000 --> 00:04:37,600
+ and then commit those changes.
+
+117
+00:04:37,600 --> 00:04:38,880
+ We could do all that manually,
+
+118
+00:04:38,880 --> 00:04:40,000
+ but it'd be a lot faster
+
+119
+00:04:40,000 --> 00:04:42,280
+ if we just ask Claude to do it for us.
+
+120
+00:04:42,280 --> 00:04:46,520
+ So I'll ask Claude to stage and commit all changes.
+
+121
+00:04:46,520 --> 00:04:48,600
+ Claude will then take a look at all the different changes
+
+122
+00:04:48,600 --> 00:04:49,920
+ we have made to the code base,
+
+123
+00:04:49,920 --> 00:04:51,800
+ write a descriptive commit message,
+
+124
+00:04:51,800 --> 00:04:53,800
+ and commit those files.
+
+125
+00:04:53,800 --> 00:04:55,680
+ Next up, I would like to show you some techniques
+
+126
+00:04:55,680 --> 00:04:58,400
+ for increasing Claude's effectiveness when writing code.
+
+127
+00:04:58,400 --> 00:05:01,040
+ We are going to add a new feature into this project.
+
+128
+00:05:01,040 --> 00:05:03,120
+ As a reminder, this project is a very small,
+
+129
+00:05:03,120 --> 00:05:05,120
+ very simple MCP server.
+
+130
+00:05:05,120 --> 00:05:08,280
+ We are going to ask Claude to add in a new tool to the server
+
+131
+00:05:08,280 --> 00:05:11,320
+ that will read a Word document or a PDF file
+
+132
+00:05:11,320 --> 00:05:13,640
+ and convert the contents to Markdown.
+
+133
+00:05:13,640 --> 00:05:16,560
+ Now, we absolutely could just type in directions
+
+134
+00:05:16,560 --> 00:05:20,120
+ for that to Claude, something like make a Word doc plus PDF file
+
+135
+00:05:20,120 --> 00:05:21,880
+ to Markdown conversion tool.
+
+136
+00:05:21,880 --> 00:05:23,360
+ But before doing that,
+
+137
+00:05:23,360 --> 00:05:25,680
+ I want you to know that we can dramatically increase
+
+138
+00:05:25,680 --> 00:05:27,880
+ the effectiveness of Claude by putting in
+
+139
+00:05:27,880 --> 00:05:29,480
+ a little bit more effort.
+
+140
+00:05:29,480 --> 00:05:31,160
+ So let me show you how.
+
+141
+00:05:31,160 --> 00:05:34,240
+ Think of Claude code as being an effort multiplier.
+
+142
+00:05:34,240 --> 00:05:37,360
+ If you put a little effort into how you direct Claude,
+
+143
+00:05:37,360 --> 00:05:39,880
+ you will get back significantly better results.
+
+144
+00:05:39,880 --> 00:05:42,080
+ I'm going to show you two different workflows,
+
+145
+00:05:42,080 --> 00:05:43,800
+ two different ways of instructing Claude
+
+146
+00:05:43,800 --> 00:05:45,680
+ on how to approach a task.
+
+147
+00:05:45,680 --> 00:05:47,560
+ Both of these workflows require a little bit
+
+148
+00:05:47,560 --> 00:05:49,120
+ of effort on your side,
+
+149
+00:05:49,120 --> 00:05:53,120
+ but they allow Claude to tackle much more complex problems.
+
+150
+00:05:53,120 --> 00:05:54,120
+ In this first workflow,
+
+151
+00:05:54,120 --> 00:05:56,440
+ we're going to go through three distinct steps.
+
+152
+00:05:56,440 --> 00:05:59,000
+ First, we're going to identify some areas of our code base
+
+153
+00:05:59,000 --> 00:06:01,080
+ that we know are relevant to a feature
+
+154
+00:06:01,080 --> 00:06:02,560
+ that we are trying to work on.
+
+155
+00:06:02,560 --> 00:06:03,560
+ We're then going to ask Claude
+
+156
+00:06:03,560 --> 00:06:06,760
+ to specifically read and analyze those files.
+
+157
+00:06:06,760 --> 00:06:08,960
+ Second, we're going to tell Claude about the feature
+
+158
+00:06:08,960 --> 00:06:12,200
+ we want to build and ask it to plan out a solution.
+
+159
+00:06:12,200 --> 00:06:14,200
+ So the steps will actually go through to implement
+
+160
+00:06:14,200 --> 00:06:16,960
+ whatever feature or problem you're trying to solve.
+
+161
+00:06:16,960 --> 00:06:20,080
+ And then finally, after Claude has gone through that planning step,
+
+162
+00:06:20,080 --> 00:06:23,000
+ we will ask Claude to actually implement these solution.
+
+163
+00:06:23,000 --> 00:06:24,120
+ Let me show you how we would do this
+
+164
+00:06:24,120 --> 00:06:25,640
+ for our particular feature
+
+165
+00:06:25,640 --> 00:06:29,360
+ of adding in some new document conversion tool.
+
+166
+00:06:29,360 --> 00:06:31,000
+ So first, I'm going to go through my code base
+
+167
+00:06:31,000 --> 00:06:33,560
+ and identify some different relevant files.
+
+168
+00:06:33,560 --> 00:06:35,280
+ You'll notice there is a tools directory
+
+169
+00:06:35,280 --> 00:06:38,320
+ and inside there is a math.py file.
+
+170
+00:06:38,320 --> 00:06:39,720
+ This is an example of a tool
+
+171
+00:06:39,720 --> 00:06:41,120
+ that has already been put together.
+
+172
+00:06:41,120 --> 00:06:43,240
+ So this might be some file that is relevant
+
+173
+00:06:43,240 --> 00:06:45,280
+ for the feature that we are trying to build
+
+174
+00:06:45,280 --> 00:06:47,200
+ just because it gives Claude a better idea
+
+175
+00:06:47,200 --> 00:06:49,600
+ of how to author a tool.
+
+176
+00:06:49,600 --> 00:06:51,480
+ Second, we might ask Claude to take a look
+
+177
+00:06:51,480 --> 00:06:53,280
+ at the document.py file,
+
+178
+00:06:53,280 --> 00:06:56,080
+ which includes a very helpful function,
+
+179
+00:06:56,080 --> 00:06:58,200
+ binary document to markdown.
+
+180
+00:06:58,200 --> 00:07:00,360
+ So this will take in some amount of binary data
+
+181
+00:07:00,360 --> 00:07:02,120
+ and convert it to markdown.
+
+182
+00:07:02,120 --> 00:07:04,600
+ So we can tell Claude to take a look at these files
+
+183
+00:07:04,600 --> 00:07:05,840
+ and Claude will get a better idea
+
+184
+00:07:05,840 --> 00:07:07,960
+ of how to write a tool in the first place
+
+185
+00:07:07,960 --> 00:07:10,720
+ and then how to actually do the conversion.
+
+186
+00:07:10,720 --> 00:07:13,400
+ So I'm going to add in some instructions to Claude
+
+187
+00:07:13,400 --> 00:07:16,800
+ and ask it to just read the contents of those files.
+
+188
+00:07:16,800 --> 00:07:19,240
+ Next, I'm going to ask Claude to plan out the implementation
+
+189
+00:07:19,240 --> 00:07:22,080
+ of a new tool called document path to markdown,
+
+190
+00:07:22,080 --> 00:07:25,160
+ which will take in a path to a PDF or Word document,
+
+191
+00:07:25,160 --> 00:07:27,280
+ read the file, convert the contents to markdown
+
+192
+00:07:27,280 --> 00:07:28,640
+ and return the result.
+
+193
+00:07:28,640 --> 00:07:30,400
+ I'm also going to tell Claude specifically
+
+194
+00:07:30,400 --> 00:07:31,920
+ to just plan the feature out
+
+195
+00:07:31,920 --> 00:07:34,200
+ and not to write any code just yet.
+
+196
+00:07:34,200 --> 00:07:35,600
+ In response, Claude is going to give us
+
+197
+00:07:35,600 --> 00:07:37,760
+ a pretty well detailed plan
+
+198
+00:07:37,760 --> 00:07:39,440
+ that's going to go through a couple of different steps
+
+199
+00:07:39,440 --> 00:07:42,200
+ that will be required to implement this entire thing.
+
+200
+00:07:42,200 --> 00:07:44,760
+ Finally, I

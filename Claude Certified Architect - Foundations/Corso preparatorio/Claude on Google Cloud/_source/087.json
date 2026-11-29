@@ -1,0 +1,71 @@
+{
+  "section": "Agents and workflows",
+  "title": "Routing workflows",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289242",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621308%2F11_-_004_-_Routing_Workflows_02.1748621308227.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621309%2F11_-_004_-_Routing_Workflows_07.1748621309328.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621310%2F11_-_004_-_Routing_Workflows_13.1748621310166.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621311%2F11_-_004_-_Routing_Workflows_15.1748621310784.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621311%2F11_-_004_-_Routing_Workflows_17.1748621311460.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289242#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_B0TzmtYy_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>When building AI applications, you'll often need different approaches for different types of user requests. A routing workflow solves this by categorizing user input first, then directing it to specialized processing pipelines.</p>\n<h2>The Problem with One-Size-Fits-All Prompts</h2>\n<p>Consider a social media marketing tool that generates video scripts from user topics. If someone enters \"programming\" versus \"surfing\", you'd want very different outputs:</p>\n<ul>\n<li><strong>Programming topic</strong> - Educational script with clear definitions, examples, and structured explanations</li>\n<li><strong>Surfing topic</strong> - Entertainment-focused script with engaging hooks and trendy language, not technical definitions</li>\n</ul>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621308%2F11_-_004_-_Routing_Workflows_02.1748621308227.png\"/>\n<p>Using the same generic prompt for both topics would produce mediocre results that don't match the content's natural style.</p>\n<h2>Setting Up Content Categories</h2>\n<p>Start by defining the different types of content your application might need to handle. For video scripts, you might use categories like:</p>\n<ul>\n<li>Entertainment</li>\n<li>Educational</li>\n<li>Comedy</li>\n<li>Personal vlog</li>\n<li>Reviews</li>\n<li>Storytelling</li>\n</ul>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621309%2F11_-_004_-_Routing_Workflows_07.1748621309328.png\"/>\n<h2>Creating Specialized Prompts</h2>\n<p>For each category, write a specific prompt that captures the right tone and approach. Here's what the educational prompt might look like:</p>\n<code>Develop a clear, engaging script about [TOPIC] that transforms complex information into digestible insights using relatable examples and thought-provoking questions.</code>\n<p>Compare that to an entertainment prompt:</p>\n<code>Write a high-energy, culturally-relevant script about [TOPIC] using trendy language and engaging hooks that balance entertainment value with insider insights.</code>\n<h2>The Two-Step Process</h2>\n<p>A routing workflow uses two separate calls to Claude:</p>\n<h3>Step 1: Categorization</h3>\n<p>Send the user's topic to Claude with a categorization prompt asking it to classify the content type.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621310%2F11_-_004_-_Routing_Workflows_13.1748621310166.png\"/>\n<p>For example, \"Python functions\" would likely be categorized as \"Educational\".</p>\n<h3>Step 2: Specialized Processing</h3>\n<p>Based on Claude's categorization, use the appropriate specialized prompt to generate the actual content.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621311%2F11_-_004_-_Routing_Workflows_15.1748621310784.png\"/>\n<h2>Routing Workflow Architecture</h2>\n<p>The general pattern looks like this:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621311%2F11_-_004_-_Routing_Workflows_17.1748621311460.png\"/>\n<ol>\n<li>User provides input</li>\n<li>Router (usually Claude) categorizes the request</li>\n<li>Input gets forwarded to exactly one specialized pipeline</li>\n<li>Each pipeline has its own workflow, prompts, or tools</li>\n</ol>\n<h2>Key Benefits</h2>\n<ul>\n<li><strong>Better output quality</strong> - Each category gets prompts designed for that specific use case</li>\n<li><strong>Specialized tools</strong> - Different categories can use different APIs, databases, or processing steps</li>\n<li><strong>Scalable design</strong> - Easy to add new categories without affecting existing ones</li>\n<li><strong>Cost efficiency</strong> - Only run the processing that's actually needed</li>\n</ul>\n<h2>When to Use Routing</h2>\n<p>Routing workflows work best when:</p>\n<ul>\n<li>Your application handles distinctly different types of requests</li>\n<li>Different request types need different processing approaches</li>\n<li>You want to optimize for quality over simplicity</li>\n<li>You can clearly define 3-10 meaningful categories</li>\n</ul>\n<p>The upfront complexity of building multiple specialized pipelines pays off with significantly better results than trying to handle everything with a single generic approach.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_B0TzmtYy_Akyo8gQO_div",
+    "botr_B0TzmtYy_Akyo8gQO_div_jwpsrv",
+    "botr_B0TzmtYy_Akyo8gQO_div_gapro",
+    "botr_B0TzmtYy_Akyo8gQO_div_related"
+  ],
+  "duration": 197.4,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/60NEiMKj.srt",
+    "https://cdn.jwplayer.com/tracks/ReifbODj.srt",
+    "https://cdn.jwplayer.com/tracks/KKyUDXGD.srt",
+    "https://cdn.jwplayer.com/tracks/gN99JQ88.srt",
+    "https://cdn.jwplayer.com/tracks/HDdYEwc5.srt",
+    "https://cdn.jwplayer.com/tracks/NOc2QkNF.srt",
+    "https://cdn.jwplayer.com/tracks/FaPD2uJh.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/60NEiMKj.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

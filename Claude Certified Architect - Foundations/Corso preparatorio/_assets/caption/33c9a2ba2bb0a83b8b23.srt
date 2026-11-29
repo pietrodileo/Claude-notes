@@ -1,0 +1,711 @@
+1
+00:00:00,503 --> 00:00:03,185
+I've now repeated several times that a single assistant message
+
+2
+00:00:03,286 --> 00:00:05,870
+can have multiple tool use blocks inside of it. So for
+
+3
+00:00:05,929 --> 00:00:08,894
+example, if we ask Claude to evaluate 10 plus 10 and
+
+4
+00:00:08,913 --> 00:00:11,757
+30 plus 30, Claude might send us back an assistant
+
+5
+00:00:11,798 --> 00:00:14,361
+message that has two separate tool use blocks inside of it.
+
+6
+00:00:14,862 --> 00:00:17,464
+Claude has realized that these two operations can be ran in
+
+7
+00:00:17,504 --> 00:00:20,109
+parallel. So we can do both tool calls
+
+8
+00:00:20,228 --> 00:00:22,911
+at the same time and then send a single follow-up back to Claude
+
+9
+00:00:23,132 --> 00:00:25,835
+that has the results of both evaluations.
+
+10
+00:00:25,815 --> 00:00:28,448
+However, we'll notice that in practice, getting Claude
+
+11
+00:00:28,468 --> 00:00:31,160
+to do this can sometimes be a little bit challenging. Let
+
+12
+00:00:31,199 --> 00:00:33,732
+me show you why. So back inside my notebook,
+
+13
+00:00:33,832 --> 00:00:36,375
+I've updated my prompt. I'm now asking Claude
+
+14
+00:00:36,415 --> 00:00:38,938
+to do two tasks in parallel. I'm asking it to
+
+15
+00:00:38,999 --> 00:00:41,540
+set two separate reminders on the same date. The
+
+16
+00:00:41,600 --> 00:00:44,164
+first reminder is going to have that text right there, and there's a
+
+17
+00:00:44,223 --> 00:00:47,366
+second reminder right there. Now there's no reason whatsoever
+
+18
+00:00:47,406 --> 00:00:50,250
+that Claude cannot send us back a single response
+
+19
+00:00:50,570 --> 00:00:53,454
+with two tool use blocks inside of it. But
+
+20
+00:00:53,514 --> 00:00:56,015
+if I run the cell, we'll see very quickly that that is
+
+21
+00:00:56,176 --> 00:00:59,011
+not what actually happens. If
+
+22
+00:00:59,070 --> 00:01:01,576
+I take a look at the messages that get output, we'll
+
+23
+00:01:01,636 --> 00:01:04,141
+notice that I get back an initial assistant message
+
+24
+00:01:04,260 --> 00:01:06,865
+that actually only has one single tool use block
+
+25
+00:01:06,926 --> 00:01:09,811
+inside of it. I then go through another round
+
+26
+00:01:09,852 --> 00:01:12,456
+of requests right here, and the second assistant message
+
+27
+00:01:12,477 --> 00:01:15,042
+that I get back has another tool use block. So let
+
+28
+00:01:15,061 --> 00:01:18,186
+me show you what's going on here in diagram format. OK,
+
+29
+00:01:18,206 --> 00:01:20,989
+so here's what's happening. We are sending the initial user
+
+30
+00:01:21,031 --> 00:01:23,795
+message off to Claude asking to set the two separate reminders.
+
+31
+00:01:24,456 --> 00:01:27,120
+And then in the first response we get back, there's only one
+
+32
+00:01:27,141 --> 00:01:29,786
+tool use block. We then respond to that with the tool
+
+33
+00:01:29,825 --> 00:01:32,930
+results, and then we get another tool use block separately.
+
+34
+00:01:32,911 --> 00:01:36,197
+This additional round of requests right here is completely unnecessary.
+
+35
+00:01:36,817 --> 00:01:39,402
+Ideally, this is what would have happened. We would have
+
+36
+00:01:39,421 --> 00:01:42,006
+sent the initial user message off and then we would have gotten back an
+
+37
+00:01:42,046 --> 00:01:44,831
+assistant message that has two separate tool use blocks inside
+
+38
+00:01:44,850 --> 00:01:47,555
+of it. One to set the taxes due appointment and
+
+39
+00:01:47,676 --> 00:01:50,299
+one for doctors appointment. Although Claude has
+
+40
+00:01:50,319 --> 00:01:52,905
+the ability to send a response back with multiple tool use blocks
+
+41
+00:01:52,944 --> 00:01:56,049
+inside of it, it doesn't do so quite as often as we might want.
+
+42
+00:01:56,030 --> 00:01:58,694
+However, there's a little trick we can use to greatly
+
+43
+00:01:58,774 --> 00:02:01,338
+increase the chance of Claude sending back multiple tool
+
+44
+00:02:01,399 --> 00:02:04,043
+uses inside of a single message. The trick is
+
+45
+00:02:04,123 --> 00:02:06,968
+to implement a batch tool. So let me tell you exactly
+
+46
+00:02:06,987 --> 00:02:10,073
+what a batch tool is. The batch tool is deceptively
+
+47
+00:02:10,133 --> 00:02:12,736
+simple. This is another tool, just like get
+
+48
+00:02:12,796 --> 00:02:15,300
+current date time or add duration to date time. The
+
+49
+00:02:15,320 --> 00:02:18,004
+tools we already put together. So you and I are going
+
+50
+00:02:18,025 --> 00:02:20,568
+to define the schema and a function for this
+
+51
+00:02:20,628 --> 00:02:23,593
+tool. We are then going to pass it into Claude, just
+
+52
+00:02:23,693 --> 00:02:26,217
+like we are passing in all the other tools we have already created.
+
+53
+00:02:26,878 --> 00:02:29,383
+The batch tool schema tells Claude that it can run multiple other
+
+54
+00:02:29,423 --> 00:02:32,046
+tools in parallel. If Claude decides that it does
+
+55
+00:02:32,127 --> 00:02:34,711
+want to run multiple other tools, rather than calling
+
+56
+00:02:34,751 --> 00:02:37,375
+those tools directly, it's going to instead call the
+
+57
+00:02:37,414 --> 00:02:40,019
+batch tool. And it's going to provide some arguments that
+
+58
+00:02:40,038 --> 00:02:42,783
+look like what you see right here. it will be a list
+
+59
+00:02:42,903 --> 00:02:45,449
+of objects, or each object, is meant to represent
+
+60
+00:02:45,490 --> 00:02:48,355
+some other tool that Claude wants to call. So
+
+61
+00:02:48,395 --> 00:02:51,282
+we might have a object right here to represent setting
+
+62
+00:02:51,301 --> 00:02:53,806
+a reminder for the doctor's appointment, and then another one
+
+63
+00:02:53,847 --> 00:02:56,573
+right here to represent setting a reminder for taxes being
+
+64
+00:02:56,652 --> 00:02:59,319
+due. Whenever we get a response back that has
+
+65
+00:02:59,340 --> 00:03:01,965
+a tool use of the batch tool, you and I are
+
+66
+00:03:01,985 --> 00:03:04,491
+going to write out some code to take this array of objects right
+
+67
+00:03:04,531 --> 00:03:07,356
+here. We're going to iterate over it, and we're going to invoke each
+
+68
+00:03:07,377 --> 00:03:10,081
+of the listed tools here. So you can think of this as
+
+69
+00:03:10,102 --> 00:03:12,728
+being like an abstraction on top of these tool
+
+70
+00:03:12,848 --> 00:03:15,412
+use blocks. The issue here again is that Claude
+
+71
+00:03:15,512 --> 00:03:18,336
+doesn't really want to respond with multiple tool use blocks, so
+
+72
+00:03:18,355 --> 00:03:20,878
+we're kind of giving it this higher level abstraction that does
+
+73
+00:03:20,919 --> 00:03:23,581
+the exact same thing as having multiple
+
+74
+00:03:23,622 --> 00:03:26,164
+tool use blocks. The only difference is that you and I are
+
+75
+00:03:26,224 --> 00:03:28,868
+handling manually through the implementation of this batch
+
+76
+00:03:28,889 --> 00:03:31,611
+tool. It might sound crazy that this works, and
+
+77
+00:03:31,632 --> 00:03:34,155
+I think it kind of is a little bit crazy, but
+
+78
+00:03:34,215 --> 00:03:36,899
+like I said, it very much is a trick. We are kind
+
+79
+00:03:36,938 --> 00:03:40,302
+of tricking Claude into calling multiple tools in parallel.
+
+80
+00:03:40,282 --> 00:03:43,027
+So let's go back over to our notebook, and we're going to try to implement
+
+81
+00:03:43,068 --> 00:03:45,673
+this batch tool. OK, so back over
+
+82
+00:03:45,713 --> 00:03:48,338
+here, to help us out inside of the Tools
+
+83
+00:03:48,438 --> 00:03:51,024
+and Schema section, at the very bottom of it, I have
+
+84
+00:03:51,063 --> 00:03:53,669
+already provided us a schema for the batch tool.
+
+85
+00:03:54,050 --> 00:03:56,675
+Whenever Claude decides to call the batch tool, it's going to provide
+
+86
+00:03:56,735 --> 00:03:59,340
+us a list of invocations. So this list
+
+87
+00:03:59,640 --> 00:04:02,145
+is a description of all the other tools that Claude wants to
+
+88
+00:04:02,186 --> 00:04:05,030
+call. inside of this invocations list, there's
+
+89
+00:04:05,050 --> 00:04:07,593
+going to be a name of some other tool that Claude wants
+
+90
+00:04:07,614 --> 00:04:10,157
+to invoke and then some arguments to provide to that
+
+91
+00:04:10,177 --> 00:04:12,701
+tool. I would like to give you a quick demonstration of how
+
+92
+00:04:12,741 --> 00:04:15,866
+this thing works. So I'm going to collapse that cell. I'm
+
+93
+00:04:15,887 --> 00:04:18,471
+going to go to our run conversation function
+
+94
+00:04:18,490 --> 00:04:20,995
+right here, and I'm going to add in that batch
+
+95
+00:04:21,214 --> 00:04:23,930
+tool schema. I'm
+
+96
+00:04:23,951 --> 00:04:26,540
+then going to make sure that I run that cell. I'm then going
+
+97
+00:04:26,560 --> 00:04:29,252
+to go down to the demonstration cell that I have down here, where
+
+98
+00:04:29,353 --> 00:04:32,002
+I'm asking Claude to do two things, hopefully in parallel.
+
+99
+00:04:32,646 --> 00:04:35,363
+And now I'm going to run this again. Before I look at the results,
+
+100
+00:04:35,504 --> 00:04:38,108
+there's something very important that I want to point out here. We
+
+101
+00:04:38,129 --> 00:04:40,653
+have now added in the batch tool schema, but we haven't actually
+
+102
+00:04:40,713 --> 00:04:43,519
+provided an implementation for it. So in other words, there's
+
+103
+00:04:43,620 --> 00:04:46,245
+no code to actually take that list of invocations
+
+104
+00:04:46,545 --> 00:04:49,110
+that Claude wants to do and actually run them. So that's
+
+105
+00:04:49,130 --> 00:04:51,656
+something we still have to implement. Let's take a look
+
+106
+00:04:51,716 --> 00:04:54,721
+at the list of messages and see what Claude decided to do.
+
+107
+00:04:54,701 --> 00:04:57,285
+All right, so we've got our initial user message, and then a
+
+108
+00:04:57,365 --> 00:04:59,988
+follow-up assistant message. Inside of that, there is
+
+109
+00:05:00,048 --> 00:05:02,952
+a text block, and then a single tool use block.
+
+110
+00:05:02,973 --> 00:05:05,475
+And if you look carefully, Claude did in fact decide
+
+111
+00:05:05,495 --> 00:05:08,038
+to use the batch tool. So Claude wants to run
+
+112
+00:05:08,079 --> 00:05:10,622
+two separate tools. We can see them listed out inside the
+
+113
+00:05:10,822 --> 00:05:13,586
+list of invocations. So we are going to make two
+
+114
+00:05:13,646 --> 00:05:16,589
+separate calls, one to set reminder with
+
+115
+00:05:16,610 --> 00:05:19,334
+the content of I have a doctor's appointment, and then a second
+
+116
+00:05:19,394 --> 00:05:22,057
+with content of taxes are due. So
+
+117
+00:05:22,096 --> 00:05:24,721
+it is clear that Claude has decided to use the batch
+
+118
+00:05:24,762 --> 00:05:27,526
+tool in order to parallelize the two separate
+
+119
+00:05:27,627 --> 00:05:30,451
+set reminder calls. So now all we have to do is provide
+
+120
+00:05:30,512 --> 00:05:33,117
+an actual implementation for the batch tool. Let me show you how
+
+121
+00:05:33,177 --> 00:05:36,103
+we do that. First, I'm going to scroll up to
+
+122
+00:05:36,382 --> 00:05:39,449
+our run tool function. Here it is right here. I'm
+
+123
+00:05:39,468 --> 00:05:43,035
+going to add in an additional else if case.
+
+124
+00:05:43,014 --> 00:05:45,721
+So if Claude wants to run the batch
+
+125
+00:05:45,740 --> 00:05:48,408
+tool, I will return a call to a new function
+
+126
+00:05:48,427 --> 00:05:51,053
+that we are going to implement named run batch.
+
+127
+00:05:51,855 --> 00:05:54,521
+And I'll once again do a star star tool input.
+
+128
+00:05:55,324 --> 00:05:58,009
+I'm then going to implement the run batch function just right above
+
+129
+00:05:58,029 --> 00:06:00,694
+this one. So we'll add in a run batch.
+
+130
+00:06:01,254 --> 00:06:04,257
+It's going to take in a list of invocations. And
+
+131
+00:06:04,276 --> 00:06:06,819
+I'll default that to be a empty list. Inside of
+
+132
+00:06:06,839 --> 00:06:09,463
+here, we are going to write out some logic very similar to what we did
+
+133
+00:06:09,502 --> 00:06:12,064
+down inside of run tools. So we are going to iterate over
+
+134
+00:06:12,084 --> 00:06:14,947
+all the different invocations that Claude is asking for. We're
+
+135
+00:06:14,968 --> 00:06:17,471
+going to run the appropriate tool. Well, then formulate some
+
+136
+00:06:17,490 --> 00:06:20,072
+kind of response, add all these different responses
+
+137
+00:06:20,213 --> 00:06:23,276
+into a list, and then return a list at the very end. So
+
+138
+00:06:23,317 --> 00:06:26,161
+here's how we do that. First, I'm going to make a list
+
+139
+00:06:26,180 --> 00:06:28,725
+that is going to hold the output from all these different tool calls we
+
+140
+00:06:28,764 --> 00:06:32,029
+make. I'm going to name it batch output. I'm
+
+141
+00:06:32,190 --> 00:06:34,995
+going to make sure that I return that at the bottom of the function. In
+
+142
+00:06:35,014 --> 00:06:37,559
+between, I'm going to iterate over all the different invocations that
+
+143
+00:06:37,598 --> 00:06:41,286
+Claude requested. So for invocation in invocations,
+
+144
+00:06:41,846 --> 00:06:47,074
+I'm going to extract out the name of the tool that Claude wants to run along
+
+145
+00:06:47,095 --> 00:06:51,788
+with the arguments to it. Now
+
+146
+00:06:51,848 --> 00:06:54,711
+the arguments that are being passed in here are encoded as JSON.
+
+147
+00:06:54,932 --> 00:06:57,514
+So we need to parse that JSON using the JSON module, which
+
+148
+00:06:57,555 --> 00:07:00,098
+we already imported right there. So I can wrap that with a
+
+149
+00:07:00,177 --> 00:07:04,201
+JSON load string. Then
+
+150
+00:07:04,221 --> 00:07:06,805
+we're going to run the requested tool by making
+
+151
+00:07:06,865 --> 00:07:09,507
+use of the run tool function right here. So run tool,
+
+152
+00:07:09,687 --> 00:07:12,370
+it already takes in a tool name and some arguments and calls
+
+153
+00:07:12,391 --> 00:07:14,954
+the appropriate tool. So we can leverage that to make sure that we call the
+
+154
+00:07:14,973 --> 00:07:17,619
+appropriate tool. I'll get some
+
+155
+00:07:17,658 --> 00:07:20,201
+tool output by calling run tool
+
+156
+00:07:21,704 --> 00:07:25,149
+with the name and arcs. Then
+
+157
+00:07:25,249 --> 00:07:27,872
+I'm going to add in a new record to our batch output list
+
+158
+00:07:28,254 --> 00:07:30,797
+that's going to describe this invocation and the results that
+
+159
+00:07:30,817 --> 00:07:33,661
+came out of it. So I'll add in a batch
+
+160
+00:07:33,961 --> 00:07:36,685
+output, I'll pen to it, a
+
+161
+00:07:36,745 --> 00:07:39,810
+tool name of name and
+
+162
+00:07:39,990 --> 00:07:42,569
+a output. of
+
+163
+00:07:42,629 --> 00:07:45,334
+tool output. Let's now test this out.
+
+164
+00:07:45,675 --> 00:07:48,199
+I'm going to make sure I run the cell. I'll then go down
+
+165
+00:07:48,259 --> 00:07:50,764
+to my test cell at the very bottom. I'm going
+
+166
+00:07:50,785 --> 00:07:53,771
+to run this again. And now that we have provided an actual
+
+167
+00:07:53,891 --> 00:07:56,516
+implementation for invocations, we should
+
+168
+00:07:56,596 --> 00:07:59,221
+see very quickly two separate reminders being set
+
+169
+00:07:59,622 --> 00:08:02,348
+absolutely in parallel. Very good. Definitely
+
+170
+00:08:02,387 --> 00:08:04,951
+worked. If we take a look at the listed messages, we are
+
+171
+00:08:05,052 --> 00:08:07,555
+once again getting our assistant block right here. It has
+
+172
+00:08:07,617 --> 00:08:10,261
+a tool use block that is trying to call the batch
+
+173
+00:08:10,281 --> 00:08:13,485
+tool with the two separate invocations right
+
+174
+00:08:13,545 --> 00:08:16,771
+there. And then we are responding with a two result.
+
+175
+00:08:16,791 --> 00:08:19,396
+And inside of that, we can see the results of our two separate
+
+176
+00:08:19,415 --> 00:08:22,161
+calls to set reminder. The output is null, which is
+
+177
+00:08:22,240 --> 00:08:24,985
+expected because right now the set reminder tool doesn't actually
+
+178
+00:08:25,045 --> 00:08:25,947
+return anything.

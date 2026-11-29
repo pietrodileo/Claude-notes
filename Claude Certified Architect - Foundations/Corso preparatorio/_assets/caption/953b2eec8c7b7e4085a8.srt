@@ -1,0 +1,343 @@
+1
+00:00:00,000 --> 00:00:02,800
+ We are all done with our project, but before we move on, I want to do
+
+2
+00:00:02,800 --> 00:00:06,170
+ a quick recap on the three server primitives that we learned about,
+
+3
+00:00:06,170 --> 00:00:08,200
+ so tools, resources, and props.
+
+4
+00:00:08,200 --> 00:00:11,020
+ In particular, I want to highlight something interesting about each
+
+5
+00:00:11,020 --> 00:00:14,690
+ of these, namely, what part of an app is really responsible for
+
+6
+00:00:14,690 --> 00:00:15,700
+ running each?
+
+7
+00:00:15,700 --> 00:00:18,980
+ In other words, in a typical application, who is really running each
+
+8
+00:00:18,980 --> 00:00:21,200
+ of these things and who benefits from them?
+
+9
+00:00:21,200 --> 00:00:24,600
+ Well, we would say that tools are model-controlled.
+
+10
+00:00:24,600 --> 00:00:28,480
+ This means that Claude alone is really responsible for deciding when
+
+11
+00:00:28,480 --> 00:00:29,800
+ to run a given tool.
+
+12
+00:00:30,000 --> 00:00:33,980
+ Resources are app-controlled, in other words, some code running
+
+13
+00:00:33,980 --> 00:00:36,890
+ inside of your app is going to decide that it needs some data
+
+14
+00:00:36,890 --> 00:00:38,200
+ provided by a resource.
+
+15
+00:00:38,200 --> 00:00:42,350
+ It will be your app's code that decides to execute a resource and use
+
+16
+00:00:42,350 --> 00:00:46,070
+ the return data in some way, maybe by using that data in the UI or
+
+17
+00:00:46,070 --> 00:00:47,400
+ something like that.
+
+18
+00:00:47,400 --> 00:00:51,080
+ In our case, we fetched a resource and then used that data inside the
+
+19
+00:00:51,080 --> 00:00:53,800
+ UI to provide a list of auto-complete options.
+
+20
+00:00:54,000 --> 00:00:58,220
+ We also fetched a resource to augment a prompt, both those things
+
+21
+00:00:58,220 --> 00:01:02,600
+ were really application-related code that was authored by you and I
+
+22
+00:01:02,600 --> 00:01:04,000
+ to put together.
+
+23
+00:01:04,000 --> 00:01:08,130
+ And finally, prompts are really user-controlled, so a user decides
+
+24
+00:01:08,130 --> 00:01:10,000
+ when a prompt is going to run.
+
+25
+00:01:10,000 --> 00:01:13,690
+ A user might start the invocation of a prompt by clicking on some UI
+
+26
+00:01:13,690 --> 00:01:17,890
+ element, like a button or a menu option, or they might make use of a
+
+27
+00:01:17,890 --> 00:01:19,800
+ slash command, which is what we did.
+
+28
+00:01:20,000 --> 00:01:23,110
+ The reason I highlight what is controlling each of these is to give
+
+29
+00:01:23,110 --> 00:01:24,800
+ you some idea of their purpose.
+
+30
+00:01:24,800 --> 00:01:28,920
+ So if you ever need to add capabilities to Claude, you're probably
+
+31
+00:01:28,920 --> 00:01:32,500
+ going to want to look at implementing some tools inside of your MCP
+
+32
+00:01:32,500 --> 00:01:37,600
+ server or consuming some server's tools through your MCP client.
+
+33
+00:01:37,600 --> 00:01:40,790
+ If you ever want to get some data into your app for the purposes of
+
+34
+00:01:40,790 --> 00:01:44,200
+ showing content in the UI or something similar, then you probably
+
+35
+00:01:44,200 --> 00:01:45,600
+ want to use a resource.
+
+36
+00:01:45,800 --> 00:01:49,650
+ And if you ever want to implement some kind of predefined workflow,
+
+37
+00:01:49,650 --> 00:01:51,800
+ you probably want to look at prompts.
+
+38
+00:01:51,800 --> 00:01:56,590
+ Now, you can see examples of all these ideas inside of the official
+
+39
+00:01:56,590 --> 00:01:58,800
+ Claude interface at Claude.ai.
+
+40
+00:01:58,800 --> 00:02:01,600
+ So here's what it currently looks like for me.
+
+41
+00:02:01,600 --> 00:02:04,660
+ You'll notice that underneath the main chat input are some buttons
+
+42
+00:02:04,660 --> 00:02:05,400
+ right here.
+
+43
+00:02:05,400 --> 00:02:10,000
+ If I click on one and then click on one of these examples, you'll see
+
+44
+00:02:10,000 --> 00:02:12,200
+ that I immediately dive into a chat.
+
+45
+00:02:12,400 --> 00:02:16,290
+ So this was a user controlled action. I, as the user, decided to
+
+46
+00:02:16,290 --> 00:02:19,900
+ start up this particular workflow and I'm making use of a prompt that
+
+47
+00:02:19,900 --> 00:02:23,010
+ was probably already written ahead of time and probably has been
+
+48
+00:02:23,010 --> 00:02:24,400
+ optimized in some way.
+
+49
+00:02:24,400 --> 00:02:27,510
+ So to implement that list of buttons right there, we would probably
+
+50
+00:02:27,510 --> 00:02:30,770
+ want to put together a series of different prompts inside of a MCP
+
+51
+00:02:30,770 --> 00:02:31,400
+ server.
+
+52
+00:02:31,400 --> 00:02:35,400
+ Likewise, if I go back and maybe click on this little tab right here,
+
+53
+00:02:35,400 --> 00:02:38,630
+ the plus button, you'll notice that I have a add from Google Drive
+
+54
+00:02:38,630 --> 00:02:39,200
+ button.
+
+55
+00:02:39,400 --> 00:02:41,640
+ Now, I'm not going to click on it because it's going to show some of
+
+56
+00:02:41,640 --> 00:02:42,600
+ my internal documents.
+
+57
+00:02:42,600 --> 00:02:46,050
+ But if I click on that button, I'm going to see some documents that I
+
+58
+00:02:46,050 --> 00:02:49,380
+ can add into this chat as some context knowing what documents to
+
+59
+00:02:49,380 --> 00:02:51,200
+ actually render in that list.
+
+60
+00:02:51,200 --> 00:02:54,020
+ And then whenever I click on one, automatically injecting its
+
+61
+00:02:54,020 --> 00:02:57,400
+ contents into the context of this chat, that is all application
+
+62
+00:02:57,400 --> 00:02:58,400
+ related code.
+
+63
+00:02:58,600 --> 00:03:01,460
+ So it is solely the application that needs to know the list of
+
+64
+00:03:01,460 --> 00:03:05,560
+ documents to render here. And that's, again, specifically UI related
+
+65
+00:03:05,560 --> 00:03:06,400
+ elements.
+
+66
+00:03:06,400 --> 00:03:10,420
+ So to implement that listing of documents from Google Drive, I would
+
+67
+00:03:10,420 --> 00:03:13,800
+ probably look at implementing a resource inside of a MCP server.
+
+68
+00:03:13,800 --> 00:03:17,830
+ And then finally, if I enter in a message to this chat of something
+
+69
+00:03:17,830 --> 00:03:21,290
+ like what is square root three, use JavaScript to calculate the value
+
+70
+00:03:21,290 --> 00:03:22,200
+ and send it off.
+
+71
+00:03:22,400 --> 00:03:26,350
+ I'm clearly expecting Claude to somehow execute some JavaScript code,
+
+72
+00:03:26,350 --> 00:03:28,800
+ which would likely be done through the use of a tool.
+
+73
+00:03:28,800 --> 00:03:33,400
+ In this case, the decision to use a tool was 100% model controlled.
+
+74
+00:03:33,400 --> 00:03:37,000
+ It is the model that decided to use some JavaScript tool execution.
+
+75
+00:03:37,000 --> 00:03:41,200
+ To implement something like this inside of a MCP server, we'd likely
+
+76
+00:03:41,200 --> 00:03:44,000
+ want to, you guessed it, provide a tool.
+
+77
+00:03:44,200 --> 00:03:48,700
+ So in total, that's our three different server primitives. And each
+
+78
+00:03:48,700 --> 00:03:51,820
+ one is really intended to be used by a different portion of your
+
+79
+00:03:51,820 --> 00:03:53,200
+ overall application.
+
+80
+00:03:53,200 --> 00:03:56,660
+ So we got tools which are generally going to serve your model,
+
+81
+00:03:56,660 --> 00:04:00,040
+ resources, which are generally going to serve your app and prompts,
+
+82
+00:04:00,040 --> 00:04:02,000
+ which are going to serve your users.
+
+83
+00:04:02,000 --> 00:04:04,600
+ And once again, these are high level guidelines.
+
+84
+00:04:04,600 --> 00:04:07,150
+ And the only reason I mention them is to just give you a sense of
+
+85
+00:04:07,150 --> 00:04:10,350
+ when you should use each of these primitives, depending upon what you
+
+86
+00:04:10,350 --> 00:04:11,800
+ are trying to put together.

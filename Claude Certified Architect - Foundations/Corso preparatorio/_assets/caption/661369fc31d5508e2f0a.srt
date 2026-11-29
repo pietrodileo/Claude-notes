@@ -1,0 +1,667 @@
+1
+00:00:00,000 --> 00:00:02,830
+ In this video, we're going to take a look at how we can parallelize
+
+2
+00:00:02,830 --> 00:00:04,200
+ tool calls by implementing
+
+3
+00:00:04,200 --> 00:00:05,980
+ something called a batch tool.
+
+4
+00:00:05,980 --> 00:00:08,960
+ Now, I first want to begin by reminding you something I told you
+
+5
+00:00:08,960 --> 00:00:10,160
+ about earlier on inside
+
+6
+00:00:10,160 --> 00:00:11,320
+ this module.
+
+7
+00:00:11,320 --> 00:00:14,740
+ Whenever Claude sends us back some tool use parts inside of a message
+
+8
+00:00:14,740 --> 00:00:15,680
+, so essentially
+
+9
+00:00:15,680 --> 00:00:19,690
+ tool requests, there can potentially be more than one tool use part
+
+10
+00:00:19,690 --> 00:00:21,000
+ inside of one single
+
+11
+00:00:21,000 --> 00:00:22,200
+ message.
+
+12
+00:00:22,200 --> 00:00:25,080
+ So take this example I have on the right hand side really quickly.
+
+13
+00:00:25,080 --> 00:00:29,380
+ If I sent in an initial query of something like what is March 12 plus
+
+14
+00:00:29,380 --> 00:00:30,680
+ 50 days, also
+
+15
+00:00:30,680 --> 00:00:35,230
+ what is March 12 plus 100 days, then Claude in theory could send us
+
+16
+00:00:35,230 --> 00:00:36,320
+ back two separate
+
+17
+00:00:36,320 --> 00:00:39,380
+ tool use parts inside of one single message.
+
+18
+00:00:39,380 --> 00:00:42,720
+ The first one might try to calculate March 12 plus 50 days and the
+
+19
+00:00:42,720 --> 00:00:43,800
+ second one March 12
+
+20
+00:00:43,800 --> 00:00:45,140
+ plus 100.
+
+21
+00:00:45,140 --> 00:00:49,190
+ These are two operations or two tool calls that are absolutely
+
+22
+00:00:49,190 --> 00:00:50,640
+ parallelizable.
+
+23
+00:00:50,640 --> 00:00:55,000
+ They can be executed at the same time without any issue whatsoever.
+
+24
+00:00:55,000 --> 00:00:59,210
+ Now Claude, sometimes we'll try to do this in parallel, but it turns
+
+25
+00:00:59,210 --> 00:01:00,680
+ out that some versions
+
+26
+00:01:00,680 --> 00:01:05,060
+ of Claude don't try to call tools in parallel quite as much as you
+
+27
+00:01:05,060 --> 00:01:06,160
+ might wish.
+
+28
+00:01:06,160 --> 00:01:09,210
+ So there's a way that we can kind of trick Claude and that is by
+
+29
+00:01:09,210 --> 00:01:10,480
+ implementing another
+
+30
+00:01:10,480 --> 00:01:13,560
+ tool called the batch tool.
+
+31
+00:01:13,560 --> 00:01:17,040
+ This is another tool that we implemented in the exact same way as the
+
+32
+00:01:17,040 --> 00:01:17,680
+ others.
+
+33
+00:01:17,680 --> 00:01:20,510
+ That means that we still have to write out a tool spec and we also
+
+34
+00:01:20,510 --> 00:01:21,560
+ have to make some kind
+
+35
+00:01:21,560 --> 00:01:24,760
+ of function to handle whenever that tool gets called.
+
+36
+00:01:24,760 --> 00:01:27,420
+ Now the easiest way to understand the batch tool is to just walk
+
+37
+00:01:27,420 --> 00:01:28,880
+ through the implementation.
+
+38
+00:01:28,880 --> 00:01:31,120
+ So let's do that right away.
+
+39
+00:01:31,120 --> 00:01:34,330
+ The first thing I want to do is show you what happens if we put in
+
+40
+00:01:34,330 --> 00:01:35,360
+ that exact query that
+
+41
+00:01:35,360 --> 00:01:37,680
+ I just wrote out inside of that diagram.
+
+42
+00:01:37,680 --> 00:01:42,800
+ So what happens if we put in that March 12 plus 50 and plus 100.
+
+43
+00:01:42,800 --> 00:01:46,620
+ If I run this, I sometimes might see two parallel calls, but almost
+
+44
+00:01:46,620 --> 00:01:47,680
+ always I'm going
+
+45
+00:01:47,680 --> 00:01:50,080
+ to see two separate calls.
+
+46
+00:01:50,080 --> 00:01:52,750
+ So when I get some output back, if I scroll down a little bit and
+
+47
+00:01:52,750 --> 00:01:53,680
+ look at the message
+
+48
+00:01:53,680 --> 00:01:59,640
+ log, I will see in fact that I've got roll of assistant right here.
+
+49
+00:01:59,640 --> 00:02:04,600
+ So this contains one tool use request where it put in March 12 plus
+
+50
+00:02:04,600 --> 00:02:06,360
+ 50 days, I then sent
+
+51
+00:02:06,360 --> 00:02:10,730
+ back a tool result and then right underneath that is a separate
+
+52
+00:02:10,730 --> 00:02:12,480
+ second call for the same
+
+53
+00:02:12,480 --> 00:02:14,840
+ tool this time with a hundred days.
+
+54
+00:02:14,840 --> 00:02:18,230
+ So very clear that Claude did not try to parallelize these calls,
+
+55
+00:02:18,230 --> 00:02:19,320
+ even though it absolutely
+
+56
+00:02:19,320 --> 00:02:20,320
+ could.
+
+57
+00:02:20,320 --> 00:02:23,570
+ All right, so now that we've seen that, yeah, doesn't always work
+
+58
+00:02:23,570 --> 00:02:24,800
+ quite as expected.
+
+59
+00:02:24,800 --> 00:02:27,720
+ Let's take a look at how we implement that batch tool.
+
+60
+00:02:27,720 --> 00:02:30,200
+ So first thing we would need is a spec.
+
+61
+00:02:30,200 --> 00:02:33,820
+ Once again, I have provided a spec for you inside of an earlier code
+
+62
+00:02:33,820 --> 00:02:34,360
+ cell.
+
+63
+00:02:34,360 --> 00:02:38,760
+ So if you scroll way up to that code cell that starts off with the
+
+64
+00:02:38,760 --> 00:02:40,560
+ date time imports,
+
+65
+00:02:40,560 --> 00:02:43,200
+ expand that thing and then go all the way down to the bottom.
+
+66
+00:02:43,200 --> 00:02:45,360
+ And here's the spec for the batch tool.
+
+67
+00:02:45,360 --> 00:02:48,310
+ And I'm providing these for you because it would just be a ton of
+
+68
+00:02:48,310 --> 00:02:49,360
+ typing if we were to
+
+69
+00:02:49,360 --> 00:02:50,960
+ walk through it together.
+
+70
+00:02:50,960 --> 00:02:53,200
+ So this tool is super simple in nature.
+
+71
+00:02:53,200 --> 00:02:58,320
+ It just tells Claude that it can run other tool calls simultaneously.
+
+72
+00:02:58,320 --> 00:03:03,200
+ And the input arguments to it is a list called invocations.
+
+73
+00:03:03,200 --> 00:03:05,860
+ Inside this list, there will be a variety of different objects and
+
+74
+00:03:05,860 --> 00:03:06,760
+ each object is going
+
+75
+00:03:06,760 --> 00:03:11,190
+ to have the name of some other tool to invoke and the arguments to
+
+76
+00:03:11,190 --> 00:03:12,200
+ pass to it.
+
+77
+00:03:12,200 --> 00:03:16,520
+ So we need to take each of these different invocation objects.
+
+78
+00:03:16,520 --> 00:03:17,800
+ We need to loop through it.
+
+79
+00:03:17,800 --> 00:03:21,750
+ We need to find each of the listed tools and call each one with the
+
+80
+00:03:21,750 --> 00:03:23,320
+ provided arguments.
+
+81
+00:03:23,320 --> 00:03:26,360
+ One other thing to notice here, the arguments are encoded as a JSON
+
+82
+00:03:26,360 --> 00:03:26,920
+ string.
+
+83
+00:03:26,920 --> 00:03:30,680
+ So we will have to do a little bit of JSON parsing as well.
+
+84
+00:03:30,680 --> 00:03:33,790
+ Once we call each of these different tools, we'll then assemble all
+
+85
+00:03:33,790 --> 00:03:34,760
+ the results and pass
+
+86
+00:03:34,760 --> 00:03:39,230
+ it back as though it were a single call to a single tool called the
+
+87
+00:03:39,230 --> 00:03:40,360
+ batch tool.
+
+88
+00:03:40,360 --> 00:03:42,160
+ Let me show you how we implement that.
+
+89
+00:03:42,160 --> 00:03:43,160
+ All right.
+
+90
+00:03:43,160 --> 00:03:46,370
+ So to get started, I'm going to go to the very bottom of the notebook
+
+91
+00:03:46,370 --> 00:03:47,840
+ once again and
+
+92
+00:03:47,840 --> 00:03:51,340
+ scroll up a little bit and find where we put together all the run
+
+93
+00:03:51,340 --> 00:03:52,240
+ tools code.
+
+94
+00:03:52,240 --> 00:03:56,870
+ At the top of the cell, I'm going to find the run tool function and I
+
+95
+00:03:56,870 --> 00:03:57,240
+'m going to add
+
+96
+00:03:57,240 --> 00:04:04,070
+ in another case here, I'll say if tool name is batch tool, then I
+
+97
+00:04:04,070 --> 00:04:06,200
+ want to return the result
+
+98
+00:04:06,200 --> 00:04:11,180
+ of calling run batch and I'm going to pass in the tool input and this
+
+99
+00:04:11,180 --> 00:04:12,000
+ time I'm not going
+
+100
+00:04:12,000 --> 00:04:13,080
+ to use the splat.
+
+101
+00:04:13,080 --> 00:04:15,430
+ So I'm not going to put in the star star, I'm just going to pass in
+
+102
+00:04:15,430 --> 00:04:17,520
+ the tool input directly.
+
+103
+00:04:17,520 --> 00:04:22,290
+ I'm then going to define this new run batch function right above run
+
+104
+00:04:22,290 --> 00:04:22,960
+ tool.
+
+105
+00:04:22,960 --> 00:04:26,240
+ And this will receive that tool input argument.
+
+106
+00:04:26,240 --> 00:04:29,590
+ Then inside of here, we're going to loop over all the different inv
+
+107
+00:04:29,590 --> 00:04:30,280
+ ocations.
+
+108
+00:04:30,280 --> 00:04:37,710
+ So for invocation in tool input invocations, remember invocation, we
+
+109
+00:04:37,710 --> 00:04:39,960
+ just saw the structure
+
+110
+00:04:39,960 --> 00:04:44,010
+ of this object or what this thing should really be inside of our tool
+
+111
+00:04:44,010 --> 00:04:44,400
+ spec.
+
+112
+00:04:44,400 --> 00:04:50,720
+ So inside of there, we should have a tool name, which will be the
+
+113
+00:04:50,720 --> 00:04:52,800
+ name property and some
+
+114
+00:04:52,800 --> 00:04:57,560
+ list of arguments, which should be invocation arguments.
+
+115
+00:04:57,560 --> 00:05:00,810
+ Remember what I told you just a moment ago, arguments is designated
+
+116
+00:05:00,810 --> 00:05:01,800
+ inside of that JSON
+
+117
+00:05:01,800 --> 00:05:04,600
+ spec as being a JSON encoded string.
+
+118
+00:05:04,600 --> 00:05:10,840
+ So we need to parse that with a JSON load string.
+
+119
+00:05:10,840 --> 00:05:13,340
+ So now we have everything we need to run the correct tool with the
+
+120
+00:05:13,340 --> 00:05:14,560
+ appropriate arguments.
+
+121
+00:05:14,560 --> 00:05:18,520
+ And we can do so by just reusing the run tool function.
+
+122
+00:05:18,520 --> 00:05:20,870
+ So watch how we're going to do this going to be going to be
+
+123
+00:05:20,870 --> 00:05:22,120
+ surprisingly simple, we'll
+
+124
+00:05:22,120 --> 00:05:27,230
+ say tool output and that will be run tool and we will pass in the
+
+125
+00:05:27,230 --> 00:05:28,800
+ tool name that we want
+
+126
+00:05:28,800 --> 00:05:33,080
+ to run and the arguments for it.
+
+127
+00:05:33,080 --> 00:05:36,330
+ And then finally, we need to collect all these different tool outputs
+
+128
+00:05:36,330 --> 00:05:36,400
+.
+
+129
+00:05:36,400 --> 00:05:42,040
+ So I'm going to make a list up here, I'll call it batch output.
+
+130
+00:05:42,040 --> 00:05:46,760
+ And I'm going to append into that.
+
+131
+00:05:46,760 --> 00:05:52,800
+ Then we will add in tool name with the tool name and the output that
+
+132
+00:05:52,800 --> 00:05:54,320
+ we got from it.
+
+133
+00:05:54,320 --> 00:05:59,710
+ And then finally down here at the bottom, I will return batch output
+
+134
+00:05:59,710 --> 00:06:00,680
+ like so.
+
+135
+00:06:00,680 --> 00:06:03,280
+ Okay, so that should be it.
+
+136
+00:06:03,280 --> 00:06:07,060
+ We've now got a function to run a bunch of other tools by just deleg
+
+137
+00:06:07,060 --> 00:06:08,400
+ating to the function
+
+138
+00:06:08,400 --> 00:06:09,400
+ we already had.
+
+139
+00:06:09,400 --> 00:06:11,920
+ So it was not that hard to implement.
+
+140
+00:鋃06:11,920 --> 00:06:16,620
+ And now I'm going to rerun the cell and let's go back down to our
+
+141
+00:06:16,620 --> 00:06:18,120
+ test function.
+
+142
+00:06:18,120 --> 00:06:19,840
+ So run conversation right here.
+
+143
+00:06:19,840 --> 00:06:23,860
+ We just need to make sure that we add in the run batch schema.
+
+144
+00:06:23,860 --> 00:06:28,880
+ So it was actually called batch tool schema, I believe.
+
+145
+00:06:28,880 --> 00:06:30,320
+ There we go.
+
+146
+00:06:30,320 --> 00:06:33,040
+ And now it's time for us to do a test.
+
+147
+00:06:33,040 --> 00:06:36,990
+ And now if we take a look at the message log output, hopefully we're
+
+148
+00:06:36,990 --> 00:06:38,200
+ going to see one
+
+149
+00:06:38,200 --> 00:06:40,160
+ single tool request.
+
+150
+00:06:40,160 --> 00:06:41,560
+ And in fact, we do.
+
+151
+00:06:41,560 --> 00:06:42,560
+ So take a look at this.
+
+152
+00:06:42,560 --> 00:06:43,800
+ It really is quite interesting.
+
+153
+00:06:43,800 --> 00:06:45,640
+ We've got the initial user message.
+
+154
+00:06:45,640 --> 00:06:48,680
+ We then have our assistant message where it asked to use a tool.
+
+155
+00:06:48,680 --> 00:06:51,960
+ And in this case, it asked to use the batch tool and the invocations
+
+156
+00:06:51,960 --> 00:06:52,760
+ that it wants to
+
+157
+00:06:52,760 --> 00:06:53,760
+ run.
+
+158
+00:06:53,760 --> 00:06:57,180
+ So kind of the sub tools is going to be a call to ad duration to date
+
+159
+00:06:57,180 --> 00:06:58,200
+ time and ad duration
+
+160
+00:06:58,200 --> 00:06:59,200
+ to date time.
+
+161
+00:06:59,200 --> 00:07:02,480
+ The first one has the duration of 50 second has a hundred.
+
+162
+00:07:02,480 --> 00:07:05,960
+ So by just adding in this tool, we've kind of trick Claude into
+
+163
+00:07:05,960 --> 00:07:07,480
+ calling multiple tools
+
+164
+00:07:07,480 --> 00:07:08,640
+ in parallel.
+
+165
+00:07:08,640 --> 00:07:11,190
+ So this is a technique that I highly recommend you keep in mind
+
+166
+00:07:11,190 --> 00:07:12,520
+ anytime that you need to run
+
+167
+00:07:12,520 --> 00:07:14,240
+ multiple tools at the same time.

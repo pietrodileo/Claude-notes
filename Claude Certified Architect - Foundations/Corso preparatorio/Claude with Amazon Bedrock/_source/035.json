@@ -1,0 +1,73 @@
+{
+  "section": "Tool use",
+  "title": "Sending tool results",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276760",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558077%2F08_-_006_-_Sending_Tool_Results_00.1748558076744.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558077%2F08_-_006_-_Sending_Tool_Results_03.1748558077331.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558078%2F08_-_006_-_Sending_Tool_Results_05.1748558078391.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558079%2F08_-_006_-_Sending_Tool_Results_11.1748558078837.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558079%2F08_-_006_-_Sending_Tool_Results_18.1748558079321.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276760#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_xNbBcm4I_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Now we're at the final step of the tool use workflow. After running our tools and getting the results, we need to send everything back to Claude so it can provide a complete response to the user.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558077%2F08_-_006_-_Sending_Tool_Results_00.1748558076744.png\"/>\n<p>The process is straightforward: take all the tool result parts we generated, package them into a user message, and send the entire conversation history back to Claude along with the original tool schemas.</p>\n<h2>Adding the Assistant Message</h2>\n<p>First, we need to make sure our conversation history is complete. After Claude's initial response with the tool use request, we need to add that response to our message history using <code>add_assistant_message()</code>.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558077%2F08_-_006_-_Sending_Tool_Results_03.1748558077331.png\"/>\n<p>This ensures we have the complete conversation flow: user question → assistant tool request → tool results → final assistant response.</p>\n<h2>Running Tools and Creating Tool Results</h2>\n<p>The <code>run_tools()</code> function processes all the tool use requests from Claude's response and creates properly formatted tool result parts. Each tool result includes:</p>\n<ul>\n<li>The tool use ID (matching the original request)</li>\n<li>The actual output from running the tool</li>\n<li>A status indicating success or error</li>\n</ul>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558078%2F08_-_006_-_Sending_Tool_Results_05.1748558078391.png\"/>\n<p>The function handles both successful tool executions and errors gracefully, wrapping everything in the correct JSON structure that Claude expects.</p>\n<h2>Adding Tool Results to the Conversation</h2>\n<p>Once we have our tool results, we add them to the conversation using <code>add_user_message()</code>:</p>\n<pre><code>add_user_message(messages, run_tools(parts))</code></pre>\n<p>This creates a user message containing all the tool result parts. The conversation now has the complete back-and-forth needed for Claude to provide a final response.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558079%2F08_-_006_-_Sending_Tool_Results_11.1748558078837.png\"/>\n<h2>Final Call to Claude</h2>\n<p>The last step is sending everything back to Claude. This requires two important elements:</p>\n<ul>\n<li>The complete message history (user → assistant → user)</li>\n<li>The original tool schemas</li>\n</ul>\n<pre><code>text, parts = chat(messages, tools=[get_current_datetime_schema])</code></pre>\n<p>Including the tool schemas is crucial. Without them, Claude would be confused about the tool references in the conversation history and wouldn't understand what <code>get_current_datetime</code> actually does.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558079%2F08_-_006_-_Sending_Tool_Results_18.1748558079321.png\"/>\n<h2>Success</h2>\n<p>When everything works correctly, Claude receives the tool results and can provide a complete, informed response. In our example, Claude successfully retrieved the current time and formatted it in a natural response: \"The current date and time is 2025-04-03, 12:54:00.\"</p>\n<p>This demonstrates that our tool integration is working properly. While Claude knows the current date, it doesn't have access to real-time information like the exact current time - which is exactly what our tool provided.</p>\n<p>The complete tool use cycle is now working: Claude requests a tool, we execute it, return the results, and Claude incorporates that information into its final response to the user.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_xNbBcm4I_Akyo8gQO_div",
+    "botr_xNbBcm4I_Akyo8gQO_div_jwpsrv",
+    "botr_xNbBcm4I_Akyo8gQO_div_gapro",
+    "botr_xNbBcm4I_Akyo8gQO_div_related"
+  ],
+  "duration": 184.9666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Hindi",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/p2YoPNpW.srt",
+    "https://cdn.jwplayer.com/tracks/DflNBkAd.srt",
+    "https://cdn.jwplayer.com/tracks/lXGUQGeR.srt",
+    "https://cdn.jwplayer.com/tracks/E1w3j7Mi.srt",
+    "https://cdn.jwplayer.com/tracks/I2xMCQJT.srt",
+    "https://cdn.jwplayer.com/tracks/jGEYUs4f.srt",
+    "https://cdn.jwplayer.com/tracks/5gmverAJ.srt",
+    "https://cdn.jwplayer.com/tracks/QSjFXnOX.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/p2YoPNpW.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

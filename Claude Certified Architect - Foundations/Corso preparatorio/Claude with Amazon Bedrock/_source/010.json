@@ -1,0 +1,73 @@
+{
+  "section": "Working with the API",
+  "title": "Streaming",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276721",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557673%2F05_-_008_-_Streaming_03.1748557673079.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557673%2F05_-_008_-_Streaming_12.1748557673618.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557674%2F05_-_008_-_Streaming_15.1748557674330.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276721#"
+    },
+    {
+      "text": "003_Streaming_complete.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745960248/003_Streaming_complete.ipynb"
+    },
+    {
+      "text": "003_Streaming.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745960248/003_Streaming.ipynb"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_78jGLtMy_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>When building chat interfaces with AI models, users expect to see responses appear immediately rather than waiting 10-30 seconds for a complete response. The <code>converse_stream</code> function solves this by streaming text as it's generated, creating a much better user experience.</p>\n<h2>How Streaming Works</h2>\n<p>Instead of waiting for the entire response to be generated, streaming sends back pieces of text as soon as they're available. Here's how the flow changes:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557673%2F05_-_008_-_Streaming_03.1748557673079.png\"/>\n<p>When you call <code>converse_stream</code>, you immediately get back an initial response that contains a <code>stream</code> object. This stream is a generator that yields events as the model generates text. Each event contains a small chunk of the overall response.</p>\n<h2>Basic Implementation</h2>\n<p>Here's how to use <code>converse_stream</code> in your code:</p>\n<pre><code>messages = []\nadd_user_message(messages, \"Write a 1 sentence description of a fake database\")\nresponse = client.converse_stream(messages=messages, modelId=model_id)\n\nfor event in response[\"stream\"]:\n    print(event)</code></pre>\n<p>This will print out all the different events as they arrive. You'll see the response come in chunks rather than all at once.</p>\n<h2>Understanding Stream Events</h2>\n<p>The stream yields several types of events, each serving a different purpose:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557673%2F05_-_008_-_Streaming_12.1748557673618.png\"/>\n<p>For basic text generation, you only need to care about <code>contentBlockDelta</code> events. These contain the actual generated text chunks that you want to display to users.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557674%2F05_-_008_-_Streaming_15.1748557674330.png\"/>\n<p>The events always arrive in a predictable order: <code>messageStart</code>, multiple <code>contentBlockDelta</code> events containing your text, then <code>contentBlockStop</code>, <code>messageStop</code>, and finally <code>metadata</code>.</p>\n<h2>Extracting the Text</h2>\n<p>To get just the generated text from each chunk, filter for <code>contentBlockDelta</code> events and extract the text:</p>\n<pre><code>text = \"\"\nfor event in response[\"stream\"]:\n    if \"contentBlockDelta\" in event:\n        chunk = event[\"contentBlockDelta\"][\"delta\"][\"text\"]\n        print(chunk, end=\"\")\n        text += chunk\n\nprint(\"\\n\\nTotal Message:\\n\" + text)</code></pre>\n<p>The <code>end=\"\"</code> parameter removes the automatic newline that Python's print function adds, making the streaming text appear more naturally.</p>\n<h2>Practical Applications</h2>\n<p>In a real application, instead of printing each chunk, you'd typically:</p>\n<ul>\n<li>Send each chunk to your frontend via WebSockets or Server-Sent Events</li>\n<li>Update the UI to display the growing response in real-time</li>\n<li>Store the complete message once streaming finishes</li>\n<li>Handle any errors that might occur during streaming</li>\n</ul>\n<p>This streaming approach transforms the user experience from \"submit and wait\" to \"submit and watch the response appear,\" making your AI-powered applications feel much more responsive and engaging.</p>\n</div>\n</div>\n<div>\n<h4 class=\"sj-text-downloads\"><span>Downloads</span></h4>\n<ul class=\"no-bullet\">\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745960248/003_Streaming_complete.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>003_Streaming_complete.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745960248/003_Streaming.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>003_Streaming.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n</ul>\n</div>\n",
+  "videoIds": [
+    "botr_78jGLtMy_Akyo8gQO_div",
+    "botr_78jGLtMy_Akyo8gQO_div_jwpsrv",
+    "botr_78jGLtMy_Akyo8gQO_div_gapro",
+    "botr_78jGLtMy_Akyo8gQO_div_related"
+  ],
+  "duration": 545.8333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Hindi",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/pZhJtA4l.srt",
+    "https://cdn.jwplayer.com/tracks/QSnukbxj.srt",
+    "https://cdn.jwplayer.com/tracks/Sjzf9mEz.srt",
+    "https://cdn.jwplayer.com/tracks/yZOsh7BL.srt",
+    "https://cdn.jwplayer.com/tracks/2S2uz8lo.srt",
+    "https://cdn.jwplayer.com/tracks/SOz8tvzr.srt",
+    "https://cdn.jwplayer.com/tracks/44i71Qtu.srt",
+    "https://cdn.jwplayer.com/tracks/TA3cc3YQ.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/pZhJtA4l.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

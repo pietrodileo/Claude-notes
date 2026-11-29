@@ -1,0 +1,64 @@
+{
+  "section": "Prompt evaluation",
+  "title": "Code based grading",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289167",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 439px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619603%2F04_-_006_-_Code_Based_Grading_00.1748619603473.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619604%2F04_-_006_-_Code_Based_Grading_02.1748619604039.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289167#"
+    },
+    {
+      "text": "001_prompt_evals_fns.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748559512/001_prompt_evals_fns.ipynb"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_Y39gOSNO_Akyo8gQO_div",
+      "label": "Video Player - 04 - 006 - Code Based Grading.mp4"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>When evaluating AI models that generate code, you need more than just checking if the response makes sense. You also need to verify that the generated code actually has valid syntax and follows the correct format. This is where code-based grading comes in.</p>\n<h2>How Code Grading Works</h2>\n<p>Code grading validates two key aspects of AI-generated responses:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619603%2F04_-_006_-_Code_Based_Grading_00.1748619603473.png\"/>\n<ul>\n<li><strong>Format</strong> - The response should return only the requested code type (Python, JSON, or Regex) without explanations</li>\n<li><strong>Valid Syntax</strong> - The generated code should actually parse correctly as the intended language</li>\n<li><strong>Task Following</strong> - The response should directly address what was asked and be accurate</li>\n</ul>\n<p>The first two criteria are handled by the code grader, while task following is evaluated by the model grader. Together, they provide a comprehensive evaluation.</p>\n<h2>Syntax Validation Functions</h2>\n<p>To check if generated code has valid syntax, you can create three helper functions that attempt to parse the output:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619604%2F04_-_006_-_Code_Based_Grading_02.1748619604039.png\"/>\n<pre><code>def validate_json(text):\n    try:\n        json.loads(text.strip())\n        return 10\n    except json.JSONDecodeError:\n        return 0\n\ndef validate_python(text):\n    try:\n        ast.parse(text.strip())\n        return 10\n    except SyntaxError:\n        return 0\n\ndef validate_regex(text):\n    try:\n        re.compile(text.strip())\n        return 10\n    except re.error:\n        return 0</code></pre>\n<p>Each function tries to parse the text as its respective format. If parsing succeeds, it returns a perfect score of 10. If it fails with an error, the syntax is invalid and returns 0.</p>\n<h2>Dataset Format Requirements</h2>\n<p>For the code grader to know which validator to use, your test cases need to specify the expected output format:</p>\n<pre><code>{\n    \"task\": \"Create a Python function to validate an AWS IAM username\",\n    \"format\": \"python\"\n}</code></pre>\n<p>You can update your dataset generation prompt to automatically include this format field by adding it to the example output structure.</p>\n<h2>Improving Prompt Clarity</h2>\n<p>To get better results from your AI model, make your prompt instructions more specific about the expected output format:</p>\n<pre><code>* Respond only with Python, JSON, or a plain Regex\n* Do not add any comments or commentary or explanation</code></pre>\n<p>You can also use a pre-filled assistant message with code blocks to encourage the model to return just the raw code:</p>\n<pre><code>add_assistant_message(messages, \"```code\")</code></pre>\n<p>This tells Claude to start generating code content without having to specify whether it's Python, JSON, or Regex upfront.</p>\n<h2>Combining Scores</h2>\n<p>The final step is merging the model grader score with the code grader score. A simple approach is to average them:</p>\n<pre><code>model_grade = grade_by_model(test_case, output)\nmodel_score = model_grade[\"score\"]\nsyntax_score = grade_syntax(output, test_case)\n\nscore = (model_score + syntax_score) / 2</code></pre>\n<p>This gives equal weight to both content quality and technical correctness. You might adjust these weights based on what matters more for your specific use case.</p>\n<h2>Testing Your Implementation</h2>\n<p>Once you've implemented code grading, run your evaluation to get a baseline score. The score itself isn't inherently good or bad - what matters is whether you can improve it by refining your prompts. This gives you a quantitative way to measure prompt engineering progress rather than relying on subjective assessment.</p>\n</div>\n</div>\n<div>\n<h4 class=\"sj-text-downloads\"><span>Downloads</span></h4>\n<ul class=\"no-bullet\">\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748559512/001_prompt_evals_fns.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>001_prompt_evals_fns.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n</ul>\n</div>\n",
+  "videoIds": [
+    "botr_Y39gOSNO_Akyo8gQO_div",
+    "botr_Y39gOSNO_Akyo8gQO_div_jwpsrv",
+    "botr_Y39gOSNO_Akyo8gQO_div_gapro",
+    "botr_Y39gOSNO_Akyo8gQO_div_related"
+  ],
+  "duration": 446.3333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/lWmG0nXI.srt",
+    "https://cdn.jwplayer.com/tracks/KIJsy3hg.srt",
+    "https://cdn.jwplayer.com/tracks/c0dAWPpi.srt",
+    "https://cdn.jwplayer.com/tracks/HDSGeTR9.srt",
+    "https://cdn.jwplayer.com/tracks/5CmSEJ4Y.srt",
+    "https://cdn.jwplayer.com/tracks/zt9qVIEm.srt",
+    "https://cdn.jwplayer.com/tracks/8n0cGBw5.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/KIJsy3hg.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

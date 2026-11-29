@@ -1,0 +1,63 @@
+{
+  "section": "Prompt engineering techniques",
+  "title": "Structure with XML tags",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289171",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619655%2F05_-_004_-_Structure_with_XML_Tags_00.1748619655719.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619656%2F05_-_004_-_Structure_with_XML_Tags_06.1748619656342.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619656%2F05_-_004_-_Structure_with_XML_Tags_10.1748619656864.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289171#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_UnkFHzGb_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>When you're building prompts that include a lot of content, Claude can sometimes struggle to understand which pieces of text belong together or what different sections are supposed to represent. XML tags provide a simple way to add structure and clarity to your prompts, especially when you're interpolating large amounts of data.</p>\n<h2>Why Structure Matters</h2>\n<p>Consider a prompt where you need to analyze 20 pages of sales records. Without clear boundaries, Claude might have trouble distinguishing between your instructions and the actual data you want analyzed.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619655%2F05_-_004_-_Structure_with_XML_Tags_00.1748619655719.png\"/>\n<p>The example above shows how unclear boundaries can make it difficult for Claude to parse your intent. By wrapping different content sections in XML tags, you create clear delimiters that help Claude understand the structure of your prompt.</p>\n<h2>Using XML Tags for Clarity</h2>\n<p>XML tags act as containers that separate distinct portions of your prompt. You can create custom tag names that describe the content they contain:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619656%2F05_-_004_-_Structure_with_XML_Tags_06.1748619656342.png\"/>\n<p>In this case, wrapping the sales data in <code>&lt;sales_records&gt;</code> tags makes it immediately clear what that content represents. The tag name itself provides context about the data type.</p>\n<h2>A Practical Example</h2>\n<p>Here's a more dramatic example that shows why structure matters. On the left, you have a debugging request with mixed code and documentation:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619656%2F05_-_004_-_Structure_with_XML_Tags_10.1748619656864.png\"/>\n<p>Without clear boundaries, Claude has to guess which parts are the buggy code and which parts are documentation. The improved version on the right uses XML tags to separate these concerns:</p>\n<pre><code>&lt;my_code&gt;\nfrom datavortex import Pipeline, DataSource\n\ndef process_data(input_file, output_file):\n    pipeline = Pipeline()\n    source = DataSource.from_csv(input_file)\n&lt;/my_code&gt;\n\n&lt;docs&gt;\n# Creating a data source from data vortex\ncsv_source = DataSource.from_csv(\"data.csv\")\n&lt;/docs&gt;</code></pre>\n<p>Now Claude can easily identify what needs debugging versus what serves as reference material.</p>\n<h2>Applying Structure to Your Prompts</h2>\n<p>Even when your interpolated content isn't massive, XML tags can still improve clarity. For example, when generating meal plans, you might group athlete information together:</p>\n<pre><code>&lt;athlete_information&gt;\n- Height: {prompt_inputs[\"height\"]}\n- Weight: {prompt_inputs[\"weight\"]}\n- Goal: {prompt_inputs[\"goal\"]}\n- Dietary restrictions: {prompt_inputs[\"restrictions\"]}\n&lt;/athlete_information&gt;</code></pre>\n<p>This makes it explicit that these values represent external input about the athlete, rather than part of your instructions.</p>\n<h2>Key Benefits</h2>\n<ul>\n<li>Most useful when including large amounts of context or data</li>\n<li>Help serve as clear delimiters for Claude to parse different content types</li>\n<li>Improve Claude's ability to understand the relationship between different parts of your prompt</li>\n<li>Make your prompts more maintainable and easier to debug</li>\n</ul>\n<p>XML tags are particularly valuable when you're working with complex prompts that mix instructions, data, examples, and other content types. The clearer you can make the structure, the better Claude can understand and respond to your specific needs.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_UnkFHzGb_Akyo8gQO_div",
+    "botr_UnkFHzGb_Akyo8gQO_div_jwpsrv",
+    "botr_UnkFHzGb_Akyo8gQO_div_gapro",
+    "botr_UnkFHzGb_Akyo8gQO_div_related"
+  ],
+  "duration": 240.8333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/TN6CGS9z.srt",
+    "https://cdn.jwplayer.com/tracks/zSIXz2bS.srt",
+    "https://cdn.jwplayer.com/tracks/wAuCPjJO.srt",
+    "https://cdn.jwplayer.com/tracks/Jc0T6EOe.srt",
+    "https://cdn.jwplayer.com/tracks/BHfhGDsU.srt",
+    "https://cdn.jwplayer.com/tracks/qDm2LoR0.srt",
+    "https://cdn.jwplayer.com/tracks/0xSpweb6.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/TN6CGS9z.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

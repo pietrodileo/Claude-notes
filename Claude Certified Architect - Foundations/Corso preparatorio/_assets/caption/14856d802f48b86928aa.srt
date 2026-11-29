@@ -1,0 +1,375 @@
+1
+00:00:00,000 --> 00:00:02,720
+ Without a doubt, the number one downside to making use of tools for
+
+2
+00:00:02,720 --> 00:00:04,480
+ structured data extraction
+
+3
+00:00:04,480 --> 00:00:08,000
+ is having to write and manage these really big JSON schemas. So in
+
+4
+00:00:08,000 --> 00:00:08,800
+ this video, I'm going to show
+
+5
+00:00:08,800 --> 00:00:12,090
+ you a little trick to alleviate that pain. So here's what we're going
+
+6
+00:00:12,090 --> 00:00:14,160
+ to do. We are going to make one
+
+7
+00:00:14,160 --> 00:00:17,780
+ single schema with a name of something like to JSON. And then we
+
+8
+00:00:17,780 --> 00:00:19,440
+ will tell Claude that the inputs
+
+9
+00:00:19,440 --> 00:00:23,700
+ to it is going to be an object that has as many properties as Claude
+
+10
+00:00:23,700 --> 00:00:25,440
+ wants to add. Then inside
+
+11
+00:00:25,440 --> 00:00:28,610
+ of our prompt, we will write out the actual structure that we want.
+
+12
+00:00:28,610 --> 00:00:30,080
+ So the actual listing of different
+
+13
+00:00:30,080 --> 00:00:33,070
+ properties that we expect and the different types. And then we will
+
+14
+00:00:33,070 --> 00:00:34,880
+ tell Claude to call this tool
+
+15
+00:00:34,880 --> 00:00:38,870
+ and pass in some argument that follows the structure that we listed
+
+16
+00:00:38,870 --> 00:00:40,960
+ out in our prompt. Now yet again,
+
+17
+00:00:40,960 --> 00:00:44,060
+ this is another scenario we're taking a look at an example is the
+
+18
+00:00:44,060 --> 00:00:45,520
+ easiest way to understand what's
+
+19
+00:00:45,520 --> 00:00:49,870
+ going on. So let's go through a quick example. All right, so back
+
+20
+00:00:49,870 --> 00:00:51,760
+ over here, I want to again
+
+21
+00:00:51,760 --> 00:00:56,140
+ scroll up a little bit and find that section with tool schemas.
+
+22
+00:00:56,140 --> 00:00:57,360
+ Inside of here is the article
+
+23
+00:00:57,360 --> 00:01:00,830
+ detail schema, which we already used. And if you scroll down, you
+
+24
+00:01:00,830 --> 00:01:02,320
+ will find to JSON schema, which
+
+25
+00:01:02,320 --> 00:01:05,350
+ has all the same properties and description as what you just saw in
+
+26
+00:01:05,350 --> 00:01:06,720
+ that diagram a moment to go.
+
+27
+00:01:06,720 --> 00:01:09,600
+ So we're going to make use of this schema as a flexible way of
+
+28
+00:01:09,600 --> 00:01:11,200
+ getting any kind of structure of
+
+29
+00:01:11,200 --> 00:01:14,940
+ data out of Claude. All right, so I will once again go down to the
+
+30
+00:01:14,940 --> 00:01:16,400
+ very bottom of the file and we're
+
+31
+00:01:16,400 --> 00:01:21,310
+ going to start in a brand new cell. I will then make my list of
+
+32
+00:01:21,310 --> 00:01:23,840
+ messages, add a user message.
+
+33
+00:01:23,840 --> 00:01:29,340
+ And to save time as usual, I'm going to do a little bit of copy past
+
+34
+00:01:29,340 --> 00:01:31,200
+ing from the cell above.
+
+35
+00:01:31,200 --> 00:01:37,690
+ So I'll go just right here and take that F string, go back down and
+
+36
+00:01:37,690 --> 00:01:39,760
+ put it right there.
+
+37
+00:01:39,760 --> 00:01:43,650
+ I'm then going to update the prompt to tell Claude to call the to
+
+38
+00:01:43,650 --> 00:01:46,560
+ JSON tool. And then underneath
+
+39
+00:01:46,560 --> 00:01:49,210
+ article text, I'm going to be very clear with Claude and tell it
+
+40
+00:01:49,210 --> 00:01:51,120
+ exactly how to call that tool.
+
+41
+00:01:51,120 --> 00:01:55,860
+ So I'll say something to the effect of when you call to JSON, pass in
+
+42
+00:01:55,860 --> 00:01:58,800
+ the following structure.
+
+43
+00:01:58,800 --> 00:02:02,760
+ And then I will list out all the different properties that we need.
+
+44
+00:02:02,760 --> 00:02:03,680
+ Now notice we are in
+
+45
+00:02:03,680 --> 00:02:07,540
+ an F string here, so we need to use escape curly braces, which means
+
+46
+00:02:07,540 --> 00:02:08,960
+ we just need to double them up.
+
+47
+00:02:09,840 --> 00:02:13,170
+ And then I will list out the title. And I'll put in a little comment
+
+48
+00:02:13,170 --> 00:02:14,960
+ here. So I'll say it should
+
+49
+00:02:14,960 --> 00:02:19,300
+ be a string. And this is going to be the title of the article. I'll
+
+50
+00:02:19,300 --> 00:02:20,000
+ copy that
+
+51
+00:02:20,000 --> 00:02:26,920
+ and replace with author. And then topics will be a list of strings
+
+52
+00:02:26,920 --> 00:02:29,360
+ and say a list of topics
+
+53
+00:02:29,360 --> 00:02:37,120
+ mentioned in the article. Okay, so there is our user message.
+
+54
+00:02:38,240 --> 00:02:43,440
+ So now we are going to call Claude, we will get some flexible result.
+
+55
+00:02:43,440 --> 00:02:47,120
+ Just to distinguish from our earlier result variables, we declared
+
+56
+00:02:47,120 --> 00:02:48,160
+ early inside of this file.
+
+57
+00:02:48,160 --> 00:02:53,420
+ We'll call chat, pass in our messages. And then we do need to provide
+
+58
+00:02:53,420 --> 00:02:54,480
+ our list of tools. Don't
+
+59
+00:02:54,480 --> 00:02:59,430
+ forget about that. So we want to use our to JSON schema. And we want
+
+60
+00:02:59,430 --> 00:03:01,680
+ to force a tool use here.
+
+61
+00:03:01,680 --> 00:03:07,280
+ So we'll pass in a tool choice. And we want to use the tool that is
+
+62
+00:03:07,280 --> 00:03:08,160
+ named to JSON.
+
+63
+00:03:08,160 --> 00:03:12,160
+ All right, let's run this and see how we do.
+
+64
+00:03:12,160 --> 00:03:18,670
+ So I'll print out flexible results. And now once again, there's our
+
+65
+00:03:18,670 --> 00:03:21,360
+ results. So we've got our input
+
+66
+00:03:21,360 --> 00:03:25,240
+ with a title, author, and then our list of topics. And so you can see
+
+67
+00:03:25,240 --> 00:03:27,280
+ right away that life is a lot
+
+68
+00:03:27,280 --> 00:03:31,890
+ easier when we are making use of this style of tool based extraction,
+
+69
+00:03:31,890 --> 00:03:32,800
+ because now if we need to
+
+70
+00:03:32,800 --> 00:03:35,650
+ change the structure of data coming out, all we have to do is make a
+
+71
+00:03:35,650 --> 00:03:36,880
+ very simple edit inside of
+
+72
+00:03:36,880 --> 00:03:42,770
+ this prompt. So if I also want to get maybe the number topics about
+
+73
+00:03:42,770 --> 00:03:44,560
+ just numb topics,
+
+74
+00:03:44,560 --> 00:03:51,670
+ let's make that an integer and say number of topics mentioned. And
+
+75
+00:03:51,670 --> 00:03:53,200
+ that's all we have to do.
+
+76
+00:03:53,200 --> 00:03:56,570
+ So I'd rerun that. Once it's done, we can print out flexible results
+
+77
+00:03:56,570 --> 00:03:59,280
+ again. And now we should see
+
+78
+00:03:59,280 --> 00:04:04,240
+ number of topics listed as well. All right, so again, this is a much,
+
+79
+00:04:04,240 --> 00:04:05,680
+ much more easy way of
+
+80
+00:04:05,680 --> 00:04:08,310
+ specifying the exact structure of the data that you want when you're
+
+81
+00:04:08,310 --> 00:04:09,280
+ making use of tool based
+
+82
+00:04:09,280 --> 00:04:13,400
+ extraction. The one downside here is that your results in general are
+
+83
+00:04:13,400 --> 00:04:14,720
+ not going to be quite as
+
+84
+00:04:14,720 --> 00:04:18,850
+ good as writing out a dedicated schema. But you're still going to get
+
+85
+00:04:18,850 --> 00:04:19,760
+ JSON. And it's still
+
+86
+00:04:19,760 --> 00:04:23,180
+ going to be high quality JSON. Just at some extreme levels, you might
+
+87
+00:04:23,180 --> 00:04:24,560
+ notice that you're not getting
+
+88
+00:04:24,560 --> 00:04:28,060
+ quite as nice a structure as you might expect. So if you are writing
+
+89
+00:04:28,060 --> 00:04:30,080
+ a very critical data extraction
+
+90
+00:04:30,080 --> 00:04:33,890
+ task, you might want to go with the more hard coded structure, which
+
+91
+00:04:33,890 --> 00:04:35,200
+ we saw back over here,
+
+92
+00:04:35,200 --> 00:04:37,850
+ where you specifically list out all the different properties you
+
+93
+00:04:37,850 --> 00:04:39,440
+ expect to see inside of a schema like
+
+94
+00:04:39,440 --> 00:04:40,400
+ this.

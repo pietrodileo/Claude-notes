@@ -1,0 +1,55 @@
+{
+  "section": "Connecting with MCP clients",
+  "title": "Accessing resources",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296695",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 439px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1749849281%2F09_-_008_-_Accessing_Resources_00.1749849281584.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296695#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_hA05m4TZ_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Resources in MCP allow your server to expose information that can be directly included in prompts, rather than requiring tool calls to access data. This creates a more efficient way to provide context to AI models.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1749849281%2F09_-_008_-_Accessing_Resources_00.1749849281584.png\"/>\n<p>The diagram above shows how resources work: when a user types something like \"What's in the @...\" our code recognizes this as a resource request, sends a ReadResourceRequest to the MCP server, and gets back a ReadResourceResult with the actual content.</p>\n<h2>Implementing Resource Reading</h2>\n<p>To enable resource access in your MCP client, you need to implement a <code>read_resource</code> function. First, add the necessary imports:</p>\n<pre><code>import json\nfrom pydantic import AnyUrl</code></pre>\n<p>The core function makes a request to the MCP server and processes the response based on its MIME type:</p>\n<pre><code>async def read_resource(self, uri: str) -&gt; Any:\n    result = await self.session().read_resource(AnyUrl(uri))\n    resource = result.contents[0]\n    \n    if isinstance(resource, types.TextResourceContents):\n        if resource.mimeType == \"application/json\":\n            return json.loads(resource.text)\n    \n    return resource.text</code></pre>\n<h2>Understanding the Response Structure</h2>\n<p>When you request a resource, the server returns a result with a <code>contents</code> list. We access the first element since we typically only need one resource at a time. The response includes:</p>\n<ul>\n<li>The actual content (text or data)</li>\n<li>A MIME type that tells us how to parse the content</li>\n<li>Other metadata about the resource</li>\n</ul>\n<h2>Content Type Handling</h2>\n<p>The function checks the MIME type to determine how to process the content:</p>\n<ul>\n<li>If it's <code>application/json</code>, parse the text as JSON and return the parsed object</li>\n<li>Otherwise, return the raw text content</li>\n</ul>\n<p>This approach handles both structured data (like JSON) and plain text documents seamlessly.</p>\n<h2>Testing Resource Access</h2>\n<p>Once implemented, you can test the resource functionality through your CLI application. When you type \"@\" followed by a resource name, the system will:</p>\n<ol>\n<li>Show available resources in an autocomplete list</li>\n<li>Let you select a resource using arrow keys and space</li>\n<li>Include the resource content directly in your prompt</li>\n<li>Send everything to the AI model without requiring additional tool calls</li>\n</ol>\n<p>This creates a much smoother user experience compared to having the AI model make separate tool calls to access document contents. The resource content becomes part of the initial context, allowing for immediate responses about the data.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_hA05m4TZ_Akyo8gQO_div",
+    "botr_hA05m4TZ_Akyo8gQO_div_jwpsrv",
+    "botr_hA05m4TZ_Akyo8gQO_div_gapro",
+    "botr_hA05m4TZ_Akyo8gQO_div_related"
+  ],
+  "duration": 278.4666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/bUDxTFRN.srt",
+    "https://cdn.jwplayer.com/tracks/7aY3pbrP.srt",
+    "https://cdn.jwplayer.com/tracks/5uPyb9Yw.srt",
+    "https://cdn.jwplayer.com/tracks/73wBdwtu.srt",
+    "https://cdn.jwplayer.com/tracks/PktEjR5l.srt",
+    "https://cdn.jwplayer.com/tracks/fMy4zmCQ.srt",
+    "https://cdn.jwplayer.com/tracks/s1G0Lsjb.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/bUDxTFRN.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

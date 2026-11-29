@@ -1,0 +1,67 @@
+{
+  "section": "Tool use with Claude",
+  "title": "Using multiple tools",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287749",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 439px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623759%2F06_-_009_-_Using_Multiple_Tools_00.1748623759640.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623760%2F06_-_009_-_Using_Multiple_Tools_15.1748623760531.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623761%2F06_-_009_-_Using_Multiple_Tools_18.1748623761688.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287749#"
+    },
+    {
+      "text": "001_tools_009.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic/assets/1762978354/001_tools_009.ipynb"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_OkoVWP3Y_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Adding multiple tools to your Claude implementation becomes straightforward once you have the core tool-handling infrastructure in place. This tutorial shows how to integrate additional tools by following a simple pattern.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623759%2F06_-_009_-_Using_Multiple_Tools_00.1748623759640.png\"/>\n<h2>The Tools We're Adding</h2>\n<p>We need three main capabilities for our reminder system:</p>\n<ul>\n<li><strong>Get current date time</strong> - Claude needs to know the current date and time</li>\n<li><strong>Add duration to date time</strong> - Claude isn't perfect with date time addition</li>\n<li><strong>Set a reminder</strong> - Need a way to set a reminder</li>\n</ul>\n<p>The good news is that most of the implementation work is already done. The <code>add_duration_to_datetime</code> function and <code>set_reminder</code> function are provided, along with their corresponding schemas.</p>\n<h2>Adding Tools to the Conversation</h2>\n<p>First, update the <code>run_conversation</code> function to include the new tool schemas in the tools list:</p>\n<pre><code>response = chat(messages, tools=[\n    get_current_datetime_schema,\n    add_duration_to_datetime_schema,\n    set_reminder_schema\n])</code></pre>\n<p>This tells Claude about all three available tools it can use during the conversation.</p>\n<h2>Updating the Tool Router</h2>\n<p>Next, modify the <code>run_tool</code> function to handle the new tool calls. Add elif cases for each new tool:</p>\n<pre><code>def run_tool(tool_name, tool_input):\n    if tool_name == \"get_current_datetime\":\n        return get_current_datetime(**tool_input)\n    elif tool_name == \"add_duration_to_datetime\":\n        return add_duration_to_datetime(**tool_input)\n    elif tool_name == \"set_reminder\":\n        return set_reminder(**tool_input)</code></pre>\n<p>The pattern is simple: check the tool name, call the corresponding function with the provided input, and return the result.</p>\n<h2>Testing Multiple Tool Usage</h2>\n<p>To test the system, try a request that requires multiple tools: \"Set a reminder for my doctors appointment. Its 177 days after Jan 1st, 2050.\"</p>\n<p>This request forces Claude to:</p>\n<ol>\n<li>Calculate the date (using <code>add_duration_to_datetime</code>)</li>\n<li>Set the reminder (using <code>set_reminder</code>)</li>\n</ol>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623760%2F06_-_009_-_Using_Multiple_Tools_15.1748623760531.png\"/>\n<p>Claude handles this by first explaining what it needs to do, then making the appropriate tool calls in sequence. The conversation shows Claude calculating June 27, 2050 as the target date, then setting the reminder for that date.</p>\n<h2>Understanding the Message Flow</h2>\n<p>When you examine the conversation history, you'll see the complete message structure:</p>\n<ul>\n<li>User message with the request</li>\n<li>Assistant message containing both text and tool use blocks</li>\n<li>Tool result messages</li>\n<li>Follow-up assistant messages</li>\n</ul>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623761%2F06_-_009_-_Using_Multiple_Tools_18.1748623761688.png\"/>\n<p>This demonstrates how Claude can include multiple blocks in a single message - combining explanatory text with tool usage requests.</p>\n<h2>The Simple Pattern for Adding Tools</h2>\n<p>Once you have the core tool infrastructure, adding new tools follows this pattern:</p>\n<ol>\n<li>Create the tool function implementation</li>\n<li>Define the tool schema</li>\n<li>Add the schema to the tools list in <code>run_conversation</code></li>\n<li>Add a case for the tool in <code>run_tool</code></li>\n</ol>\n<p>This modular approach makes it easy to expand your AI assistant's capabilities without restructuring existing code. Each new tool integrates seamlessly with the existing conversation flow and tool-handling logic.</p>\n</div>\n</div>\n<div>\n<h4 class=\"sj-text-downloads\"><span>Downloads</span></h4>\n<ul class=\"no-bullet\">\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic/assets/1762978354/001_tools_009.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>001_tools_009.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n</ul>\n</div>\n",
+  "videoIds": [
+    "botr_OkoVWP3Y_Akyo8gQO_div",
+    "botr_OkoVWP3Y_Akyo8gQO_div_jwpsrv",
+    "botr_OkoVWP3Y_Akyo8gQO_div_gapro",
+    "botr_OkoVWP3Y_Akyo8gQO_div_related"
+  ],
+  "duration": 218.4,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/uEaOEUbF.srt",
+    "https://cdn.jwplayer.com/tracks/InakawDh.srt",
+    "https://cdn.jwplayer.com/tracks/mQJ59XiC.srt",
+    "https://cdn.jwplayer.com/tracks/6QolKVip.srt",
+    "https://cdn.jwplayer.com/tracks/EJxbc5nn.srt",
+    "https://cdn.jwplayer.com/tracks/Si8jTczS.srt",
+    "https://cdn.jwplayer.com/tracks/PfNvsnLQ.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/uEaOEUbF.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

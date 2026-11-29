@@ -1,0 +1,63 @@
+{
+  "section": "Agents and workflows",
+  "title": "Environment inspection",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287798",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 439px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748543181%2F11_-_006_-_Environment_Inspection_00.1748543181585.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748543182%2F11_-_006_-_Environment_Inspection_08.1748543182126.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748543182%2F11_-_006_-_Environment_Inspection_11.1748543182591.jpg"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287798#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_ynbin0iz_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>When building AI agents, one crucial concept often gets overlooked: environment inspection. Claude operates blindly - it needs to be able to observe and understand the results of its actions to work effectively.</p>\n<h2>Why Environment Inspection Matters</h2>\n<p>Think about how Claude works with computer use. Every time Claude performs an action like typing text or clicking a button, it immediately receives a screenshot to understand what happened. This isn't just a nice-to-have feature - it's essential.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748543181%2F11_-_006_-_Environment_Inspection_00.1748543181585.jpg\"/>\n<p>From Claude's perspective, clicking a button could navigate to a new page, open a menu, or trigger any number of changes. Without being able to see the results, Claude has no way to understand whether its action succeeded or what the new state of the environment looks like.</p>\n<h2>Reading Before Writing</h2>\n<p>This same principle applies to file operations. Before Claude can modify any file, it needs to understand the current contents. This might seem obvious, but it's a pattern you should always follow when building agents.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748543182%2F11_-_006_-_Environment_Inspection_08.1748543182126.jpg\"/>\n<p>In the example above, when asked to add a new route to a Python file, Claude first reads the existing code to understand the current structure. Only then can it safely make the requested changes without breaking existing functionality.</p>\n<h2>System Prompts for Environment Inspection</h2>\n<p>You can guide Claude to inspect its environment through system prompts. For complex tasks like video generation, this becomes especially important.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748543182%2F11_-_006_-_Environment_Inspection_11.1748543182591.jpg\"/>\n<p>Consider a video creation agent that needs to:</p>\n<ul>\n<li>Generate video content using tools like FFmpeg</li>\n<li>Verify that audio dialogue is placed correctly</li>\n<li>Check that visual elements appear as expected</li>\n</ul>\n<p>You might include system prompt instructions like:</p>\n<ul>\n<li>Use the bash tool to run whisper.cpp and generate caption files with timestamps to verify dialogue placement</li>\n<li>Use FFmpeg to extract screenshots from the video at regular intervals to visually inspect the output</li>\n<li>Compare the generated content against the original requirements</li>\n</ul>\n<h2>Benefits of Environment Inspection</h2>\n<p>When Claude can inspect its environment, several things improve:</p>\n<ul>\n<li><strong>Better progress tracking</strong> - Claude can gauge how close it is to completing a task</li>\n<li><strong>Error handling</strong> - Unexpected results can be detected and corrected</li>\n<li><strong>Quality assurance</strong> - Output can be verified before considering a task complete</li>\n<li><strong>Adaptive behavior</strong> - Claude can adjust its approach based on what it observes</li>\n</ul>\n<h2>Practical Implementation</h2>\n<p>When designing your own agents, always ask: \"How will Claude know if this action worked?\" Whether you're working with files, APIs, or user interfaces, provide tools and instructions that let Claude observe the results of its actions.</p>\n<p>This might mean:</p>\n<ul>\n<li>Reading file contents before modifications</li>\n<li>Taking screenshots after UI interactions</li>\n<li>Checking API responses for expected data</li>\n<li>Validating generated content against requirements</li>\n</ul>\n<p>Environment inspection transforms Claude from a blind executor of commands into an agent that can truly understand and adapt to its working environment.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_ynbin0iz_Akyo8gQO_div",
+    "botr_ynbin0iz_Akyo8gQO_div_jwpsrv",
+    "botr_ynbin0iz_Akyo8gQO_div_gapro",
+    "botr_ynbin0iz_Akyo8gQO_div_related"
+  ],
+  "duration": 185.5666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/6svQd0aV.srt",
+    "https://cdn.jwplayer.com/tracks/uyO833x1.srt",
+    "https://cdn.jwplayer.com/tracks/VR8v4vOy.srt",
+    "https://cdn.jwplayer.com/tracks/aMejI0dn.srt",
+    "https://cdn.jwplayer.com/tracks/OEEiXCN6.srt",
+    "https://cdn.jwplayer.com/tracks/VxLnz2B9.srt",
+    "https://cdn.jwplayer.com/tracks/86LYlMeK.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/6svQd0aV.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

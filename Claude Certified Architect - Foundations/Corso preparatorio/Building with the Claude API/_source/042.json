@@ -1,0 +1,75 @@
+{
+  "section": "Tool use with Claude",
+  "title": "The web search tool",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287755",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 439px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623824%2F06_-_013_-_The_Web_Search_Tool_00.1748623823785.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623825%2F06_-_013_-_The_Web_Search_Tool_07.1748623824808.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623825%2F06_-_013_-_The_Web_Search_Tool_13.1748623825691.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623826%2F06_-_013_-_The_Web_Search_Tool_17.1748623826456.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287755#"
+    },
+    {
+      "text": "https://console.anthropic.com/settings/privacy",
+      "url": "https://console.anthropic.com/settings/privacy"
+    },
+    {
+      "text": "006_web_search.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic/assets/1762980062/006_web_search.ipynb"
+    },
+    {
+      "text": "006_web_search_complete.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic/assets/1762980063/006_web_search_complete.ipynb"
+    }
+  ],
+  "videos": [],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p><span style=\"font-size: 16pt;\"><strong>Important note: </strong>Your organization must enable the Web Search tool in the settings console before using it. You can find this setting here: </span><a href=\"https://console.anthropic.com/settings/privacy\" target=\"_self\"><span style=\"font-size: 16pt;\">https://console.anthropic.com/settings/privacy</span></a></p>\n<p>Claude includes a built-in web search tool that lets it search the internet for current or specialized information to answer user questions. Unlike other tools where you need to provide the implementation, Claude handles the entire search process automatically - you just need to provide a simple schema to enable it.</p>\n<p><img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623824%2F06_-_013_-_The_Web_Search_Tool_00.1748623823785.png\"/></p>\n<h2>Setting Up the Web Search Tool</h2>\n<p>To use the web search tool, you create a schema object with these required fields:</p>\n<pre><code>web_search_schema = {\n    \"type\": \"web_search_20250305\",\n    \"name\": \"web_search\", \n    \"max_uses\": 5\n}</code></pre>\n<p>The <code>max_uses</code> field limits how many searches Claude can perform. Claude might do follow-up searches based on initial results, so this prevents excessive API calls. A single search returns multiple results, but Claude may decide additional searches are needed.</p>\n<h2>How the Response Works</h2>\n<p>When Claude uses the web search tool, the response contains several types of blocks:</p>\n<ul>\n<li><strong>Text blocks</strong> - Claude's explanation of what it's doing</li>\n<li><strong>ServerToolUseBlock</strong> - Shows the exact search query Claude used</li>\n<li><strong>WebSearchToolResultBlock</strong> - Contains the search results</li>\n<li><strong>WebSearchResultBlock</strong> - Individual search results with titles and URLs</li>\n<li><strong>Citation blocks</strong> - Text that supports Claude's statements</li>\n</ul>\n<p><img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623825%2F06_-_013_-_The_Web_Search_Tool_07.1748623824808.png\"/></p>\n<p>The response structure lets you see exactly what Claude searched for and which sources it found. Citations include the specific text Claude used to support its answers, along with the source URLs.</p>\n<h2>Restricting Search Domains</h2>\n<p>You can limit searches to specific domains using the <code>allowed_domains</code> field. This is particularly useful when you want reliable, authoritative sources:</p>\n<pre><code>web_search_schema = {\n    \"type\": \"web_search_20250305\",\n    \"name\": \"web_search\",\n    \"max_uses\": 5,\n    \"allowed_domains\": [\"nih.gov\"]\n}</code></pre>\n<p>For example, when asking about medical or exercise advice, restricting to domains like PubMed (nih.gov) ensures you get evidence-based information rather than random blog content.</p>\n<p><img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623825%2F06_-_013_-_The_Web_Search_Tool_13.1748623825691.png\"/></p>\n<h2>Rendering Search Results</h2>\n<p>The different block types in the response are designed for specific UI rendering:</p>\n<ul>\n<li>Render text blocks as regular content</li>\n<li>Display web search results as a list of sources at the top</li>\n<li>Show citations inline with the text, including the source domain, page title, URL, and quoted text</li>\n</ul>\n<p><img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623826%2F06_-_013_-_The_Web_Search_Tool_17.1748623826456.png\"/></p>\n<p>This structure helps users understand how Claude arrived at its answers and provides transparency about the sources being used. The citation format makes it clear which specific information came from which sources, building trust in the AI's responses.</p>\n<h2>Practical Usage</h2>\n<p>The web search tool works best for:</p>\n<ul>\n<li>Current events and recent developments</li>\n<li>Specialized information not in Claude's training data</li>\n<li>Fact-checking and finding authoritative sources</li>\n<li>Research tasks requiring up-to-date information</li>\n</ul>\n<p>Simply include the schema in your tools array when making API calls, and Claude will automatically decide when a web search would help answer the user's question.</p>\n</div>\n</div>\n<div>\n<h4 class=\"sj-text-downloads\"><span>Downloads</span></h4>\n<ul class=\"no-bullet\">\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic/assets/1762980062/006_web_search.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>006_web_search.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic/assets/1762980063/006_web_search_complete.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>006_web_search_complete.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n</ul>\n</div>\n",
+  "videoIds": [
+    "botr_e28I99Xg_Akyo8gQO_div",
+    "botr_e28I99Xg_Akyo8gQO_div_jwpsrv",
+    "botr_e28I99Xg_Akyo8gQO_div_gapro",
+    "botr_e28I99Xg_Akyo8gQO_div_related"
+  ],
+  "duration": 433.0333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/MBIB1z2G.srt",
+    "https://cdn.jwplayer.com/tracks/urNH0fRm.srt",
+    "https://cdn.jwplayer.com/tracks/iyb7AlLi.srt",
+    "https://cdn.jwplayer.com/tracks/6JLkzF0y.srt",
+    "https://cdn.jwplayer.com/tracks/Q9LkVlOu.srt",
+    "https://cdn.jwplayer.com/tracks/eqE86iGo.srt",
+    "https://cdn.jwplayer.com/tracks/yzeySMvh.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/MBIB1z2G.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

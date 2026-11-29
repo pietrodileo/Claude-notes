@@ -1,0 +1,15 @@
+{
+  "section": "Quiz",
+  "title": "Course Quiz",
+  "type": "fa fa-check-square-o",
+  "url": "https://anthropic-partners.skilljar.com/claude-code-in-action/487234",
+  "html": "\n<div>\n<sjwc-lesson-content-item class=\"sjwc-course-flexible-content\">\n<div class=\"course-scrollable-content course-text-content quiz\" data-quiz=\"1eueftczxjl2h\">\n</div>\n</sjwc-lesson-content-item>\n</div>\n",
+  "iframes": [],
+  "images": [],
+  "links": [],
+  "videos": [],
+  "summaryHtml": "",
+  "videoIds": [],
+  "captionLabels": [],
+  "captionUrls": []
+}

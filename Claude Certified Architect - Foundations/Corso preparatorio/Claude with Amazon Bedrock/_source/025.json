@@ -1,0 +1,65 @@
+{
+  "section": "Prompt engineering",
+  "title": "Being specific",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276745",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557984%2F07_-_003_-_Being_Specific_00.1748557984462.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557985%2F07_-_003_-_Being_Specific_05.1748557984969.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557985%2F07_-_003_-_Being_Specific_18.1748557985387.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276745#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_bNeTltfV_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>When working with Claude, one of the most effective ways to improve your results is to be specific about what you want. Instead of leaving everything up to the model's interpretation, you can provide clear guidelines or steps that direct Claude toward the kind of output you're looking for.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557984%2F07_-_003_-_Being_Specific_00.1748557984462.png\"/>\n<p>Think about it this way: if you ask Claude to \"write a short story about a character who discovers a hidden talent,\" the model could go in countless directions. It might write 200 words or 2,000 words. It could focus on one character or introduce five. The story structure could vary wildly.</p>\n<p>But if you add specific guidelines, you can shape the output to match your needs much more closely.</p>\n<h2>Two Types of Guidelines</h2>\n<p>There are two main approaches to being specific in your prompts, and you'll often see both used together in professional applications.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557985%2F07_-_003_-_Being_Specific_05.1748557984969.png\"/>\n<h3>Quality Guidelines</h3>\n<p>The first type focuses on listing qualities that your output should have. These guidelines control attributes like:</p>\n<ul>\n<li>Length constraints (keep under 1,000 words)</li>\n<li>Structural requirements (include a clear action that reveals the character's talent)</li>\n<li>Content specifications (include at least one supporting character)</li>\n</ul>\n<h3>Process Steps</h3>\n<p>The second type provides specific steps for the model to follow. This approach makes Claude think through the problem systematically:</p>\n<ol>\n<li>Brainstorm 3 talents that would create dramatic tension</li>\n<li>Pick the most interesting talent</li>\n<li>Outline a pivotal scene that reveals the talent</li>\n<li>Brainstorm 3 supporting character types that could increase the impact of this discovery</li>\n</ol>\n<p>Quality guidelines control what the output looks like, while process steps control how Claude arrives at that output.</p>\n<h2>Real-World Testing</h2>\n<p>Let's look at how this works in practice. Here's a prompt for generating meal plans that incorporates specific guidelines:</p>\n<pre><code>Generate a one-day meal plan for an athlete that meets their dietary restrictions.\n\n- Height: {prompt_inputs[\"height\"]}\n- Weight: {prompt_inputs[\"weight\"]}\n- Goal: {prompt_inputs[\"goal\"]}\n- Dietary restrictions: {prompt_inputs[\"restrictions\"]}\n\nGuidelines:\n1. Include accurate daily calorie amount\n2. Show protein, fat, and carb amounts\n3. Specify when to eat each meal\n4. Use only foods that fit restrictions\n5. List all portion sizes in grams\n6. Keep budget-friendly if mentioned</code></pre>\n<p>When tested against a baseline prompt without guidelines, this approach improved the evaluation score from 3.92 to 7.86 - more than doubling the quality.</p>\n<p>Testing the process steps approach (telling Claude to calculate calories first, then figure out macros, then plan timing, etc.) also showed significant improvement, scoring 7.3.</p>\n<h2>When to Provide Steps</h2>\n<p>While quality guidelines work well for most prompts, you should consider adding process steps when you're dealing with:</p>\n<ul>\n<li>Troubleshooting hard problems</li>\n<li>Decision making</li>\n<li>Critical thinking</li>\n<li>Anytime you want to force Claude to consider a \"wider\" view</li>\n</ul>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557985%2F07_-_003_-_Being_Specific_18.1748557985387.png\"/>\n<p>For example, if you're asking Claude to analyze why a sales team's numbers dropped 30% last quarter, you might want to provide steps that ensure it considers multiple angles - market conditions, individual performance, organizational changes, and customer feedback - rather than jumping to the first obvious explanation.</p>\n<p>The key insight is that being specific helps you get consistent, high-quality results instead of leaving everything to chance. Whether you use quality guidelines, process steps, or both, you're giving Claude a clear framework to work within.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_bNeTltfV_Akyo8gQO_div",
+    "botr_bNeTltfV_Akyo8gQO_div_jwpsrv",
+    "botr_bNeTltfV_Akyo8gQO_div_gapro",
+    "botr_bNeTltfV_Akyo8gQO_div_related"
+  ],
+  "duration": 314.4666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Hindi",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/kUXUWFLB.srt",
+    "https://cdn.jwplayer.com/tracks/LzacsadI.srt",
+    "https://cdn.jwplayer.com/tracks/HqZ3BiFI.srt",
+    "https://cdn.jwplayer.com/tracks/aL6znHta.srt",
+    "https://cdn.jwplayer.com/tracks/xPdzYt2w.srt",
+    "https://cdn.jwplayer.com/tracks/SeE4RnZj.srt",
+    "https://cdn.jwplayer.com/tracks/L22LlsFp.srt",
+    "https://cdn.jwplayer.com/tracks/1ljGKYLc.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/kUXUWFLB.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

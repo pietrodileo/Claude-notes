@@ -1,0 +1,63 @@
+{
+  "section": "Model Context Protocol",
+  "title": "Defining prompts",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287784",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 439px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542823%2F09_-_009_-_Defining_Prompts_07.1748542822992.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542823%2F09_-_009_-_Defining_Prompts_08.1748542823609.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542824%2F09_-_009_-_Defining_Prompts_18.1748542824116.jpg"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287784#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_gFC96wgt_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Prompts in MCP servers let you define pre-built, high-quality instructions that clients can use instead of writing their own prompts from scratch. Think of them as carefully crafted templates that give better results than what users might come up with on their own.</p>\n<h2>Why Use Prompts?</h2>\n<p>Let's say you want Claude to reformat a document into markdown. A user could just type \"convert report.pdf to markdown\" and it would work fine. But they'd probably get much better results with a thoroughly tested prompt that includes specific instructions about formatting, structure, and output requirements.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542823%2F09_-_009_-_Defining_Prompts_07.1748542822992.jpg\"/>\n<p>The key insight is that while users can accomplish these tasks on their own, they'll get more consistent and higher-quality results when using prompts that have been carefully developed and tested by the MCP server authors.</p>\n<h2>How Prompts Work</h2>\n<p>Prompts define a set of user and assistant messages that clients can use directly. When a client requests a prompt, your server returns a list of messages that can be sent straight to Claude.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542823%2F09_-_009_-_Defining_Prompts_08.1748542823609.jpg\"/>\n<p>The basic structure looks like this:</p>\n<ul>\n<li>Define prompts using the <code>@mcp.prompt()</code> decorator</li>\n<li>Add a name and description for each prompt</li>\n<li>Return a list of messages that form the complete prompt</li>\n<li>These prompts should be high quality, well-tested, and relevant to your MCP server's purpose</li>\n</ul>\n<h2>Building a Format Command</h2>\n<p>Here's how to implement a document formatting prompt. First, you'll need to import the base message types:</p>\n<pre><code>from mcp.server.fastmcp import base</code></pre>\n<p>Then define your prompt function:</p>\n<pre><code>@mcp.prompt(\n    name=\"format\",\n    description=\"Rewrites the contents of the document in Markdown format.\"\n)\ndef format_document(\n    doc_id: str = Field(description=\"Id of the document to format\")\n) -&gt; list[base.Message]:\n    prompt = f\"\"\"\nYour goal is to reformat a document to be written with markdown syntax.\n\nThe id of the document you need to reformat is:\n<document_id>\n{doc_id}\n</document_id>\n\nAdd in headers, bullet points, tables, etc as necessary. Feel free to add in extra formatting.\nUse the 'edit_document' tool to edit the document. After the document has been reformatted...\n\"\"\"\n    \n    return [\n        base.UserMessage(prompt)\n    ]</code></pre>\n<h2>Testing Your Prompts</h2>\n<p>You can test prompts using the MCP Inspector. Navigate to the Prompts section, select your prompt, and provide any required parameters. The inspector will show you the generated messages that would be sent to Claude.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542824%2F09_-_009_-_Defining_Prompts_18.1748542824116.jpg\"/>\n<p>This lets you verify that your prompt interpolates variables correctly and produces the expected message structure before using it in a real application.</p>\n<h2>Best Practices</h2>\n<p>When creating prompts for your MCP server:</p>\n<ul>\n<li>Focus on tasks that are central to your server's purpose</li>\n<li>Write detailed, specific instructions rather than vague requests</li>\n<li>Test your prompts thoroughly with different inputs</li>\n<li>Include clear descriptions so users understand what each prompt does</li>\n<li>Consider how the prompt will work with your server's tools and resources</li>\n</ul>\n<p>Remember that prompts are meant to provide value that users couldn't easily get on their own - they should represent your expertise in the domain your MCP server covers.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_gFC96wgt_Akyo8gQO_div",
+    "botr_gFC96wgt_Akyo8gQO_div_jwpsrv",
+    "botr_gFC96wgt_Akyo8gQO_div_gapro",
+    "botr_gFC96wgt_Akyo8gQO_div_related"
+  ],
+  "duration": 464.7333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/KjFDPQLA.srt",
+    "https://cdn.jwplayer.com/tracks/D6fJZIAp.srt",
+    "https://cdn.jwplayer.com/tracks/bgX3XYY8.srt",
+    "https://cdn.jwplayer.com/tracks/UKGz9fgt.srt",
+    "https://cdn.jwplayer.com/tracks/mSppYPwc.srt",
+    "https://cdn.jwplayer.com/tracks/eB36B7fo.srt",
+    "https://cdn.jwplayer.com/tracks/1vAZb2lU.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/KjFDPQLA.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

@@ -1,0 +1,83 @@
+{
+  "section": "RAG and Agentic Search",
+  "title": "The full RAG flow",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287764",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542285%2F07_-_004_-_The_Full_RAG_Flow_02.1748542285571.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542286%2F07_-_004_-_The_Full_RAG_Flow_07.1748542286054.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542287%2F07_-_004_-_The_Full_RAG_Flow_08.1748542287015.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542287%2F07_-_004_-_The_Full_RAG_Flow_09.1748542287378.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542287%2F07_-_004_-_The_Full_RAG_Flow_10.1748542287773.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542288%2F07_-_004_-_The_Full_RAG_Flow_12.1748542288192.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542288%2F07_-_004_-_The_Full_RAG_Flow_15.1748542288516.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542288%2F07_-_004_-_The_Full_RAG_Flow_19.1748542288831.jpg"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287764#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_43CcXvQd_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Now that we've covered the basics of RAG, text chunking, and embeddings, let's walk through the complete RAG pipeline step by step. This example will show you exactly how all these pieces work together to retrieve relevant information and generate responses.</p>\n<h2>Step 1: Chunk Your Source Text</h2>\n<p>First, we take our source document and break it into manageable chunks. For this example, we'll use two simple text sections:</p>\n<ul>\n<li>Section 1: Medical Research - \"This year saw significant strides in our understanding of XDR-47, a 'bug' we have not seen before.\"</li>\n<li>Section 2: Software Engineering - \"This division dedicated significant effort to studying various infection vectors in our distributed systems\"</li>\n</ul>\n<h2>Step 2: Generate Embeddings</h2>\n<p>Next, we convert each text chunk into numerical embeddings using an embedding model. To make this easier to understand, let's imagine we have a perfect embedding model that always returns exactly two numbers, and we know what each number represents.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542285%2F07_-_004_-_The_Full_RAG_Flow_02.1748542285571.jpg\"/>\n<p>In our imaginary model:</p>\n<ul>\n<li>The first number represents how much the text talks about the medical field</li>\n<li>The second number represents how much the text talks about software engineering</li>\n</ul>\n<p>For the medical research section, we might get <code>[0.97, 0.34]</code> - very medical-focused but with some software elements due to the word \"bug\". For the software engineering section, we get <code>[0.30, 0.97]</code> - heavily software-focused but with medical undertones from \"infection vectors\".</p>\n<h2>Normalization</h2>\n<p>The embedding API typically performs a normalization step that scales each vector to have a magnitude of 1.0. You don't need to worry about the math here - it's handled automatically. This gives us normalized vectors like <code>[0.944, 0.331]</code> and <code>[0.295, 0.955]</code>.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542286%2F07_-_004_-_The_Full_RAG_Flow_07.1748542286054.jpg\"/>\n<p>We can visualize these embeddings on a unit circle, where each point represents one of our text chunks.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542287%2F07_-_004_-_The_Full_RAG_Flow_08.1748542287015.jpg\"/>\n<h2>Step 3: Store in Vector Database</h2>\n<p>We store these embeddings in a vector database - a specialized database optimized for storing, comparing, and searching through long lists of numbers like our embeddings.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542287%2F07_-_004_-_The_Full_RAG_Flow_09.1748542287378.jpg\"/>\n<p>At this point, we pause. All the work so far has been preprocessing that happens ahead of time. Now we wait for a user to submit a query.</p>\n<h2>Step 4: Process User Query</h2>\n<p>When a user asks a question like \"I'm curious about the company. In particular, what did the software engineering dept do this year?\", we run their query through the same embedding model.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542287%2F07_-_004_-_The_Full_RAG_Flow_10.1748542287773.jpg\"/>\n<p>This query gets embedded as something like <code>[0.1, 0.89]</code> - low medical score, high software engineering score. After normalization, we get <code>[0.112, 0.993]</code>.</p>\n<h2>Step 5: Find Similar Embeddings</h2>\n<p>We send the user's query embedding to our vector database and ask it to find the most similar stored embeddings.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542288%2F07_-_004_-_The_Full_RAG_Flow_12.1748542288192.jpg\"/>\n<p>The database returns the software engineering section because it's the closest match to what the user asked about.</p>\n<h2>How Similarity Works: Cosine Similarity</h2>\n<p>The vector database uses cosine similarity to determine which embeddings are most similar. This measures the cosine of the angle between two vectors.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542288%2F07_-_004_-_The_Full_RAG_Flow_15.1748542288516.jpg\"/>\n<p>Key points about cosine similarity:</p>\n<ul>\n<li>Results range from -1 to 1</li>\n<li>Values close to 1 mean high similarity</li>\n<li>Values close to -1 mean very different</li>\n<li>0 means perpendicular (no relationship)</li>\n</ul>\n<p>In our example, the cosine similarity between the user query and the software engineering chunk is 0.983 - very high similarity. The similarity with the medical research chunk is only 0.398 - much lower.</p>\n<h2>Cosine Distance</h2>\n<p>You'll often see \"cosine distance\" in vector database documentation. This is simply calculated as <code>(1 - cosine similarity)</code>. With cosine distance:</p>\n<ul>\n<li>Values close to 0 mean high similarity</li>\n<li>Larger values mean less similarity</li>\n</ul>\n<p>This adjustment makes the numbers easier to interpret in many contexts.</p>\n<h2>Step 6: Create the Final Prompt</h2>\n<p>Finally, we take the user's question and the most relevant text chunk we found, combine them into a prompt, and send it to Claude for a response.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542288%2F07_-_004_-_The_Full_RAG_Flow_19.1748542288831.jpg\"/>\n<p>The prompt might look like:</p>\n<pre><code>Answer the user's question about the financial document.\n\n&lt;user_question&gt;\nHow many bugs did engineers fix this year?\n&lt;/user_question&gt;\n\n&lt;report&gt;\n## Section 2: Software Engineering\nThis division dedicated significant effort to studying various infection vectors in our distributed systems\n&lt;/report&gt;</code></pre>\n<p>And that's the complete RAG pipeline! The system successfully retrieved the most relevant information based on semantic similarity and provided it as context for generating an accurate response.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_43CcXvQd_Akyo8gQO_div",
+    "botr_43CcXvQd_Akyo8gQO_div_jwpsrv",
+    "botr_43CcXvQd_Akyo8gQO_div_gapro",
+    "botr_43CcXvQd_Akyo8gQO_div_related"
+  ],
+  "duration": 480.6333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/bdmzgLzc.srt",
+    "https://cdn.jwplayer.com/tracks/sJCzcNU0.srt",
+    "https://cdn.jwplayer.com/tracks/f02pBuT4.srt",
+    "https://cdn.jwplayer.com/tracks/j9qcn5GO.srt",
+    "https://cdn.jwplayer.com/tracks/WfaSLAjZ.srt",
+    "https://cdn.jwplayer.com/tracks/kxHLryoZ.srt",
+    "https://cdn.jwplayer.com/tracks/YeEVr30d.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/bdmzgLzc.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

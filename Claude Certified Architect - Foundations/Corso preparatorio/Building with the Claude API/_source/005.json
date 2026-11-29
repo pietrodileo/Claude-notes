@@ -1,0 +1,59 @@
+{
+  "section": "Accessing Claude with the API",
+  "title": "Making a request",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287725",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623269%2F03_-_003_-_Making_a_Request_09.1748623269461.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623270%2F03_-_003_-_Making_a_Request_13.1748623270369.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287725#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_LXX0R5AO_Akyo8gQO_div"
+    }
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/bq998CoV.srt",
+    "https://cdn.jwplayer.com/tracks/4228PDDT.srt",
+    "https://cdn.jwplayer.com/tracks/r3CpNsr9.srt",
+    "https://cdn.jwplayer.com/tracks/QG30s4iC.srt",
+    "https://cdn.jwplayer.com/tracks/EJnq1Kjr.srt",
+    "https://cdn.jwplayer.com/tracks/8JuaFw8e.srt",
+    "https://cdn.jwplayer.com/tracks/NpHk8MpM.srt"
+  ],
+  "duration": 362.8333,
+  "videoIds": [
+    "botr_LXX0R5AO_Akyo8gQO_div",
+    "botr_LXX0R5AO_Akyo8gQO_div_jwpsrv",
+    "botr_LXX0R5AO_Akyo8gQO_div_gapro",
+    "botr_LXX0R5AO_Akyo8gQO_div_related"
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Making your first request to the Anthropic API is straightforward once you understand the basic setup and structure. This guide walks through the essential steps to get Claude responding to your prompts using Python.</p>\n<h2>Setting Up Your Environment</h2>\n<p>Before making any API calls, you need to install the required packages and configure your API key securely.</p>\n<p>First, install the necessary dependencies in your Jupyter notebook:</p>\n<pre><code>%pip install anthropic python-dotenv</code></pre>\n<p>Next, create a <code>.env</code> file in the same directory as your notebook to store your API key securely:</p>\n<pre><code>ANTHROPIC_API_KEY=\"your-api-key-here\"</code></pre>\n<p>This approach keeps your API key out of your code and prevents accidentally committing it to version control. Always add <code>.env</code> to your <code>.gitignore</code> file.</p>\n<p>Load the environment variables and create your API client:</p>\n<pre><code>from dotenv import load_dotenv\nload_dotenv()\n\nfrom anthropic import Anthropic\n\nclient = Anthropic()\nmodel = \"claude-sonnet-4-0\"</code></pre>\n<h2>The Create Function</h2>\n<p>The core of making API requests is the <code>client.messages.create()</code> function. This function requires three key parameters:</p>\n<p><img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623269%2F03_-_003_-_Making_a_Request_09.1748623269461.png\"/></p>\n<ul>\n<li><strong>model</strong> - The name of the Claude model you want to use</li>\n<li><strong>max_tokens</strong> - A safety limit on response length (not a target)</li>\n<li><strong>messages</strong> - The conversation history you're sending to Claude</li>\n</ul>\n<p>The <code>max_tokens</code> parameter acts as a safety mechanism. If you set it to 1000, Claude will stop generating after 1000 tokens even if it has more to say. Claude doesn't try to reach this limit - it just writes what it thinks is appropriate and stops if it hits the maximum.</p>\n<h2>Understanding Messages</h2>\n<p>Messages represent the conversation between you and Claude, similar to a chat application. There are two types of messages:</p>\n<p><img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623270%2F03_-_003_-_Making_a_Request_13.1748623270369.png\"/></p>\n<ul>\n<li><strong>User messages</strong> - Content you want to send to Claude (written by humans)</li>\n<li><strong>Assistant messages</strong> - Responses that Claude has generated</li>\n</ul>\n<p>Each message is a dictionary with a <code>role</code> (either \"user\" or \"assistant\") and <code>content</code> (the actual text).</p>\n<h2>Making Your First Request</h2>\n<p>Here's a complete example of making a request to Claude:</p>\n<pre><code>message = client.messages.create(\n    model=model,\n    max_tokens=1000,\n    messages=[\n        {\n            \"role\": \"user\",\n            \"content\": \"What is quantum computing? Answer in one sentence\"\n        }\n    ]\n)</code></pre>\n<p>When you run this code, Claude will process your request and return a response object containing the generated text along with metadata about the request.</p>\n<h2>Extracting the Response</h2>\n<p>The response object contains a lot of information, but you usually just want the generated text. Access it using:</p>\n<pre><code>message.content[0].text</code></pre>\n<p>This gives you clean, readable output like: \"Quantum computing is a type of computation that leverages quantum mechanics principles like superposition and entanglement to process information using quantum bits (qubits), potentially solving certain complex problems exponentially faster than classical computers.\"</p>\n<p>With these basics in place, you can start experimenting with different prompts and building more complex interactions with Claude.</p>\n</div>\n</div>\n",
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/r3CpNsr9.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

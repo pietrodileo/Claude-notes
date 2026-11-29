@@ -1,0 +1,67 @@
+{
+  "section": "Tool use with Claude",
+  "title": "Tools for structured data",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289181",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 439px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620028%2F06_-_011_-_Tools_for_Structured_Data_03.1748620028103.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620029%2F06_-_011_-_Tools_for_Structured_Data_09.1748620028978.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289181#"
+    },
+    {
+      "text": "002_structured_data_completed.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748559666/002_structured_data_completed.ipynb"
+    },
+    {
+      "text": "002_structured_data.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748559666/002_structured_data.ipynb"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_v0PGy3Xq_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>When you need structured data from Claude, you have two main approaches: prompt-based techniques using message prefills and stop sequences, or a more robust method using tools. While the prompt-based approach is simpler to set up, tools provide more reliable output at the cost of additional complexity.</p>\n<h2>Tools for Structured Data</h2>\n<p>The tool-based approach works by creating a JSON schema that defines the exact structure of data you want to extract. Instead of hoping Claude formats its response correctly, you're essentially giving Claude a function to call with specific parameters that match your desired output structure.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620028%2F06_-_011_-_Tools_for_Structured_Data_03.1748620028103.png\"/>\n<p>Here's how the process works:</p>\n<ul>\n<li>Write a schema that describes the structure of data you're looking for</li>\n<li>Force Claude to use a tool with the <code>tool_choice</code> parameter</li>\n<li>Extract the structured data from the tool use response</li>\n<li>No need to provide a follow-up response - you're done once you get the data</li>\n</ul>\n<p>For example, if you want to extract a financial balance and key insights from a statement, your schema would define those as an integer and array of strings respectively.</p>\n<h2>Controlling Tool Use</h2>\n<p>A critical part of this technique is ensuring Claude actually calls your tool. You can control this behavior using the <code>tool_choice</code> parameter:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620029%2F06_-_011_-_Tools_for_Structured_Data_09.1748620028978.png\"/>\n<ul>\n<li><code>{\"type\": \"auto\"}</code> - Model decides if it needs to use a tool (default)</li>\n<li><code>{\"type\": \"any\"}</code> - Model must use a tool, but can choose which one</li>\n<li><code>{\"type\": \"tool\", \"name\": \"TOOL_NAME\"}</code> - Model must use the specified tool</li>\n</ul>\n<p>For structured data extraction, you'll typically want the third option to guarantee Claude calls your specific schema tool.</p>\n<h2>Implementation Example</h2>\n<p>Let's say you want to extract a title, author, and key insights from an article. First, you'd create a tool schema:</p>\n<pre><code>article_summary_schema = {\n    \"name\": \"article_summary\",\n    \"description\": \"Extracts structured data from articles\",\n    \"input_schema\": {\n        \"type\": \"object\",\n        \"properties\": {\n            \"title\": {\"type\": \"string\"},\n            \"author\": {\"type\": \"string\"},\n            \"key_insights\": {\n                \"type\": \"array\",\n                \"items\": {\"type\": \"string\"}\n            }\n        }\n    }\n}</code></pre>\n<p>Then you'd call Claude with the tool and force its use:</p>\n<pre><code>response = chat(\n    messages,\n    tools=[article_summary_schema],\n    tool_choice={\"type\": \"tool\", \"name\": \"article_summary\"}\n)</code></pre>\n<p>The response will contain a tool use block with your structured data in the <code>input</code> field. You can access it directly:</p>\n<pre><code>structured_data = response.content[0].input</code></pre>\n<h2>When to Use Each Approach</h2>\n<p>Choose prompt-based structured output when you need something quick and simple. Use tools when you need guaranteed reliability and can handle the extra setup complexity. Both techniques are valuable depending on your specific use case and requirements.</p>\n</div>\n</div>\n<div>\n<h4 class=\"sj-text-downloads\"><span>Downloads</span></h4>\n<ul class=\"no-bullet\">\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748559666/002_structured_data_completed.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>002_structured_data_completed.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748559666/002_structured_data.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>002_structured_data.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n</ul>\n</div>\n",
+  "videoIds": [
+    "botr_v0PGy3Xq_Akyo8gQO_div",
+    "botr_v0PGy3Xq_Akyo8gQO_div_jwpsrv",
+    "botr_v0PGy3Xq_Akyo8gQO_div_gapro",
+    "botr_v0PGy3Xq_Akyo8gQO_div_related"
+  ],
+  "duration": 476.3333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/CDCPc7Bg.srt",
+    "https://cdn.jwplayer.com/tracks/Hvc6eAan.srt",
+    "https://cdn.jwplayer.com/tracks/Yr4RvOHL.srt",
+    "https://cdn.jwplayer.com/tracks/GMIH1Ubh.srt",
+    "https://cdn.jwplayer.com/tracks/rA2gcAZg.srt",
+    "https://cdn.jwplayer.com/tracks/nQVLl8qN.srt",
+    "https://cdn.jwplayer.com/tracks/vwVswmI4.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/GMIH1Ubh.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

@@ -1,0 +1,739 @@
+1
+00:00:00,031 --> 00:00:02,936
+The code that we've written out so far simulates a very simple exchange
+
+2
+00:00:02,956 --> 00:00:05,743
+with our model. And we can kind of visualize this conversation
+
+3
+00:00:05,762 --> 00:00:08,428
+inside of a chat box like this. So we sent
+
+4
+00:00:08,487 --> 00:00:11,012
+in a request asking in something like, what's 1 plus
+
+5
+00:00:11,032 --> 00:00:13,579
+1? We got a very simple response back. Something like
+
+6
+00:00:13,839 --> 00:00:16,443
+the answer is 2. Naturally, we might
+
+7
+00:00:16,504 --> 00:00:19,230
+want to continue this conversation at some point in time.
+
+8
+00:00:19,731 --> 00:00:22,396
+So we might want to send in a follow-up asking something
+
+9
+00:00:22,455 --> 00:00:25,301
+like, and three more. And then we would expect
+
+10
+00:00:25,341 --> 00:00:28,007
+to get back a response, saying something like adding three to two
+
+11
+00:00:28,067 --> 00:00:30,913
+would result in five. To have a multi-message
+
+12
+00:00:30,972 --> 00:00:33,578
+conversation like this, there's something really critical you need
+
+13
+00:00:33,597 --> 00:00:36,222
+to understand around the Bedrock API and Claude
+
+14
+00:00:36,243 --> 00:00:39,008
+itself. And that is that Betterock and Claude do
+
+15
+00:00:39,148 --> 00:00:41,951
+not store any messages. None of the messages
+
+16
+00:00:41,970 --> 00:00:44,534
+you send to it get stored in any way, and none of the
+
+17
+00:00:44,575 --> 00:00:47,218
+responses you get back are stored in any way.
+
+18
+00:00:47,859 --> 00:00:50,362
+So if you ever want to have some kind of conversation going
+
+19
+00:00:50,482 --> 00:00:53,026
+on, where you have multiple messages that kind of maintain a
+
+20
+00:00:53,125 --> 00:00:55,689
+context or a flow, then there are two things you
+
+21
+00:00:55,709 --> 00:00:58,213
+need to do. You need to manually, inside of
+
+22
+00:00:58,232 --> 00:01:00,816
+your code, maintain a list of all the messages that
+
+23
+00:01:00,856 --> 00:01:03,359
+you are exchanging. And second, you need to make
+
+24
+00:01:03,399 --> 00:01:06,344
+sure that you provide that entire list of messages with
+
+25
+00:01:06,545 --> 00:01:09,250
+every follow-up request that you make. So let's
+
+26
+00:01:09,269 --> 00:01:12,034
+go into some detail on this entire idea just so it's really
+
+27
+00:01:12,114 --> 00:01:14,638
+clear that you understand what's going on here. The first
+
+28
+00:01:14,659 --> 00:01:17,665
+thing I want to do is run just a little bit of sample code. So
+
+29
+00:01:17,704 --> 00:01:20,409
+I've still got the code we wrote in the last video up here where we asked what's
+
+30
+00:01:20,429 --> 00:01:22,933
+1 plus 1, and we got back the 1 plus
+
+31
+00:01:22,953 --> 00:01:26,259
+1 is 2. Now I'm going to paste in Some
+
+32
+00:01:26,358 --> 00:01:29,503
+additional code snippet here that I wrote ahead of time. So
+
+33
+00:01:29,543 --> 00:01:32,447
+in this additional code snippet that I just pasted in, I'm making another
+
+34
+00:01:32,527 --> 00:01:35,070
+call to Bedrock, and this time I'm providing
+
+35
+00:01:35,090 --> 00:01:37,813
+a message of just and three more. So this kind of simulates
+
+36
+00:01:37,853 --> 00:01:40,457
+that screenshot I showed you a moment ago. And now if
+
+37
+00:01:40,597 --> 00:01:43,260
+I run this cell, I will eventually get back
+
+38
+00:01:43,522 --> 00:01:46,284
+a response that doesn't make any sense whatsoever.
+
+39
+00:01:46,885 --> 00:01:49,429
+So let me show you a diagram to make sure it's clear why we got
+
+40
+00:01:49,448 --> 00:01:52,653
+this very strange text. OK. So
+
+41
+00:01:52,694 --> 00:01:55,221
+on the left hand side, I've got the messages that I'm including in
+
+42
+00:01:55,260 --> 00:01:57,908
+my request off to Bedrock. I start off with just
+
+43
+00:01:57,947 --> 00:02:00,495
+a message of what's 1 plus 1. We send that in and we
+
+44
+00:02:00,515 --> 00:02:03,162
+get back an assistant message of 1 plus 1 is 2,
+
+45
+00:02:03,462 --> 00:02:06,240
+exactly what we expect. When I then execute
+
+46
+00:02:06,281 --> 00:02:09,164
+the code that you saw just a moment ago, that extra little code snippet, I
+
+47
+00:02:09,205 --> 00:02:11,968
+sent in a request that contained just one single message
+
+48
+00:02:12,049 --> 00:02:14,992
+that said, and three more. Now, when
+
+49
+00:02:15,032 --> 00:02:17,676
+we send this and three more in, Claude is going
+
+50
+00:02:17,697 --> 00:02:20,419
+to do its best to give you a response. In our
+
+51
+00:02:20,500 --> 00:02:23,024
+case, the response we actually got back didn't make a lot of sense, but it's
+
+52
+00:02:23,183 --> 00:02:25,766
+doing the best job it possibly can, because all
+
+53
+00:02:25,828 --> 00:02:29,192
+it knows is the fact that we said, and three more.
+
+54
+00:02:29,171 --> 00:02:31,836
+So to solve this problem, here's what we're going to do. As
+
+55
+00:02:31,895 --> 00:02:34,438
+I mentioned just a moment ago, we're going to manually maintain a list
+
+56
+00:02:34,479 --> 00:02:36,983
+of these messages and make sure we provide that list
+
+57
+00:02:37,302 --> 00:02:40,587
+with every single follow-up request. So
+
+58
+00:02:40,647 --> 00:02:43,151
+as demonstration of what we're going to do going forward, whenever we want to
+
+59
+00:02:43,191 --> 00:02:45,754
+have a multi-turn conversation, we're
+
+60
+00:02:45,775 --> 00:02:48,278
+still going to send in this original user message.
+
+61
+00:02:48,299 --> 00:02:50,822
+We're going to get back the assistant response, and then we're
+
+62
+00:02:50,842 --> 00:02:53,825
+going to include that assistant message in
+
+63
+00:02:53,966 --> 00:02:56,550
+our list of messages. So we're going to kind of move it on over there
+
+64
+00:02:56,590 --> 00:02:59,453
+to the left-hand side. Then whenever we want to continue
+
+65
+00:02:59,473 --> 00:03:02,156
+this conversation, we're going to append onto the end
+
+66
+00:03:02,175 --> 00:03:05,098
+of the list another user message, where we ask,
+
+67
+00:03:05,118 --> 00:03:07,722
+and three more. And now when we take this full
+
+68
+00:03:07,741 --> 00:03:10,264
+list of messages and make our request, Claude will have the
+
+69
+00:03:10,304 --> 00:03:13,046
+full context of the conversation. It will see all
+
+70
+00:03:13,086 --> 00:03:15,650
+three messages, and we'll know exactly what we are talking about
+
+71
+00:03:15,689 --> 00:03:18,331
+when we say, and three more. So we'll
+
+72
+00:03:18,372 --> 00:03:20,895
+get back, hopefully, response is something like 3 plus 2
+
+73
+00:03:21,074 --> 00:03:23,818
+is 5. Let's go back over to our notebook
+
+74
+00:03:23,937 --> 00:03:26,460
+and try to simulate a multi-turn conversation
+
+75
+00:03:26,500 --> 00:03:29,013
+like this. Okay, so back
+
+76
+00:03:29,052 --> 00:03:31,657
+over here, I'm gonna delete that little code snippet I paste
+
+77
+00:03:31,717 --> 00:03:34,221
+in very quickly. Then inside this earlier
+
+78
+00:03:34,320 --> 00:03:36,844
+code cell, I'm gonna write out three helper functions.
+
+79
+00:03:37,365 --> 00:03:40,088
+These helper functions are just gonna make it a little bit easier for us to maintain
+
+80
+00:03:40,128 --> 00:03:42,652
+the entire context of this conversation and maintain
+
+81
+00:03:42,673 --> 00:03:45,296
+that list of messages. So right above user
+
+82
+00:03:45,336 --> 00:03:48,241
+message, I'm going to put in a function definition of add
+
+83
+00:03:48,801 --> 00:03:51,366
+user message. I'm going to assume that I'm going
+
+84
+00:03:51,406 --> 00:03:53,909
+to call this function with a list of messages and
+
+85
+00:03:53,990 --> 00:03:56,975
+some text. I'm going to indent user
+
+86
+00:03:56,996 --> 00:03:59,900
+message like so. I'm going to replace
+
+87
+00:04:00,480 --> 00:04:03,104
+what's one plus one right here with the text
+
+88
+00:04:03,224 --> 00:04:06,591
+argument that we're going to pass in. And
+
+89
+00:04:06,610 --> 00:04:09,134
+then right after we define user message, I'm going to add
+
+90
+00:04:09,175 --> 00:04:15,985
+that into the list of messages. Next
+
+91
+00:04:16,065 --> 00:04:20,612
+up, I'm going to copy this function entirely. I'm
+
+92
+00:04:20,632 --> 00:04:23,887
+going to paste it right down here. I
+
+93
+00:04:23,927 --> 00:04:26,670
+will rename it to add assistant
+
+94
+00:04:28,512 --> 00:04:31,096
+message. I will change the
+
+95
+00:04:31,136 --> 00:04:34,899
+name of this variable to be assistant message, change
+
+96
+00:04:34,959 --> 00:04:37,644
+the role to be assistant,
+
+97
+00:04:38,425 --> 00:04:41,028
+and then finally update messages dot append right here to be
+
+98
+00:04:41,048 --> 00:04:43,690
+assistant message instead. So
+
+99
+00:04:43,730 --> 00:04:46,654
+now we have two helper functions that can very easily make
+
+100
+00:04:46,754 --> 00:04:49,437
+a message type for us, either a user or an assistant message
+
+101
+00:04:49,939 --> 00:04:52,781
+and append it into an existing list of messages.
+
+102
+00:04:54,026 --> 00:04:56,790
+Then one more helper function. Down here,
+
+103
+00:04:56,810 --> 00:04:59,494
+I'm going to make it just a little bit easier for us to call
+
+104
+00:04:59,533 --> 00:05:02,177
+our model, get a response, and then get the actual text we
+
+105
+00:05:02,216 --> 00:05:04,740
+care about out of it. So I'm going to also
+
+106
+00:05:04,781 --> 00:05:07,524
+define a function right here called
+
+107
+00:05:07,603 --> 00:05:10,447
+chat. It will take in a list of messages.
+
+108
+00:05:12,589 --> 00:05:16,055
+I'm going to indent response. I'm
+
+109
+00:05:16,074 --> 00:05:18,718
+going to pass in the list messages like so.
+
+110
+00:05:20,098 --> 00:05:22,624
+And I'm going to return from this function, response,
+
+111
+00:05:23,565 --> 00:05:27,613
+output, message. And
+
+112
+00:05:27,653 --> 00:05:30,519
+do you remember everything you have to put in there? It's then content.
+
+113
+00:05:31,240 --> 00:05:33,985
+That's right. We then get a zero and text
+
+114
+00:05:34,125 --> 00:05:36,862
+like so. So now with these three
+
+115
+00:05:36,922 --> 00:05:39,766
+functions, we can very easily simulate a full conversation.
+
+116
+00:05:39,987 --> 00:05:42,591
+Let me show you how we would do it. Down here in this cell, I'm
+
+117
+00:05:42,610 --> 00:05:45,355
+going to paste in a couple of comments that I wrote ahead of time
+
+118
+00:05:45,536 --> 00:05:48,220
+just to guide myself and make sure I'm doing this entire conversation
+
+119
+00:05:48,281 --> 00:05:50,805
+correctly. So here's my list of comments. We're going to put
+
+120
+00:05:50,865 --> 00:05:53,468
+in one line of code for each comment that I've added in. But
+
+121
+00:05:53,488 --> 00:05:56,434
+don't worry, each line of code is me very short and simple.
+
+122
+00:05:56,413 --> 00:05:59,079
+First, I'm going to make a starting list of messages. So initially,
+
+123
+00:05:59,178 --> 00:06:02,043
+I start off with no communication whatsoever. I'm
+
+124
+00:06:02,064 --> 00:06:04,608
+then going to add in the initial user question, so that
+
+125
+00:06:04,629 --> 00:06:07,293
+initial user message of what's one plus one.
+
+126
+00:06:07,875 --> 00:06:11,221
+To do so, I'll call add user message, pass
+
+127
+00:06:11,302 --> 00:06:13,846
+the list of messages, and then the second argument is going to
+
+128
+00:06:13,865 --> 00:06:16,370
+be the actual text I want inside this message. So
+
+129
+00:06:16,391 --> 00:06:18,995
+in this case, it'll be what's one plus one.
+
+130
+00:06:21,406 --> 00:06:24,129
+And then immediately after that, I'm just going to print out messages really quickly
+
+131
+00:06:24,350 --> 00:06:27,014
+to make sure that we are on track. So I'm going to run this.
+
+132
+00:06:28,475 --> 00:06:31,100
+And it looks like, yep, we added in our user message
+
+133
+00:06:31,139 --> 00:06:34,004
+correctly. So I've got the role of user, content
+
+134
+00:06:34,043 --> 00:06:37,629
+as a list, and a Python dictionary inside there. So
+
+135
+00:06:37,649 --> 00:06:40,411
+I'm going to continue on to the next step. I'm
+
+136
+00:06:40,432 --> 00:06:43,096
+going to pass the list of messages into that chat function
+
+137
+00:06:43,115 --> 00:06:45,720
+we made to get back an answer. So when we call
+
+138
+00:06:45,740 --> 00:06:48,262
+that chat function, it's going to reach out to Bedrock and call our
+
+139
+00:06:48,343 --> 00:06:50,894
+API. So we'll say answer is
+
+140
+00:06:50,994 --> 00:06:53,576
+chat and pass on the list of messages. And
+
+141
+00:06:53,637 --> 00:06:56,160
+once again, just to make sure I'm on track, I'll print out answer.
+
+142
+00:06:57,562 --> 00:07:00,665
+I'm gonna run that. And after our short pause, I see, yep,
+
+143
+00:07:00,685 --> 00:07:03,269
+we got it correctly. We got our answer of one plus one equals
+
+144
+00:07:03,329 --> 00:07:05,932
+two. So now we have this answer back as
+
+145
+00:07:05,992 --> 00:07:08,636
+a plain string. We need to take that and
+
+146
+00:07:08,855 --> 00:07:11,560
+add it as an assistant message into our
+
+147
+00:07:11,680 --> 00:07:14,343
+list. And again, we're gonna do so by using that helper
+
+148
+00:07:14,382 --> 00:07:17,867
+function we just made. So we'll say add assistant
+
+149
+00:07:18,567 --> 00:07:21,158
+message pass in our list with
+
+150
+00:07:21,180 --> 00:07:24,523
+the answer we just got back. And once again, printout
+
+151
+00:07:24,583 --> 00:07:28,708
+messages just make sure we're doing this correctly. So
+
+152
+00:07:28,728 --> 00:07:31,230
+now we will see, yes, we are in fact building up our
+
+153
+00:07:31,310 --> 00:07:33,853
+conversation. We're building up our list of messages. We've
+
+154
+00:07:33,874 --> 00:07:36,536
+got first user and then assistant. We got what's one
+
+155
+00:07:36,557 --> 00:07:39,259
+plus one and then the answer we got back. So
+
+156
+00:07:39,360 --> 00:07:42,204
+now we can follow up with
+
+157
+00:07:42,223 --> 00:07:44,786
+the user's additional question, which was add
+
+158
+00:07:45,987 --> 00:07:48,619
+user message. and we'll
+
+159
+00:07:48,658 --> 00:07:51,463
+say, and three more added
+
+160
+00:07:51,524 --> 00:07:54,209
+to that. And
+
+161
+00:07:54,230 --> 00:07:57,216
+we'll skip checking messages again. Let's go ahead and get our follow-up
+
+162
+00:07:57,295 --> 00:07:59,901
+answer by
+
+163
+00:07:59,980 --> 00:08:02,505
+calling our API again with a full list of messages.
+
+164
+00:08:03,247 --> 00:08:05,932
+I'll print out the final answer and let's see what we end up with.
+
+165
+00:08:08,764 --> 00:08:11,350
+And so sure enough, starting with the result of that, and
+
+166
+00:08:11,370 --> 00:08:13,997
+we add three more, we end up getting five. So
+
+167
+00:08:14,017 --> 00:08:16,524
+now it's very clear that we are maintaining the context of
+
+168
+00:08:16,564 --> 00:08:19,189
+this conversation by including all the previous
+
+169
+00:08:19,250 --> 00:08:22,161
+messages inside of our follow up request. Now,
+
+170
+00:08:22,341 --> 00:08:24,865
+this might initially seem a little bit tedious, and
+
+171
+00:08:24,904 --> 00:08:27,588
+even this code right here might seem a little bit confusing. I
+
+172
+00:08:27,668 --> 00:08:30,252
+don't blame you if it is confusing. Don't worry, this is the
+
+173
+00:08:30,312 --> 00:08:32,976
+kind of thing that you're going to get really used to very
+
+174
+00:08:33,037 --> 00:08:35,541
+quickly. And there's just one last thing I
+
+175
+00:08:35,581 --> 00:08:38,085
+want to mention around lists of messages, like
+
+176
+00:08:38,105 --> 00:08:41,028
+the one we have assembled right here. And that is, whenever
+
+177
+00:08:41,068 --> 00:08:43,792
+we send in a list of messages to the API, we
+
+178
+00:08:43,831 --> 00:08:46,615
+always need to make sure that we are alternating roles
+
+179
+00:08:46,816 --> 00:08:49,438
+between each message. So in other words, we should always
+
+180
+00:08:49,499 --> 00:08:52,101
+have a user and then an assistant, and
+
+181
+00:08:52,121 --> 00:08:54,645
+then a user, and then an assistant. We should never
+
+182
+00:08:54,706 --> 00:08:57,288
+have two user messages in a row, and we should also never
+
+183
+00:08:57,349 --> 00:08:59,851
+have two assistant messages in a row, or any
+
+184
+00:08:59,892 --> 00:09:03,015
+variation thereof. So we always want to make sure that we are varying
+
+185
+00:09:03,076 --> 00:09:04,658
+or alternating those roles.

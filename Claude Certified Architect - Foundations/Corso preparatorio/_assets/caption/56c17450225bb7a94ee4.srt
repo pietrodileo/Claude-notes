@@ -1,0 +1,779 @@
+1
+00:00:00,000 --> 00:00:02,300
+ The next thing we're going to implement inside of our prompt
+
+2
+00:00:02,300 --> 00:00:04,080
+ evaluation workflow is a grading
+
+3
+00:00:04,080 --> 00:00:07,530
+ system. And as a reminder, a grader is going to take in some output
+
+4
+00:00:07,530 --> 00:00:08,880
+ coming from our model.
+
+5
+00:00:08,880 --> 00:00:11,260
+ And then our hope is that the grader is going to give us some kind
+
+6
+00:00:11,260 --> 00:00:12,960
+ of objective signal. It might
+
+7
+00:00:12,960 --> 00:00:16,380
+ be a number or a true or false value. It could be really anything,
+
+8
+00:00:16,380 --> 00:00:18,080
+ but very commonly, very frequently
+
+9
+00:00:18,080 --> 00:00:21,720
+ you're going to see a number output between one and 10, where 10
+
+10
+00:00:21,720 --> 00:00:23,120
+ means that we got a very high
+
+11
+00:00:23,120 --> 00:00:26,750
+ quality output. And one means we got a very low quality output. Again
+
+12
+00:00:26,750 --> 00:00:28,000
+, that's not a requirement.
+
+13
+00:00:28,000 --> 00:00:31,180
+ We don't have to get numbers out of these graders, but it's a very
+
+14
+00:00:31,180 --> 00:00:32,400
+ common practice you're going to
+
+15
+00:00:32,400 --> 00:00:35,780
+ see very often. There's three different kinds of graders that we're
+
+16
+00:00:35,780 --> 00:00:37,840
+ going to discuss in this video,
+
+17
+00:00:37,840 --> 00:00:41,920
+ code, model, and human. Let's first figure out what code base graders
+
+18
+00:00:41,920 --> 00:00:42,720
+ are all about.
+
+19
+00:00:42,720 --> 00:00:46,010
+ With a code base grader, we're going to take the output from our
+
+20
+00:00:46,010 --> 00:00:47,200
+ model and feed it into a
+
+21
+00:00:47,200 --> 00:00:50,630
+ snippet of code that you and I author. Inside this code, we can do
+
+22
+00:00:50,630 --> 00:00:51,840
+ just about any kind of
+
+23
+00:00:51,840 --> 00:00:55,460
+ programmatic check you can imagine. So we might verify to make sure
+
+24
+00:00:55,460 --> 00:00:56,800
+ that the output from the model
+
+25
+00:00:56,800 --> 00:01:00,380
+ was not too long or too short. We might make sure that the output
+
+26
+00:01:00,380 --> 00:01:01,840
+ does have or doesn't have certain
+
+27
+00:01:01,840 --> 00:01:06,050
+ words. If we are returning JSON or code, we can do syntax validation
+
+28
+00:01:06,050 --> 00:01:07,680
+ programmatically. And we can
+
+29
+00:01:07,680 --> 00:01:11,710
+ even do more complex checks like implement a readability score, where
+
+30
+00:01:11,710 --> 00:01:12,960
+ we make sure that the
+
+31
+00:01:12,960 --> 00:01:16,600
+ generated text is at an appropriate reading level for our particular
+
+32
+00:01:16,600 --> 00:01:19,040
+ use case. The only requirement
+
+33
+00:01:19,040 --> 00:01:22,530
+ here is that when we run this code, we return some kind of actual
+
+34
+00:01:22,530 --> 00:01:24,240
+ signal we can use. And again,
+
+35
+00:01:24,240 --> 00:01:27,570
+ usually that's going to be a number between one and 10, but that is
+
+36
+00:01:27,570 --> 00:01:28,880
+ not a hybrid requirement.
+
+37
+00:01:28,880 --> 00:01:31,300
+ The next kind of grader that you're going to see very often is a
+
+38
+00:01:31,300 --> 00:01:32,560
+ model based grader.
+
+39
+00:01:32,560 --> 00:01:35,850
+ This is where we take the output from our original model call, so the
+
+40
+00:01:35,850 --> 00:01:36,960
+ one that we already made,
+
+41
+00:01:36,960 --> 00:01:40,680
+ and we feed it into an additional model. So this is another API
+
+42
+00:01:40,680 --> 00:01:42,480
+ request. When we use a model
+
+43
+00:01:42,480 --> 00:01:45,890
+ grader, we get a tremendous amount of flexibility. We can ask a model
+
+44
+00:01:45,890 --> 00:01:47,280
+ to evaluate a response based
+
+45
+00:01:47,280 --> 00:01:50,420
+ upon its general quality, maybe how well it followed prompt
+
+46
+00:01:50,420 --> 00:01:52,560
+ instructions, maybe the completeness of
+
+47
+00:01:52,560 --> 00:01:56,160
+ the response, really just about anything you can imagine. Once again,
+
+48
+00:01:56,160 --> 00:01:57,200
+ the only real requirement
+
+49
+00:01:57,200 --> 00:02:00,420
+ here is that the model gives us back some kind of hard objective
+
+50
+00:02:00,420 --> 00:02:01,840
+ signal, usually as a number
+
+51
+00:02:01,840 --> 00:02:05,690
+ between one and 10. And then finally, human based grading. With human
+
+52
+00:02:05,690 --> 00:02:06,640
+ based grading, we're
+
+53
+00:02:06,640 --> 00:02:09,090
+ going to take all the outputs from our model and then put them in
+
+54
+00:02:09,090 --> 00:02:10,320
+ front of an actual person.
+
+55
+00:02:10,320 --> 00:02:13,580
+ This person is then going to be in charge of evaluating these
+
+56
+00:02:13,580 --> 00:02:15,600
+ responses in some particular way.
+
+57
+00:02:15,600 --> 00:02:18,210
+ As you can imagine, humans are very flexible, so we can ask them to
+
+58
+00:02:18,210 --> 00:02:19,520
+ evaluate responses in
+
+59
+00:02:19,520 --> 00:02:23,200
+ just about any fashion or for any metric you can possibly imagine.
+
+60
+00:02:23,200 --> 00:02:26,080
+ The one big downside to human based grading is that it generally does
+
+61
+00:02:26,080 --> 00:02:27,280
+ take a lot of time,
+
+62
+00:02:27,280 --> 00:02:30,460
+ and it's certainly very tedious work. Now, no matter what style of
+
+63
+00:02:30,460 --> 00:02:31,760
+ grading you are using,
+
+64
+00:02:31,760 --> 00:02:35,600
+ you need to decide up front what your evaluation criteria is going to
+
+65
+00:02:35,600 --> 00:02:36,000
+ be.
+
+66
+00:02:36,000 --> 00:02:39,580
+ So in other words, exactly what aspects of these responses are you
+
+67
+00:02:39,580 --> 00:02:41,200
+ going to be focusing on?
+
+68
+00:02:41,200 --> 00:02:44,460
+ For our particular use case, I've centered on three different
+
+69
+00:02:44,460 --> 00:02:45,840
+ evaluation criteria.
+
+70
+00:02:45,840 --> 00:02:49,040
+ I think first off, we should evaluate the responses to make sure that
+
+71
+00:02:49,040 --> 00:02:50,240
+ we're only getting back
+
+72
+00:02:50,240 --> 00:02:53,630
+ Python, JSON, or regular expression without any additional
+
+73
+00:02:53,630 --> 00:02:55,680
+ explanation being provided by Claude.
+
+74
+00:02:55,680 --> 00:03:00,320
+ Secondly, whenever we get that Python JSON or Reg Reg X, we should
+
+75
+00:03:00,320 --> 00:03:01,600
+ make sure that has some valid
+
+76
+00:03:01,600 --> 00:03:04,630
+ syntax so that there should be no typos in there or anything like
+
+77
+00:03:04,630 --> 00:03:06,480
+ that. And then finally,
+
+78
+00:03:06,480 --> 00:03:10,480
+ we should probably do some general task following and make sure that
+
+79
+00:03:10,480 --> 00:03:12,080
+ the model clearly address the
+
+80
+00:03:12,080 --> 00:03:15,850
+ user's task and answered it with some generally accurate code that
+
+81
+00:03:15,850 --> 00:03:17,760
+ doesn't contain any major
+
+82
+00:03:17,760 --> 00:03:21,690
+ errors or logic mistakes. So for these three different evaluation
+
+83
+00:03:21,690 --> 00:03:22,480
+ criteria,
+
+84
+00:03:22,480 --> 00:03:26,800
+ I think we can evaluate the first two with a code grader. So we can
+
+85
+00:03:26,800 --> 00:03:28,160
+ evaluate the format and
+
+86
+00:03:28,160 --> 00:03:32,620
+ make sure we got actual Python, JSON, or Reg X with code. And we can
+
+87
+00:03:32,620 --> 00:03:34,320
+ also validate the syntax
+
+88
+00:03:34,320 --> 00:03:38,330
+ of that code using, well, additional code. And then finally, the
+
+89
+00:03:38,330 --> 00:03:40,320
+ general response and making
+
+90
+00:03:40,320 --> 00:03:43,800
+ sure that the user's question was clearly addressed, that would be
+
+91
+00:03:43,800 --> 00:03:44,560
+ more appropriate to
+
+92
+00:03:44,560 --> 00:03:49,190
+ address through a model grader, given its flexibility. All right,
+
+93
+00:03:49,190 --> 00:03:50,320
+ let's start to implement
+
+94
+00:03:50,320 --> 00:03:53,360
+ first the model grader, because that's believe or not going to be
+
+95
+00:03:53,360 --> 00:03:54,800
+ the easiest one to put together.
+
+96
+00:03:54,800 --> 00:03:58,320
+ I'm going to first begin by going back over to my notebook.
+
+97
+00:03:58,320 --> 00:04:02,590
+ I'm going to find that to do we had put together right here inside of
+
+98
+00:04:02,590 --> 00:04:04,000
+ our run test case function.
+
+99
+00:04:04,000 --> 00:04:08,850
+ And then right above that cell, I'm going to add a new cell with a
+
+100
+00:04:08,850 --> 00:04:10,160
+ function that I'm going to call
+
+101
+00:04:10,880 --> 00:04:15,550
+ grade by model. And I'm going to assume that I'm going to pass in my
+
+102
+00:04:15,550 --> 00:04:17,440
+ test case dictionary.
+
+103
+00:04:17,440 --> 00:04:20,990
+ Remember, the test case dictionary is essentially these objects right
+
+104
+00:04:20,990 --> 00:04:22,480
+ here, each of these data set
+
+105
+00:04:22,480 --> 00:04:26,640
+ values, these are our test cases. I'm also going to pass in the
+
+106
+00:04:26,640 --> 00:04:29,360
+ output from our original model call.
+
+107
+00:04:29,360 --> 00:04:34,070
+ And then inside of here, we're going to essentially make a call off
+
+108
+00:04:34,070 --> 00:04:36,080
+ to a model and ask it to grade
+
+109
+00:04:36,080 --> 00:04:39,740
+ the output. So for this, we usually end up writing a fairly long
+
+110
+00:04:39,740 --> 00:04:41,280
+ prompt. And again, just to save
+
+111
+00:04:41,280 --> 00:04:45,080
+ us a little bit of time, I'm going to copy paste a prompt in. So here
+
+112
+00:04:45,080 --> 00:04:47,520
+ we go. I'm going to paste this
+
+113
+00:04:47,520 --> 00:04:51,190
+ in. And yes, it is a little bit long, but this is kind of the bare
+
+114
+00:04:51,190 --> 00:04:52,720
+ minimum of what we want.
+
+115
+00:04:52,720 --> 00:04:57,710
+ So this prompt is going to set a role. It's then going to ask very
+
+116
+00:04:57,710 --> 00:05:00,160
+ clearly for the model to evaluate
+
+117
+00:05:00,160 --> 00:05:05,050
+ a AI generated solution. We're then going to print out the task. We
+
+118
+00:05:05,050 --> 00:05:06,640
+ 're then going to
+
+119
+00:05:06,640 --> 00:05:10,300
+ list out the solution that was generated by the model. And then we're
+
+120
+00:05:10,300 --> 00:05:11,200
+ going to provide some
+
+121
+00:05:11,200 --> 00:05:14,840
+ directions on exactly how to respond. In this particular case, I'm
+
+122
+00:05:14,840 --> 00:05:16,240
+ asking the model to give me
+
+123
+00:05:16,240 --> 00:05:20,620
+ a list of strengths and weaknesses of the AI generated solution,
+
+124
+00:05:20,620 --> 00:05:21,520
+ along with some reasoning
+
+125
+00:05:21,520 --> 00:05:25,680
+ behind that and an actual score. Now we could just ask for a score by
+
+126
+00:05:25,680 --> 00:05:27,440
+ itself. But if you do so,
+
+127
+00:05:27,440 --> 00:05:31,230
+ you're going to see very often you tend to get scores of just six. So
+
+128
+00:05:31,230 --> 00:05:32,240
+ if you don't ask for any
+
+129
+00:05:32,240 --> 00:05:35,390
+ additional strengths or weaknesses or reasoning, you're going to very
+
+130
+00:05:35,390 --> 00:05:36,800
+ often just get very middling
+
+131
+00:05:36,800 --> 00:05:39,900
+ scores because the model kind of assumes, well, could be better,
+
+132
+00:05:39,900 --> 00:05:41,600
+ could be worse, we'll give it a six.
+
+133
+00:05:41,600 --> 00:05:44,800
+ By asking the model to provide some reasoning, strengths and
+
+134
+00:05:44,800 --> 00:05:46,240
+ weaknesses, you really make it
+
+135
+00:05:46,240 --> 00:05:50,920
+ hone in and decide upon a more concrete score. So now we have that
+
+136
+00:05:50,920 --> 00:05:53,680
+ prompt in here. I'm going to
+
+137
+00:05:53,680 --> 00:05:58,420
+ call our additional grading model. So right underneath it, I'll again
+
+138
+00:05:58,420 --> 00:05:59,600
+ make a messages list.
+
+139
+00:05:59,600 --> 00:06:07,120
+ I'll add in a user message. And then because we are getting back some
+
+140
+00:06:07,120 --> 00:06:08,000
+ JSON here,
+
+141
+00:06:08,000 --> 00:06:11,470
+ we need to once again make sure we extract that cleanly by using a
+
+142
+00:06:11,470 --> 00:06:13,280
+ pre-filled assistant message
+
+143
+00:06:13,280 --> 00:06:21,360
+ and a stop sequence. So we'll add a assistant message with back ticks
+
+144
+00:06:21,360 --> 00:06:24,720
+ JSON. And then I'll get
+
+145
+00:06:24,720 --> 00:06:33,100
+ back some eval text. And we'll call chat with messages and a stop
+
+146
+00:06:33,100 --> 00:06:34,800
+ sequence or stop sequences
+
+147
+00:06:34,800 --> 00:06:41,340
+ of once again, closing back ticks. Now this eval text should be a
+
+148
+00:06:41,340 --> 00:06:42,880
+ JSON object with this kind of
+
+149
+00:06:42,880 --> 00:06:47,090
+ structure right here. So I'm going to parse that and just return it.
+
+150
+00:06:47,090 --> 00:06:48,880
+ So I'll return a JSON.loads
+
+151
+00:06:48,880 --> 00:06:55,900
+ with eval text. Okay, so that is our model grader. That's really all
+
+152
+00:06:55,900 --> 00:06:58,320
+ it takes to at least get started.
+
+153
+00:06:58,320 --> 00:07:01,000
+ So now we need to make sure we actually call this grader. To call
+
+154
+00:07:01,000 --> 00:07:02,880
+ the grader, I'll go down to our
+
+155
+00:07:02,880 --> 00:07:07,940
+ to do right here. I'm going to replace score with model grade. And
+
+156
+00:07:07,940 --> 00:07:09,600
+ that's going to be coming
+
+157
+00:07:09,600 --> 00:07:13,750
+ from our grade by model function. And remember, we have to pass in
+
+158
+00:07:13,750 --> 00:07:15,840
+ the test case along with the
+
+159
+00:07:15,840 --> 00:07:20,380
+ output from actually running the prompt. And then from this, we're
+
+160
+00:07:20,380 --> 00:07:21,680
+ going to get a score
+
+161
+00:07:21,680 --> 00:07:27,590
+ from model grade. And I'm also going to extract from that dictionary
+
+162
+00:07:27,590 --> 00:07:28,880
+ that gets returned
+
+163
+00:07:28,880 --> 00:07:38,000
+ the reasoning behind the score. Inside of this model grade dictionary
+
+164
+00:07:38,000 --> 00:07:38,880
+ that we are returning,
+
+165
+00:07:38,880 --> 00:07:42,450
+ there is also going to be the strengths and weaknesses list. You
+
+166
+00:07:42,450 --> 00:07:43,200
+ could definitely extract
+
+167
+00:07:43,200 --> 00:07:45,360
+ those as well as you want, but it's going to keep our example a
+
+168
+00:07:45,360 --> 00:07:46,480
+ little bit more concise.
+
+169
+00:07:46,480 --> 00:07:50,490
+ I'm going to take the score and reasoning and put them into this
+
+170
+00:07:50,490 --> 00:07:51,680
+ final output dictionary.
+
+171
+00:07:51,680 --> 00:07:57,120
+ So I will add in some additional keys here of score. Oh, I already
+
+172
+00:07:57,120 --> 00:07:57,920
+ have score right there. My
+
+173
+00:07:57,920 --> 00:08:03,120
+ mistakes. I don't need that. But I do need reasoning. And that will
+
+174
+00:08:03,120 --> 00:08:04,640
+ be reasoning.
+
+175
+00:08:06,480 --> 00:08:09,800
+ Okay, so that looks good. I'm now going to make sure I run these
+
+176
+00:08:09,800 --> 00:08:10,400
+ cells.
+
+177
+00:08:10,400 --> 00:08:15,940
+ It's going to run that one update run test case. And then I'm going
+
+178
+00:08:15,940 --> 00:08:19,360
+ to rerun my actual evaluation.
+
+179
+00:08:19,360 --> 00:08:23,140
+ That is going to take a while to complete. For me, it takes about 22
+
+180
+00:08:23,140 --> 00:08:24,320
+ seconds this time around.
+
+181
+00:08:24,320 --> 00:08:28,770
+ And now if I print out those results, let's see what we get. So I've
+
+182
+00:08:28,770 --> 00:08:30,000
+ now got the generated
+
+183
+00:08:30,000 --> 00:08:33,600
+ output here. And if I scroll down a little bit, I can take a look at
+
+184
+00:08:33,600 --> 00:08:34,640
+ the score that was
+
+185
+00:08:34,640 --> 00:08:38,080
+ generated by the model and some reasoning behind that score. So in
+
+186
+00:08:38,080 --> 00:08:39,600
+ this case, I got an eight and
+
+187
+00:08:39,600 --> 00:08:43,280
+ it's not bad. And that's why I got the eight. And if I keep going
+
+188
+00:08:43,280 --> 00:08:45,520
+ down, the next one got a seven.
+
+189
+00:08:45,520 --> 00:08:49,020
+ And then finally, I got a six. So last thing we would probably want
+
+190
+00:08:49,020 --> 00:08:50,400
+ to do here is take all these
+
+191
+00:08:50,400 --> 00:08:54,530
+ scores, add them together, get an average and print that out. So we
+
+192
+00:08:54,530 --> 00:08:56,160
+ get a final, very objective
+
+193
+00:08:56,160 --> 00:09:00,180
+ score to tell us how well our prompt is currently functioning. So to
+
+194
+00:09:00,180 --> 00:09:02,000
+ average all these scores out
+
+195
+00:09:02,000 --> 00:09:05,200
+ and print results, I

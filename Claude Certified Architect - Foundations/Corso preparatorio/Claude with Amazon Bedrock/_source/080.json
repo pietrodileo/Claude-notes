@@ -1,0 +1,85 @@
+{
+  "section": "Agents",
+  "title": "How Computer Use works",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276805",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559834%2F12_-_008_-_How_Computer_Use_Works_01.1748559834652.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559835%2F12_-_008_-_How_Computer_Use_Works_05.1748559835205.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559835%2F12_-_008_-_How_Computer_Use_Works_07.1748559835689.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559837%2F12_-_008_-_How_Computer_Use_Works_08.1748559836893.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559837%2F12_-_008_-_How_Computer_Use_Works_09.1748559837358.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559838%2F12_-_008_-_How_Computer_Use_Works_10.1748559837858.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559838%2F12_-_008_-_How_Computer_Use_Works_15.1748559838343.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559839%2F12_-_008_-_How_Computer_Use_Works_19.1748559838860.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276805#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_RNgrsswb_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Computer use in Claude works exactly like regular tool use - it's built on the same foundation you're already familiar with. The key difference is that instead of calling a weather API or database function, Claude is making requests to control a computer interface.</p>\n<h2>Tool Use Refresher</h2>\n<p>Before diving into computer use, let's quickly review how standard tool use works. When you want Claude to use a tool, you send a request that includes both a user message and a tool schema. The tool schema describes the additional functionality you want to expose to Claude.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559834%2F12_-_008_-_How_Computer_Use_Works_01.1748559834652.png\"/>\n<p>Here's the typical flow:</p>\n<ol>\n<li>You send Claude a question along with available tool schemas</li>\n<li>Claude analyzes the request and decides it needs to use a tool</li>\n<li>Claude responds with a tool use request containing the tool name and required inputs</li>\n<li>Your server executes the tool function and returns the result</li>\n<li>You send the tool result back to Claude</li>\n</ol>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559835%2F12_-_008_-_How_Computer_Use_Works_05.1748559835205.png\"/>\n<p>For example, if you ask about weather in San Francisco, Claude might call a <code>get_weather</code> function with the location parameter, your server fetches the weather data, and you return the result to Claude.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559835%2F12_-_008_-_How_Computer_Use_Works_07.1748559835689.png\"/>\n<h2>Computer Use: Same Flow, Different Tool</h2>\n<p>Computer use follows this exact same pattern. The difference is in what the \"tool\" actually does - instead of fetching weather data, it simulates computer interactions like mouse clicks and keyboard input.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559837%2F12_-_008_-_How_Computer_Use_Works_08.1748559836893.png\"/>\n<p>When you enable computer use, you send Claude a special tool schema that gets automatically expanded behind the scenes. What starts as a simple schema on your end becomes a comprehensive interface that tells Claude it can perform actions like:</p>\n<ul>\n<li>Mouse movements and clicks</li>\n<li>Keyboard input and key combinations</li>\n<li>Taking screenshots</li>\n<li>Scrolling and other interface interactions</li>\n</ul>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559837%2F12_-_008_-_How_Computer_Use_Works_09.1748559837358.png\"/>\n<p>The tool schema you send is minimal, but it automatically converts into a detailed specification that includes all the computer interaction capabilities Claude needs.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559838%2F12_-_008_-_How_Computer_Use_Works_10.1748559837858.png\"/>\n<h2>The Technical Implementation</h2>\n<p>To make computer use work, you need a computing environment that can programmatically execute the actions Claude requests. The reference implementation uses a Docker container running Firefox, along with code that can simulate keypresses and mouse movements.</p>\n<p>When Claude decides to interact with the computer, it sends a tool use request just like any other tool. Your server receives this request and executes the corresponding action in the containerized environment - whether that's clicking a button, typing text, or taking a screenshot.</p>\n<p>The important thing to understand is that Claude isn't directly controlling a computer. It's making tool requests, and your infrastructure translates those requests into actual computer interactions.</p>\n<h2>Getting Started</h2>\n<p>You don't need to build this infrastructure from scratch. Anthropic provides a reference implementation that handles all the complex parts for you.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559838%2F12_-_008_-_How_Computer_Use_Works_15.1748559838343.png\"/>\n<p>To set up computer use, you need:</p>\n<ol>\n<li>A Docker runtime installed on your system</li>\n<li>An AWS profile configured locally (usually \"default\")</li>\n<li>The reference implementation from the Anthropic quickstarts repository</li>\n</ol>\n<p>Once you have these prerequisites, you can start the Docker container with a single command. This gives you access to the same interface shown in the demonstrations - a chat interface on the left where you can talk to Claude, and a browser environment on the right where Claude can interact with web pages and applications.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559839%2F12_-_008_-_How_Computer_Use_Works_19.1748559838860.png\"/>\n<p>The setup process is straightforward, and the full setup guide is available in the Anthropic quickstarts repository on GitHub. This reference implementation provides everything you need to start experimenting with Claude's computer use capabilities in a safe, contained environment.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_RNgrsswb_Akyo8gQO_div",
+    "botr_RNgrsswb_Akyo8gQO_div_jwpsrv",
+    "botr_RNgrsswb_Akyo8gQO_div_gapro",
+    "botr_RNgrsswb_Akyo8gQO_div_related"
+  ],
+  "duration": 210.3666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Hindi",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/SqBIi2sa.srt",
+    "https://cdn.jwplayer.com/tracks/9QidQdgU.srt",
+    "https://cdn.jwplayer.com/tracks/bZKrbTcD.srt",
+    "https://cdn.jwplayer.com/tracks/Z9Fv3Esi.srt",
+    "https://cdn.jwplayer.com/tracks/rvjooiaQ.srt",
+    "https://cdn.jwplayer.com/tracks/TGYpGGKx.srt",
+    "https://cdn.jwplayer.com/tracks/ZeKrQoIR.srt",
+    "https://cdn.jwplayer.com/tracks/BwoE75tK.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/SqBIi2sa.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

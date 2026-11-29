@@ -1,0 +1,447 @@
+1
+00:00:00,000 --> 00:00:02,570
+ The next thing I want to show you is how to have a long running
+
+2
+00:00:02,570 --> 00:00:06,100
+ conversation that includes tool use you'll notice that I collapsed
+
+3
+00:00:06,100 --> 00:00:09,740
+ the cell that has our run tools implementation just make things a
+
+4
+00:00:09,740 --> 00:00:11,000
+ little bit easier to read.
+
+5
+00:00:11,000 --> 00:00:14,280
+ Now as we saw at the end of last video right now everything works
+
+6
+00:00:14,280 --> 00:00:17,210
+ just fine, but I want you to notice what happens if I change the
+
+7
+00:00:17,210 --> 00:00:20,740
+ original query right here and if I instead say something like what is
+
+8
+00:00:20,740 --> 00:00:22,000
+ one plus one.
+
+9
+00:00:22,000 --> 00:00:25,850
+ So if I run that I will get back it responds really quickly. I'll
+
+10
+00:00:25,850 --> 00:00:29,510
+ then add in the result of running tools to messages and print out
+
+11
+00:00:29,510 --> 00:00:32,000
+ messages and let's see what happens.
+
+12
+00:00:32,000 --> 00:00:36,200
+ So in this scenario we got back a response from the assistant that
+
+13
+00:00:36,200 --> 00:00:40,260
+ did not include any tool use requests. So we kind of erroneously
+
+14
+00:00:40,260 --> 00:00:43,000
+ added in this completely empty message right here.
+
+15
+00:00:43,000 --> 00:00:46,950
+ In order to have a long running conversation that includes tools what
+
+16
+00:00:46,950 --> 00:00:50,670
+ we should really do is take a look at the stop reason that comes back
+
+17
+00:00:50,670 --> 00:00:52,000
+ inside response.
+
+18
+00:00:52,000 --> 00:00:55,570
+ Remember whenever we get a response back from Claude it's going to
+
+19
+00:00:55,570 --> 00:00:59,140
+ include a stop reason we should really consider the stop reason in
+
+20
+00:00:59,140 --> 00:01:03,000
+ deciding whether or not we need to process any tool use requests.
+
+21
+00:01:03,000 --> 00:01:06,420
+ So let's do a little refactor here back inside of my notebook. I'm
+
+22
+00:01:06,420 --> 00:01:09,610
+ going to first do a little bit of code cleanup. I'm going to find the
+
+23
+00:01:09,610 --> 00:01:12,790
+ example conversation we had right here. I'm going to delete that cell
+
+24
+00:01:12,790 --> 00:01:13,000
+.
+
+25
+00:01:13,000 --> 00:01:18,240
+ I'm going to delete this example one right here and this one right
+
+26
+00:01:18,240 --> 00:01:19,000
+ here.
+
+27
+00:01:19,000 --> 00:01:22,790
+ Next up I'm going to go up to the very top where we have our helper
+
+28
+00:01:22,790 --> 00:01:27,000
+ functions defined inside of here we can find the chat function.
+
+29
+00:01:27,000 --> 00:01:30,850
+ Now remember we did refactor here just a little bit ago to always
+
+30
+00:01:30,850 --> 00:01:35,000
+ return text in parts but now I also want to return the stop reason.
+
+31
+00:01:35,000 --> 00:01:39,050
+ We could add in another multiple return element right here so I could
+
+32
+00:01:39,050 --> 00:01:43,200
+ just put in stop reason if we wanted to but that's starting to get a
+
+33
+00:01:43,200 --> 00:01:45,000
+ little bit challenging to work with.
+
+34
+00:01:45,000 --> 00:01:47,980
+ So I'm going to change the return structure of this chat function
+
+35
+00:01:47,980 --> 00:01:49,000
+ just a little bit.
+
+36
+00:01:49,000 --> 00:01:54,810
+ First I'm going to delete text right there. I'm still going to keep
+
+37
+00:01:54,810 --> 00:01:58,590
+ parts and now I'm going to return a dictionary that is going to have
+
+38
+00:01:58,590 --> 00:02:00,000
+ the list of parts.
+
+39
+00:02:00,000 --> 00:02:05,150
+ I'm going to return a stop reason which will come from response stop
+
+40
+00:02:05,150 --> 00:02:09,500
+ reason with a capital R and then I will still return text and I'm
+
+41
+00:02:09,500 --> 00:02:12,000
+ going to do a little fix here on text at the same time.
+
+42
+00:02:12,000 --> 00:02:15,080
+ You see what we had previously we always tried to access the first
+
+43
+00:02:15,080 --> 00:02:18,000
+ part of a message and we always assumed it was a text part.
+
+44
+00:02:18,000 --> 00:02:21,630
+ That's not necessarily always going to be true. So to fix things up
+
+45
+00:02:21,630 --> 00:02:24,000
+ just a little bit I'm going to scan through the list of parts.
+
+46
+00:02:24,000 --> 00:02:27,200
+ I'm going to find all the text parts and just join all the text
+
+47
+00:02:27,200 --> 00:02:28,000
+ together.
+
+48
+00:02:28,000 --> 00:02:36,400
+ So I'll put in a new line and I'm going to join on a comprehension
+
+49
+00:02:36,400 --> 00:02:42,000
+ with P text for P in parts if text in P like so.
+
+50
+00:02:42,000 --> 00:02:45,760
+ All right so now we are getting a list of parts we got the text and
+
+51
+00:02:45,760 --> 00:02:47,000
+ our stop reason.
+
+52
+00:02:47,000 --> 00:02:50,290
+ We could at this point kind of just return the entire response object
+
+53
+00:02:50,290 --> 00:02:53,510
+ but doing this pre processing just kind of a nice little thing to add
+
+54
+00:02:53,510 --> 00:02:54,000
+ in.
+
+55
+00:02:54,000 --> 00:02:57,420
+ Now I'm going to rerun that cell and now let me show you how we are
+
+56
+00:02:57,420 --> 00:03:00,000
+ going to use that improved chat function.
+
+57
+00:03:00,000 --> 00:03:03,500
+ I'm going to add a new code block here at the bottom and inside of
+
+58
+00:03:03,500 --> 00:03:06,690
+ here we are going to make a new function that's going to handle a
+
+59
+00:03:06,690 --> 00:03:10,000
+ multi turn conversation for us that involves tool use.
+
+60
+00:03:10,000 --> 00:03:22,000
+ So I'm going to make a new function called run conversation.
+
+61
+00:03:22,000 --> 00:03:25,320
+ It's going to take in a list of messages and inside of here I'll do a
+
+62
+00:03:25,320 --> 00:03:28,750
+ while true and I'll say result will come from calling chat with the
+
+63
+00:03:28,750 --> 00:03:31,000
+ list of messages and my list of tools.
+
+64
+00:03:31,000 --> 00:03:37,820
+ Right now we only have one tool schema which is get current date time
+
+65
+00:03:37,820 --> 00:03:39,000
+ schema.
+
+66
+00:03:39,000 --> 00:03:47,960
+ Then I'm going to add assistant message to messages with result parts
+
+67
+00:03:47,960 --> 00:03:48,000
+.
+
+68
+00:03:48,000 --> 00:03:50,960
+ So that's where we are taking all those tool use parts and
+
+69
+00:03:50,960 --> 00:03:54,630
+ potentially text parts and adding them into our message history as an
+
+70
+00:03:54,630 --> 00:03:56,000
+ assistant message.
+
+71
+00:03:56,000 --> 00:04:00,760
+ I'm then going to print out whatever result text we got back just so
+
+72
+00:04:00,760 --> 00:04:04,000
+ we can kind of monitor the conversation.
+
+73
+00:04:04,000 --> 00:04:11,000
+ If the results stop reason is not equal to tool use.
+
+74
+00:04:11,000 --> 00:04:14,000
+ Then I'm going to break out of the while loop.
+
+75
+00:04:14,000 --> 00:04:16,760
+ So in other words if we're not asking for a tool that means we must
+
+76
+00:04:16,760 --> 00:04:19,790
+ have hit some other reason to stop the conversation and we don't need
+
+77
+00:04:19,790 --> 00:04:22,000
+ to continue inside this while loop anymore.
+
+78
+00:04:22,000 --> 00:04:26,040
+ Otherwise if we continue that means that we must have a need to run
+
+79
+00:04:26,040 --> 00:04:27,000
+ some tools.
+
+80
+00:04:27,000 --> 00:04:33,910
+ So I'm going to get my tool result parts by calling run tools and
+
+81
+00:04:33,910 --> 00:04:43,000
+ pass in those parts and add that as a user message to messages.
+
+82
+00:04:43,000 --> 00:04:50,000
+ And that's it. So now whenever we run this function we'll pass in a
+
+83
+00:04:50,000 --> 00:04:50,000
+ list of messages. We're going to get back a result.
+
+84
+00:04:50,000 --> 00:04:54,320
+ If we have need of calling any tools we will do so and continue
+
+85
+00:04:54,320 --> 00:04:58,850
+ inside of the while loop again until we finally get a response back
+
+86
+00:04:58,850 --> 00:05:02,000
+ that does not ask us to do any kind of tool use.
+
+87
+00:05:02,000 --> 00:05:06,880
+ At the very bottom here outside of the while loop I will return
+
+88
+00:05:06,880 --> 00:05:08,000
+ messages.
+
+89
+00:05:08,000 --> 00:05:14,000
+ So I'm going to run this and let's do a test down here.
+
+90
+00:05:14,000 --> 00:05:21,000
+ I'll ask what we need to make our list of messages first my mistake.
+
+91
+00:05:21,000 --> 00:05:29,990
+ I'll add a user message of what time is it and call run conversation
+
+92
+00:05:29,990 --> 00:05:32,000
+ with the messages.
+
+93
+00:05:32,000 --> 00:05:35,240
+ So now let's test this and see how we're doing and we should see the
+
+94
+00:05:35,240 --> 00:05:39,000
+ conversation kind of progress as Claude figures out what is going on.
+
+95
+00:05:39,000 --> 00:05:42,240
+ Okay so there we go we've got first I can help you figure out the
+
+96
+00:05:42,240 --> 00:05:45,980
+ current time let me use a tool to figure out the current time for you
+
+97
+00:05:45,980 --> 00:05:46,000
+.
+
+98
+00:05:46,000 --> 00:05:49,370
+ I then get the current time and then I see my entire log of messages
+
+99
+00:05:49,370 --> 00:05:52,020
+ right here and you can absolutely go through this and just verify
+
+100
+00:05:52,020 --> 00:05:54,000
+ that we have the correct ordering of messages.
+
+101
+00:05:54,000 --> 00:05:58,090
+ We've got our original user we've got the tool use request we've got
+
+102
+00:05:58,090 --> 00:06:01,780
+ the tool result being sent back to Claude and then a final assistant
+
+103
+00:06:01,780 --> 00:06:05,000
+ message coming back that does not ask for any tools.
+
+104
+00:06:05,000 --> 00:06:08,460
+ So the nice thing about this approach is it should very easily also
+
+105
+00:06:08,460 --> 00:06:12,000
+ support questions that don't require required tool use at all.
+
+106
+00:06:12,000 --> 00:06:16,420
+ So if I ask what is one plus one we should just about immediately see
+
+107
+00:06:16,420 --> 00:06:19,000
+ a response back and yes there we go.
+
+108
+00:06:19,000 --> 00:06:22,620
+ Alright so this is excellent the last thing we really have to do to
+
+109
+00:06:22,620 --> 00:06:26,560
+ finish up this section is go through adding in multiple tools because
+
+110
+00:06:26,560 --> 00:06:30,480
+ right now we just have one just adds in the current time not super
+
+111
+00:06:30,480 --> 00:06:33,470
+ useful so we're going to add in those last little pieces in just a
+
+112
+00:06:33,470 --> 00:06:34,000
+ moment.

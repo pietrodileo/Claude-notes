@@ -1,0 +1,54 @@
+{
+  "section": "Course introduction",
+  "title": "Introduction to the course",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/241929",
+  "html": "\n<div>\n<sjwc-lesson-content-item class=\"sjwc-course-flexible-content\">\n<sjwc-video aspect-ratio=\"1.7777777777777777\" error-copy=\"Uh oh! Something went wrong, please try again.\" fullscreen-lesson=\"false\" player-complete-callback=\"lessonPlayerCompleteCallback\" player-id=\"Akyo8gQO\" processing-copy=\"This video is still being processed. Please check back later and refresh the page.\" type=\"VIDEO_JWPLAYER\" video-id=\"ICVmiGCa\"><div class=\"course-fixed-content-video course-fixed-content-video-flexible-lesson sjwc-video\"><div class=\"video-max\" style=\"width: 100%;\"><sjwc-jwplayer aspect-ratio=\"1.7777777777777777\" error-copy=\"Uh oh! Something went wrong, please try again.\" player-complete-callback=\"lessonPlayerCompleteCallback\" player-id=\"Akyo8gQO\" processing-copy=\"This video is still being processed. Please check back later and refresh the page.\" video-id=\"ICVmiGCa\"><div></div></sjwc-jwplayer></div></div>\n</sjwc-video></sjwc-lesson-content-item>\n</div>\n",
+  "iframes": [],
+  "images": [],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/241929#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "ICVmiGCa",
+      "label": "Video Player - 001 - Welcome to the course.mp4"
+    },
+    {
+      "id": "botr_ICVmiGCa_Akyo8gQO_e30838cc-89a0-4a88-a310-333f13f7ec03_div",
+      "label": "Video Player - 001 - Welcome to the course.mp4"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Welcome to the course! This module will help you:</p>\n<ul>\n<li>Understand the course structure and learning path</li>\n<li>Identify the key skills and knowledge areas covered in the course</li>\n<li>Recognize the intended audience and assess personal readiness for the course</li>\n</ul>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_ICVmiGCa_Akyo8gQO_82c5bab8-234b-4eea-bef1-38acf2ed45be_div",
+    "botr_ICVmiGCa_Akyo8gQO_82c5bab8-234b-4eea-bef1-38acf2ed45be_div_jwpsrv",
+    "botr_ICVmiGCa_Akyo8gQO_82c5bab8-234b-4eea-bef1-38acf2ed45be_div_gapro"
+  ],
+  "duration": 64.8,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://content.jwplatform.com/tracks/eWpXdW5x.srt",
+    "https://content.jwplatform.com/tracks/dDznB78B.srt",
+    "https://content.jwplatform.com/tracks/kOhcZ4eF.srt",
+    "https://content.jwplatform.com/tracks/H6h8orcT.srt",
+    "https://content.jwplatform.com/tracks/ZXWgWSk6.srt",
+    "https://content.jwplatform.com/tracks/ty1sswkE.srt",
+    "https://content.jwplatform.com/tracks/6mpIitnd.srt"
+  ],
+  "englishCaptionUrl": "https://content.jwplatform.com/tracks/eWpXdW5x.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

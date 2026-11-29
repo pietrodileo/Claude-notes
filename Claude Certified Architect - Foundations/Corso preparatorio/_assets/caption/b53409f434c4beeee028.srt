@@ -1,0 +1,179 @@
+1
+00:00:00,031 --> 00:00:02,875
+Hello and welcome to your guide on getting started with Claude.
+
+2
+00:00:03,335 --> 00:00:06,000
+My name is Stephen Grider, and I am a member of Technical Staff
+
+3
+00:00:06,139 --> 00:00:08,823
+at Anthropic. In this video, I'm going to give you a quick
+
+4
+00:00:08,923 --> 00:00:11,507
+introduction of the course. I'll help you understand what topics
+
+5
+00:00:11,528 --> 00:00:14,131
+we'll be covering, requirements to get through the course, and I'll
+
+6
+00:00:14,151 --> 00:00:16,716
+give you some tips on how to succeed. We are going
+
+7
+00:00:16,756 --> 00:00:19,620
+to cover a wide variety of topics throughout the course. We
+
+8
+00:00:19,660 --> 00:00:22,443
+will first begin with some background on models offered by Anthropic,
+
+9
+00:00:22,765 --> 00:00:25,347
+then quickly pivot to understanding how to access them through
+
+10
+00:00:25,388 --> 00:00:28,013
+vertex. From there, we'll focus on prompting,
+
+11
+00:00:28,254 --> 00:00:30,899
+first with evaluations, then engineering techniques.
+
+12
+00:00:31,400 --> 00:00:34,406
+Next up, we'll be a deep dive on expanding Claude's capabilities
+
+13
+00:00:34,466 --> 00:00:37,694
+through tool use. We will understand how to get task-specific
+
+14
+00:00:37,854 --> 00:00:40,600
+context into Claude with retrieval augmented generation,
+
+15
+00:00:40,981 --> 00:00:43,527
+then focus on connecting Claude to new services with
+
+16
+00:00:43,606 --> 00:00:46,164
+model context protocol. We'll walk through
+
+17
+00:00:46,183 --> 00:00:48,909
+two agents created by Anthropic, named Claude Code
+
+18
+00:00:49,070 --> 00:00:51,676
+and Compute Use, and understand how to apply them to solve
+
+19
+00:00:51,716 --> 00:00:54,301
+interesting problems. Finally, we'll spend some time
+
+20
+00:00:54,362 --> 00:00:57,448
+to learn how to handle more complex tasks with workflows
+
+21
+00:00:57,548 --> 00:01:00,134
+and agents. There's a lot of content to cover
+
+22
+00:01:00,173 --> 00:01:02,700
+here, so there are a couple of expectations on
+
+23
+00:01:02,759 --> 00:01:05,525
+your side to make sure that we can get through everything.
+
+24
+00:01:05,506 --> 00:01:08,489
+First, you need to have a basic understanding of Python, along
+
+25
+00:01:08,530 --> 00:01:11,253
+with a Python environment that can run notebooks. The
+
+26
+00:01:11,293 --> 00:01:13,995
+vast majority of code in this course will be written into and
+
+27
+00:01:14,156 --> 00:01:16,780
+executed from notebooks. You will also need
+
+28
+00:01:16,799 --> 00:01:19,763
+a Google Cloud account that has access to both vertex
+
+29
+00:01:20,103 --> 00:01:22,667
+and the Anthropic models. Lastly, given the
+
+30
+00:01:22,706 --> 00:01:25,310
+speed at which we'll cover different topics, I do have
+
+31
+00:01:25,349 --> 00:01:28,093
+some tips to help you find success. First, I
+
+32
+00:01:28,174 --> 00:01:31,037
+highly recommend you write code alongside me. Watching
+
+33
+00:01:31,076 --> 00:01:34,281
+someone else author code isn't really enough to absorb it.
+
+34
+00:01:34,260 --> 00:01:36,864
+Second, consider speeding up the video playback speed
+
+35
+00:01:36,965 --> 00:01:39,468
+in the video player that you are using. This will help you get
+
+36
+00:01:39,489 --> 00:01:42,212
+through the content at a faster pace and make it easier
+
+37
+00:01:42,233 --> 00:01:44,996
+to review specific videos that you might find challenging.
+
+38
+00:01:46,037 --> 00:01:48,561
+Third, you've got to apply some of the techniques that you learn
+
+39
+00:01:48,621 --> 00:01:51,445
+throughout the course. Consider expanding or altering
+
+40
+00:01:51,486 --> 00:01:54,150
+the different notebooks that we author. Fourth,
+
+41
+00:01:54,349 --> 00:01:56,894
+if you get stuck at any point in time, ask Claude for
+
+42
+00:01:56,953 --> 00:02:00,019
+help. Claude can get you unstuck from just about any situation
+
+43
+00:02:00,058 --> 00:02:03,102
+or clarify points that you might find confusing.
+
+44
+00:02:03,337 --> 00:02:05,936
+Well, that's enough of an introduction for now, so let's start
+
+45
+00:02:05,977 --> 00:02:07,811
+learning about Claude in the next video.

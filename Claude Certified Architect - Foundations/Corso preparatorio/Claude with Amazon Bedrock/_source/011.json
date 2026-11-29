@@ -1,0 +1,73 @@
+{
+  "section": "Working with the API",
+  "title": "Controlling model output",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276723",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557716%2F05_-_009_-_Controlling_Model_Output_01.1748557716044.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557716%2F05_-_009_-_Controlling_Model_Output_05.1748557716502.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557717%2F05_-_009_-_Controlling_Model_Output_14.1748557717103.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276723#"
+    },
+    {
+      "text": "004_Controlling_Output_complete.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745960360/004_Controlling_Output_complete.ipynb"
+    },
+    {
+      "text": "004_Controlling_Output.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745960361/004_Controlling_Output.ipynb"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_i4ZAgwI9_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Beyond crafting better prompts, there are two powerful techniques for controlling Claude's output: prefilled assistant messages and stop sequences. These methods give you precise control over how Claude responds and when it stops generating text.</p>\n<h2>Prefilled Assistant Messages</h2>\n<p>Message prefilling lets you provide the beginning of Claude's response, which strongly influences the direction of its answer. Instead of letting Claude decide how to start its response, you give it a specific opening that steers the conversation.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557716%2F05_-_009_-_Controlling_Model_Output_01.1748557716044.png\"/>\n<p>Here's how it works: you build your normal list of messages with the user's question, but then add an assistant message at the end containing the start of the response you want. When Claude processes this, it sees the assistant message and thinks \"I've already started responding to this question, so I should continue from where I left off.\"</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557716%2F05_-_009_-_Controlling_Model_Output_05.1748557716502.png\"/>\n<p>For example, if you ask \"Is tea or coffee better at breakfast?\" and prefill with \"Coffee is better because\", Claude will continue from that point and build a response supporting coffee. The key insight is that Claude will pick up exactly where your prefilled text ends - it won't repeat what you've written.</p>\n<p>Let's see this in practice:</p>\n<pre><code>messages = []\nadd_user_message(messages, \"Is coffee or tea better for breakfast?\")\nadd_assistant_message(messages, \"Coffee is better because\")\n\nchat(messages)</code></pre>\n<p>This returns something like \"it has more caffeine.\" Notice that Claude continues directly from your prefilled text, so you'll need to combine both parts to get the complete response: \"Coffee is better because it has more caffeine.\"</p>\n<p>You can steer Claude in any direction by changing your prefilled text:</p>\n<ul>\n<li><code>\"Tea is better because\"</code> - pushes toward tea</li>\n<li><code>\"They are the same because\"</code> - creates a neutral response</li>\n</ul>\n<h2>Stop Sequences</h2>\n<p>Stop sequences force Claude to end its response immediately when it generates specific text. This is useful when you want to truncate output at a particular point or prevent Claude from continuing past a certain marker.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557717%2F05_-_009_-_Controlling_Model_Output_14.1748557717103.png\"/>\n<p>The concept is straightforward: you provide a list of strings, and as soon as Claude generates any of those strings, it stops and returns whatever it has generated so far. The stop sequence itself is not included in the response.</p>\n<p>To use stop sequences, you need to modify your chat function to accept them as a parameter:</p>\n<pre><code>def chat(messages, system=None, temperature=1.0, stop_sequences=[]):\n    params = {\n        \"modelId\": model_id,\n        \"messages\": messages,\n        \"inferenceConfig\": {\n            \"temperature\": temperature,\n            \"stopSequences\": stop_sequences\n        },\n    }</code></pre>\n<p>Here's a practical example:</p>\n<pre><code>messages = []\nadd_user_message(messages, \"Count from 1 to 10\")\n\nchat(messages, stop_sequences=[\"5\"])</code></pre>\n<p>This returns \"1, 2, 3, 4,\" and stops before including the \"5\". You can specify multiple stop sequences, and Claude will stop at whichever one it encounters first:</p>\n<pre><code>chat(messages, stop_sequences=[\"5\", \"3, 4\"])</code></pre>\n<p>Stop sequences are particularly useful for:</p>\n<ul>\n<li>Controlling the length of responses</li>\n<li>Stopping at natural breakpoints in structured output</li>\n<li>Preventing Claude from continuing past specific markers or delimiters</li>\n</ul>\n<p>Both techniques give you fine-grained control over Claude's behavior, allowing you to shape responses in ways that simple prompting alone cannot achieve.</p>\n</div>\n</div>\n<div>\n<h4 class=\"sj-text-downloads\"><span>Downloads</span></h4>\n<ul class=\"no-bullet\">\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745960360/004_Controlling_Output_complete.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>004_Controlling_Output_complete.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745960361/004_Controlling_Output.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>004_Controlling_Output.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n</ul>\n</div>\n",
+  "videoIds": [
+    "botr_i4ZAgwI9_Akyo8gQO_div",
+    "botr_i4ZAgwI9_Akyo8gQO_div_jwpsrv",
+    "botr_i4ZAgwI9_Akyo8gQO_div_gapro",
+    "botr_i4ZAgwI9_Akyo8gQO_div_related"
+  ],
+  "duration": 404.4333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Hindi",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/D3HkLYde.srt",
+    "https://cdn.jwplayer.com/tracks/sxd0JPCc.srt",
+    "https://cdn.jwplayer.com/tracks/o2LLRXrJ.srt",
+    "https://cdn.jwplayer.com/tracks/5X5GzHjY.srt",
+    "https://cdn.jwplayer.com/tracks/dTeh7aut.srt",
+    "https://cdn.jwplayer.com/tracks/2w4tEJzI.srt",
+    "https://cdn.jwplayer.com/tracks/rePZHUJH.srt",
+    "https://cdn.jwplayer.com/tracks/ZegnfGyk.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/D3HkLYde.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

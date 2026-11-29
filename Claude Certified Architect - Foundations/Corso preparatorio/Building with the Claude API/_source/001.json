@@ -1,0 +1,49 @@
+{
+  "section": "Introduction",
+  "title": "Welcome to the course",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287818",
+  "html": "\n<div>\n<sjwc-lesson-content-item class=\"sjwc-course-flexible-content\">\n<sjwc-video aspect-ratio=\"1.7777777777777777\" error-copy=\"Uh oh! Something went wrong, please try again.\" fullscreen-lesson=\"false\" player-complete-callback=\"lessonPlayerCompleteCallback\" player-id=\"Akyo8gQO\" processing-copy=\"This video is still being processed. Please check back later and refresh the page.\" type=\"VIDEO_JWPLAYER\" video-id=\"OXpTVHvp\"><div class=\"course-fixed-content-video course-fixed-content-video-flexible-lesson sjwc-video\"><div class=\"video-max\" style=\"width: 100%;\"><sjwc-jwplayer aspect-ratio=\"1.7777777777777777\" error-copy=\"Uh oh! Something went wrong, please try again.\" player-complete-callback=\"lessonPlayerCompleteCallback\" player-id=\"Akyo8gQO\" processing-copy=\"This video is still being processed. Please check back later and refresh the page.\" video-id=\"OXpTVHvp\"><div></div></sjwc-jwplayer></div></div>\n</sjwc-video></sjwc-lesson-content-item>\n</div>\n",
+  "iframes": [],
+  "images": [],
+  "links": [],
+  "videos": [
+    {
+      "id": "OXpTVHvp",
+      "label": "Video Player - 01 - 001 - Welcome to the Course.mp4"
+    },
+    {
+      "id": "botr_OXpTVHvp_Akyo8gQO_ffd20c88-f79c-48a6-b330-6522b23256ca_div",
+      "label": "Video Player - 01 - 001 - Welcome to the Course.mp4"
+    }
+  ],
+  "captionUrls": [
+    "https://content.jwplatform.com/tracks/ZJ95Pl3X.srt",
+    "https://content.jwplatform.com/tracks/wLKPbwK0.srt",
+    "https://content.jwplatform.com/tracks/oqFqX84s.srt",
+    "https://content.jwplatform.com/tracks/kDW83fHL.srt",
+    "https://content.jwplatform.com/tracks/HXSQ3NdD.srt",
+    "https://content.jwplatform.com/tracks/8AYvZupn.srt",
+    "https://content.jwplatform.com/tracks/1mKd31CP.srt"
+  ],
+  "duration": 134.1333,
+  "videoIds": [
+    "botr_OXpTVHvp_Akyo8gQO_db88dcf2-031c-4830-9ff1-7c54e5859eb1_div",
+    "botr_OXpTVHvp_Akyo8gQO_db88dcf2-031c-4830-9ff1-7c54e5859eb1_div_jwpsrv",
+    "botr_OXpTVHvp_Akyo8gQO_db88dcf2-031c-4830-9ff1-7c54e5859eb1_div_gapro"
+  ],
+  "summaryHtml": "",
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "englishCaptionUrl": "https://content.jwplatform.com/tracks/ZJ95Pl3X.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

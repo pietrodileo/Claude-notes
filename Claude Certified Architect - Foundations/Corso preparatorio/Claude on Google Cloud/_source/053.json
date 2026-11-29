@@ -1,0 +1,67 @@
+{
+  "section": "Retrieval Augmented Generation",
+  "title": "Reranking results",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289192",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620879%2F07_-_008_-_Reranking_Results_05.1748620879658.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620880%2F07_-_008_-_Reranking_Results_14.1748620880511.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289192#"
+    },
+    {
+      "text": "006_reranking.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748559853/006_reranking.ipynb"
+    },
+    {
+      "text": "report.md\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748559853/report.md"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_ownCC4iM_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>The hybrid retrieval approach we've built works well, but it still has some rough edges. When we search for \"what did the eng team do with INC-2023-Q4-011?\", we'd expect the Software Engineering section to rank higher since it specifically mentions the engineering team and the incident. However, the Cybersecurity section still comes first.</p>\n<p>This is where re-ranking comes in - a post-processing technique that can significantly improve retrieval accuracy.</p>\n<h2>How Re-ranking Works</h2>\n<p>Re-ranking adds an extra step after your hybrid search process. Instead of just returning the merged results from your vector and BM25 indexes, you pass those results through an LLM for intelligent reordering.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620879%2F07_-_008_-_Reranking_Results_05.1748620879658.png\"/>\n<p>The process is straightforward:</p>\n<ul>\n<li>Run your existing hybrid search (vector + BM25)</li>\n<li>Merge the results as before</li>\n<li>Send the merged results to Claude with a re-ranking prompt</li>\n<li>Get back a reordered list of the most relevant documents</li>\n</ul>\n<h2>The Re-ranking Prompt</h2>\n<p>The prompt structure is simple but effective. You provide Claude with the user's question and all the candidate documents, then ask it to return the most relevant ones in order of decreasing relevance.</p>\n<pre><code>You are about to be given a set of documents, along with an id of each.\nYour task is to select the {k} most relevant documents to answer the user's question.\n\nHere is the user's question:\n&lt;question&gt;\n{query_text}\n&lt;/question&gt;\n\nHere are the documents to select from:\n&lt;documents&gt;\n{joined_docs}\n&lt;/documents&gt;\n\nRespond in the following format:\n```json\n{\n  \"document_ids\": str[] # List document ids, {k} elements long, sorted in order of decreasing relevance\n}\n```</code></pre>\n<h2>Efficiency Considerations</h2>\n<p>A key optimization is using document IDs instead of asking Claude to return full text chunks. If you asked Claude to return the complete text of each relevant document, you'd waste time waiting for it to copy large amounts of text.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620880%2F07_-_008_-_Reranking_Results_14.1748620880511.png\"/>\n<p>Instead, assign each text chunk a unique ID ahead of time, then ask Claude to return just those IDs in the preferred order. This makes the re-ranking process much faster while still giving you the reordered results you need.</p>\n<h2>Implementation</h2>\n<p>The re-ranker function gets called automatically after your initial hybrid search completes. Here's the basic structure:</p>\n<pre><code>def reranker_fn(docs, query_text, k):\n    joined_docs = \"\\n\".join([\n        f\"\"\"\n        &lt;document&gt;\n        &lt;document_id&gt;{doc[\"id\"]}&lt;/document_id&gt;\n        &lt;document_content&gt;{doc[\"content\"]}&lt;/document_content&gt;\n        &lt;/document&gt;\n        \"\"\"\n        for doc in docs\n    ])\n    \n    # Build prompt with user question and documents\n    # Send to Claude with JSON response format\n    # Parse and return reordered document IDs</code></pre>\n<p>You can integrate this into your retriever by passing the re-ranker function as a parameter:</p>\n<pre><code>retriever = Retriever(bm25_index, vector_index, reranker_fn=reranker_fn)</code></pre>\n<h2>Results</h2>\n<p>The re-ranking approach shows clear improvements. When testing the query \"what did the eng team do with INC-2023-Q4-011?\", the Software Engineering section now correctly appears first, ahead of the Cybersecurity section. Claude successfully identified that the user was specifically asking about the engineering team's involvement with the incident.</p>\n<h2>Trade-offs</h2>\n<p>Re-ranking comes with trade-offs to consider:</p>\n<ul>\n<li><strong>Increased latency:</strong> You now need to wait for an additional LLM call to complete</li>\n<li><strong>Improved accuracy:</strong> The LLM can understand context and intent better than pure similarity scores</li>\n<li><strong>Cost considerations:</strong> Each search now requires an LLM API call</li>\n</ul>\n<p>For many applications, the accuracy improvement justifies the additional latency and cost, especially when precise retrieval is critical for your use case.</p>\n</div>\n</div>\n<div>\n<h4 class=\"sj-text-downloads\"><span>Downloads</span></h4>\n<ul class=\"no-bullet\">\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748559853/006_reranking.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>006_reranking.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748559853/report.md\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>report.md</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n</ul>\n</div>\n",
+  "videoIds": [
+    "botr_ownCC4iM_Akyo8gQO_div",
+    "botr_ownCC4iM_Akyo8gQO_div_jwpsrv",
+    "botr_ownCC4iM_Akyo8gQO_div_gapro",
+    "botr_ownCC4iM_Akyo8gQO_div_related"
+  ],
+  "duration": 369.9333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/2jWD4DlK.srt",
+    "https://cdn.jwplayer.com/tracks/uELP4wX0.srt",
+    "https://cdn.jwplayer.com/tracks/CJKNEVA1.srt",
+    "https://cdn.jwplayer.com/tracks/MM25W736.srt",
+    "https://cdn.jwplayer.com/tracks/XCmNk0v2.srt",
+    "https://cdn.jwplayer.com/tracks/BgGjfwXo.srt",
+    "https://cdn.jwplayer.com/tracks/hWxhSLkb.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/2jWD4DlK.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

@@ -1,0 +1,67 @@
+{
+  "section": "RAG and Agentic Search",
+  "title": "Introducing Retrieval Augmented Generation",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287763",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542174%2F07_-_001_-_Introducing_Retrieval_Augmented_Generation_01.1748542174442.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542175%2F07_-_001_-_Introducing_Retrieval_Augmented_Generation_05.1748542174970.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542175%2F07_-_001_-_Introducing_Retrieval_Augmented_Generation_08.1748542175384.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542175%2F07_-_001_-_Introducing_Retrieval_Augmented_Generation_09.1748542175794.jpg"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287763#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_0dYp9ofW_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Retrieval Augmented Generation (RAG) is a technique that helps you work with large documents that are too big to fit into a single prompt. Instead of cramming everything into one massive prompt, RAG breaks documents into chunks and only includes the most relevant pieces when answering questions.</p>\n<h2>The Problem with Large Documents</h2>\n<p>Imagine you have an 800-page financial document and want to ask Claude specific questions about it, like \"What risk factors does this company have?\" You need to get the relevant information from the document to Claude somehow, but there are limits to how much text you can include in a prompt.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542174%2F07_-_001_-_Introducing_Retrieval_Augmented_Generation_01.1748542174442.jpg\"/>\n<h2>Option 1: Include Everything in the Prompt</h2>\n<p>The first approach is straightforward - extract all text from the document and stuff it into your prompt along with the user's question. Your prompt might look like this:</p>\n<pre><code>Answer the user's question about the financial document.\n\n&lt;user_question&gt;\n{user_question}\n&lt;/user_question&gt;\n\n&lt;financial_document&gt;\n{financial_document}\n&lt;/financial_document&gt;</code></pre>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542175%2F07_-_001_-_Introducing_Retrieval_Augmented_Generation_05.1748542174970.jpg\"/>\n<p>This approach has serious limitations:</p>\n<ul>\n<li>There's a hard limit on prompt length - your document might be too long</li>\n<li>Claude becomes less effective with very long prompts</li>\n<li>Larger prompts cost more to process</li>\n<li>Larger prompts take longer to process</li>\n</ul>\n<h2>Option 2: Break Documents into Chunks</h2>\n<p>RAG takes a smarter approach. First, you break the document into smaller chunks during a preprocessing step. Then, when a user asks a question, you find the chunks most relevant to their question and only include those in your prompt.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542175%2F07_-_001_-_Introducing_Retrieval_Augmented_Generation_08.1748542175384.jpg\"/>\n<p>Here's how it works: if someone asks \"What risks does this company face?\" you'd search through your chunks, find the \"Risk Factors\" section, and include just that relevant chunk in your prompt.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542175%2F07_-_001_-_Introducing_Retrieval_Augmented_Generation_09.1748542175794.jpg\"/>\n<h2>Benefits of RAG</h2>\n<ul>\n<li>Claude can focus on only the most relevant content</li>\n<li>Scales up to very large documents</li>\n<li>Works with multiple documents</li>\n<li>Smaller prompts cost less and run faster</li>\n</ul>\n<h2>Challenges with RAG</h2>\n<ul>\n<li>Requires a preprocessing step to chunk documents</li>\n<li>Need a search mechanism to find \"relevant\" chunks</li>\n<li>Included chunks might not contain all the context Claude needs</li>\n<li>Many ways to chunk text - which approach is best?</li>\n</ul>\n<p>For example, you could split documents into equal-sized portions, or you could create chunks based on document structure like headers and sections. Each approach has trade-offs you'll need to evaluate for your specific use case.</p>\n<h2>When to Use RAG</h2>\n<p>RAG involves many technical decisions and requires more work than simply including everything in a prompt. You'll need to analyze whether the benefits outweigh the complexity for your particular application. It's especially valuable when working with very large documents, multiple documents, or when you need to optimize for cost and performance.</p>\n<p>The key insight is that RAG trades simplicity for scalability and efficiency. While it requires more upfront work to implement properly, it enables you to work with document collections that would be impossible to handle with simple prompt stuffing.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_0dYp9ofW_Akyo8gQO_div",
+    "botr_0dYp9ofW_Akyo8gQO_div_jwpsrv",
+    "botr_0dYp9ofW_Akyo8gQO_div_gapro",
+    "botr_0dYp9ofW_Akyo8gQO_div_related"
+  ],
+  "duration": 351.0666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/spfRPrZ8.srt",
+    "https://cdn.jwplayer.com/tracks/rFfbVUX8.srt",
+    "https://cdn.jwplayer.com/tracks/ftvAm441.srt",
+    "https://cdn.jwplayer.com/tracks/HUdy7J2A.srt",
+    "https://cdn.jwplayer.com/tracks/r8A2npCx.srt",
+    "https://cdn.jwplayer.com/tracks/VunHR33Q.srt",
+    "https://cdn.jwplayer.com/tracks/KbKOfxIu.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/spfRPrZ8.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

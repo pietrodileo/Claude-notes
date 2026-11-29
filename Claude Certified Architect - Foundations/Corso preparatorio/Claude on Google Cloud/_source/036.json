@@ -1,0 +1,59 @@
+{
+  "section": "Tool use with Claude",
+  "title": "Handling message blocks",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289179",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 439px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619699%2F06_-_005_-_Handling_Message_Blocks_08.1748619699629.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619700%2F06_-_005_-_Handling_Message_Blocks_15.1748619700334.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289179#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_rvKbRhRj_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>When working with Claude's tool functionality, you'll encounter a new type of response structure that's different from the simple text responses you've seen before. Instead of just getting back a single text block, Claude can now return multi-block messages that contain both text and tool usage information.</p>\n<h2>Making Tool-Enabled API Calls</h2>\n<p>To enable Claude to use tools, you need to include a <code>tools</code> parameter in your API call. Here's how to structure the request:</p>\n<pre><code>messages = []\nmessages.append({\n    \"role\": \"user\",\n    \"content\": \"What is the exact time, formatted as HH:MM:SS?\"\n})\n\nresponse = client.messages.create(\n    model=model,\n    max_tokens=1000,\n    messages=messages,\n    tools=[get_current_datetime_schema],\n)</code></pre>\n<p>The <code>tools</code> parameter takes a list of JSON schemas that describe the available functions Claude can call.</p>\n<h2>Understanding Multi-Block Messages</h2>\n<p>When Claude decides to use a tool, it returns an assistant message with multiple blocks in the content list. This is a significant change from the simple text-only responses you've worked with before.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619699%2F06_-_005_-_Handling_Message_Blocks_08.1748619699629.png\"/>\n<p>A multi-block message typically contains:</p>\n<ul>\n<li><strong>Text Block</strong> - Human-readable text explaining what Claude is doing (like \"I can help you find out the current time. Let me find that information for you\")</li>\n<li><strong>ToolUse Block</strong> - Instructions for your code about which tool to call and what parameters to use</li>\n</ul>\n<p>The ToolUse block includes:</p>\n<ul>\n<li>An ID for tracking the tool call</li>\n<li>The name of the function to call (like \"get_current_datetime\")</li>\n<li>Input parameters formatted according to your JSON schema</li>\n<li>The type designation \"tool_use\"</li>\n</ul>\n<h2>Handling Message History with Multi-Block Content</h2>\n<p>Here's the critical part: Claude doesn't store conversation history, so you must manage it manually. When working with tool responses, you need to preserve the entire content structure, including all blocks.</p>\n<p>Instead of just extracting text, you need to append the complete response content:</p>\n<pre><code>messages.append({\n    \"role\": \"assistant\",\n    \"content\": response.content\n})</code></pre>\n<p>This preserves both the text block and the tool use block, maintaining the full conversation context for future API calls.</p>\n<h2>The Complete Flow</h2>\n<p>The tool usage process follows this pattern:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619700%2F06_-_005_-_Handling_Message_Blocks_15.1748619700334.png\"/>\n<ol>\n<li>Send user message with tool schema to Claude</li>\n<li>Receive multi-block assistant message (text + tool use)</li>\n<li>Extract tool call information and execute the function</li>\n<li>Send tool result back to Claude with complete message history</li>\n<li>Receive final response from Claude</li>\n</ol>\n<p>Each step requires careful handling of the message structure to maintain conversation continuity. The key insight is that tool-enabled conversations involve more complex message formats, but the fundamental principle of maintaining complete message history remains the same.</p>\n<h2>Updating Helper Functions</h2>\n<p>If you've been using helper functions like <code>add_user_message</code> and <code>add_assistant_message</code>, you'll need to update them to handle multi-block content. The current versions likely only support single text blocks, but now they need to accommodate the more complex content structures that include tool use blocks.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_rvKbRhRj_Akyo8gQO_div",
+    "botr_rvKbRhRj_Akyo8gQO_div_jwpsrv",
+    "botr_rvKbRhRj_Akyo8gQO_div_gapro",
+    "botr_rvKbRhRj_Akyo8gQO_div_related"
+  ],
+  "duration": 344.5333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/grdnebK0.srt",
+    "https://cdn.jwplayer.com/tracks/c2fn0z2V.srt",
+    "https://cdn.jwplayer.com/tracks/qHL2QYce.srt",
+    "https://cdn.jwplayer.com/tracks/jcQIzcJr.srt",
+    "https://cdn.jwplayer.com/tracks/L9pxTyKg.srt",
+    "https://cdn.jwplayer.com/tracks/0dSZstmJ.srt",
+    "https://cdn.jwplayer.com/tracks/l6kAE3I1.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/c2fn0z2V.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

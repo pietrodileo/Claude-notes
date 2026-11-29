@@ -1,0 +1,63 @@
+{
+  "section": "Tool use with Claude",
+  "title": "Introducing tool use",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287747",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623642%2F06_-_001_-_Introducing_Tool_Use_05.1748623642311.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623643%2F06_-_001_-_Introducing_Tool_Use_07.1748623643055.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623644%2F06_-_001_-_Introducing_Tool_Use_14.1748623643863.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287747#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_EYMBO8qx_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Tools allow Claude to access information from the outside world, extending its capabilities beyond what it learned during training. By default, Claude only knows information from its training data and can't access current events, real-time data, or external systems. Tool use solves this limitation by creating a structured way for Claude to request and receive fresh information.</p>\n<h2>The Problem Without Tools</h2>\n<p>When users ask Claude for current information, it hits a wall. For example, if someone asks \"What's the weather in San Francisco, California?\" Claude has to respond with something like \"I'm sorry, but I don't have access to up-to-date weather information.\"</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623642%2F06_-_001_-_Introducing_Tool_Use_05.1748623642311.png\"/>\n<p>This creates a frustrating user experience when people need real-time data that Claude could theoretically help with if it just had access to current information.</p>\n<h2>How Tool Use Works</h2>\n<p>Tool use follows a specific back-and-forth pattern between your application and Claude. Here's the complete flow:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623643%2F06_-_001_-_Introducing_Tool_Use_07.1748623643055.png\"/>\n<ol>\n<li><strong>Initial Request:</strong> You send Claude a question along with instructions on how to get extra data from external sources</li>\n<li><strong>Tool Request:</strong> Claude analyzes the question and decides it needs additional information, then asks for specific details about what data it needs</li>\n<li><strong>Data Retrieval:</strong> Your server runs code to fetch the requested information from external APIs or databases</li>\n<li><strong>Final Response:</strong> You send the retrieved data back to Claude, which then generates a complete response using both the original question and the fresh data</li>\n</ol>\n<h2>Weather Example in Practice</h2>\n<p>Let's see how this works with the weather question. The process becomes much more specific:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623644%2F06_-_001_-_Introducing_Tool_Use_14.1748623643863.png\"/>\n<p>When a user asks about current weather, you include instructions in your prompt about how to retrieve weather data. Claude recognizes it needs current information and requests weather data for the specific location. Your server then calls a weather API to get real-time conditions and sends that data back to Claude. Finally, Claude combines the fresh weather data with the user's question to provide an accurate, current response.</p>\n<h2>Key Benefits</h2>\n<ul>\n<li><strong>Real-time Information:</strong> Access current data that wasn't available during Claude's training</li>\n<li><strong>External System Integration:</strong> Connect Claude to databases, APIs, and other services</li>\n<li><strong>Dynamic Responses:</strong> Provide answers based on the latest available information</li>\n<li><strong>Structured Interaction:</strong> Claude knows exactly what information it needs and how to ask for it</li>\n</ul>\n<p>Tool use transforms Claude from a static knowledge base into a dynamic assistant that can work with live data. This opens up possibilities for building applications that need current information, whether that's weather data, stock prices, database queries, or any other real-time information your users might need.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_EYMBO8qx_Akyo8gQO_div",
+    "botr_EYMBO8qx_Akyo8gQO_div_jwpsrv",
+    "botr_EYMBO8qx_Akyo8gQO_div_gapro",
+    "botr_EYMBO8qx_Akyo8gQO_div_related"
+  ],
+  "duration": 174.6,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/3uJ40Ukg.srt",
+    "https://cdn.jwplayer.com/tracks/i8EtIcqv.srt",
+    "https://cdn.jwplayer.com/tracks/5qT7bk8a.srt",
+    "https://cdn.jwplayer.com/tracks/8pqkLRgg.srt",
+    "https://cdn.jwplayer.com/tracks/73ezMlan.srt",
+    "https://cdn.jwplayer.com/tracks/6gO5tz4M.srt",
+    "https://cdn.jwplayer.com/tracks/HcVfooj2.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/3uJ40Ukg.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

@@ -1,0 +1,543 @@
+1
+00:00:00,000 --> 00:00:03,540
+ With our data set generation complete, we now need to take every
+
+2
+00:00:03,540 --> 00:00:07,000
+ record in that data set, which we're going to refer to as a test case
+
+3
+00:00:07,000 --> 00:00:10,000
+, so we're going to take each test case and merge it with the prompt,
+
+4
+00:00:10,000 --> 00:00:13,000
+ where they're going to take the result and feed it into Claude.
+
+5
+00:00:13,000 --> 00:00:15,590
+ And then once we have all these different outputs, we're going to
+
+6
+00:00:15,590 --> 00:00:17,000
+ feed them through our grader.
+
+7
+00:00:17,000 --> 00:00:20,000
+ Remember, we have not discussed graders just yet.
+
+8
+00:00:20,000 --> 00:00:22,000
+ Don't worry, that's going to come up very quickly.
+
+9
+00:00:22,000 --> 00:00:25,730
+ Now, once again, just to save a little bit of time, I've written out
+
+10
+00:00:25,730 --> 00:00:29,200
+ a little bit of code here just to help guide this next phase of our
+
+11
+00:00:29,200 --> 00:00:30,000
+ workflow.
+
+12
+00:00:30,000 --> 00:00:33,760
+ I put together three separate functions with a very clear comment on
+
+13
+00:00:33,760 --> 00:00:35,000
+ what each one does.
+
+14
+00:00:35,000 --> 00:00:38,790
+ The first one that's easiest to understand is the run prompt function
+
+15
+00:00:38,790 --> 00:00:39,000
+.
+
+16
+00:00:39,000 --> 00:00:41,000
+ This is going to be called with a test case.
+
+17
+00:00:41,000 --> 00:00:45,620
+ And those JSON objects that we generated just a moment ago, each of
+
+18
+00:00:45,620 --> 00:00:47,000
+ these is a test case.
+
+19
+00:00:47,000 --> 00:00:50,240
+ So you can imagine that each of these one by one are going to flow
+
+20
+00:00:50,240 --> 00:00:52,000
+ into the run prompt function.
+
+21
+00:00:52,000 --> 00:00:56,670
+ So inside of here, our goal is to merge that task that we generated
+
+22
+00:00:56,670 --> 00:01:00,440
+ with our prompt, generate some text with Claude, and then return the
+
+23
+00:01:00,440 --> 00:01:01,000
+ result.
+
+24
+00:01:01,000 --> 00:01:03,000
+ So let's do that right away.
+
+25
+00:01:03,000 --> 00:01:10,000
+ I'm going to put in my V1 prompt right here, which is very simple.
+
+26
+00:01:10,000 --> 00:01:13,620
+ Remember, we are starting off as simple as possible here, so it'll
+
+27
+00:01:13,620 --> 00:01:20,000
+ just say something like, please solve the following task.
+
+28
+00:01:20,000 --> 00:01:26,050
+ And I want this to be a F string, and I'm going to put in test case
+
+29
+00:01:26,050 --> 00:01:27,000
+ task.
+
+30
+00:01:27,000 --> 00:01:30,240
+ Next up, we want to send this off to Claude, so I'll make a list of
+
+31
+00:01:30,240 --> 00:01:31,000
+ messages.
+
+32
+00:01:31,000 --> 00:01:37,000
+ I'll add in a user message.
+
+33
+00:01:37,000 --> 00:01:42,000
+ I'm then going to pass this off to Claude by calling chat.
+
+34
+00:01:42,000 --> 00:01:44,830
+ And we're going to get back some resulting text, some result, or
+
+35
+00:01:44,830 --> 00:01:47,000
+ maybe we'll call it output this time around.
+
+36
+00:01:47,000 --> 00:01:50,000
+ And then for right now, I'll just return the output.
+
+37
+00:01:50,000 --> 00:01:53,420
+ Now, remember, we don't have any kind of formatting included or any
+
+38
+00:01:53,420 --> 00:01:56,000
+ formatting instructions inside the prompt right now.
+
+39
+00:01:56,000 --> 00:02:00,070
+ So we're going to probably get back a lot more output than we ever
+
+40
+00:02:00,070 --> 00:02:01,000
+ asked for.
+
+41
+00:02:01,000 --> 00:02:04,710
+ The real goal of our prompt is to make sure that we get just Python
+
+42
+00:02:04,710 --> 00:02:08,220
+ or JSON or that regular expression, and we don't have anything for
+
+43
+00:02:08,220 --> 00:02:09,000
+ that right now.
+
+44
+00:02:09,000 --> 00:02:11,250
+ So we'll almost definitely have to come back and make some
+
+45
+00:02:11,250 --> 00:02:12,000
+ improvements.
+
+46
+00:02:12,000 --> 00:02:16,000
+ But for right now, we at least have a start to run prompt.
+
+47
+00:02:16,000 --> 00:02:19,000
+ The next thing we're going to work on is run test case.
+
+48
+00:02:19,000 --> 00:02:22,810
+ The goal of this function is to take in one of those individual cases
+
+49
+00:02:22,810 --> 00:02:23,000
+,
+
+50
+00:02:23,000 --> 00:02:26,560
+ call the run prompt function we just put together, get some output
+
+51
+00:02:26,560 --> 00:02:27,000
+ from Claude,
+
+52
+00:02:27,000 --> 00:02:31,400
+ and then grade the result and return a dictionary describing the, and
+
+53
+00:02:31,400 --> 00:02:33,000
+ everything that happened there.
+
+54
+00:02:33,000 --> 00:02:36,790
+ Now, that sounds really complicated, but in reality, it's going to be
+
+55
+00:02:36,790 --> 00:02:38,000
+ surprisingly simple.
+
+56
+00:02:38,000 --> 00:02:40,000
+ So let me show you all we have to do here.
+
+57
+00:02:40,000 --> 00:02:44,240
+ We're going to put in output that's going to come from calling the
+
+58
+00:02:44,240 --> 00:02:47,000
+ function that we were just working on a moment ago.
+
+59
+00:02:47,000 --> 00:02:53,460
+ So this run prompt function put in our test case and then we're going
+
+60
+00:02:53,460 --> 00:02:55,000
+ to do some grading right here.
+
+61
+00:02:55,000 --> 00:02:57,000
+ That's going to be a to do.
+
+62
+00:02:57,000 --> 00:03:00,000
+ For right now, I'll just say that we have a hard coded score of 10.
+
+63
+00:03:00,000 --> 00:03:03,290
+ So we definitely have to come back and do a lot of heavy lifting
+
+64
+00:03:03,290 --> 00:03:04,000
+ right there.
+
+65
+00:03:04,000 --> 00:03:07,000
+ And then at the bottom, we're just going to return some information
+
+66
+00:03:07,000 --> 00:03:09,000
+ that summarizes everything about running this test case.
+
+67
+00:03:09,000 --> 00:03:14,000
+ So I will return a dictionary with some output.
+
+68
+00:03:14,000 --> 00:03:22,010
+ Whatever we got back from Claude, I'll include the test case and then
+
+69
+00:03:22,010 --> 00:03:25,000
+ our score.
+
+70
+00:03:25,000 --> 00:03:28,000
+ And then one final step here, we have to implement run eval.
+
+71
+00:03:28,000 --> 00:03:32,160
+ So this function is going to load up our data set or receive it as an
+
+72
+00:03:32,160 --> 00:03:33,000
+ argument.
+
+73
+00:03:33,000 --> 00:03:34,000
+ Either one is fine.
+
+74
+00:03:34,000 --> 00:03:36,000
+ And then we're going to loop through that data set.
+
+75
+00:03:36,000 --> 00:03:39,960
+ And for every test case, we will call run test case and then just
+
+76
+00:03:39,960 --> 00:03:43,000
+ assemble all the results together.
+
+77
+00:03:43,000 --> 00:03:47,980
+ So for implementation here, I'll say results is going to start off as
+
+78
+00:03:47,980 --> 00:03:49,000
+ an empty list.
+
+79
+00:03:49,000 --> 00:03:57,720
+ And for every test case in data set, I'm going to get our result from
+
+80
+00:03:57,720 --> 00:04:04,000
+ calling run test case and pass in the test case to it.
+
+81
+00:04:04,000 --> 00:04:08,000
+ And then add that into our list of results.
+
+82
+00:04:08,000 --> 00:04:12,000
+ And then down here, I'm just going to print up all of our results.
+
+83
+00:04:12,000 --> 00:04:15,360
+ Actually, you know what, let's actually just go ahead and return
+
+84
+00:04:15,360 --> 00:04:16,000
+ results.
+
+85
+00:04:16,000 --> 00:04:18,000
+ I mean, that's a little bit better.
+
+86
+00:04:18,000 --> 00:04:22,000
+ Okay, so there's the outline for our three major functions.
+
+87
+00:04:22,000 --> 00:04:25,960
+ Now, believe it or not, this is like a vast majority of what a eval
+
+88
+00:04:25,960 --> 00:04:27,000
+ pipeline is.
+
+89
+00:04:27,000 --> 00:04:30,360
+ We just put together the vast majority with the obvious exception of
+
+90
+00:04:30,360 --> 00:04:31,000
+ grading.
+
+91
+00:04:31,000 --> 00:04:34,370
+ So as you can see, there's not a whole lot of code that goes into
+
+92
+00:04:34,370 --> 00:04:35,000
+ this.
+
+93
+00:04:35,000 --> 00:04:38,000
+ Let's now test this out.
+
+94
+00:04:38,000 --> 00:04:47,720
+ So down here in the next cell down, I'm going to go into open up our
+
+95
+00:04:47,720 --> 00:04:51,000
+ data set JSON file.
+
+96
+00:04:51,000 --> 00:04:55,000
+ And parse it as JSON.
+
+97
+00:04:55,000 --> 00:04:58,000
+ And then call the run eval function.
+
+98
+00:04:58,000 --> 00:05:01,830
+ That's the one that we were just putting together right here with the
+
+99
+00:05:01,830 --> 00:05:03,000
+ entire data set.
+
+100
+00:05:03,000 --> 00:05:08,000
+ Finally, I'm going to assign the results to that to results.
+
+101
+00:05:08,000 --> 00:05:11,670
+ I'm going to rerun all the cells above, just to make sure that I
+
+102
+00:05:11,670 --> 00:05:13,000
+ executed all of them.
+
+103
+00:05:13,000 --> 00:05:16,000
+ And then I'm going to run the cell and we'll see what happens.
+
+104
+00:05:16,000 --> 00:05:18,400
+ And just so you know, the first time you run this, it is going to
+
+105
+00:05:18,400 --> 00:05:22,000
+ take a pretty good amount of time, even if you are using Haiku.
+
+106
+00:05:22,000 --> 00:05:25,560
+ It's going to end up taking me about 31 seconds to complete this with
+
+107
+00:05:25,560 --> 00:05:26,000
+ Haiku.
+
+108
+00:05:26,000 --> 00:05:28,420
+ I'm going to show you some techniques for speeding up our eval
+
+109
+00:05:28,420 --> 00:05:29,000
+ runtime.
+
+110
+00:05:29,000 --> 00:05:31,430
+ But right now, we're just going to have it take a little bit longer,
+
+111
+00:05:31,430 --> 00:05:33,000
+ but don't worry if we will speed it up.
+
+112
+00:05:33,000 --> 00:05:36,000
+ So now let's take a look at results and see what we have.
+
+113
+00:05:36,000 --> 00:05:38,000
+ Results is going to be a rather large JSON object.
+
+114
+00:05:38,000 --> 00:05:43,710
+ So I'm going to print it out really nicely with a print JSON dumps
+
+115
+00:05:43,710 --> 00:05:48,000
+ with results and an indent of two.
+
+116
+00:05:48,000 --> 00:05:49,000
+ There we go.
+
+117
+00:05:49,000 --> 00:05:51,000
+ So now we get an array of objects.
+
+118
+00:05:51,000 --> 00:05:55,320
+ Every object represents the output from one of our individual test
+
+119
+00:05:55,320 --> 00:05:56,000
+ cases.
+
+120
+00:05:56,000 --> 00:05:59,000
+ I've got the output right here. That's the output coming from Claude.
+
+121
+00:05:59,000 --> 00:06:02,000
+ And we can see there is a lot of stuff generated here.
+
+122
+00:06:02,000 --> 00:06:05,850
+ And if I scroll down a little bit, I'll see the definition of the
+
+123
+00:06:05,850 --> 00:06:08,000
+ test case that this was based upon.
+
+124
+00:06:08,000 --> 00:06:11,000
+ And then the score, which again right now is just hard coded at 10.
+
+125
+00:06:11,000 --> 00:06:14,000
+ And then that's just going to repeat over and over again.
+
+126
+00:06:14,000 --> 00:06:15,000
+ All right.
+
+127
+00:06:15,000 --> 00:06:18,380
+ So at this point in time, we have successfully gone through this step
+
+128
+00:06:18,380 --> 00:06:19,000
+ right here.
+
+129
+00:06:19,000 --> 00:06:23,560
+ We merged together our data set with our test prompt and we got some
+
+130
+00:06:23,560 --> 00:06:27,000
+ output from Claude and we kind of collated all this stuff together.
+
+131
+00:06:27,000 --> 00:06:31,190
+ So now the last thing we really have to do here is take the input and
+
+132
+00:06:31,190 --> 00:06:34,260
+ the result that we got out of Claude and feed it into one of these
+
+133
+00:06:34,260 --> 00:06:35,000
+ different graders.
+
+134
+00:06:35,000 --> 00:06:38,360
+ So this finally is the time where we're going to start to learn about
+
+135
+00:06:38,360 --> 00:06:39,000
+ graders.
+
+136
+00:06:39,000 --> 00:06:41,000
+ We're going to start to discuss them in the next video.

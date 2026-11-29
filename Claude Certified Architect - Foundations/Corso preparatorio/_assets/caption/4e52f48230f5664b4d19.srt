@@ -1,0 +1,659 @@
+1
+00:00:00,000 --> 00:00:02,900
+ I'm really excited about this next prompt engineering technique we're
+
+2
+00:00:02,900 --> 00:00:03,480
+ going to discuss
+
+3
+00:00:03,480 --> 00:00:06,340
+ because it is probably one of the most effective that you're going to
+
+4
+00:00:06,340 --> 00:00:06,760
+ find.
+
+5
+00:00:06,760 --> 00:00:10,560
+ It's the idea of providing examples inside of your prompt.
+
+6
+00:00:10,560 --> 00:00:14,720
+ This is often referred to as one-shot or multi-shot prompting,
+
+7
+00:00:14,720 --> 00:00:15,600
+ depending upon whether or not you
+
+8
+00:00:15,600 --> 00:00:18,720
+ are providing just one example or multiple examples.
+
+9
+00:00:18,720 --> 00:00:21,400
+ Understanding this concept is definitely easiest if you take a look
+
+10
+00:00:21,400 --> 00:00:22,440
+ at an example, so let's
+
+11
+00:00:22,440 --> 00:00:23,840
+ do that right away.
+
+12
+00:00:23,840 --> 00:00:25,360
+ Consider the prompt on the right-hand side.
+
+13
+00:00:25,360 --> 00:00:29,080
+ I'm asking Claude to categorize the sentiment of a tweet.
+
+14
+00:00:29,080 --> 00:00:30,080
+ Let's be clear.
+
+15
+00:00:30,080 --> 00:00:33,140
+ When we say sentiment, we mean kind of does this tweet seem kind of
+
+16
+00:00:33,140 --> 00:00:34,080
+ happy or positive in
+
+17
+00:00:34,080 --> 00:00:37,000
+ nature or unhappy or negative.
+
+18
+00:00:37,000 --> 00:00:41,630
+ In this particular instance, I provided a input tweet of, "Yeah, sure
+
+19
+00:00:41,630 --> 00:00:41,960
+.
+
+20
+00:00:41,960 --> 00:00:45,850
+ That was the best movie I've ever seen since Plan 9 from outer space
+
+21
+00:00:45,850 --> 00:00:45,960
+."
+
+22
+00:00:45,960 --> 00:00:50,050
+ Now if you're not aware, Plan 9 from outer space is a famously bad
+
+23
+00:00:50,050 --> 00:00:50,720
+ movie.
+
+24
+00:00:50,720 --> 00:00:53,710
+ So if someone were to tweet something like this, they're actually
+
+25
+00:00:53,710 --> 00:00:54,960
+ probably being sarcastic
+
+26
+00:00:54,960 --> 00:00:58,400
+ and they probably did not like the movie they just watched at all.
+
+27
+00:00:58,400 --> 00:01:01,380
+ So we would probably want to classify the tweet as being negative,
+
+28
+00:01:01,380 --> 00:01:02,640
+ but Claude could potentially
+
+29
+00:01:02,640 --> 00:01:04,760
+ have some issue categorizing this.
+
+30
+00:01:04,760 --> 00:01:08,200
+ One way to solve the problem would be by using multi-shot prompting.
+
+31
+00:01:08,200 --> 00:01:10,280
+ So here's how we would fix this.
+
+32
+00:01:10,280 --> 00:01:13,570
+ We would take our starting prompt we have on the left-hand side and
+
+33
+00:01:13,570 --> 00:01:14,720
+ add in some examples,
+
+34
+00:01:14,720 --> 00:01:18,240
+ which I've added in on the bottom half of the prompt right here.
+
+35
+00:01:18,240 --> 00:01:21,720
+ To add in an example, we will very directly tell Claude that we are
+
+36
+00:01:21,720 --> 00:01:22,800
+ about to give it some
+
+37
+00:01:22,800 --> 00:01:27,400
+ example input and an ideal perfect world kind of response.
+
+38
+00:01:27,400 --> 00:01:30,470
+ So almost always wrap these inputs and outputs inside of some XML
+
+39
+00:01:30,470 --> 00:01:32,000
+ tags just to better structure
+
+40
+00:01:32,000 --> 00:01:35,300
+ our prompt and make it super clear to Claude what the purpose of the
+
+41
+00:01:35,300 --> 00:01:37,200
+ input and output are.
+
+42
+00:01:37,200 --> 00:01:41,150
+ So in this particular example, I have given a sample input of great
+
+43
+00:01:41,150 --> 00:01:42,360
+ game tonight, which
+
+44
+00:01:42,360 --> 00:01:44,960
+ I would say is definitely positive in nature.
+
+45
+00:01:44,960 --> 00:01:48,460
+ So right after that, I would then put in an ideal output of simply
+
+46
+00:01:48,460 --> 00:01:49,360
+ positive.
+
+47
+00:01:49,360 --> 00:01:53,520
+ This gives Claude a concrete objective example of how to deal with
+
+48
+00:01:53,520 --> 00:01:54,960
+ some kind of input.
+
+49
+00:01:54,960 --> 00:01:58,040
+ Now Claude knows that if it ever sees some kind of input like this
+
+50
+00:01:58,040 --> 00:01:59,040
+ again in the future,
+
+51
+00:01:59,040 --> 00:02:03,060
+ well, it should probably label it as positive, because that's how it
+
+52
+00:02:03,060 --> 00:02:04,520
+ was done in the past.
+
+53
+00:02:04,520 --> 00:02:07,960
+ We can make use of multi-shot prompting, that's where we provide
+
+54
+00:02:07,960 --> 00:02:09,640
+ multiple different examples
+
+55
+00:02:09,640 --> 00:02:12,120
+ whenever we want to handle corner cases.
+
+56
+00:02:12,120 --> 00:02:14,980
+ And dealing with sarcastic tweets like this is definitely a corner
+
+57
+00:02:14,980 --> 00:02:15,840
+ case that we kind of
+
+58
+00:02:15,840 --> 00:02:18,320
+ want to highlight to Claude.
+
+59
+00:02:18,320 --> 00:02:21,920
+ When adding examples that highlight corner cases, add in some context
+
+60
+00:02:21,920 --> 00:02:22,760
+ to Claude and tell
+
+61
+00:02:22,760 --> 00:02:26,160
+ it that it should be especially aware of certain scenarios.
+
+62
+00:02:26,160 --> 00:02:29,620
+ So for example, we might say be especially careful with tweets that
+
+63
+00:02:29,620 --> 00:02:30,800
+ contain some sarcasm
+
+64
+00:02:30,800 --> 00:02:33,920
+ and then provide an immediate example of that.
+
+65
+00:02:33,920 --> 00:02:37,650
+ So now in this case, I've got a example tweet or a sample input of,
+
+66
+00:02:37,650 --> 00:02:38,920
+ oh, yeah, I really needed
+
+67
+00:02:38,920 --> 00:02:40,280
+ a flight delayed tonight.
+
+68
+00:02:40,280 --> 00:02:41,280
+ Excellent.
+
+69
+00:02:41,280 --> 00:02:44,120
+ If you didn't understand the concept of sarcasm, this would seem like
+
+70
+00:02:44,120 --> 00:02:45,080
+ a positive sentiment
+
+71
+00:02:45,080 --> 00:02:46,080
+ tweet.
+
+72
+00:02:46,080 --> 00:02:48,680
+ But of course, we can probably understand that this is sarcasm.
+
+73
+00:02:48,680 --> 00:02:51,240
+ And so probably is actually negative.
+
+74
+00:02:51,240 --> 00:02:54,620
+ Once again, Claude can take a look at this example when grading our
+
+75
+00:02:54,620 --> 00:02:55,520
+ provided input up
+
+76
+00:02:55,520 --> 00:02:57,520
+ here, the original input.
+
+77
+00:02:57,520 --> 00:03:00,040
+ And Claude will have a better chance of recognizing that, oh, yeah,
+
+78
+00:03:00,040 --> 00:03:01,400
+ this looks like it's sarcasm
+
+79
+00:03:01,400 --> 00:03:02,400
+ too.
+
+80
+00:03:02,400 --> 00:03:05,600
+ This is also probably negative in nature.
+
+81
+00:03:05,600 --> 00:03:09,360
+ Now multi-shot prompting like this can be used not only for capturing
+
+82
+00:03:09,360 --> 00:03:10,520
+ corner cases or giving
+
+83
+00:03:10,520 --> 00:03:13,580
+ a little bit more clarity to Claude, but also helping Claude
+
+84
+00:03:13,580 --> 00:03:14,920
+ understand more complex
+
+85
+00:03:14,920 --> 00:03:16,320
+ output formats.
+
+86
+00:03:16,320 --> 00:03:19,750
+ So if you ever need to generate a JSON object that is rather complex
+
+87
+00:03:19,750 --> 00:03:20,960
+ in nature, you might
+
+88
+00:03:20,960 --> 00:03:25,100
+ provide a sample input and an example output and show that kind of
+
+89
+00:03:25,100 --> 00:03:26,720
+ complex JSON structure
+
+90
+00:03:26,720 --> 00:03:27,800
+ to Claude.
+
+91
+00:03:27,800 --> 00:03:30,640
+ And now it will have a better idea of the exact structure of output
+
+92
+00:03:30,640 --> 00:03:31,400
+ that it is going
+
+93
+00:03:31,400 --> 00:03:35,300
+ for providing examples is especially effective whenever you are doing
+
+94
+00:03:35,300 --> 00:03:36,360
+ prompt evals as we
+
+95
+00:03:36,360 --> 00:03:37,560
+ currently are.
+
+96
+00:03:37,560 --> 00:03:40,320
+ Remember, whenever you run a prompt develop using our little
+
+97
+00:03:40,320 --> 00:03:41,880
+ framework inside the notebook,
+
+98
+00:03:41,880 --> 00:03:44,600
+ it creates an HTML file inside the same directory.
+
+99
+00:03:44,600 --> 00:03:48,390
+ So we can hunt through this file until we find a perfect 10 or
+
+100
+00:03:48,390 --> 00:03:50,000
+ hopefully just a test case
+
+101
+00:03:50,000 --> 00:03:51,920
+ with a rather high score.
+
+102
+00:03:51,920 --> 00:03:55,360
+ If I scroll through, I will find a 10 right here.
+
+103
+00:03:55,360 --> 00:03:57,920
+ Now you might not have any tens inside of your output.
+
+104
+00:03:57,920 --> 00:03:59,400
+ If you don't, that's totally fine.
+
+105
+00:03:59,400 --> 00:04:01,920
+ Just try to find the record with the highest score.
+
+106
+00:04:01,920 --> 00:04:05,510
+ So this is an example of where we had some input and output that was
+
+107
+00:04:05,510 --> 00:04:06,680
+ gauged to be pretty
+
+108
+00:04:06,680 --> 00:04:10,080
+ much as good as we're going to get by our model greater.
+
+109
+00:04:10,080 --> 00:04:13,460
+ So we might decide to provide this as an example inside of our prompt
+
+110
+00:04:13,460 --> 00:04:13,560
+.
+
+111
+00:04:13,560 --> 00:04:16,300
+ And hopefully that will guide Claude to producing output that looks
+
+112
+00:04:16,300 --> 00:04:17,120
+ like this a little
+
+113
+00:04:17,120 --> 00:04:19,400
+ bit more often.
+
+114
+00:04:19,400 --> 00:04:20,400
+ So let's try this out.
+
+115
+00:04:20,400 --> 00:04:25,450
+ I'm going to copy this input right here, go back over to my prompt, I
+
+116
+00:04:25,450 --> 00:04:26,320
+'m going to scroll
+
+117
+00:04:26,320 --> 00:04:29,690
+ underneath the guidelines section and I'm going to explicitly tell
+
+118
+00:04:29,690 --> 00:04:30,800
+ Claude that I'm about
+
+119
+00:04:30,800 --> 00:04:34,650
+ to provide an example that's going to contain a sample input and an
+
+120
+00:04:34,650 --> 00:04:35,680
+ ideal output.
+
+121
+00:04:35,680 --> 00:04:42,540
+ So I'll say here is a or an example with a sample input and an ideal
+
+122
+00:04:42,540 --> 00:04:43,760
+ output.
+
+123
+00:04:43,760 --> 00:04:57,000
+ I'll then put in my sample input inside of XML tags and a ideal
+
+124
+00:04:57,000 --> 00:04:57,160
+ output.
+
+125
+00:04:57,160 --> 00:04:59,990
+ And inside those tags, I'm going to go back over and copy paste the
+
+126
+00:04:59,990 --> 00:05:00,840
+ output from right
+
+127
+00:05:00,840 --> 00:05:02,640
+ here.
+
+128
+00:05:02,640 --> 00:05:08,040
+ I'll then paste it in like so and fix some indentation.
+
+129
+00:05:08,040 --> 00:05:10,880
+ Before we rerun our eval, there's one last thing I want to show you.
+
+130
+00:05:10,880 --> 00:05:13,660
+ This last step is completely optional, but I personally have had
+
+131
+00:05:13,660 --> 00:05:15,240
+ great success with it.
+
+132
+00:05:15,240 --> 00:05:19,420
+ It's often very beneficial to help Claude understand exactly why this
+
+133
+00:05:19,420 --> 00:05:20,640
+ is ideal output.
+
+134
+00:05:20,640 --> 00:05:23,490
+ If we go back over to our report, remember, we have this last column
+
+135
+00:05:23,490 --> 00:05:24,560
+ over here that explains
+
+136
+00:05:24,560 --> 00:05:28,480
+ exactly why the greater thought that this was some ideal output.
+
+137
+00:05:28,480 --> 00:05:31,680
+ So we can copy just the kind of first half of some message over here,
+
+138
+00:05:31,680 --> 00:05:32,640
+ where it says or
+
+139
+00:05:32,640 --> 00:05:36,720
+ lists out why this is a good response.
+
+140
+00:05:36,720 --> 00:05:40,540
+ Take that back over and then underneath the closing ideal output tag,
+
+141
+00:05:40,540 --> 00:05:41,760
+ we could paste in
+
+142
+00:05:41,760 --> 00:05:45,570
+ that reasoning and then maybe update the grammar just a little bit to
+
+143
+00:05:45,570 --> 00:05:46,760
+ say, this example meal
+
+144
+00:05:46,760 --> 00:05:48,760
+ plan is well-structured, blah, blah.
+
+145
+00:05:48,760 --> 00:05:52,200
+ So now Claude has a better idea of exactly why this is considered to
+
+146
+00:05:52,200 --> 00:05:53,280
+ be ideal output.
+
+147
+00:05:53,280 --> 00:05:56,830
+ And it's going to better reinforce the idea that Claude needs to
+
+148
+00:05:56,830 --> 00:05:58,120
+ return a well-structured
+
+149
+00:05:58,120 --> 00:06:01,720
+ output that contains some detailed information on the food choices
+
+150
+00:06:01,720 --> 00:06:03,040
+ and quantities and most
+
+151
+00:06:03,040 --> 00:06:07,200
+ importantly, matches the athlete's goals and restrictions.
+
+152
+00:06:07,200 --> 00:06:12,710
+ Okay, so let's now run that cell and then rerun our eval and see how
+
+153
+00:06:12,710 --> 00:06:13,840
+ we are doing.
+
+154
+00:06:13,840 --> 00:06:18,320
+ So I'm going to rerun this and are we going to go up or down?
+
+155
+00:06:18,320 --> 00:06:21,760
+ We end up going up just a little bit to 7.96.
+
+156
+00:06:21,760 --> 00:06:23,680
+ Well, let's wrap things up.
+
+157
+00:06:23,680 --> 00:06:26,980
+ As a reminder, this technique is often referred to as one-shot or
+
+158
+00:06:26,980 --> 00:06:28,360
+ multi-shot prompting.
+
+159
+00:06:28,360 --> 00:06:31,260
+ One-shot is where you provide a single example, multi-shot is where
+
+160
+00:06:31,260 --> 00:06:32,960
+ you provide multiple examples.
+
+161
+00:06:32,960 --> 00:06:35,910
+ And this is a technique you're going to very often use anytime you
+
+162
+00:06:35,910 --> 00:06:37,040
+ want to make sure Claude
+
+163
+00:06:37,040 --> 00:06:40,690
+ handles corner cases or especially when you want Claude to make sure
+
+164
+00:06:40,690 --> 00:06:41,600
+ it matches some kind
+
+165
+00:06:41,600 --> 00:06:43,240
+ of complex output format.

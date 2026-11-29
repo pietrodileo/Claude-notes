@@ -1,0 +1,73 @@
+{
+  "section": "Tool use",
+  "title": "Running tool functions",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276762",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558039%2F08_-_005_-_Running_Tool_Functions_00.1748558038947.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558039%2F08_-_005_-_Running_Tool_Functions_01.1748558039418.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558040%2F08_-_005_-_Running_Tool_Functions_12.1748558039846.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558040%2F08_-_005_-_Running_Tool_Functions_13.1748558040348.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558041%2F08_-_005_-_Running_Tool_Functions_14.1748558040819.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276762#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_ihtmDjJn_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>When Claude responds with a tool use request, your server needs to actually run the requested tool and send the results back. This step involves extracting tool use parts from Claude's response, executing the appropriate functions, and formatting the results properly.</p>\n<h2>Handling Multiple Tool Requests</h2>\n<p>Claude can send multiple tool use parts in a single response. Your code needs to handle this possibility defensively. An assistant message might contain a text part followed by one, two, or even more tool use parts.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558039%2F08_-_005_-_Running_Tool_Functions_00.1748558038947.png\"/>\n<p>The flow works like this: Claude sends a request with JSON schema, receives a tool use part, then your server runs the tool and sends back a tool result part for Claude to provide a final response.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558039%2F08_-_005_-_Running_Tool_Functions_01.1748558039418.png\"/>\n<h2>Extracting Tool Use Parts</h2>\n<p>First, create a function to process all the parts returned from a chat request:</p>\n<pre><code>def run_tools(parts):\n    tool_requests = [part for part in parts if \"toolUse\" in part]\n    tool_result_parts = []\n    \n    for tool_request in tool_requests:\n        tool_use_id = tool_request[\"toolUse\"][\"toolUseId\"]\n        tool_name = tool_request[\"toolUse\"][\"name\"]\n        tool_input = tool_request[\"toolUse\"][\"input\"]</code></pre>\n<p>This comprehension filters the parts list to only include dictionaries that contain a \"toolUse\" key, ignoring text parts.</p>\n<h2>Running the Actual Tools</h2>\n<p>Create a helper function to execute the requested tool:</p>\n<pre><code>def run_tool(tool_name, tool_input):\n    if tool_name == \"get_current_datetime\":\n        return get_current_datetime(**tool_input)\n    else:\n        raise Exception(f\"Unknown tool name: {tool_name}\")</code></pre>\n<p>The key detail here is using <code>**tool_input</code> to splat the dictionary of arguments into your tool function. Claude always returns arguments as a dictionary object, so you need to unpack it properly.</p>\n<h2>Creating Tool Result Parts</h2>\n<p>After running a tool, you need to format the response as a tool result part:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558040%2F08_-_005_-_Running_Tool_Functions_12.1748558039846.png\"/>\n<p>Tool result parts require three key properties:</p>\n<ul>\n<li><strong>toolUseId</strong> - Must match the original tool use part's ID</li>\n<li><strong>content</strong> - The output from your tool, serialized as a string</li>\n<li><strong>status</strong> - Either \"success\" or \"error\"</li>\n</ul>\n<h2>Understanding Tool Use IDs</h2>\n<p>The tool use ID system becomes important when Claude requests multiple tools in parallel. For example, if Claude wants to run a calculator tool twice:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558040%2F08_-_005_-_Running_Tool_Functions_13.1748558040348.png\"/>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558041%2F08_-_005_-_Running_Tool_Functions_14.1748558040819.png\"/>\n<p>Each tool use gets a unique ID (like \"ab3\" and \"po9\"), and your tool results must include the matching IDs so Claude knows which result corresponds to which request.</p>\n<h2>Error Handling</h2>\n<p>Wrap your tool execution in try-catch blocks. Claude is intelligent about tool errors and might adjust its approach if you return proper error information:</p>\n<pre><code>try:\n    tool_output = run_tool(tool_name, tool_input)\n    tool_result_part = {\n        \"toolResult\": {\n            \"toolUseId\": tool_use_id,\n            \"content\": [{\"text\": json.dumps(tool_output)}],\n            \"status\": \"success\"\n        }\n    }\nexcept Exception as e:\n    tool_result_part = {\n        \"toolResult\": {\n            \"toolUseId\": tool_use_id,\n            \"content\": [{\"text\": f\"Error: {e}\"}],\n            \"status\": \"error\"\n        }\n    }</code></pre>\n<h2>Complete Implementation</h2>\n<p>Here's the full function that processes tool requests and returns formatted results:</p>\n<pre><code>def run_tools(parts):\n    tool_requests = [part for part in parts if \"toolUse\" in part]\n    tool_result_parts = []\n    \n    for tool_request in tool_requests:\n        tool_use_id = tool_request[\"toolUse\"][\"toolUseId\"]\n        tool_name = tool_request[\"toolUse\"][\"name\"]\n        tool_input = tool_request[\"toolUse\"][\"input\"]\n        \n        try:\n            tool_output = run_tool(tool_name, tool_input)\n            tool_result_part = {\n                \"toolResult\": {\n                    \"toolUseId\": tool_use_id,\n                    \"content\": [{\"text\": json.dumps(tool_output)}],\n                    \"status\": \"success\"\n                }\n            }\n        except Exception as e:\n            tool_result_part = {\n                \"toolResult\": {\n                    \"toolUseId\": tool_use_id,\n                    \"content\": [{\"text\": f\"Error: {e}\"}],\n                    \"status\": \"error\"\n                }\n            }\n        \n        tool_result_parts.append(tool_result_part)\n    \n    return tool_result_parts</code></pre>\n<p>Once you have the tool result parts, you can send them back to Claude in your next chat request, completing the tool use cycle.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_ihtmDjJn_Akyo8gQO_div",
+    "botr_ihtmDjJn_Akyo8gQO_div_jwpsrv",
+    "botr_ihtmDjJn_Akyo8gQO_div_gapro",
+    "botr_ihtmDjJn_Akyo8gQO_div_related"
+  ],
+  "duration": 683.9,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Hindi",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/WHsnxohs.srt",
+    "https://cdn.jwplayer.com/tracks/spshfpkz.srt",
+    "https://cdn.jwplayer.com/tracks/XcEBkiYZ.srt",
+    "https://cdn.jwplayer.com/tracks/6ykgqbnv.srt",
+    "https://cdn.jwplayer.com/tracks/IdLFgEah.srt",
+    "https://cdn.jwplayer.com/tracks/OcEA3LfU.srt",
+    "https://cdn.jwplayer.com/tracks/n3nAlpzo.srt",
+    "https://cdn.jwplayer.com/tracks/DCCLD86r.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/WHsnxohs.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

@@ -1,0 +1,45 @@
+{
+  "section": "Anthropic apps - Claude Code and computer use",
+  "title": "How computer use works",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289234",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [],
+  "links": [],
+  "videos": [
+    {
+      "id": "botr_f8Y3sCXV_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "",
+  "videoIds": [
+    "botr_f8Y3sCXV_Akyo8gQO_div",
+    "botr_f8Y3sCXV_Akyo8gQO_div_jwpsrv",
+    "botr_f8Y3sCXV_Akyo8gQO_div_gapro",
+    "botr_f8Y3sCXV_Akyo8gQO_div_related"
+  ],
+  "duration": 206.1666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/3cKUT0EX.srt",
+    "https://cdn.jwplayer.com/tracks/6ts4WkBJ.srt",
+    "https://cdn.jwplayer.com/tracks/hyFKftuz.srt",
+    "https://cdn.jwplayer.com/tracks/J9Q2fP6X.srt",
+    "https://cdn.jwplayer.com/tracks/CPIO6f7u.srt",
+    "https://cdn.jwplayer.com/tracks/1q3TclvQ.srt",
+    "https://cdn.jwplayer.com/tracks/eZbO6scs.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/3cKUT0EX.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

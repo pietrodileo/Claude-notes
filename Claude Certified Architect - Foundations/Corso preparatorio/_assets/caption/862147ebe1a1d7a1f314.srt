@@ -1,0 +1,767 @@
+1
+00:00:00,000 --> 00:00:03,040
+ We've got the first iteration of our rag pipeline put together.
+
+2
+00:00:03,040 --> 00:00:05,620
+ Everything looks good right now, but we're going to very quickly
+
+3
+00:00:05,620 --> 00:00:07,040
+ realize that, well,
+
+4
+00:00:07,040 --> 00:00:09,600
+ maybe we are not getting the best search results.
+
+5
+00:00:09,600 --> 00:00:10,880
+ Let me show you an example.
+
+6
+00:00:10,880 --> 00:00:15,900
+ If you open up the report.md file and scroll down just a little bit
+
+7
+00:00:15,900 --> 00:00:17,120
+ to the software engineering
+
+8
+00:00:17,120 --> 00:00:21,040
+ section, here it is right here, you'll notice that it has the
+
+9
+00:00:21,040 --> 00:00:23,120
+ statement of INC, which is short
+
+10
+00:00:23,120 --> 00:00:29,080
+ for incident 2023 Q4 011, and it looks like that search term occurs
+
+11
+00:00:29,080 --> 00:00:30,720
+ three times inside of this
+
+12
+00:00:30,720 --> 00:00:33,600
+ paragraph. So here's one right here, two right there, three right
+
+13
+00:00:33,600 --> 00:00:35,680
+ here. And if I continue
+
+14
+00:00:35,680 --> 00:00:38,260
+ searching throughout the document, I'll see that it is also mentioned
+
+15
+00:00:38,260 --> 00:00:39,920
+ down here inside of section 10,
+
+16
+00:00:39,920 --> 00:00:43,290
+ cyber security and analysis. It's mentioned inside the header and
+
+17
+00:00:43,290 --> 00:00:44,320
+ then one time inside the
+
+18
+00:00:44,320 --> 00:00:48,370
+ actual paragraph itself right there. Now I want to try searching for
+
+19
+00:00:48,370 --> 00:00:50,960
+ this term, this incident 2023
+
+20
+00:00:50,960 --> 00:00:54,520
+ Q4 011 and we're just going to see what happens. In other words, what
+
+21
+00:00:54,520 --> 00:00:55,600
+ search results do we actually
+
+22
+00:00:55,600 --> 00:00:59,490
+ get back using semantic search? So back inside of my notebook, I'm
+
+23
+00:00:59,490 --> 00:01:01,360
+ going to update the user query
+
+24
+00:01:01,360 --> 00:01:06,020
+ right here to be what happened with incident 2023. Then I'm going to
+
+25
+00:01:06,020 --> 00:01:07,920
+ rerun all cells and we'll see
+
+26
+00:01:07,920 --> 00:01:12,150
+ what result we get. All right, so take a look at this. It's a little
+
+27
+00:01:12,150 --> 00:01:13,520
+ bit surprising result.
+
+28
+00:01:13,520 --> 00:01:17,300
+ We get section 10, which is good. That's definitely the result we
+
+29
+00:01:17,300 --> 00:01:18,400
+ would want to see
+
+30
+00:01:18,400 --> 00:01:22,720
+ first in the list, because section 10 is all about this incident. But
+
+31
+00:01:22,720 --> 00:01:24,080
+ then very surprisingly,
+
+32
+00:01:24,080 --> 00:01:28,070
+ the next result is section three, financial analysis. Well, if you
+
+33
+00:01:28,070 --> 00:01:29,280
+ open up section three,
+
+34
+00:01:29,280 --> 00:01:34,360
+ right here, you'll notice that nowhere inside of section three is
+
+35
+00:01:34,360 --> 00:01:36,720
+ that incident ever mentioned.
+
+36
+00:01:36,720 --> 00:01:39,650
+ So we are getting some output from our semantic search that is a
+
+37
+00:01:39,650 --> 00:01:41,120
+ little bit surprising here.
+
+38
+00:01:41,120 --> 00:01:45,450
+ What we really want to get back was section 10, and then section two.
+
+39
+00:01:45,450 --> 00:01:46,400
+ But what we got was
+
+40
+00:01:46,400 --> 00:01:50,290
+ section 10, and then unfortunately, section three. And section three
+
+41
+00:01:50,290 --> 00:01:52,320
+ appears to be completely irrelevant
+
+42
+00:01:52,320 --> 00:01:55,930
+ when it comes to investigating this incident. So even though the
+
+43
+00:01:55,930 --> 00:01:57,520
+ semantic search technique we put
+
+44
+00:01:57,520 --> 00:02:00,890
+ together is really fantastic, and it's going to work well a lot of
+
+45
+00:02:00,890 --> 00:02:02,240
+ the time, there are these
+
+46
+00:02:02,240 --> 00:02:06,160
+ corner cases where it really just doesn't quite work as expected. So
+
+47
+00:02:06,160 --> 00:02:07,680
+ let's take a look at a technique
+
+48
+00:02:07,680 --> 00:02:10,920
+ we can use to improve our search results and hopefully get the
+
+49
+00:02:10,920 --> 00:02:12,400
+ results we want, which is
+
+50
+00:02:12,400 --> 00:02:16,490
+ section 10, and then section two. All right, so here's the general
+
+51
+00:02:16,490 --> 00:02:17,920
+ strategy we are going to use.
+
+52
+00:02:17,920 --> 00:02:21,540
+ Whenever a user asks a question, we're going to feed that question
+
+53
+00:02:21,540 --> 00:02:23,440
+ into our semantic search side
+
+54
+00:02:23,440 --> 00:02:26,780
+ of the equation, which is generating those embeddings and using the
+
+55
+00:02:26,780 --> 00:02:29,200
+ vector database. But then in parallel,
+
+56
+00:02:29,200 --> 00:02:33,300
+ at the same time, we're also going to implement a separate lexical
+
+57
+00:02:33,300 --> 00:02:35,200
+ search system. Now lexical
+
+58
+00:02:35,200 --> 00:02:38,140
+ search is more like classic text search, where we are going to break
+
+59
+00:02:38,140 --> 00:02:39,280
+ down the user's question
+
+60
+00:02:39,280 --> 00:02:43,050
+ into individual words, and then trying to find chunks of text that
+
+61
+00:02:43,050 --> 00:02:44,560
+ seem to include those words.
+
+62
+00:02:44,560 --> 00:02:48,830
+ Once we go through the search process in both different systems, we
+
+63
+00:02:48,830 --> 00:02:50,160
+'ll get two sets of results,
+
+64
+00:02:50,160 --> 00:02:53,540
+ and then we will merge the results together. And the hope here is
+
+65
+00:02:53,540 --> 00:02:54,880
+ that we'll get a little bit
+
+66
+00:02:54,880 --> 00:02:58,170
+ better balance of search results, where we get both the kind of
+
+67
+00:02:58,170 --> 00:03:00,160
+ semantic aspect and the plain
+
+68
+00:03:00,160 --> 00:03:04,040
+ text search aspect included in one result set. So hopefully we will
+
+69
+00:03:04,040 --> 00:03:05,440
+ eventually get a result that
+
+70
+00:03:05,440 --> 00:03:10,770
+ looks like this over here. Now to implement this lexical search,
+
+71
+00:03:10,770 --> 00:03:12,160
+ there are a tremendous number of
+
+72
+00:03:12,160 --> 00:03:15,380
+ methods for implementing text search. But a very common method that
+
+73
+00:03:15,380 --> 00:03:16,720
+ you're going to see used in
+
+74
+00:03:16,720 --> 00:03:20,040
+ rag pipelines, like the one we are building right now, is a technique
+
+75
+00:03:20,040 --> 00:03:22,720
+ referred to as BM 25. Now this
+
+76
+00:03:22,720 --> 00:03:26,920
+ is short for best match 25. In the rest of this video, I'm going to
+
+77
+00:03:26,920 --> 00:03:28,800
+ give you a high level overview
+
+78
+00:03:28,800 --> 00:03:31,520
+ of how this algorithm works. And we're going to take a look at a
+
+79
+00:03:31,520 --> 00:03:33,120
+ notebook that actually implements
+
+80
+00:03:33,120 --> 00:03:36,400
+ BM 25. So we'll be able to play around with it directly and see what
+
+81
+00:03:36,400 --> 00:03:37,600
+ kind of search results we
+
+82
+00:03:37,600 --> 00:03:41,750
+ get. So here's the general idea behind the BM 25 algorithm. Now again
+
+83
+00:03:41,750 --> 00:03:43,280
+, I'm going to give you a high
+
+84
+00:03:43,280 --> 00:03:46,430
+ level overview, and I'm going to leave out a couple of smaller steps
+
+85
+00:03:46,430 --> 00:03:47,920
+ just to simplify things and make
+
+86
+00:03:47,920 --> 00:03:50,950
+ it easier to understand. Everything is going to begin with us
+
+87
+00:03:50,950 --> 00:03:52,800
+ receiving a user's query. And let's
+
+88
+00:03:52,800 --> 00:03:57,010
+ imagine this case, they put in a search string like this right here,
+
+89
+00:03:57,010 --> 00:03:58,240
+ just a so the word a,
+
+90
+00:03:58,240 --> 00:04:02,650
+ and then incident 2023 key for 011. In step one, we're going to token
+
+91
+00:04:02,650 --> 00:04:04,480
+ize the user's query. And that
+
+92
+00:04:04,480 --> 00:04:07,280
+ means we're going to break it up into separate chunks. There are
+
+93
+00:04:07,280 --> 00:04:08,640
+ different ways in which we can
+
+94
+00:04:08,640 --> 00:04:11,670
+ tokenize a user's query. But right now we're going to use a very
+
+95
+00:04:11,670 --> 00:04:13,280
+ simple method, which is to just
+
+96
+00:04:13,280 --> 00:04:17,640
+ remove punctuation and break up the term all terms based upon spaces.
+
+97
+00:04:17,640 --> 00:04:19,120
+ So in this case, I would end
+
+98
+00:04:19,120 --> 00:04:24,490
+ up with separate search query terms of a and an incident 2023. Next,
+
+99
+00:04:24,490 --> 00:04:26,400
+ we're going to see how often
+
+100
+00:04:26,400 --> 00:04:28,950
+ each of these different search terms occurs across all of our
+
+101
+00:04:28,950 --> 00:04:30,000
+ different documents,
+
+102
+00:04:30,000 --> 00:04:33,490
+ or in our case, really text chunks. So let's imagine that we only
+
+103
+00:04:33,490 --> 00:04:34,960
+ have two text chunks in this
+
+104
+00:04:34,960 --> 00:04:38,560
+ scenario. So we're going to see how often the word a and the word
+
+105
+00:04:38,560 --> 00:04:40,400
+ incident blah, blah, blah,
+
+106
+00:04:40,400 --> 00:04:43,150
+ occurs across each of these chunks. And it looks like this first
+
+107
+00:04:43,150 --> 00:04:45,600
+ chunk right here has a right there,
+
+108
+00:04:45,600 --> 00:04:50,030
+ a right there. And then the second one has a a. So in total, I would
+
+109
+00:04:50,030 --> 00:04:51,280
+ count all those up,
+
+110
+00:04:51,280 --> 00:04:54,680
+ and I would have five a's. And then I would see how often I have
+
+111
+00:04:54,680 --> 00:04:57,440
+ incident 2023. It looks like
+
+112
+00:04:57,440 --> 00:05:02,330
+ there's only one right here. So I'd end up with a frequency of one.
+
+113
+00:05:02,330 --> 00:05:03,680
+ Next up, we're going to assign
+
+114
+00:05:03,680 --> 00:05:08,010
+ a relative importance to each term based upon its usage frequency. So
+
+115
+00:05:08,010 --> 00:05:09,680
+ in the case of the word a,
+
+116
+00:05:09,680 --> 00:05:13,510
+ it was used five times. And because it was used rather often, we're
+
+117
+00:05:13,510 --> 00:05:14,720
+ going to say this term is
+
+118
+00:05:14,720 --> 00:05:17,820
+ not super important because it is used all the place across all of
+
+119
+00:05:17,820 --> 00:05:19,120
+ our different documents,
+
+120
+00:05:19,120 --> 00:05:23,920
+ or an again, our case are text chunks. But incident 2023, that was
+
+121
+00:05:23,920 --> 00:05:25,360
+ used very infrequently,
+
+122
+00:05:25,360 --> 00:05:28,800
+ which means it is probably going to be of greater search importance.
+
+123
+00:05:28,800 --> 00:05:30,560
+ Then finally,
+
+124
+00:05:30,560 --> 00:05:33,280
+ in the last step, we're going to find the text chunk that uses the
+
+125
+00:05:33,280 --> 00:05:34,960
+ higher weighted terms more
+
+126
+00:05:34,960 --> 00:05:39,470
+ often. So in this case, the first text chunk right here, it only has
+
+127
+00:05:39,470 --> 00:05:40,960
+ two a's, whereas the
+
+128
+00:05:40,960 --> 00:05:44,550
+ second one has three a's. But a's are not super important because
+
+129
+00:05:44,550 --> 00:05:46,240
+ they're used rather frequently
+
+130
+00:05:46,240 --> 00:05:50,420
+ across all of our different chunks. However, text chunk one uses
+
+131
+00:05:50,420 --> 00:05:52,480
+ incident 2023 one time,
+
+132
+00:05:52,480 --> 00:05:55,960
+ and that is a highly weighted term. It's a really important term. So
+
+133
+00:05:55,960 --> 00:05:57,280
+ in this case, we would say,
+
+134
+00:05:57,280 --> 00:06:00,580
+ this is probably our best text chunk. And we would want to return
+
+135
+00:06:00,580 --> 00:06:02,480
+ this as a prime search result.
+
+136
+00:06:02,480 --> 00:06:05,360
+ Now again, to see all this in action, let's take a look at a quick J
+
+137
+00:06:05,360 --> 00:06:06,240
+upyter notebook.
+
+138
+00:06:06,240 --> 00:06:11,090
+ So back inside of my editor, I'm going to find a new notebook. This
+
+139
+00:06:11,090 --> 00:06:12,560
+ one is called 004
+
+140
+00:06:12,560 --> 00:06:16,700
+ underscore BM25. Again, at the top, I've got some code relating to
+
+141
+00:06:16,700 --> 00:06:17,920
+ chunking by section.
+
+142
+00:06:17,920 --> 00:06:23,380
+ I then got a basic implementation of BM25 in the form of this class
+
+143
+00:06:23,380 --> 00:06:25,280
+ called BM25 index.
+
+144
+00:06:25,280 --> 00:06:30,000
+ So I'm going to collapse that cell, make sure I run it. I'm going to
+
+145
+00:06:30,000 --> 00:06:31,520
+ read the contents of our
+
+146
+00:06:31,520 --> 00:06:34,180
+ report file. And then we're going to go through three separate steps
+
+147
+00:06:34,180 --> 00:06:35,360
+ here. We're going to first
+
+148
+00:06:35,360 --> 00:06:39,430
+ chunk the text by section. We're going to create a BM25 index store,
+
+149
+00:06:39,430 --> 00:06:40,480
+ and we're going to add each
+
+150
+00:06:40,480 --> 00:06:43,750
+ text chunk to it. And then we're going to attempt to search the store
+
+151
+00:06:43,750 --> 00:06:45,840
+. And once again, our hope here
+
+152
+00:06:45,840 --> 00:06:49,220
+ is that we're going to maybe get some search results that look a
+
+153
+00:06:49,220 --> 00:06:50,640
+ little bit closer to this,
+
+154
+00:06:50,640 --> 00:06:54,300
+ maybe not exactly these results. But I definitely want to see the
+
+155
+00:06:54,300 --> 00:06:56,960
+ sections that use incident 2023
+
+156
+00:06:56,960 --> 00:07:00,830
+ before I ever see some results that don't include that search term at
+
+157
+00:07:00,830 --> 00:07:02,480
+ all. So let's see how we do.
+
+158
+00:07:02,480 --> 00:07:07,080
+ Okay, let's take care of step one here. We need to chunk the text by
+
+159
+00:07:07,080 --> 00:07:08,000
+ section.
+
+160
+00:07:08,000 --> 00:07:12,390
+ So we've gone over this a couple times now, we'll say chunks is chunk
+
+161
+00:07:12,390 --> 00:07:13,840
+ by section with text.
+
+162
+00:07:13,840 --> 00:07:16,400
+ Next up, I'm going to create a store.
+
+163
+00:07:16,400 --> 00:07:22,270
+ And I'm going to loop over all my chunks and add them in as documents
+
+164
+00:07:22,270 --> 00:07:23,760
+ to the store.
+
+165
+00:07:23,760 --> 00:07:28,720
+ So I'll say for chunk in chunks, store, add document.
+
+166
+00:07:28,720 --> 00:07:34,120
+ And I'll pass in the dictionary with a content of chunk. I'm going to
+
+167
+00:07:34,120 --> 00:07:34,640
+ run that.
+
+168
+00:07:35,440 --> 00:07:40,030
+ And now finally, I'm going to search over the store. I'll say store
+
+169
+00:07:40,030 --> 00:07:41,520
+ search. And I'll use that
+
+170
+00:07:41,520 --> 00:07:44,220
+ same term that I used in the previous notebook that did not give us
+
+171
+00:07:44,220 --> 00:07:45,680
+ the very good results. So I'll
+
+172
+00:07:45,680 --> 00:07:53,910
+ ask what happened with incident 2023 Q 4011. And I'm going to ask for
+
+173
+00:07:53,910 --> 00:07:56,080
+ the first three search results.
+
+174
+00:07:56,080 --> 00:07:59,440
+ And then I'm going to print up the results very nicely just so we can
+
+175
+00:07:59,440 --> 00:08:01,280
+ interpret them really well.
+
+176
+00:08:01,280 --> 00:08:06,010
+ We'll say for doc distance in results, and I'll print out the
+
+177
+00:08:06,010 --> 00:08:08,640
+ distance, a new line,
+
+178
+00:08:08,640 --> 00:08:13,210
+ doc with content. And again, I'm only going to print out the first
+
+179
+00:08:13,210 --> 00:08:13,760
+ 200 lines.
+
+180
+00:08:13,760 --> 00:08:17,930
+ And then how about a new line, a couple of separators and another new
+
+181
+00:08:17,930 --> 00:08:18,320
+ line.
+
+182
+00:08:18,320 --> 00:08:22,400
+ I'm going to run this and we'll see what we get. All right, so that's
+
+183
+00:08:22,400 --> 00:08:23,680
+ a much better search
+
+184
+00:08:23,680 --> 00:08:26,380
+ result than what we had before. Now I'm going to see software
+
+185
+00:08:26,380 --> 00:08:27,440
+ engineering first,
+
+186
+00:08:27,440 --> 00:08:31,500
+ and then cybersecurity after that, and then methodology down here. So
+
+187
+00:08:31,500 --> 00:08:32,240
+ now I am actually
+
+188
+00:08:32,240 --> 00:08:35,490
+ prioritizing the sections that use the most important search term
+
+189
+00:08:35,490 --> 00:08:37,120
+ inside my query, which was the
+
+190
+00:08:37,120 --> 00:08:40,780
+ incident 2023. And you'll notice that I don't really have quite as
+
+191
+00:08:40,780 --> 00:08:42,000
+ much importance around the
+
+192
+00:08:42,000 --> 00:08:45,840
+ other terms like what happened with those aren't quite as

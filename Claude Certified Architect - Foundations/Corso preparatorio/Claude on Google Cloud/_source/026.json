@@ -1,0 +1,55 @@
+{
+  "section": "Prompt engineering techniques",
+  "title": "Being clear and direct",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289170",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 439px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619590%2F05_-_002_-_Being_Clear_and_Direct_02.1748619589874.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289170#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_khoVQZUY_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>The first line of your prompt is the most important part of your entire request. This is where you set the stage for everything that follows, and getting it right can dramatically improve your results.</p>\n<h2>Being Clear and Direct</h2>\n<p>When crafting that crucial first line, you want to focus on two key principles: clarity and directness. This means using simple language that leaves no room for ambiguity about what you want Claude to do.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619590%2F05_-_002_-_Being_Clear_and_Direct_02.1748619589874.png\"/>\n<h2>Clear Communication</h2>\n<p>Being \"clear\" means:</p>\n<ul>\n<li>Use simple language that anyone can understand</li>\n<li>State exactly what you want without beating around the bush</li>\n<li>Lead with a straightforward statement of Claude's task</li>\n</ul>\n<p>Instead of writing something vague like \"I need to know about those things people put on their roofs that use sun - those solar panel things, I think they're called,\" be direct and write: \"Write three paragraphs about how solar panels work.\"</p>\n<h2>Direct Instructions</h2>\n<p>Being \"direct\" focuses on how you structure your request:</p>\n<ul>\n<li>Use instructions, not questions</li>\n<li>Start with direct action verbs like \"Write,\" \"Create,\" or \"Generate\"</li>\n</ul>\n<p>Rather than asking \"I was reading about renewable energy and geothermal energy sounds neat. What countries use it?\" try: \"Identify three countries that use geothermal energy. Include generation stats for each.\"</p>\n<h2>Putting It Into Practice</h2>\n<p>Let's see this technique in action. Starting with a weak prompt that simply asked \"What should this person eat?\" we can apply our clear and direct approach.</p>\n<p>The improved version becomes: <code>Generate a one-day meal plan for an athlete that meets their dietary restrictions.</code></p>\n<p>This revision immediately tells Claude:</p>\n<ul>\n<li>What action to take (generate)</li>\n<li>What to create (a meal plan)</li>\n<li>Key constraints (one day, for an athlete, meeting dietary restrictions)</li>\n</ul>\n<h2>Results Matter</h2>\n<p>This simple change can make a significant difference in output quality. In our example, the evaluation score jumped from 2.32 to 3.92 - a substantial improvement from just restructuring that opening line.</p>\n<p>The key takeaway: start strong with a clear, direct statement that uses an action verb and explicitly defines the task. This sets Claude up for success and gives you much better results right from the start.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_khoVQZUY_Akyo8gQO_div",
+    "botr_khoVQZUY_Akyo8gQO_div_jwpsrv",
+    "botr_khoVQZUY_Akyo8gQO_div_gapro",
+    "botr_khoVQZUY_Akyo8gQO_div_related"
+  ],
+  "duration": 125.4666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/X91lxajP.srt",
+    "https://cdn.jwplayer.com/tracks/UpGafH08.srt",
+    "https://cdn.jwplayer.com/tracks/S6CozZmG.srt",
+    "https://cdn.jwplayer.com/tracks/qVHxQ5e5.srt",
+    "https://cdn.jwplayer.com/tracks/nUJNWlr6.srt",
+    "https://cdn.jwplayer.com/tracks/rjQwaeIg.srt",
+    "https://cdn.jwplayer.com/tracks/Gxe5LNDh.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/X91lxajP.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

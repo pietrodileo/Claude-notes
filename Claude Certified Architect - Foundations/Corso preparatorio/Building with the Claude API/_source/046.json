@@ -1,0 +1,87 @@
+{
+  "section": "RAG and Agentic Search",
+  "title": "Text embeddings",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287759",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 439px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542211%2F07_-_003_-_Text_Embeddings_03.1748542211434.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542212%2F07_-_003_-_Text_Embeddings_04.1748542212115.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542212%2F07_-_003_-_Text_Embeddings_07.1748542212576.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542213%2F07_-_003_-_Text_Embeddings_09.1748542213029.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542213%2F07_-_003_-_Text_Embeddings_15.1748542213569.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542214%2F07_-_003_-_Text_Embeddings_18.1748542214005.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542214%2F07_-_003_-_Text_Embeddings_19.1748542214605.jpg"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287759#"
+    },
+    {
+      "text": "002_embeddings.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748558530/002_embeddings.ipynb"
+    },
+    {
+      "text": "VoyageAI API Key Directions.pdf\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748558581/VoyageAI_API_Key_Directions.pdf"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_eXm6NTy1_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>After breaking a document into chunks, the next step in a RAG pipeline is finding which chunks are most relevant to a user's question. This is essentially a search problem - you need to look through all your text chunks and identify the ones that relate to what the user is asking about.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542211%2F07_-_003_-_Text_Embeddings_03.1748542211434.jpg\"/>\n<h2>Semantic Search</h2>\n<p>The most common approach for finding relevant chunks is semantic search. Unlike keyword-based search that looks for exact word matches, semantic search uses text embeddings to understand the meaning and context of both the user's question and each text chunk.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542212%2F07_-_003_-_Text_Embeddings_04.1748542212115.jpg\"/>\n<h2>Text Embeddings</h2>\n<p>A text embedding is a numerical representation of the meaning contained in some text. Think of it as converting words and sentences into a format that computers can work with mathematically.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542212%2F07_-_003_-_Text_Embeddings_07.1748542212576.jpg\"/>\n<p>Here's how the process works:</p>\n<ul>\n<li>You feed text into an embedding model</li>\n<li>The model outputs a long list of numbers (the embedding)</li>\n<li>Each number ranges from -1 to +1</li>\n<li>These numbers represent different qualities or features of the input text</li>\n</ul>\n<h2>Understanding the Numbers</h2>\n<p>Each number in an embedding is essentially a \"score\" for some quality of the input text. However, here's the important caveat: we don't know precisely what each number represents.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542213%2F07_-_003_-_Text_Embeddings_09.1748542213029.jpg\"/>\n<p>While it's helpful to imagine that one number might represent \"how happy the text is\" or \"how much the text talks about oceans,\" these are just conceptual examples. The actual meaning of each dimension is learned by the model during training and isn't directly interpretable by humans.</p>\n<h2>VoyageAI for Embeddings</h2>\n<p>Since Anthropic doesn't currently provide embedding generation, the recommended provider is VoyageAI. You'll need to:</p>\n<ul>\n<li>Sign up for a separate VoyageAI account</li>\n<li>Get an API key (free to get started)</li>\n<li>Add the key to your environment variables</li>\n</ul>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542213%2F07_-_003_-_Text_Embeddings_15.1748542213569.jpg\"/>\n<p>In your <code>.env</code> file, add:</p>\n<pre><code>VOYAGE_API_KEY=\"your_key_here\"</code></pre>\n<h2>Implementation</h2>\n<p>First, install the VoyageAI library:</p>\n<pre><code>%pip install voyageai</code></pre>\n<p>Then set up the client and create a function to generate embeddings:</p>\n<pre><code>from dotenv import load_dotenv\nimport voyageai\n\nload_dotenv()\nclient = voyageai.Client()\n\ndef generate_embedding(text, model=\"voyage-3-large\", input_type=\"query\"):\n    result = client.embed([text], model=model, input_type=input_type)\n    return result.embeddings[0]</code></pre>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542214%2F07_-_003_-_Text_Embeddings_18.1748542214005.jpg\"/>\n<p>When you run this function on a text chunk, you'll get back a list of floating-point numbers representing the embedding. The process is quick and straightforward - the real challenge is understanding how to use these embeddings effectively in your RAG pipeline for finding the most relevant content.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542214%2F07_-_003_-_Text_Embeddings_19.1748542214605.jpg\"/>\n<p>The next step is learning how to compare embeddings to determine which chunks are most similar to a user's question, which forms the core of the semantic search process.</p>\n</div>\n</div>\n<div>\n<h4 class=\"sj-text-downloads\"><span>Downloads</span></h4>\n<ul class=\"no-bullet\">\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748558530/002_embeddings.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>002_embeddings.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748558581/VoyageAI_API_Key_Directions.pdf\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>VoyageAI API Key Directions.pdf</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n</ul>\n</div>\n",
+  "videoIds": [
+    "botr_eXm6NTy1_Akyo8gQO_div",
+    "botr_eXm6NTy1_Akyo8gQO_div_jwpsrv",
+    "botr_eXm6NTy1_Akyo8gQO_div_gapro",
+    "botr_eXm6NTy1_Akyo8gQO_div_related"
+  ],
+  "duration": 242.0666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/U1Dgi8Ey.srt",
+    "https://cdn.jwplayer.com/tracks/2Rs00jJN.srt",
+    "https://cdn.jwplayer.com/tracks/WpItv3kS.srt",
+    "https://cdn.jwplayer.com/tracks/EQbC5xPk.srt",
+    "https://cdn.jwplayer.com/tracks/WlJwIpVw.srt",
+    "https://cdn.jwplayer.com/tracks/bCHOk8wr.srt",
+    "https://cdn.jwplayer.com/tracks/3Edt46yM.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/U1Dgi8Ey.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

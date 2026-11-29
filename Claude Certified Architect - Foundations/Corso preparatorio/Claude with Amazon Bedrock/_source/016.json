@@ -1,0 +1,85 @@
+{
+  "section": "Prompt evaluations",
+  "title": "A typical eval workflow",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276732",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 439px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557880%2F06_-_002_-_A_Typical_Eval_Workflow_00.1748557880270.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557881%2F06_-_002_-_A_Typical_Eval_Workflow_04.1748557881459.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557882%2F06_-_002_-_A_Typical_Eval_Workflow_06.1748557881995.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557882%2F06_-_002_-_A_Typical_Eval_Workflow_08.1748557882423.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557883%2F06_-_002_-_A_Typical_Eval_Workflow_11.1748557882912.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557883%2F06_-_002_-_A_Typical_Eval_Workflow_14.1748557883448.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557884%2F06_-_002_-_A_Typical_Eval_Workflow_15.1748557883940.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557884%2F06_-_002_-_A_Typical_Eval_Workflow_17.1748557884309.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276732#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_KHml9rkY_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>A typical prompt evaluation workflow follows a systematic approach to objectively measure and improve your prompts. While there are many different ways to assemble these workflows and various open source and paid tools available, understanding the core process helps you start small and scale up as needed.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557880%2F06_-_002_-_A_Typical_Eval_Workflow_00.1748557880270.png\"/>\n<h2>Step 1: Draft Your Initial Prompt</h2>\n<p>Start by writing out a basic prompt that you want to improve. For this example, we'll use a simple prompt structure:</p>\n<pre><code>prompt = f\"\"\"\nPlease answer the user's question:\n\n{question}\n\"\"\"</code></pre>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557881%2F06_-_002_-_A_Typical_Eval_Workflow_04.1748557881459.png\"/>\n<p>This gives us a baseline to work from. We won't know if it's effective until we evaluate it with some objective methodology.</p>\n<h2>Step 2: Create an Evaluation Dataset</h2>\n<p>Your evaluation dataset contains sample inputs that you'll feed into your prompt. Since our prompt only has one input (the user's question), we need a collection of different questions to test with.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557882%2F06_-_002_-_A_Typical_Eval_Workflow_06.1748557881995.png\"/>\n<p>The dataset contains questions that we will merge with our prompt. You can assemble these datasets by hand or generate them using Claude. In real-world evaluations, you might have tens, hundreds, or even thousands of different records, but we'll start with just three questions for this example:</p>\n<ul>\n<li>What's 2+2?</li>\n<li>How do I make oatmeal?</li>\n<li>How far away is the Moon?</li>\n</ul>\n<h2>Step 3: Feed Through Claude</h2>\n<p>Take each question from your dataset and merge it with your prompt template to create complete prompts. Then send each one to Claude and collect the responses.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557882%2F06_-_002_-_A_Typical_Eval_Workflow_08.1748557882423.png\"/>\n<p>For example, the first question becomes a complete prompt that Claude can respond to. You'll repeat this process for all records in your dataset, getting back responses like \"2 + 2 = 4\", detailed oatmeal instructions, and information about the Moon's distance.</p>\n<h2>Step 4: Feed Through a Grader</h2>\n<p>Now comes the crucial step: objectively scoring Claude's responses. Take each question-answer pair and feed them into a grader that will evaluate the quality of Claude's response.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557883%2F06_-_002_-_A_Typical_Eval_Workflow_11.1748557882912.png\"/>\n<p>The grader assigns scores (typically 1-10) based on response quality:</p>\n<ul>\n<li>10 = Perfect answer, no room for improvement</li>\n<li>4 = Definitely room for improvement</li>\n<li>1 = Poor or incorrect response</li>\n</ul>\n<p>In our example, the responses might score 10, 4, and 9 respectively. Average these scores together to get an overall performance metric: 7.66.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557883%2F06_-_002_-_A_Typical_Eval_Workflow_14.1748557883448.png\"/>\n<h2>Step 5: Change Prompt and Repeat</h2>\n<p>With your baseline score established, you can now iterate on your prompt. Try adding more specific instructions to guide Claude's responses:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557884%2F06_-_002_-_A_Typical_Eval_Workflow_15.1748557883940.png\"/>\n<pre><code>prompt = f\"\"\"\nPlease answer the user's question:\n\n{question}\n\nAnswer the question with ample detail\n\"\"\"</code></pre>\n<p>Run this improved prompt through the entire evaluation pipeline again. Compare the scores to see which version performs better.</p>\n<h2>Prompt Scoring and Iteration</h2>\n<p>The power of this workflow lies in getting objective measurements for each prompt version. You can compare scores across different iterations and use the version with the best performance, or continue iterating to find even better approaches.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557884%2F06_-_002_-_A_Typical_Eval_Workflow_17.1748557884309.png\"/>\n<p>In our example:</p>\n<ul>\n<li>Prompt v1 scored 7.66</li>\n<li>Prompt v2 scored 8.7</li>\n</ul>\n<p>The higher score for v2 suggests that adding \"Answer the question with ample detail\" improved the prompt's performance across our test cases.</p>\n<p>This systematic approach gives you an objective way to measure prompt improvements rather than relying on subjective judgment. You can start with a simple implementation and gradually add more sophisticated evaluation criteria as your needs grow.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_KHml9rkY_Akyo8gQO_div",
+    "botr_KHml9rkY_Akyo8gQO_div_jwpsrv",
+    "botr_KHml9rkY_Akyo8gQO_div_gapro",
+    "botr_KHml9rkY_Akyo8gQO_div_related"
+  ],
+  "duration": 276.1666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Hindi",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/YOxqSANR.srt",
+    "https://cdn.jwplayer.com/tracks/n8TZXvRU.srt",
+    "https://cdn.jwplayer.com/tracks/IDSw6V9D.srt",
+    "https://cdn.jwplayer.com/tracks/grnM6OcZ.srt",
+    "https://cdn.jwplayer.com/tracks/INvkoaOW.srt",
+    "https://cdn.jwplayer.com/tracks/w4SJWanV.srt",
+    "https://cdn.jwplayer.com/tracks/rZzqnVL0.srt",
+    "https://cdn.jwplayer.com/tracks/ft5mTqLg.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/YOxqSANR.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

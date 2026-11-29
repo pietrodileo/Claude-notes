@@ -1,0 +1,45 @@
+{
+  "section": "Wrapping up!",
+  "title": "Course Wrap Up",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289240",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 439px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [],
+  "links": [],
+  "videos": [
+    {
+      "id": "botr_5YnCUsKU_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "",
+  "videoIds": [
+    "botr_5YnCUsKU_Akyo8gQO_div",
+    "botr_5YnCUsKU_Akyo8gQO_div_gapro",
+    "botr_5YnCUsKU_Akyo8gQO_div_jwpsrv",
+    "botr_5YnCUsKU_Akyo8gQO_div_related"
+  ],
+  "duration": 192.1333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/Ai69cb3W.srt",
+    "https://cdn.jwplayer.com/tracks/m8qmxnjZ.srt",
+    "https://cdn.jwplayer.com/tracks/JRC6lr0i.srt",
+    "https://cdn.jwplayer.com/tracks/IKCReYmx.srt",
+    "https://cdn.jwplayer.com/tracks/O4PYy46U.srt",
+    "https://cdn.jwplayer.com/tracks/DKnXkgHn.srt",
+    "https://cdn.jwplayer.com/tracks/KE09nHCn.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/Ai69cb3W.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

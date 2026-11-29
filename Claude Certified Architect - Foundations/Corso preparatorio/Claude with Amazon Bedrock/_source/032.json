@@ -1,0 +1,81 @@
+{
+  "section": "Tool use",
+  "title": "JSON Schema for tools",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276758",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558031%2F08_-_003_-_JSON_Schema_for_Tools_04.1748558031698.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558032%2F08_-_003_-_JSON_Schema_for_Tools_08.1748558032208.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558033%2F08_-_003_-_JSON_Schema_for_Tools_09.1748558032825.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558033%2F08_-_003_-_JSON_Schema_for_Tools_11.1748558033345.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558034%2F08_-_003_-_JSON_Schema_for_Tools_13.1748558033822.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558034%2F08_-_003_-_JSON_Schema_for_Tools_15.1748558034195.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558034%2F08_-_003_-_JSON_Schema_for_Tools_02.1748558034696.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276758#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_TJVycwih_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>After creating your tool function, the next step is writing a JSON schema to describe it. This schema tells Claude what arguments your function expects and how to use it properly. While the configuration might look intimidating at first, it's actually straightforward once you understand the process.</p>\n<h2>Understanding JSON Schema</h2>\n<p>JSON Schema isn't something invented just for AI tools - it's been around for years as a standard way to validate data. The schema has two main parts: the name and description at the top (which help Claude understand when to use the tool), and the actual schema that describes the function's arguments.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558031%2F08_-_003_-_JSON_Schema_for_Tools_04.1748558031698.png\"/>\n<p>The top section contains the tool's name and description, which helps Claude understand when to use it. The bottom section is the actual schema that describes your function's arguments in detail.</p>\n<h2>Creating a JSON Schema: Step-by-Step</h2>\n<p>Here's the simplest way to create a JSON schema for any function:</p>\n<h3>Step 1: Write a Dictionary with Sample Data</h3>\n<p>Take your function and create a dictionary of all keyword arguments with sample data. For example, if you have a function like this:</p>\n<pre><code>def process_data(ids, profile, primary_id, value):\n    pass</code></pre>\n<p>Create a dictionary with sample values:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558032%2F08_-_003_-_JSON_Schema_for_Tools_08.1748558032208.png\"/>\n<h3>Step 2: Convert to JSON</h3>\n<p>Convert your Python dictionary to proper JSON format. The main difference is changing Python's <code>True</code> to JSON's <code>true</code>.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558033%2F08_-_003_-_JSON_Schema_for_Tools_09.1748558032825.png\"/>\n<h3>Step 3: Use an Online Converter</h3>\n<p>Search for \"JSON to JSON Schema converter\" and use one of the many free online tools. Paste your JSON data and let it generate the schema automatically.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558033%2F08_-_003_-_JSON_Schema_for_Tools_11.1748558033345.png\"/>\n<p>The tool will analyze your sample data and create a proper schema structure. Remove any <code>$schema</code> declarations from the output - you don't need them.</p>\n<h3>Step 4: Add Descriptions</h3>\n<p>The most important step is adding detailed descriptions to each property. These descriptions help Claude understand exactly what each argument does and how to use it.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558034%2F08_-_003_-_JSON_Schema_for_Tools_13.1748558033822.png\"/>\n<h2>Writing Good Descriptions</h2>\n<p>When writing descriptions for your tools and properties, follow these best practices:</p>\n<ul>\n<li>Explain what the tool does, when to use it, and what it returns</li>\n<li>Aim for 3-4 sentences in your tool description</li>\n<li>Provide super detailed descriptions for each property</li>\n<li>If you're stuck, paste your function into Claude and ask it to write descriptions for you</li>\n</ul>\n<p>Here's an example of a well-described tool schema:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558034%2F08_-_003_-_JSON_Schema_for_Tools_15.1748558034195.png\"/>\n<p>Notice how the description clearly explains what the weather tool does, when to use it, what data it returns, and provides specific examples of valid location formats.</p>\n<h2>Putting It All Together</h2>\n<p>Your final JSON schema should look something like this structure, with the <code>toolSpec</code> containing the name, description, and <code>inputSchema</code> with the detailed argument specifications:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558034%2F08_-_003_-_JSON_Schema_for_Tools_02.1748558034696.png\"/>\n<p>The schema acts as a contract between your code and Claude, ensuring that when Claude decides to use your tool, it knows exactly what information to provide and in what format. This clear communication is what makes tool use reliable and effective.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_TJVycwih_Akyo8gQO_div",
+    "botr_TJVycwih_Akyo8gQO_div_jwpsrv",
+    "botr_TJVycwih_Akyo8gQO_div_gapro",
+    "botr_TJVycwih_Akyo8gQO_div_related"
+  ],
+  "duration": 317.3333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Hindi",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/aV7sfmbG.srt",
+    "https://cdn.jwplayer.com/tracks/YadmWVi7.srt",
+    "https://cdn.jwplayer.com/tracks/cvoUpn6a.srt",
+    "https://cdn.jwplayer.com/tracks/YfgS5V9f.srt",
+    "https://cdn.jwplayer.com/tracks/Ukh9fCkp.srt",
+    "https://cdn.jwplayer.com/tracks/AUw8j5Z7.srt",
+    "https://cdn.jwplayer.com/tracks/HJOhFDhJ.srt",
+    "https://cdn.jwplayer.com/tracks/c8jtQWCX.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/YadmWVi7.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

@@ -1,0 +1,75 @@
+{
+  "section": "Model Context Protocol",
+  "title": "The server inspector",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289207",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621191%2F09_-_005_-_The_Server_Inspector_04.1748621191338.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621192%2F09_-_005_-_The_Server_Inspector_05.1748621192207.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621193%2F09_-_005_-_The_Server_Inspector_09.1748621192855.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621193%2F09_-_005_-_The_Server_Inspector_10.1748621193404.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621194%2F09_-_005_-_The_Server_Inspector_16.1748621194137.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621195%2F09_-_005_-_The_Server_Inspector_17.1748621195581.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289207#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_00WhBOUV_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>When building MCP servers, you need a way to test your functionality without connecting to a full application. The Python MCP SDK includes a built-in browser-based inspector that lets you debug and test your server in real-time.</p>\n<h2>Starting the Inspector</h2>\n<p>First, make sure your Python environment is activated (check your project's README for the exact command). Then run the inspector with:</p>\n<pre><code>mcp dev mcp_server.py</code></pre>\n<p>This starts a development server and gives you a local URL (typically on port 6277) to access the inspector in your browser.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621191%2F09_-_005_-_The_Server_Inspector_04.1748621191338.png\"/>\n<h2>Using the Inspector Interface</h2>\n<p>The MCP inspector is actively being developed, so the interface may look different when you use it. However, the core functionality remains consistent.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621192%2F09_-_005_-_The_Server_Inspector_05.1748621192207.png\"/>\n<p>After clicking \"Connect\" to start your MCP server, you'll see a navigation bar with sections for:</p>\n<ul>\n<li>Resources</li>\n<li>Prompts</li>\n<li>Tools</li>\n<li>Other server capabilities</li>\n</ul>\n<h2>Testing Your Tools</h2>\n<p>The Tools section is where you'll spend most of your debugging time. Click \"List Tools\" to see all the tools your server provides.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621193%2F09_-_005_-_The_Server_Inspector_09.1748621192855.png\"/>\n<p>When you select a tool, the right panel shows its details and provides input fields for testing. For example, to test the <code>read_doc_contents</code> tool:</p>\n<ol>\n<li>Select the tool from the list</li>\n<li>Enter a document ID (like \"deposition.md\")</li>\n<li>Click \"Run Tool\"</li>\n<li>Check the results for success and expected output</li>\n</ol>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621193%2F09_-_005_-_The_Server_Inspector_10.1748621193404.png\"/>\n<h2>Testing Tool Interactions</h2>\n<p>You can test multiple tools in sequence to verify they work together correctly. For instance, after using the <code>edit_document</code> tool to modify content:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621194%2F09_-_005_-_The_Server_Inspector_16.1748621194137.png\"/>\n<p>Run the <code>read_doc_contents</code> tool again with the same document ID to confirm your changes were applied:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621195%2F09_-_005_-_The_Server_Inspector_17.1748621195581.png\"/>\n<h2>Development Workflow</h2>\n<p>The inspector creates an efficient development loop:</p>\n<ul>\n<li>Make changes to your MCP server code</li>\n<li>Test individual tools with various inputs</li>\n<li>Verify tool interactions work as expected</li>\n<li>Debug issues without needing a full application setup</li>\n</ul>\n<p>This browser-based testing environment is essential for MCP server development. It saves time by letting you catch issues early and verify functionality before integrating with Claude or other applications.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_00WhBOUV_Akyo8gQO_div",
+    "botr_00WhBOUV_Akyo8gQO_div_jwpsrv",
+    "botr_00WhBOUV_Akyo8gQO_div_gapro",
+    "botr_00WhBOUV_Akyo8gQO_div_related"
+  ],
+  "duration": 232.8666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/IeeVzQEW.srt",
+    "https://cdn.jwplayer.com/tracks/oOje6Ms7.srt",
+    "https://cdn.jwplayer.com/tracks/fggqGM86.srt",
+    "https://cdn.jwplayer.com/tracks/2ixQEnEY.srt",
+    "https://cdn.jwplayer.com/tracks/2DfaiejV.srt",
+    "https://cdn.jwplayer.com/tracks/9pHQMeeB.srt",
+    "https://cdn.jwplayer.com/tracks/N6CqQuam.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/IeeVzQEW.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

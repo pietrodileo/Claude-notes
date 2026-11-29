@@ -1,0 +1,45 @@
+{
+  "section": "Anthropic apps - Claude Code and computer use",
+  "title": "Enhancements with MCP servers",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289231",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 439px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [],
+  "links": [],
+  "videos": [
+    {
+      "id": "botr_n4atjD2o_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "",
+  "videoIds": [
+    "botr_n4atjD2o_Akyo8gQO_div",
+    "botr_n4atjD2o_Akyo8gQO_div_jwpsrv",
+    "botr_n4atjD2o_Akyo8gQO_div_gapro",
+    "botr_n4atjD2o_Akyo8gQO_div_related"
+  ],
+  "duration": 150.4666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/QcPvK1Kt.srt",
+    "https://cdn.jwplayer.com/tracks/Gt1gNpVa.srt",
+    "https://cdn.jwplayer.com/tracks/N9y710Cn.srt",
+    "https://cdn.jwplayer.com/tracks/40OQAe5G.srt",
+    "https://cdn.jwplayer.com/tracks/tBTLabZR.srt",
+    "https://cdn.jwplayer.com/tracks/J0JRVXSt.srt",
+    "https://cdn.jwplayer.com/tracks/ifWopH59.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/QcPvK1Kt.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

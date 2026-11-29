@@ -1,0 +1,75 @@
+{
+  "section": "Agents and workflows",
+  "title": "Agents and tools",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287803",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748543186%2F11_-_005_-_Agents_and_Tools_00.1748543186504.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748543187%2F11_-_005_-_Agents_and_Tools_04.1748543186919.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748543187%2F11_-_005_-_Agents_and_Tools_05.1748543187417.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748543188%2F11_-_005_-_Agents_and_Tools_11.1748543187917.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748543188%2F11_-_005_-_Agents_and_Tools_16.1748543188372.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748543188%2F11_-_005_-_Agents_and_Tools_19.1748543188734.jpg"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287803#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_cLG8V8Al_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Agents represent a shift from the structured workflows we've been working with. While workflows are perfect when you know the exact steps needed to complete a task, agents shine when you're not sure what those steps should be. Instead of defining a rigid sequence, you give Claude a goal and a set of tools, then let it figure out how to combine those tools to achieve the objective.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748543186%2F11_-_005_-_Agents_and_Tools_00.1748543186504.jpg\"/>\n<p>This flexibility makes agents attractive for building applications that need to handle varied, unpredictable tasks. You can create an agent once, ensure it works reasonably well, and then deploy it to solve a wide range of problems. However, this flexibility comes with trade-offs in reliability and cost that we'll explore later.</p>\n<h2>How Tools Make the Agent</h2>\n<p>The real power of agents lies in their ability to combine simple tools in unexpected ways. Consider a basic set of datetime tools:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748543187%2F11_-_005_-_Agents_and_Tools_04.1748543186919.jpg\"/>\n<ul>\n<li><code>get_current_datetime</code> - Gets the current date and time</li>\n<li><code>add_duration_to_datetime</code> - Adds time to a given date</li>\n<li><code>set_reminder</code> - Creates a reminder for a specific time</li>\n</ul>\n<p>These tools seem simple individually, but Claude can chain them together to handle surprisingly complex requests:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748543187%2F11_-_005_-_Agents_and_Tools_05.1748543187417.jpg\"/>\n<p>For \"What's the time?\", Claude simply calls <code>get_current_datetime</code>. But for \"What day of the week is it in 11 days?\", it chains <code>get_current_datetime</code> followed by <code>add_duration_to_datetime</code>. For setting a gym reminder next Wednesday, it might use all three tools in sequence.</p>\n<p>Claude can even recognize when it needs more information. If you ask \"When does my 90-day warranty expire?\", it knows to ask when you purchased the item before calculating the expiration date.</p>\n<h2>Tools Should Be Abstract</h2>\n<p>The key insight for building effective agents is providing reasonably abstract tools rather than hyper-specialized ones. Claude Code demonstrates this principle perfectly.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748543188%2F11_-_005_-_Agents_and_Tools_11.1748543187917.jpg\"/>\n<p>Claude Code has access to generic, flexible tools like:</p>\n<ul>\n<li><code>bash</code> - Run any command</li>\n<li><code>read</code> - Read any file</li>\n<li><code>write</code> - Create any file</li>\n<li><code>edit</code> - Modify files</li>\n<li><code>glob</code> - Find files</li>\n<li><code>grep</code> - Search file contents</li>\n</ul>\n<p>It notably doesn't have specialized tools like \"refactor code\" or \"install dependencies.\" Instead, Claude figures out how to use the basic tools to accomplish these complex tasks. This abstraction allows it to handle countless programming scenarios that the developers never explicitly planned for.</p>\n<h2>Best Practice: Combinable Tools</h2>\n<p>When designing agents, provide tools that Claude can combine in creative ways. For example, a social media video agent might include:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748543188%2F11_-_005_-_Agents_and_Tools_16.1748543188372.jpg\"/>\n<ul>\n<li><code>bash</code> - Access to FFMPEG for video processing</li>\n<li><code>generate_image</code> - Create images from prompts</li>\n<li><code>text_to_speech</code> - Convert text to audio</li>\n<li><code>post_media</code> - Upload content to social platforms</li>\n</ul>\n<p>This tool set enables both simple workflows (create and post a video) and more interactive experiences where the agent might generate a sample image first, get user approval, then proceed with video creation.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748543188%2F11_-_005_-_Agents_and_Tools_19.1748543188734.jpg\"/>\n<p>The agent can adapt its approach based on user feedback and preferences, something that would be difficult to achieve with a rigid workflow. This flexibility is what makes agents powerful for building dynamic, user-responsive applications.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_cLG8V8Al_Akyo8gQO_div",
+    "botr_cLG8V8Al_Akyo8gQO_div_jwpsrv",
+    "botr_cLG8V8Al_Akyo8gQO_div_gapro",
+    "botr_cLG8V8Al_Akyo8gQO_div_related"
+  ],
+  "duration": 302.2,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/gku5OOHX.srt",
+    "https://cdn.jwplayer.com/tracks/tXkLg7OA.srt",
+    "https://cdn.jwplayer.com/tracks/PWe3zJz6.srt",
+    "https://cdn.jwplayer.com/tracks/BnZDuPxe.srt",
+    "https://cdn.jwplayer.com/tracks/vOccvUCG.srt",
+    "https://cdn.jwplayer.com/tracks/227gBPQx.srt",
+    "https://cdn.jwplayer.com/tracks/jAo133c6.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/BnZDuPxe.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

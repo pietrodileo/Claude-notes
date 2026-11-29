@@ -1,0 +1,55 @@
+{
+  "section": "Anthropic apps - Claude Code and computer use",
+  "title": "Anthropic apps",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287787",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 439px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542875%2F10_-_001_-_Anthropic_Apps_02.1748542875572.jpg"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287787#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_RDrbOkSe_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>In this module, we'll explore two powerful applications built by Anthropic: Claude Code and Computer Use. These aren't just useful tools on their own - they're perfect examples of AI agents in action. By understanding how they work, you'll get a solid foundation for building your own agents later.</p>\n<h2>Our Plan</h2>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542875%2F10_-_001_-_Anthropic_Apps_02.1748542875572.jpg\"/>\n<p>We'll follow a progression that builds your understanding step by step:</p>\n<ul>\n<li><strong>Claude Code</strong> - Start with this agentic coding assistant that runs in your terminal</li>\n<li><strong>Computer Use</strong> - Explore this set of tools that lets Claude interact with desktop applications</li>\n<li><strong>Agents</strong> - Understand what makes these applications successful as agents</li>\n</ul>\n<h2>Claude Code</h2>\n<p>Claude Code is a terminal-based coding assistant that can help you with various programming tasks. Think of it as having Claude available right in your command line, ready to:</p>\n<ul>\n<li>Edit files and fix bugs</li>\n<li>Answer coding questions</li>\n<li>Help with development workflows</li>\n</ul>\n<p>We'll walk through the complete setup process and then use Claude Code on a small sample project so you can see exactly how it operates in practice.</p>\n<h2>Computer Use</h2>\n<p>Computer Use takes Claude's capabilities much further. It's a collection of tools that allow Claude to interact with a full desktop computer environment. This means Claude can:</p>\n<ul>\n<li>Access websites and browse the internet</li>\n<li>Interact with desktop applications</li>\n<li>Perform tasks that require visual interface navigation</li>\n</ul>\n<p>This dramatically expands what's possible compared to text-only interactions.</p>\n<h2>Why These Matter for Agents</h2>\n<p>Both Claude Code and Computer Use serve as excellent case studies for understanding agents. They demonstrate key principles that make agents effective:</p>\n<ul>\n<li>Tool integration and usage</li>\n<li>Multi-step task execution</li>\n<li>Environmental interaction</li>\n<li>Autonomous problem-solving</li>\n</ul>\n<p>By examining these real-world implementations, you'll gain insights into what makes Claude Code and Computer Use successful, which will inform your own agent development work.</p>\n<p>Let's start with the setup process for Claude Code in the next section.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_RDrbOkSe_Akyo8gQO_div",
+    "botr_RDrbOkSe_Akyo8gQO_div_jwpsrv",
+    "botr_RDrbOkSe_Akyo8gQO_div_gapro",
+    "botr_RDrbOkSe_Akyo8gQO_div_related"
+  ],
+  "duration": 43.2666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/ftezzLKt.srt",
+    "https://cdn.jwplayer.com/tracks/ytJfC0J7.srt",
+    "https://cdn.jwplayer.com/tracks/GGIVS1om.srt",
+    "https://cdn.jwplayer.com/tracks/JHV9rPkt.srt",
+    "https://cdn.jwplayer.com/tracks/KrmAVn6l.srt",
+    "https://cdn.jwplayer.com/tracks/7xIbeyPG.srt",
+    "https://cdn.jwplayer.com/tracks/ZSrPfoNG.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/ftezzLKt.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

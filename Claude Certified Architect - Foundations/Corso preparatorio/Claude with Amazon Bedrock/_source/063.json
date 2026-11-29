@@ -1,0 +1,73 @@
+{
+  "section": "Model Context Protocol",
+  "title": "Project setup",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276792",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 439px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559636%2F11_-_003_-_Project_Setup_00.1748559636228.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559636%2F11_-_003_-_Project_Setup_04.1748559636686.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559637%2F11_-_003_-_Project_Setup_06.1748559637087.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276792#"
+    },
+    {
+      "text": "cli_starter.zip\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1746820176/cli_starter.zip"
+    },
+    {
+      "text": "cli_project_complete.zip\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1746820308/cli_project_complete.zip"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_b74TLtIM_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>We're going to build our own CLI-based chatbot to better understand how MCP clients and servers work together. This hands-on project will give you practical experience with both sides of the MCP architecture.</p>\n<h2>What We're Building</h2>\n<p>Our chatbot will be a command-line interface that allows users to chat with a set of documents. Here's what the system will include:</p>\n<ul>\n<li>A CLI-based chatbot interface</li>\n<li>Document reading and editing capabilities for Claude</li>\n<li>Document \"mention\" functionality using <code>@doc_name</code> syntax</li>\n<li>Command execution with <code>/command_name</code> syntax</li>\n<li>A collection of fake documents stored in memory</li>\n</ul>\n<p><img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559636%2F11_-_003_-_Project_Setup_00.1748559636228.png\"/></p>\n<h2>System Architecture</h2>\n<p>The project consists of three main components working together:</p>\n<ul>\n<li><strong>Our MCP Client</strong> - Handles user interaction and chat interface</li>\n<li><strong>Our MCP Server</strong> - Provides tools for document operations</li>\n<li><strong>Document Storage</strong> - In-memory collection of various file types</li>\n</ul>\n<p><img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559636%2F11_-_003_-_Project_Setup_04.1748559636686.png\"/></p>\n<p>The MCP server will implement two core tools:</p>\n<ul>\n<li>Tool to read document contents</li>\n<li>Tool to update document contents</li>\n</ul>\n<p>All documents (PDFs, spreadsheets, text files, markdown files) will be stored in memory rather than on disk, keeping the project simple and focused on MCP concepts.</p>\n<h2>Important Architecture Note</h2>\n<p>In real-world projects, you typically implement either an MCP client or an MCP server - not both. You might:</p>\n<ul>\n<li>Build an MCP server to distribute a service to other developers</li>\n<li>Build an MCP client that connects to existing third-party MCP servers</li>\n</ul>\n<p><img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559637%2F11_-_003_-_Project_Setup_06.1748559637087.png\"/></p>\n<p>Our project implements both components in a single codebase purely for educational purposes, so you can see how clients and servers interact with each other.</p>\n<p> </p>\n</div>\n</div>\n<div>\n<h4 class=\"sj-text-downloads\"><span>Downloads</span></h4>\n<ul class=\"no-bullet\">\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1746820176/cli_starter.zip\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>cli_starter.zip</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1746820308/cli_project_complete.zip\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>cli_project_complete.zip</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n</ul>\n</div>\n",
+  "videoIds": [
+    "botr_b74TLtIM_Akyo8gQO_div",
+    "botr_b74TLtIM_Akyo8gQO_div_jwpsrv",
+    "botr_b74TLtIM_Akyo8gQO_div_gapro",
+    "botr_b74TLtIM_Akyo8gQO_div_related"
+  ],
+  "duration": 204,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Hindi",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/umyb2Jh9.srt",
+    "https://cdn.jwplayer.com/tracks/GdJY3YpE.srt",
+    "https://cdn.jwplayer.com/tracks/8hpiSXIb.srt",
+    "https://cdn.jwplayer.com/tracks/BkOq2cLe.srt",
+    "https://cdn.jwplayer.com/tracks/K8hM1Bvu.srt",
+    "https://cdn.jwplayer.com/tracks/kfCIiO4w.srt",
+    "https://cdn.jwplayer.com/tracks/ovpIriCe.srt",
+    "https://cdn.jwplayer.com/tracks/Qcnvq6el.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/BkOq2cLe.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

@@ -1,0 +1,75 @@
+{
+  "section": "Features of Claude",
+  "title": "Rules of prompt caching",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289194",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621081%2F08_-_006_-_Rules_of_Prompt_Caching_00.1748621080824.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621081%2F08_-_006_-_Rules_of_Prompt_Caching_03.1748621081646.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621082%2F08_-_006_-_Rules_of_Prompt_Caching_09.1748621082421.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621083%2F08_-_006_-_Rules_of_Prompt_Caching_11.1748621083185.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621084%2F08_-_006_-_Rules_of_Prompt_Caching_14.1748621083854.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621084%2F08_-_006_-_Rules_of_Prompt_Caching_19.1748621084576.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289194#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_ar7VXzUW_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Prompt caching in Claude works by storing the computational work done on messages so it can be reused in follow-up requests. This makes requests that use cached content both cheaper and faster to execute.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621081%2F08_-_006_-_Rules_of_Prompt_Caching_00.1748621080824.png\"/>\n<p>The process follows a simple pattern: your initial request will write to the cache, and follow-up requests can read from the cache. The cache lives for 5 minutes, so this feature is only useful if you're repeatedly sending the same content - but this happens extremely frequently in real applications.</p>\n<h2>Cache Breakpoints</h2>\n<p>Work done on messages is not cached automatically. We have to manually add a 'cache breakpoint' to a block. Work done for everything before the breakpoint will be cached, and the cache will only be used on follow-up requests if the content up to and including the breakpoint is identical.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621081%2F08_-_006_-_Rules_of_Prompt_Caching_03.1748621081646.png\"/>\n<p>When you need to add cache breakpoints, you must use the longhand form for writing text blocks instead of the shorthand. Here's the difference:</p>\n<pre><code>// Shorthand - can't add cache breakpoints\nuser_message = {\n  \"role\": \"user\",\n  \"content\": \"Hi there!\"\n}\n\n// Longhand - required for cache breakpoints\nuser_message = {\n  \"role\": \"user\", \n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"<long prompt=\"\">\",\n      \"cache_control\": {\n        \"type\": \"ephemeral\"\n      }\n    }\n  ]\n}</long></code></pre>\n<h2>How Cache Breakpoints Work</h2>\n<p>Cache breakpoints span messages and can cache assistant messages too. When you place a breakpoint, everything up to that point gets cached. Remember, content must be identical to use the cache!</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621082%2F08_-_006_-_Rules_of_Prompt_Caching_09.1748621082421.png\"/>\n<p>In a follow-up request, Claude reads the previously processed work from the cache instead of reprocessing it:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621083%2F08_-_006_-_Rules_of_Prompt_Caching_11.1748621083185.png\"/>\n<h2>Breakpoint Location</h2>\n<p>You're not restricted to text blocks! You can add cache breakpoints to system prompts and tool definitions. These are actually the most common caching opportunities since they rarely change between requests.</p>\n<pre><code>// Tool definitions with cache breakpoint\ntools = [\n  add_duration_to_datetime_schema,\n  get_current_datetime_schema,\n  {\n    \"name\": \"set_reminder\",\n    \"description\": \"Sets a reminder...\",\n    \"input_schema\": { ... },\n    \"cache_control\": {\"type\": \"ephemeral\"}\n  }\n]\n\n// System prompt with cache breakpoint  \nsystem = [\n  {\n    \"type\": \"text\",\n    \"text\": \"You are a senior software...\",\n    \"cache_control\": {\"type\": \"ephemeral\"}\n  }\n]</code></pre>\n<h2>Cache Ordering</h2>\n<p>Behind the scenes, tools, system prompts, and messages get joined together in that specific order when fed into Claude. This affects how your cache breakpoints work.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621084%2F08_-_006_-_Rules_of_Prompt_Caching_14.1748621083854.png\"/>\n<p>You can add up to four cache breakpoints total. If you place a breakpoint on your last tool, everything up to that tool gets cached, but the system prompt and messages won't be. This gives you fine-grained control over what gets cached based on what changes in your application.</p>\n<h2>Minimum Content Length</h2>\n<p>Content must be at least 1024 tokens long to be cached (sum of all messages/blocks you're trying to cache). A simple \"Hi there!\" message won't meet this threshold, but if you duplicate that text 500 times, you'll have enough tokens to cache.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621084%2F08_-_006_-_Rules_of_Prompt_Caching_19.1748621084576.png\"/>\n<p>The key to effective prompt caching is identifying the parts of your requests that stay consistent - usually your system prompts and tool definitions - and placing breakpoints strategically to maximize cache hits while minimizing reprocessing.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_ar7VXzUW_Akyo8gQO_div",
+    "botr_ar7VXzUW_Akyo8gQO_div_jwpsrv",
+    "botr_ar7VXzUW_Akyo8gQO_div_gapro",
+    "botr_ar7VXzUW_Akyo8gQO_div_related"
+  ],
+  "duration": 401.5333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/TtlLwb7z.srt",
+    "https://cdn.jwplayer.com/tracks/rBZk1yqT.srt",
+    "https://cdn.jwplayer.com/tracks/oQ165ARi.srt",
+    "https://cdn.jwplayer.com/tracks/oZhVOPhr.srt",
+    "https://cdn.jwplayer.com/tracks/jKUuSXT3.srt",
+    "https://cdn.jwplayer.com/tracks/FAY3n0w9.srt",
+    "https://cdn.jwplayer.com/tracks/PNsT50sL.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/TtlLwb7z.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

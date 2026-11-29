@@ -1,0 +1,67 @@
+{
+  "section": "Accessing Claude with the API",
+  "title": "Temperature",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289154",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619496%2F03_-_008_-_Temperature_00.1748619496769.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619497%2F03_-_008_-_Temperature_05.1748619497297.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619497%2F03_-_008_-_Temperature_06.1748619497674.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619499%2F03_-_008_-_Temperature_10.1748619499025.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289154#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_D0b2fZMt_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Temperature is a powerful parameter that controls how predictable or creative Claude's responses will be. Understanding how to use it effectively can dramatically improve your AI applications.</p>\n<h2>How Claude Generates Text</h2>\n<p>Before diving into temperature, it's helpful to understand Claude's text generation process. When you send Claude a prompt like \"What do you think?\", it goes through three main steps:</p>\n<ul>\n<li><strong>Tokenization</strong> - Breaking your input into smaller chunks</li>\n<li><strong>Prediction</strong> - Calculating probabilities for possible next words</li>\n<li><strong>Sampling</strong> - Choosing a token based on those probabilities</li>\n</ul>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619496%2F03_-_008_-_Temperature_00.1748619496769.png\"/>\n<p>In this example, Claude might assign a 30% probability to \"about\", 20% to \"would\", 10% to \"of\", and so on. The model then selects one token and repeats this process to build complete responses.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619497%2F03_-_008_-_Temperature_05.1748619497297.png\"/>\n<h2>What Temperature Does</h2>\n<p>Temperature is a decimal value between 0 and 1 that directly influences these selection probabilities. It's like adjusting the \"creativity dial\" on Claude's responses.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619497%2F03_-_008_-_Temperature_06.1748619497674.png\"/>\n<p>At low temperatures (near 0), Claude becomes very deterministic - it almost always picks the highest probability token. At high temperatures (near 1), Claude distributes probability more evenly across options, leading to more varied and creative outputs.</p>\n<h2>Temperature Ranges and Use Cases</h2>\n<p>Different tasks call for different temperature settings:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619499%2F03_-_008_-_Temperature_10.1748619499025.png\"/>\n<h3>Low Temperature (0.0 - 0.3)</h3>\n<ul>\n<li>Factual responses</li>\n<li>Coding assistance</li>\n<li>Data extraction</li>\n<li>Content moderation</li>\n</ul>\n<h3>Medium Temperature (0.4 - 0.7)</h3>\n<ul>\n<li>Summarization</li>\n<li>Educational content</li>\n<li>Problem-solving</li>\n<li>Creative writing with constraints</li>\n</ul>\n<h3>High Temperature (0.8 - 1.0)</h3>\n<ul>\n<li>Brainstorming</li>\n<li>Creative writing</li>\n<li>Marketing content</li>\n<li>Joke generation</li>\n</ul>\n<h2>Implementing Temperature in Code</h2>\n<p>Adding temperature support to your chat function is straightforward. Here's how to modify your existing function:</p>\n<pre><code>def chat(messages, system=None, temperature=1.0):\n    params = {\n        \"model\": model,\n        \"max_tokens\": 1000,\n        \"messages\": messages,\n        \"temperature\": temperature\n    }\n    \n    if system:\n        params[\"system\"] = system\n    \n    message = client.messages.create(**params)\n    return message.content[0].text</code></pre>\n<p>The key changes are adding <code>temperature=1.0</code> as a parameter and including <code>\"temperature\": temperature</code> in the params dictionary.</p>\n<h2>Testing Temperature Effects</h2>\n<p>To see temperature in action, try generating movie ideas with different settings:</p>\n<pre><code># Low temperature - more predictable\nanswer = chat(messages, temperature=0.0)\n\n# High temperature - more creative  \nanswer = chat(messages, temperature=1.0)</code></pre>\n<p>With temperature=0.0, you might consistently get responses like \"A time-traveling archaeologist must prevent ancient artifacts from being stolen.\" With temperature=1.0, you'll see much more variety in the creative concepts generated.</p>\n<h2>Key Takeaways</h2>\n<p>Remember that temperature doesn't guarantee different outputs - it just changes the probability of getting them. Even at high temperatures, Claude might occasionally produce similar responses. The key is matching your temperature setting to your task:</p>\n<ul>\n<li>Use low temperatures when you need consistent, factual responses</li>\n<li>Use high temperatures when you want creativity and variety</li>\n<li>Experiment with different values to find what works best for your specific use case</li>\n</ul>\n<p>Temperature is one of the most practical parameters for fine-tuning Claude's behavior, making it an essential tool in your AI development toolkit.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_D0b2fZMt_Akyo8gQO_div",
+    "botr_D0b2fZMt_Akyo8gQO_div_jwpsrv",
+    "botr_D0b2fZMt_Akyo8gQO_div_gapro",
+    "botr_D0b2fZMt_Akyo8gQO_div_related"
+  ],
+  "duration": 367.4333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/Cv7ruiuY.srt",
+    "https://cdn.jwplayer.com/tracks/N1gHCvNx.srt",
+    "https://cdn.jwplayer.com/tracks/pVoNmZHX.srt",
+    "https://cdn.jwplayer.com/tracks/VLGvGQZV.srt",
+    "https://cdn.jwplayer.com/tracks/ly7ns1Mj.srt",
+    "https://cdn.jwplayer.com/tracks/YLzeOVM9.srt",
+    "https://cdn.jwplayer.com/tracks/dbzxac4G.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/pVoNmZHX.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

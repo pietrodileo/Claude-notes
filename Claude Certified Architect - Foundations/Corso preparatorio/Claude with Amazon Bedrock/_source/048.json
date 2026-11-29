@@ -1,0 +1,77 @@
+{
+  "section": "Retrieval Augmented Generation",
+  "title": "BM25 lexical search",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276776",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559532%2F09_-_006_-_BM25_Lexical_Search_04.1748559532637.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559533%2F09_-_006_-_BM25_Lexical_Search_05.1748559533271.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559533%2F09_-_006_-_BM25_Lexical_Search_07.1748559533735.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276776#"
+    },
+    {
+      "text": "004_bm25.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745959015/004_bm25.ipynb"
+    },
+    {
+      "text": "report.md\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745959015/report.md"
+    },
+    {
+      "text": "004_bm25_completed.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745959031/004_bm25_completed.ipynb"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_DKOlZ9aV_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>When building a RAG pipeline, you'll quickly discover that semantic search alone doesn't always return the best results. Sometimes you need exact keyword matches that semantic search might miss. The solution is to combine semantic search with lexical search using a technique called BM25.</p>\n<h2>The Problem with Semantic Search Alone</h2>\n<p>Let's say you're searching for a specific incident ID like \"INC-2023-Q4-011\" in a document. While this exact term appears multiple times in relevant sections, semantic search might return unrelated sections that seem semantically similar but don't actually contain the specific information you need.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559532%2F09_-_006_-_BM25_Lexical_Search_04.1748559532637.png\"/>\n<p>This happens because semantic search focuses on meaning rather than exact text matches. When you need precise keyword matching, you need a different approach.</p>\n<h2>Hybrid Search Strategy</h2>\n<p>The solution is to run both semantic and lexical searches in parallel, then merge the results. This gives you the best of both worlds:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559533%2F09_-_006_-_BM25_Lexical_Search_05.1748559533271.png\"/>\n<ul>\n<li><strong>Semantic search</strong> - Finds conceptually related content using embeddings</li>\n<li><strong>Lexical search</strong> - Finds exact keyword matches using classic text search</li>\n<li><strong>Merged results</strong> - Combines both approaches for better overall relevance</li>\n</ul>\n<h2>How BM25 Works</h2>\n<p>BM25 (Best Match 25) is a popular algorithm for lexical search in RAG pipelines. Here's how it processes a search query:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559533%2F09_-_006_-_BM25_Lexical_Search_07.1748559533735.png\"/>\n<p>The algorithm follows these key steps:</p>\n<ol>\n<li><strong>Tokenize the query</strong> - Break the user's question into individual terms</li>\n<li><strong>Count term frequency</strong> - See how often each term appears across all documents</li>\n<li><strong>Weight terms by rarity</strong> - Terms used less frequently get higher importance scores</li>\n<li><strong>Score documents</strong> - Find text chunks that contain more instances of the higher-weighted terms</li>\n</ol>\n<p>The key insight is that rare terms like \"INC-2023-Q4-011\" are much more important for search relevance than common words like \"a\" or \"the\".</p>\n<h2>Implementing BM25 Search</h2>\n<p>Here's how to set up a BM25 search system:</p>\n<pre><code># Create a BM25 store\nstore = BM25Index()\n\n# Add documents to the store\nfor chunk in chunks:\n    store.add_document({\"content\": chunk})\n\n# Search the store\nresults = store.search(\"What happened with INC-2023-Q4-011?\", 3)\n</code></pre>\n<p>The BM25 implementation maintains a similar API to your vector store, with <code>add_document()</code> and <code>search()</code> methods. This consistency makes it easy to use both systems together.</p>\n<h2>Better Search Results</h2>\n<p>When you run the same query through BM25 that failed with semantic search alone, you get much better results. The algorithm correctly prioritizes sections that contain the exact incident ID, ranking them higher than sections that might be semantically related but don't contain the specific term you're looking for.</p>\n<p>The search results now properly surface the Software Engineering section and Cybersecurity section that actually discuss the incident, rather than returning unrelated content like Financial Analysis.</p>\n<h2>Next Steps</h2>\n<p>Now that you have both semantic and lexical search systems working independently, the next step is to merge their results. This hybrid approach will give you the semantic understanding of embeddings combined with the precision of keyword matching, creating a more robust search experience for your RAG pipeline.</p>\n</div>\n</div>\n<div>\n<h4 class=\"sj-text-downloads\"><span>Downloads</span></h4>\n<ul class=\"no-bullet\">\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745959015/004_bm25.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>004_bm25.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745959015/report.md\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>report.md</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745959031/004_bm25_completed.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>004_bm25_completed.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n</ul>\n</div>\n",
+  "videoIds": [
+    "botr_DKOlZ9aV_Akyo8gQO_div",
+    "botr_DKOlZ9aV_Akyo8gQO_div_jwpsrv",
+    "botr_DKOlZ9aV_Akyo8gQO_div_gapro",
+    "botr_DKOlZ9aV_Akyo8gQO_div_related"
+  ],
+  "duration": 600.1333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Hindi",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/yqpB4hNB.srt",
+    "https://cdn.jwplayer.com/tracks/VqmtRL4Q.srt",
+    "https://cdn.jwplayer.com/tracks/BmO7ZwB5.srt",
+    "https://cdn.jwplayer.com/tracks/RKl9bG1e.srt",
+    "https://cdn.jwplayer.com/tracks/wJdDJ2Ku.srt",
+    "https://cdn.jwplayer.com/tracks/3oYQ6RwM.srt",
+    "https://cdn.jwplayer.com/tracks/e2Miw6YA.srt",
+    "https://cdn.jwplayer.com/tracks/Q2kRINtc.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/yqpB4hNB.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

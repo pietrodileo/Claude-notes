@@ -1,0 +1,47 @@
+{
+  "section": "Working with the API",
+  "title": "Structured data exercise",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276718",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [],
+  "links": [],
+  "videos": [
+    {
+      "id": "botr_hpYaDkK1_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "",
+  "videoIds": [
+    "botr_hpYaDkK1_Akyo8gQO_div",
+    "botr_hpYaDkK1_Akyo8gQO_div_jwpsrv",
+    "botr_hpYaDkK1_Akyo8gQO_div_gapro",
+    "botr_hpYaDkK1_Akyo8gQO_div_related"
+  ],
+  "duration": 297.3666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Hindi",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/5uOD22nj.srt",
+    "https://cdn.jwplayer.com/tracks/o1TnUwhQ.srt",
+    "https://cdn.jwplayer.com/tracks/F28rtY3Q.srt",
+    "https://cdn.jwplayer.com/tracks/8XiVdnKb.srt",
+    "https://cdn.jwplayer.com/tracks/eWIcNtZP.srt",
+    "https://cdn.jwplayer.com/tracks/90PmdRal.srt",
+    "https://cdn.jwplayer.com/tracks/oDmIle4J.srt",
+    "https://cdn.jwplayer.com/tracks/IKPtel9I.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/5uOD22nj.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

@@ -1,0 +1,71 @@
+{
+  "section": "Prompt evaluation",
+  "title": "Model based grading",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289168",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619610%2F04_-_005_-_Model_Based_Grading_03.1748619610196.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619610%2F04_-_005_-_Model_Based_Grading_06.1748619610723.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619611%2F04_-_005_-_Model_Based_Grading_07.1748619611291.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619612%2F04_-_005_-_Model_Based_Grading_11.1748619611803.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289168#"
+    },
+    {
+      "text": "001_prompt_evals_grader.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748559499/001_prompt_evals_grader.ipynb"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_lZwX5LqV_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>When building prompt evaluation workflows, grading systems provide objective signals about output quality. A grader takes model output and returns some kind of measurable feedback - typically a number between 1 and 10, where 10 represents high quality and 1 represents poor quality.</p>\n<h2>Types of Graders</h2>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619610%2F04_-_005_-_Model_Based_Grading_03.1748619610196.png\"/>\n<p>There are three main approaches to grading model outputs:</p>\n<ul>\n<li><strong>Code graders</strong> - Programmatically evaluate outputs using custom code</li>\n<li><strong>Model graders</strong> - Use another AI model to assess the quality</li>\n<li><strong>Human graders</strong> - Have people manually review and score outputs</li>\n</ul>\n<h3>Code Graders</h3>\n<p>Code graders let you implement any programmatic check you can imagine. Common uses include:</p>\n<ul>\n<li>Checking output length</li>\n<li>Verifying output does or doesn't contain certain words</li>\n<li>Syntax validation for JSON, Python, or regex</li>\n<li>Readability scores to ensure appropriate reading levels</li>\n</ul>\n<h3>Model Graders</h3>\n<p>Model graders offer tremendous flexibility by using an additional API call to evaluate outputs. They're useful for assessing:</p>\n<ul>\n<li>Response quality</li>\n<li>Quality of instruction following</li>\n<li>Completeness</li>\n<li>Helpfulness</li>\n<li>Safety</li>\n</ul>\n<h3>Human Graders</h3>\n<p>Human graders provide the most flexibility but come with significant downsides. While humans can evaluate responses for any criteria imaginable, the process is time-consuming and tedious.</p>\n<h2>Defining Evaluation Criteria</h2>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619610%2F04_-_005_-_Model_Based_Grading_06.1748619610723.png\"/>\n<p>Before implementing any grader, you need clear evaluation criteria. For a code generation prompt, you might focus on:</p>\n<ul>\n<li><strong>Format</strong> - Should return only Python, JSON, or Regex without explanation</li>\n<li><strong>Valid Syntax</strong> - Produced code should have valid syntax</li>\n<li><strong>Task Following</strong> - Response should directly address the user's task with accurate code</li>\n</ul>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619611%2F04_-_005_-_Model_Based_Grading_07.1748619611291.png\"/>\n<p>The first two criteria work well with code graders, while task following is better suited for model graders due to their flexibility.</p>\n<h2>Implementing a Model Grader</h2>\n<p>Model graders are often the easiest to implement. Here's a basic structure:</p>\n<pre><code>def grade_by_model(test_case, output):\n    messages = []\n    add_user_message(messages, eval_prompt)\n    add_assistant_message(messages, \"```json\")\n    eval_text = chat(messages, stop_sequences=[\"```\"])\n    return json.loads(eval_text)\n</code></pre>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619612%2F04_-_005_-_Model_Based_Grading_11.1748619611803.png\"/>\n<p>The grading prompt should be comprehensive and include:</p>\n<ul>\n<li>Clear role definition for the grader</li>\n<li>The original task</li>\n<li>The AI-generated solution to evaluate</li>\n<li>Specific output format requirements</li>\n</ul>\n<p>Ask for more than just a score. Request strengths, weaknesses, and reasoning alongside the numerical score. This prevents the model from defaulting to middling scores like 6 and forces more thoughtful evaluation.</p>\n<h2>Integrating Graders into Your Workflow</h2>\n<p>Once you have a grader function, integrate it into your test case runner:</p>\n<pre><code>def run_test_case(test_case):\n    output = run_prompt(test_case)\n    \n    # Call the model grader\n    model_grade = grade_by_model(test_case, output)\n    score = model_grade[\"score\"]\n    reasoning = model_grade[\"reasoning\"]\n    \n    return {\n        \"output\": output, \n        \"test_case\": test_case, \n        \"score\": score,\n        \"reasoning\": reasoning\n    }\n</code></pre>\n<p>After running all test cases, calculate an average score to get an objective metric for your prompt's performance:</p>\n<pre><code>from statistics import mean\n\ndef run_eval(dataset):\n    results = []\n    for test_case in dataset:\n        result = run_test_case(test_case)\n        results.append(result)\n    \n    average_score = mean([result[\"score\"] for result in results])\n    print(f\"Average score: {average_score}\")\n    \n    return results\n</code></pre>\n<p>This gives you a concrete number to focus on improving. While model graders can be somewhat capricious and might benefit from better guidance, they provide a starting point for objective evaluation that you can iterate on and improve.</p>\n</div>\n</div>\n<div>\n<h4 class=\"sj-text-downloads\"><span>Downloads</span></h4>\n<ul class=\"no-bullet\">\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748559499/001_prompt_evals_grader.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>001_prompt_evals_grader.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n</ul>\n</div>\n",
+  "videoIds": [
+    "botr_lZwX5LqV_Akyo8gQO_div",
+    "botr_lZwX5LqV_Akyo8gQO_div_jwpsrv",
+    "botr_lZwX5LqV_Akyo8gQO_div_gapro",
+    "botr_lZwX5LqV_Akyo8gQO_div_related"
+  ],
+  "duration": 601.3333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/OXqnIS3Y.srt",
+    "https://cdn.jwplayer.com/tracks/eUuNGjPs.srt",
+    "https://cdn.jwplayer.com/tracks/0kCqPlLF.srt",
+    "https://cdn.jwplayer.com/tracks/AsfWxUwF.srt",
+    "https://cdn.jwplayer.com/tracks/846v3L6a.srt",
+    "https://cdn.jwplayer.com/tracks/HWqYjmIh.srt",
+    "https://cdn.jwplayer.com/tracks/ixsGolUJ.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/AsfWxUwF.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

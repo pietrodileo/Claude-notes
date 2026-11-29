@@ -1,0 +1,75 @@
+{
+  "section": "Working with the API",
+  "title": "Multi-Turn conversations",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276722",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557630%2F05_-_003_-_Multi-Turn_Conversations_01.1748557630812.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557631%2F05_-_003_-_Multi-Turn_Conversations_02.1748557631276.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557631%2F05_-_003_-_Multi-Turn_Conversations_05.1748557631762.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557632%2F05_-_003_-_Multi-Turn_Conversations_06.1748557632283.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557633%2F05_-_003_-_Multi-Turn_Conversations_07.1748557632856.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557633%2F05_-_003_-_Multi-Turn_Conversations_19.1748557633396.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276722#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_zemcqJPI_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>The code we've written so far simulates a very simple exchange with Claude. But what happens when you want to continue a conversation? When you ask a follow-up question like \"And 3 more?\" after asking \"What's 1+1?\", you might expect Claude to understand you're asking about adding 3 to the previous result of 2.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557630%2F05_-_003_-_Multi-Turn_Conversations_01.1748557630812.png\"/>\n<p>However, there's something critical you need to understand about the Bedrock API and Claude itself.</p>\n<h2>No Message Storage</h2>\n<p>Bedrock and Claude do not store any messages. None of the messages you send get stored, and none of the responses you receive are stored either. Each API call is completely independent.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557631%2F05_-_003_-_Multi-Turn_Conversations_02.1748557631276.png\"/>\n<p>To have a conversation with multiple messages that maintain context, you need to:</p>\n<ul>\n<li>Manually maintain a list of all messages in your code</li>\n<li>Provide that entire list of messages with each follow-up request</li>\n</ul>\n<h2>Why Context Matters</h2>\n<p>Let's see what happens without proper context. If you send just \"And 3 more?\" as a standalone message, Claude has no idea what you're referring to. It will do its best to respond, but the answer won't make sense because it lacks the context of your previous conversation.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557631%2F05_-_003_-_Multi-Turn_Conversations_05.1748557631762.png\"/>\n<p>When you send only the follow-up question, Claude sees just that isolated message and tries to respond without knowing about the previous \"What's 1+1?\" exchange.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557632%2F05_-_003_-_Multi-Turn_Conversations_06.1748557632283.png\"/>\n<h2>Building Conversation Context</h2>\n<p>To maintain context, you need to include the full conversation history in each request. Here's how it works:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557633%2F05_-_003_-_Multi-Turn_Conversations_07.1748557632856.png\"/>\n<p>Your message list should contain all previous exchanges - both user messages and assistant responses. When you send this complete context, Claude can understand that \"And 3 more?\" refers to adding 3 to the previous result of 2.</p>\n<h2>Helper Functions for Message Management</h2>\n<p>To make conversation management easier, you can create helper functions:</p>\n<pre><code>def add_user_message(messages, text):\n    user_message = {\n        \"role\": \"user\",\n        \"content\": [\n            {\"text\": text}\n        ]\n    }\n    messages.append(user_message)\n\ndef add_assistant_message(messages, text):\n    assistant_message = {\n        \"role\": \"assistant\", \n        \"content\": [\n            {\"text\": text}\n        ]\n    }\n    messages.append(assistant_message)\n\ndef chat(messages):\n    response = client.converse(\n        modelId=model_id,\n        messages=messages\n    )\n    return response[\"output\"][\"message\"][\"content\"][0][\"text\"]</code></pre>\n<h2>Implementing Multi-Turn Conversations</h2>\n<p>Here's how to build a conversation step by step:</p>\n<pre><code># Make a starting list of messages\nmessages = []\n\n# Add in the initial user question of \"What's 1+1?\"\nadd_user_message(messages, \"What's 1+1?\")\n\n# Pass the list of messages into chat to get an answer\nanswer = chat(messages)\n\n# Take the answer and add it as an assistant message into our list\nadd_assistant_message(messages, answer)\n\n# Add in the user's followup question\nadd_user_message(messages, \"And 3 more added to that?\")\n\n# Call chat again with the list of messages to get a final answer\nanswer = chat(messages)\nprint(answer)</code></pre>\n<p>This approach ensures Claude has the full context and can respond appropriately: \"Starting with the result of 1+1 = 2, if we add 3 more to that, we get: 2 + 3 = 5\"</p>\n<h2>Message Role Alternation</h2>\n<p>When building your message list, always ensure that message roles alternate properly:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557633%2F05_-_003_-_Multi-Turn_Conversations_19.1748557633396.png\"/>\n<p>Your conversation should follow the pattern: user → assistant → user → assistant. Never have two user messages in a row or two assistant messages in a row. This alternating pattern is required by the API and reflects natural conversation flow.</p>\n<p>While this manual message management might seem tedious at first, you'll quickly get used to it. This pattern is fundamental to building any application that needs to maintain conversational context with Claude.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_zemcqJPI_Akyo8gQO_div",
+    "botr_zemcqJPI_Akyo8gQO_div_gapro",
+    "botr_zemcqJPI_Akyo8gQO_div_jwpsrv",
+    "botr_zemcqJPI_Akyo8gQO_div_related"
+  ],
+  "duration": 545.5333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/YGma5mH4.srt",
+    "https://cdn.jwplayer.com/tracks/LN1Mux79.srt",
+    "https://cdn.jwplayer.com/tracks/0RFY5f2k.srt",
+    "https://cdn.jwplayer.com/tracks/UP7QaE6y.srt",
+    "https://cdn.jwplayer.com/tracks/1tSUbVHm.srt",
+    "https://cdn.jwplayer.com/tracks/WNSMrePu.srt",
+    "https://cdn.jwplayer.com/tracks/dCKdGVkz.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/YGma5mH4.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

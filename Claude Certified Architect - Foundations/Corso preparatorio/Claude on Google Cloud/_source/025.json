@@ -1,0 +1,79 @@
+{
+  "section": "Prompt engineering techniques",
+  "title": "Prompt engineering",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289169",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619608%2F05_-_001_-_Prompt_Engineering_00.1748619608702.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619609%2F05_-_001_-_Prompt_Engineering_01.1748619609168.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619609%2F05_-_001_-_Prompt_Engineering_04.1748619609611.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619610%2F05_-_001_-_Prompt_Engineering_18.1748619610284.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619611%2F05_-_001_-_Prompt_Engineering_19.1748619611159.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289169#"
+    },
+    {
+      "text": "001_prompting.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748559563/001_prompting.ipynb"
+    },
+    {
+      "text": "002_prompting_completed.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748559563/002_prompting_completed.ipynb"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_IoKjs6Mo_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Prompt engineering is about taking a prompt you've written and improving it to get more reliable, higher-quality outputs. This process involves iterative refinement - starting with a basic prompt, evaluating its performance, then systematically applying engineering techniques to improve it.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619608%2F05_-_001_-_Prompt_Engineering_00.1748619608702.png\"/>\n<h2>The Iterative Improvement Process</h2>\n<p>The approach follows a clear cycle that you can repeat until you achieve your desired results:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619609%2F05_-_001_-_Prompt_Engineering_01.1748619609168.png\"/>\n<ol>\n<li><strong>Set a goal</strong> - Define what you want your prompt to accomplish</li>\n<li><strong>Write an initial prompt</strong> - Create a basic first attempt</li>\n<li><strong>Evaluate the prompt</strong> - Test it against your criteria</li>\n<li><strong>Apply prompt engineering techniques</strong> - Use specific methods to improve performance</li>\n<li><strong>Re-evaluate</strong> - Verify that your changes actually improved the results</li>\n</ol>\n<p>You repeat the last two steps until you're satisfied with the performance. Each iteration should show measurable improvement in your evaluation scores.</p>\n<h2>Example: Meal Planning for Athletes</h2>\n<p>Let's walk through a practical example. The goal is to create a prompt that generates a one-day meal plan for athletes based on their physical characteristics and requirements.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619609%2F05_-_001_-_Prompt_Engineering_04.1748619609611.png\"/>\n<p>The prompt takes these inputs and should produce a comprehensive meal plan with caloric totals, macronutrient breakdowns, and specific meal details with portions and timing.</p>\n<h2>Setting Up the Evaluation Framework</h2>\n<p>To measure improvement systematically, you need a robust evaluation setup. The framework includes:</p>\n<ul>\n<li><strong>Dataset generation</strong> - Create test cases that represent real-world scenarios</li>\n<li><strong>Automated scoring</strong> - Use consistent criteria to evaluate outputs</li>\n<li><strong>Performance tracking</strong> - Monitor improvements across iterations</li>\n</ul>\n<p>When setting up your evaluator, be mindful of API rate limits. Start with low concurrency (1-3 concurrent requests) and only increase if you don't encounter rate limiting errors.</p>\n<h2>Creating Your Initial Prompt</h2>\n<p>Start with something simple, even if you know it's not great. Here's an example of a basic first attempt:</p>\n<pre><code>What should this person eat?\n\n- Height: {prompt_inputs[\"height\"]}\n- Weight: {prompt_inputs[\"weight\"]}  \n- Goal: {prompt_inputs[\"goal\"]}\n- Dietary restrictions: {prompt_inputs[\"restrictions\"]}\n</code></pre>\n<p>This prompt is intentionally basic and will likely produce poor results. That's exactly what you want - a clear baseline to improve from.</p>\n<h2>Establishing Evaluation Criteria</h2>\n<p>Define specific criteria that your prompt should meet. For the meal planning example, good output should include:</p>\n<ul>\n<li>Daily caloric total</li>\n<li>Macronutrient breakdown</li>\n<li>Meals with exact foods, portions, and timing</li>\n</ul>\n<p>These criteria help the evaluation model grade outputs consistently and give you clear targets for improvement.</p>\n<h2>Measuring Baseline Performance</h2>\n<p>Run your initial prompt through the evaluation framework. Don't be discouraged by low scores - a score of 2.3 out of 10 is actually perfect for a starting point. It gives you plenty of room to demonstrate improvement.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619610%2F05_-_001_-_Prompt_Engineering_18.1748619610284.png\"/>\n<h2>Analyzing Results</h2>\n<p>Most evaluation frameworks generate detailed reports showing how each test case performed. These reports typically include:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619611%2F05_-_001_-_Prompt_Engineering_19.1748619611159.png\"/>\n<ul>\n<li><strong>Individual test case results</strong> - See exactly what the model produced</li>\n<li><strong>Scoring breakdown</strong> - Understand why certain outputs scored poorly</li>\n<li><strong>Reasoning</strong> - Get feedback on what's missing or incorrect</li>\n</ul>\n<p>Use this detailed feedback to identify specific areas where your prompt needs improvement. Look for patterns across multiple test cases to understand systematic issues rather than one-off problems.</p>\n<h2>Next Steps</h2>\n<p>With your baseline established and evaluation framework in place, you're ready to start applying specific prompt engineering techniques. Each technique you apply should result in measurable improvement in your evaluation scores, moving you closer to your ideal output quality.</p>\n<p>The key is to make one change at a time, evaluate the impact, then decide whether to keep the change or try a different approach. This systematic process ensures you understand which techniques work best for your specific use case.</p>\n</div>\n</div>\n<div>\n<h4 class=\"sj-text-downloads\"><span>Downloads</span></h4>\n<ul class=\"no-bullet\">\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748559563/001_prompting.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>001_prompting.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748559563/002_prompting_completed.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>002_prompting_completed.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n</ul>\n</div>\n",
+  "videoIds": [
+    "botr_IoKjs6Mo_Akyo8gQO_div",
+    "botr_IoKjs6Mo_Akyo8gQO_div_jwpsrv",
+    "botr_IoKjs6Mo_Akyo8gQO_div_gapro",
+    "botr_IoKjs6Mo_Akyo8gQO_div_related"
+  ],
+  "duration": 650.4,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/rfH7jnO9.srt",
+    "https://cdn.jwplayer.com/tracks/GYReiAmR.srt",
+    "https://cdn.jwplayer.com/tracks/TYHaQFO0.srt",
+    "https://cdn.jwplayer.com/tracks/axdJ9wzB.srt",
+    "https://cdn.jwplayer.com/tracks/vzrsB1ij.srt",
+    "https://cdn.jwplayer.com/tracks/7lAzm0OV.srt",
+    "https://cdn.jwplayer.com/tracks/DgMgsMP9.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/vzrsB1ij.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

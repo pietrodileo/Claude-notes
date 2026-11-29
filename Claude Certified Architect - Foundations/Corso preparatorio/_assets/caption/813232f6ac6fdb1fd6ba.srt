@@ -1,0 +1,603 @@
+1
+00:00:00,000 --> 00:00:02,800
+Now that we understand the theory, we are going to explore how prompt
+
+2
+00:00:02,800 --> 00:00:04,400
+caching with Claude actually works.
+
+3
+00:00:04,400 --> 00:00:07,730
+The core idea of prompt caching is identical to what we discussed in
+
+4
+00:00:07,730 --> 00:00:08,720
+the last video.
+
+5
+00:00:08,720 --> 00:00:11,440
+We will make an initial request off to Claude.
+
+6
+00:00:11,440 --> 00:00:14,880
+Claude is going to do some processing on that initial message,
+
+7
+00:00:14,880 --> 00:00:18,240
+and then Claude is going to save all that work into a temporary cache.
+
+8
+00:00:18,240 --> 00:00:22,720
+Then if we make a follow-up request at some future point in time,
+
+9
+00:00:22,720 --> 00:00:27,200
+and include the identical exact same message, rather than processing
+
+10
+00:00:27,200 --> 00:00:28,560
+that message all over again,
+
+11
+00:00:28,560 --> 00:00:31,760
+Claude is going to instead look into the cache, find the work that it
+
+12
+00:00:31,760 --> 00:00:32,960
+had already saved,
+
+13
+00:00:32,960 --> 00:00:36,650
+and load it up. Just to be clear, the work that we saved the cache
+
+14
+00:00:36,650 --> 00:00:38,080
+does not persist forever.
+
+15
+00:00:38,080 --> 00:00:41,570
+It is only stored there for five minutes. You're going to find prompt
+
+16
+00:00:41,570 --> 00:00:43,200
+caching is most useful
+
+17
+00:00:43,200 --> 00:00:46,080
+anytime that you are repeatedly sending the same content over to
+
+18
+00:00:46,080 --> 00:00:47,920
+Claude again and again and again,
+
+19
+00:00:47,920 --> 00:00:51,280
+because it really is this kind of two-phase process. We have to make
+
+20
+00:00:51,280 --> 00:00:52,320
+that initial request
+
+21
+00:00:52,320 --> 00:00:55,290
+to write some data into the cache, and then only the follow-up
+
+22
+00:00:55,290 --> 00:00:56,560
+requests are going to be able to
+
+23
+00:00:56,560 --> 00:00:59,990
+take advantage of that work that was done ahead of time. To enable
+
+24
+00:00:59,990 --> 00:01:01,600
+and control prompt caching,
+
+25
+00:01:01,600 --> 00:01:05,230
+we are going to make use of a new type of message part called a cache
+
+26
+00:01:05,230 --> 00:01:05,920
+point.
+
+27
+00:01:05,920 --> 00:01:09,570
+So by default, there is no prompt caching enabled with Claude. We have
+
+28
+00:01:09,570 --> 00:01:10,800
+to add in these additional
+
+29
+00:01:10,800 --> 00:01:14,400
+new types of parts into our different messages. You might recall that
+
+30
+00:01:14,400 --> 00:01:15,280
+we have other types of
+
+31
+00:01:15,280 --> 00:01:18,760
+parts we've already discussed, like a text part and an image part and
+
+32
+00:01:18,760 --> 00:01:20,080
+so on. So this is just yet
+
+33
+00:01:20,080 --> 00:01:23,750
+another type of message part that we're going to need to understand.
+
+34
+00:01:23,750 --> 00:01:24,800
+When we include a cache
+
+35
+00:01:24,800 --> 00:01:27,730
+point inside of a message, we are telling Claude that we want to cache
+
+36
+00:01:27,730 --> 00:01:29,040
+all the work that is done
+
+37
+00:01:29,040 --> 00:01:33,110
+for all the text up to that point inside of our message. Now that's
+
+38
+00:01:33,110 --> 00:01:34,480
+really confusing to hear in
+
+39
+00:01:34,480 --> 00:01:38,290
+just plain words. So let me as usual show you a quick diagram here.
+
+40
+00:01:38,290 --> 00:01:40,160
+All right, so let's imagine
+
+41
+00:01:40,160 --> 00:01:43,790
+we have an initial request we send off to Claude. We have a text part,
+
+42
+00:01:43,790 --> 00:01:45,360
+then a cache point, and then
+
+43
+00:01:45,360 --> 00:01:49,230
+another text part. As usual, because this is an initial request,
+
+44
+00:01:49,230 --> 00:01:50,560
+Claude is going to go through
+
+45
+00:01:50,560 --> 00:01:54,170
+some amount of work that is done to process the first text part and
+
+46
+00:01:54,170 --> 00:01:55,440
+the second text part.
+
+47
+00:01:55,440 --> 00:01:58,010
+And we're going to visualize that with this box right here and this
+
+48
+00:01:58,010 --> 00:01:59,840
+box right here. Because
+
+49
+00:01:59,840 --> 00:02:03,980
+we put the cache point in between these two parts, everything before
+
+50
+00:02:03,980 --> 00:02:05,760
+this cache point is going to be
+
+51
+00:02:05,760 --> 00:02:09,320
+cached. So in other words, this work right here, it's going to be
+
+52
+00:02:09,320 --> 00:02:11,120
+cached. But everything after the
+
+53
+00:02:11,120 --> 00:02:13,860
+cache point, in other words, this right here is not going to be
+
+54
+00:02:13,860 --> 00:02:16,240
+stored in cache. If we then make a
+
+55
+00:02:16,240 --> 00:02:19,740
+follow up request where that initial text part is identical to the
+
+56
+00:02:19,740 --> 00:02:21,360
+one we had sent previously.
+
+57
+00:02:21,360 --> 00:02:25,380
+So here's that same exact text part right here that is above the
+
+58
+00:02:25,380 --> 00:02:26,960
+cache point, rather than trying
+
+59
+00:02:26,960 --> 00:02:30,230
+to process that chunk of text again, Claude is going to see if it
+
+60
+00:02:30,230 --> 00:02:31,920
+already has something stored
+
+61
+00:02:31,920 --> 00:02:35,560
+inside the cache. In this case, it does. So it's going to reuse this
+
+62
+00:02:35,560 --> 00:02:37,280
+bit right here.
+
+63
+00:02:37,280 --> 00:02:40,160
+Claude is not going to look into the cache to see if it has already
+
+64
+00:02:40,160 --> 00:02:41,280
+processed these other
+
+65
+00:02:41,280 --> 00:02:45,020
+text parts previously, because they are all listed after this cache
+
+66
+00:02:45,020 --> 00:02:47,040
+point. Now a key point to understand
+
+67
+00:02:47,040 --> 00:02:50,430
+here is that the caching system is only going to work if everything
+
+68
+00:02:50,430 --> 00:02:51,920
+before the cache point is
+
+69
+00:02:51,920 --> 00:02:55,620
+identical. So in this case, before the cache point, I have one text
+
+70
+00:02:55,620 --> 00:02:56,800
+part that says exactly
+
+71
+00:02:56,800 --> 00:02:59,750
+summarize this long text and then whatever text we want to summarize.
+
+72
+00:02:59,750 --> 00:03:01,600
+If we instead made a follow
+
+73
+00:03:01,600 --> 00:03:04,610
+up request, where the text part was slightly different, if it said
+
+74
+00:03:04,610 --> 00:03:06,000
+something like, please
+
+75
+00:03:06,000 --> 00:03:09,950
+summarize this long text. Well, this text part is now different. So
+
+76
+00:03:09,950 --> 00:03:11,680
+Claude would not attempt to use
+
+77
+00:03:11,680 --> 00:03:15,200
+this cached work that it had previously generated. Instead, Claude is
+
+78
+00:03:15,200 --> 00:03:16,720
+going to ignore the cache
+
+79
+00:03:16,720 --> 00:03:20,120
+and generate a new analysis or go through all the work once again on
+
+80
+00:03:20,120 --> 00:03:21,280
+this brand new text part
+
+81
+00:03:21,280 --> 00:03:24,500
+that it has not seen previously. The next thing to understand is that
+
+82
+00:03:24,500 --> 00:03:26,000
+cache points are not limited
+
+83
+00:03:26,000 --> 00:03:29,700
+to just one single message or one single text part. They can use to
+
+84
+00:03:29,700 --> 00:03:31,280
+store work that is done on
+
+85
+00:03:31,280 --> 00:03:34,960
+multiple different messages, multiple different parts, even assistant
+
+86
+00:03:34,960 --> 00:03:36,320
+messages. For example,
+
+87
+00:03:36,320 --> 00:03:39,190
+if we make an initial request like the one you see right here, where
+
+88
+00:03:39,190 --> 00:03:40,000
+we have our cache
+
+89
+00:03:40,000 --> 00:03:42,960
+point all the way down here at the bottom, Claude is going to process
+
+90
+00:03:42,960 --> 00:03:43,840
+all the different
+
+91
+00:03:43,840 --> 00:03:47,150
+text parts across all the messages before it. We're going to get some
+
+92
+00:03:47,150 --> 00:03:48,320
+intermediate work like
+
+93
+00:03:48,320 --> 00:03:52,560
+what you see. And then Claude is going to cache all that over here.
+
+94
+00:03:52,560 --> 00:03:55,200
+Then if we make another follow
+
+95
+00:03:55,200 --> 00:03:58,550
+up message with the exact same text parts across all the different
+
+96
+00:03:58,550 --> 00:04:00,240
+user message, assistant message,
+
+97
+00:04:00,240 --> 00:04:04,560
+user message, we're going to reuse this cache. So here's our follow
+
+98
+00:04:04,560 --> 00:04:05,680
+request. Again, we have
+
+99
+00:04:05,680 --> 00:04:09,010
+everything identical before the cache point. We're going to reuse all
+
+100
+00:04:09,010 --> 00:04:09,920
+that work we had done
+
+101
+00:04:09,920 --> 00:04:12,910
+ahead of time. Before we move on, there are two other very quick
+
+102
+00:04:12,910 --> 00:04:14,240
+ideas I want to share with you
+
+103
+00:04:14,240 --> 00:04:18,090
+around prompt caching. First, there is a minimum amount of content
+
+104
+00:04:18,090 --> 00:04:19,680
+required for Claude to cache
+
+105
+00:04:19,680 --> 00:04:24,300
+its work. There must be at least 1024 tokens worth of content before
+
+106
+00:04:24,300 --> 00:04:26,000
+a cache point in order for Claude
+
+107
+00:04:26,000 --> 00:04:29,550
+to actually cache its work. So in the first example up here, the only
+
+108
+00:04:29,550 --> 00:04:30,960
+content we have before the
+
+109
+00:04:30,960 --> 00:04:34,990
+cache point is a single text message of Haiku. That is definitely
+
+110
+00:04:34,990 --> 00:04:37,040
+not 1024 tokens long.
+
+111
+00:04:37,040 --> 00:04:40,650
+So in this case, that we are not going to write anything to cache.
+
+112
+00:04:40,650 --> 00:04:42,480
+But down here, if I've got
+
+113
+00:04:42,480 --> 00:04:46,040
+Haiku, Haiku, Haiku repeated 500 times or so, that is
+
+114
+00:04:46,040 --> 00:04:47,200
+probably going to be
+
+115
+00:04:47,200 --> 00:04:51,890
+greater than 1024 tokens worth of content. So all the different text
+
+116
+00:04:51,890 --> 00:04:52,960
+parts right here,
+
+117
+00:04:52,960 --> 00:04:55,760
+the result of processing all them is going to be cached, and we can
+
+118
+00:04:55,760 --> 00:04:57,040
+make use of that cache on
+
+119
+00:04:57,040 --> 00:05:00,680
+follow-up requests. The other big item that I want you to be aware of
+
+120
+00:05:00,680 --> 00:05:02,000
+around prompt caching
+
+121
+00:05:02,000 --> 00:05:05,810
+is that we are not limited to just caching message parts. We can also
+
+122
+00:05:05,810 --> 00:05:07,600
+put in cache points on tool
+
+123
+00:05:07,600 --> 00:05:11,320
+definition lists, so the actual list of schemas we pass in, and we
+
+124
+00:05:11,320 --> 00:05:12,720
+can also provide cache points
+
+125
+00:05:12,720 --> 00:05:17,140
+on system prompts as well. So for example, when we pass in a list of
+
+126
+00:05:17,140 --> 00:05:19,040
+tools, the actual tool specs
+
+127
+00:05:19,040 --> 00:05:22,280
+where we write out all that JSON can end up being rather long, and
+
+128
+00:05:22,280 --> 00:05:23,680
+they count towards our token
+
+129
+00:05:23,680 --> 00:05:26,900
+budget for any given request. So when we pass in our list of tools,
+
+130
+00:05:26,900 --> 00:05:28,000
+we might put in all of our
+
+131
+00:05:28,000 --> 00:05:31,680
+different JSON schema specs, and then a cache point right after it.
+
+132
+00:05:31,680 --> 00:05:32,800
+The same thing can be done
+
+133
+00:05:32,800 --> 00:05:36,520
+for a system message as well. We can pass in a text part that
+
+134
+00:05:36,520 --> 00:05:38,480
+includes the actual system prompt
+
+135
+00:05:38,480 --> 00:05:42,010
+that we want to cache, and then right after that a cache point. Now
+
+136
+00:05:42,010 --> 00:05:44,080
+even though I'm tossing this idea
+
+137
+00:05:44,080 --> 00:05:47,350
+of caching the tool schemas and system prompts towards the end of
+
+138
+00:05:47,350 --> 00:05:48,880
+this video, this actually ends
+
+139
+00:05:48,880 --> 00:05:51,740
+up being one of the more common locations where you are going to
+
+140
+00:05:51,740 --> 00:05:53,600
+implement prompt caching. Because
+
+141
+00:05:53,600 --> 00:05:57,090
+in reality, it's rather rare that we are going to change our list of
+
+142
+00:05:57,090 --> 00:05:59,120
+tools or even the system prompt
+
+143
+00:05:59,120 --> 00:06:02,750
+between requests. So because we are going to very often make the same
+
+144
+00:06:02,750 --> 00:06:04,400
+request with the same exact
+
+145
+00:06:04,400 --> 00:06:07,300
+list of tools and system prompt, you're very often going to want to
+
+146
+00:06:07,300 --> 00:06:08,400
+put in cache points.
+
+147
+00:06:08,400 --> 00:06:11,820
+All right, so now that we understand all this theory around prompt
+
+148
+00:06:11,820 --> 00:06:13,120
+caching, it's time to actually
+
+149
+00:06:13,120 --> 00:06:16,110
+get our hands dirty by writing out some code. Let's come back in the
+
+150
+00:06:16,110 --> 00:06:17,600
+next video and test out
+
+151
+00:06:17,600 --> 00:06:19,920
+prompt caching inside of a Jupyter notebook.

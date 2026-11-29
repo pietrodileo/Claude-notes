@@ -1,0 +1,67 @@
+{
+  "section": "Tool use with Claude",
+  "title": "Sending tool results",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289184",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619950%2F06_-_006_-_Sending_Tool_Results_05.1748619949924.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619951%2F06_-_006_-_Sending_Tool_Results_07.1748619950833.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619951%2F06_-_006_-_Sending_Tool_Results_08.1748619951478.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619952%2F06_-_006_-_Sending_Tool_Results_04.1748619952295.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289184#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_QPKYKwLo_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>After Claude requests a tool call, you need to execute the function and send the results back. This completes the tool use workflow by providing Claude with the information it requested.</p>\n<h2>Running the Tool Function</h2>\n<p>When Claude responds with a tool use block, you extract the input parameters and call your function. Here's how to access the tool parameters:</p>\n<pre><code>// Access the tool use block\ntool_use_block = response.content[1]\n\n// Get the input parameters\ninput_params = tool_use_block.input\n\n// Call your function with the parameters\nresult = get_current_datetime(**input_params)</code></pre>\n<p>The double asterisk (<code>**</code>) unpacks the dictionary into keyword arguments that your function expects.</p>\n<h2>Tool Result Block</h2>\n<p>After running the tool, you send the results back to Claude using a tool result block. This block has several important properties:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619950%2F06_-_006_-_Sending_Tool_Results_05.1748619949924.png\"/>\n<ul>\n<li><strong>tool_use_id</strong> - Must match the ID from the original tool use block</li>\n<li><strong>content</strong> - The output from your tool function, converted to a string</li>\n<li><strong>is_error</strong> - Set to true if an error occurred during execution</li>\n</ul>\n<h2>Handling Multiple Tool Calls</h2>\n<p>Claude can request multiple tool calls in a single response. For example, if a user asks \"What's 10 + 10 and what's 30 + 30?\", Claude might send two separate tool use blocks:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619951%2F06_-_006_-_Sending_Tool_Results_07.1748619950833.png\"/>\n<p>Each tool use block gets a unique ID, and you must match these IDs when sending back results:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619951%2F06_-_006_-_Sending_Tool_Results_08.1748619951478.png\"/>\n<p>This ID system ensures Claude can correctly match each result with its corresponding request, even if the results arrive in a different order.</p>\n<h2>Sending the Follow-up Request</h2>\n<p>Your follow-up request to Claude must include the complete conversation history plus the new tool result:</p>\n<pre><code>messages.append({\n    \"role\": \"user\",\n    \"content\": [{\n        \"type\": \"tool_result\",\n        \"tool_use_id\": response.content[1].id,\n        \"content\": result,\n        \"is_error\": False\n    }]\n})</code></pre>\n<p>The conversation flow looks like this:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619952%2F06_-_006_-_Sending_Tool_Results_04.1748619952295.png\"/>\n<p>Remember to include the tool schema in your follow-up request, even though Claude probably won't need to call tools again. Claude needs the schema to understand the tool references in the conversation history.</p>\n<h2>Complete Workflow</h2>\n<p>Here's the full process:</p>\n<ol>\n<li>User asks a question requiring tool use</li>\n<li>Claude responds with a tool use block</li>\n<li>You execute the requested tool function</li>\n<li>You send a follow-up request with the tool result</li>\n<li>Claude provides a final answer using the tool output</li>\n</ol>\n<p>The final request includes your complete message history, the tool result block, and the tool schema. Claude then responds with a regular text message that incorporates the information from your tool execution.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_QPKYKwLo_Akyo8gQO_div",
+    "botr_QPKYKwLo_Akyo8gQO_div_jwpsrv",
+    "botr_QPKYKwLo_Akyo8gQO_div_gapro",
+    "botr_QPKYKwLo_Akyo8gQO_div_related"
+  ],
+  "duration": 562.3333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/apAMY9JH.srt",
+    "https://cdn.jwplayer.com/tracks/tt6udjEe.srt",
+    "https://cdn.jwplayer.com/tracks/LUmOlmQY.srt",
+    "https://cdn.jwplayer.com/tracks/79KNpG0a.srt",
+    "https://cdn.jwplayer.com/tracks/2NfMemXX.srt",
+    "https://cdn.jwplayer.com/tracks/eVkM6OQv.srt",
+    "https://cdn.jwplayer.com/tracks/kCERYxht.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/apAMY9JH.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

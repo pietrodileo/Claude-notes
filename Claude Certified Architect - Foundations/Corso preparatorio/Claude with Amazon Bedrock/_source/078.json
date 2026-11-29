@@ -1,0 +1,65 @@
+{
+  "section": "Agents",
+  "title": "Automated debugging",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276812",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559783%2F12_-_006_-_Automated_Debugging_00.1748559782853.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559783%2F12_-_006_-_Automated_Debugging_13.1748559783322.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559784%2F12_-_006_-_Automated_Debugging_17.1748559783816.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276812#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_wrZ8fwfc_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Claude isn't just for writing code in your editor. It can also monitor your production applications and automatically fix errors as they occur. This creates a powerful automated debugging workflow that can catch and resolve issues before they impact your users.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559783%2F12_-_006_-_Automated_Debugging_00.1748559782853.png\"/>\n<h2>The Problem: Production-Only Errors</h2>\n<p>One of the most frustrating debugging scenarios is when your application works perfectly in development but fails in production. You might test everything locally, deploy with confidence, only to discover that certain features aren't working in the live environment.</p>\n<p>Consider a simple chatbot application that works flawlessly during local testing. You can ask questions, generate spreadsheets with fake data, and everything responds as expected. But when you deploy the same code to AWS Amplify and run identical tests, the spreadsheet generation fails silently - the request goes through, but no data appears.</p>\n<h2>Traditional Debugging Approach</h2>\n<p>Typically, you'd need to:</p>\n<ul>\n<li>Hunt through CloudWatch logs to find error messages</li>\n<li>Parse complex error details and stack traces</li>\n<li>Manually debug why the code behaves differently in production</li>\n<li>Fix the issue and redeploy</li>\n</ul>\n<p>This process can be time-consuming, especially when dealing with cryptic error messages like \"The provided model identifier is invalid\" buried in extensive log output.</p>\n<h2>Automated Error Detection and Fixing</h2>\n<p>Instead of manual debugging, you can create a GitHub Action that runs automatically every day to monitor your production environment. This workflow delegates the entire debugging process to Claude.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559783%2F12_-_006_-_Automated_Debugging_13.1748559783322.png\"/>\n<p>Here's how the automated workflow operates:</p>\n<ol>\n<li><strong>Setup</strong>: The GitHub Action checks out your repository, installs dependencies, and sets up Claude</li>\n<li><strong>Log Analysis</strong>: Uses AWS CLI to fetch CloudWatch logs from the last 24 hours</li>\n<li><strong>Error Processing</strong>: Claude analyzes the logs, removes duplicates, and identifies unique errors</li>\n<li><strong>Fix Implementation</strong>: Claude attempts to fix each error by modifying the appropriate code</li>\n<li><strong>Pull Request Creation</strong>: Commits the fixes and automatically opens a pull request for review</li>\n</ol>\n<h2>Real-World Example</h2>\n<p>In the chatbot example, Claude discovered that the production environment was using an invalid model identifier. The error occurred because of a typo in the model ID that was only referenced in production configuration.</p>\n<p>Claude identified the issue, found the correct model ID format, and updated the configuration file. The fix was then committed with a clear explanation of what went wrong and how it was resolved.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559784%2F12_-_006_-_Automated_Debugging_17.1748559783816.png\"/>\n<h2>Benefits of Automated Debugging</h2>\n<ul>\n<li><strong>Proactive Monitoring</strong>: Catches errors before you're even aware they exist</li>\n<li><strong>Time Savings</strong>: Eliminates manual log hunting and debugging sessions</li>\n<li><strong>Clear Documentation</strong>: Each fix comes with detailed explanations</li>\n<li><strong>Review Process</strong>: Pull requests allow you to verify fixes before merging</li>\n<li><strong>Continuous Improvement</strong>: Runs automatically to catch new issues as they arise</li>\n</ul>\n<h2>Implementation Considerations</h2>\n<p>When setting up automated debugging workflows:</p>\n<ul>\n<li>Configure appropriate AWS permissions for CloudWatch access</li>\n<li>Set reasonable limits on the number of errors processed to stay within context windows</li>\n<li>Include logic to deduplicate similar errors</li>\n<li>Ensure the workflow has proper repository write permissions for creating pull requests</li>\n<li>Consider running the workflow during off-peak hours</li>\n</ul>\n<p>This automated approach transforms debugging from a reactive, manual process into a proactive, automated system that keeps your applications running smoothly with minimal intervention.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_wrZ8fwfc_Akyo8gQO_div",
+    "botr_wrZ8fwfc_Akyo8gQO_div_jwpsrv",
+    "botr_wrZ8fwfc_Akyo8gQO_div_gapro",
+    "botr_wrZ8fwfc_Akyo8gQO_div_related"
+  ],
+  "duration": 264.7333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Hindi",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/G6lCa3ig.srt",
+    "https://cdn.jwplayer.com/tracks/LP4lzBLF.srt",
+    "https://cdn.jwplayer.com/tracks/732DCsOe.srt",
+    "https://cdn.jwplayer.com/tracks/oFgZBO4i.srt",
+    "https://cdn.jwplayer.com/tracks/DOdYg97V.srt",
+    "https://cdn.jwplayer.com/tracks/6lrH3OmA.srt",
+    "https://cdn.jwplayer.com/tracks/sLBTz8Rq.srt",
+    "https://cdn.jwplayer.com/tracks/sNQTxx9R.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/G6lCa3ig.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

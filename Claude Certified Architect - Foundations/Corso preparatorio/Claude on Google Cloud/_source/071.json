@@ -1,0 +1,59 @@
+{
+  "section": "Model Context Protocol",
+  "title": "Accessing resources",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289247",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621196%2F09_-_008_-_Accessing_Resources_00.1748621196428.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621197%2F09_-_008_-_Accessing_Resources_09.1748621197182.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289247#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_U0wNABxz_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Resources in MCP allow your server to expose data that can be directly included in prompts, rather than requiring tool calls to access information. This creates a more efficient way to provide context to AI models like Claude.</p>\n<h2>Understanding the Resource Flow</h2>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621196%2F09_-_008_-_Accessing_Resources_00.1748621196428.png\"/>\n<p>When a user wants to access resource content, the flow works like this:</p>\n<ul>\n<li>User requests information about a resource (like \"@report.pdf\")</li>\n<li>Your code needs a list of document names for autocomplete</li>\n<li>MCP Client sends a ReadResourceRequest to the MCP Server</li>\n<li>Server responds with a ReadResourceResult containing the resource data</li>\n<li>Your code can then put this data directly into prompts</li>\n</ul>\n<h2>Implementing Resource Reading</h2>\n<p>To read resources from your MCP client, you'll need to implement a <code>read_resource</code> function. First, add the necessary imports:</p>\n<pre><code>import json\nfrom pydantic import AnyUrl</code></pre>\n<p>The core function makes a request to your MCP session and processes the response:</p>\n<pre><code>async def read_resource(self, uri: str) -&gt; Any:\n    result = await self.session().read_resource(AnyUrl(uri))\n    resource = result.contents[0]</code></pre>\n<h2>Handling Different Resource Types</h2>\n<p>Resources can return different types of content, so you need to check the MIME type and parse accordingly:</p>\n<pre><code>if isinstance(resource, types.TextResourceContents):\n    if resource.mimeType == \"application/json\":\n        return json.loads(resource.text)\n    \n    return resource.text</code></pre>\n<p>This approach handles two main scenarios:</p>\n<ul>\n<li>JSON resources that need parsing</li>\n<li>Plain text resources that can be returned as-is</li>\n</ul>\n<h2>Testing Resource Access</h2>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621197%2F09_-_008_-_Accessing_Resources_09.1748621197182.png\"/>\n<p>You can verify your resource implementation works by testing it in your application. When you type \"@\" followed by a resource name, you should see an autocomplete list of available resources. Selecting one will include its contents directly in your prompt.</p>\n<p>The key advantage of this approach is efficiency - Claude receives the document content immediately without needing to make additional tool calls to access the information.</p>\n<h2>Resource vs Tool Usage</h2>\n<p>Resources are particularly useful when:</p>\n<ul>\n<li>You have static or semi-static content that's frequently referenced</li>\n<li>You want to reduce the number of API calls</li>\n<li>The content should be immediately available in the prompt context</li>\n</ul>\n<p>This differs from tools, which are better for dynamic operations or when you need the AI to decide whether to access certain information based on the conversation context.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_U0wNABxz_Akyo8gQO_div",
+    "botr_U0wNABxz_Akyo8gQO_div_jwpsrv",
+    "botr_U0wNABxz_Akyo8gQO_div_gapro",
+    "botr_U0wNABxz_Akyo8gQO_div_related"
+  ],
+  "duration": 278.4666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/l0H4tkmE.srt",
+    "https://cdn.jwplayer.com/tracks/udtawwse.srt",
+    "https://cdn.jwplayer.com/tracks/CSRG7LRB.srt",
+    "https://cdn.jwplayer.com/tracks/SXF3OXEf.srt",
+    "https://cdn.jwplayer.com/tracks/Bqb7gQVh.srt",
+    "https://cdn.jwplayer.com/tracks/5qSNtP4I.srt",
+    "https://cdn.jwplayer.com/tracks/IJjdMVoN.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/udtawwse.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

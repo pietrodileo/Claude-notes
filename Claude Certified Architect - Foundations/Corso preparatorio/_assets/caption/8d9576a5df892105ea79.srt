@@ -1,0 +1,362 @@
+1
+00:00:00,000 --> 00:00:03,920
+ In this module we are going to discuss tool use. Tools allow Claude
+
+2
+00:00:03,920 --> 00:00:06,000
+ to access information from the outside world.
+
+3
+00:00:06,000 --> 00:00:09,650
+ Understanding tool use can be a little bit challenging, so in this
+
+4
+00:00:09,650 --> 00:00:12,000
+ video I'm going to give you a really soft introduction.
+
+5
+00:00:12,000 --> 00:00:15,090
+ We are going to walk through the entire flow of tool use and
+
+6
+00:00:15,090 --> 00:00:17,000
+ understand what it's all about.
+
+7
+00:00:17,000 --> 00:00:20,140
+ I want to first begin by giving you an example of where Claude can,
+
+8
+00:00:20,140 --> 00:00:23,000
+ unfortunately, sometimes hit its limits.
+
+9
+00:00:23,000 --> 00:00:26,810
+ Remember, by default Claude only has access to information that was
+
+10
+00:00:26,810 --> 00:00:28,000
+ actually trained on.
+
+11
+00:00:28,000 --> 00:00:30,850
+ So, in general, it doesn't really have any information about very
+
+12
+00:00:30,850 --> 00:00:32,000
+ recent current events.
+
+13
+00:00:32,000 --> 00:00:36,330
+ As an example of this, if we had a user making use of our chatbot,
+
+14
+00:00:36,330 --> 00:00:38,000
+ ask a question of something like,
+
+15
+00:00:38,000 --> 00:00:41,350
+ "What's the weather in San Francisco, California right now?" and sent
+
+16
+00:00:41,350 --> 00:00:42,000
+ that off to Claude,
+
+17
+00:00:42,000 --> 00:00:45,580
+ we would probably get a response back of something like, "I'm sorry,
+
+18
+00:00:45,580 --> 00:00:49,000
+ but I don't have access to up-to-date weather information like that."
+
+19
+00:00:49,000 --> 00:00:52,390
+ To fix this and give the user a better response, we can make use of
+
+20
+00:00:52,390 --> 00:00:53,000
+ tools.
+
+21
+00:00:53,000 --> 00:00:55,560
+ Let me show you a diagram that's going to break down tools with
+
+22
+00:00:55,560 --> 00:00:57,000
+ really simple terminology.
+
+23
+00:00:57,000 --> 00:00:59,560
+ And then I'll show you another one that's going to give you an
+
+24
+00:00:59,560 --> 00:01:02,000
+ example of how we would solve this specific weather problem.
+
+25
+00:01:02,000 --> 00:01:05,320
+ Okay, so here's the entire flow that we're going to eventually
+
+26
+00:01:05,320 --> 00:01:08,000
+ implement when we start to make use of tools.
+
+27
+00:01:08,000 --> 00:01:11,000
+ We're going to send off an initial request to Claude.
+
+28
+00:01:11,000 --> 00:01:14,000
+ We're going to ask a question or maybe give Claude a task.
+
+29
+00:01:14,000 --> 00:01:17,110
+ And along with that, we're going to include instructions on how
+
+30
+00:01:17,110 --> 00:01:20,000
+ Claude can get some extra data from the outside world.
+
+31
+00:01:20,000 --> 00:01:22,830
+ Claude will then take a look at whatever question it was asked or
+
+32
+00:01:22,830 --> 00:01:24,000
+ whatever task it was given,
+
+33
+00:01:24,000 --> 00:01:28,000
+ and it might decide that it needs to ask for some extra data.
+
+34
+00:01:28,000 --> 00:01:31,000
+ So it'll send a response back to us where it asks for some extra data
+35
+00:01:31,000 --> 00:01:34,510
+ and it's going to give us some details on exactly what information it
+
+36
+00:01:34,510 --> 00:01:35,000
+ needs.
+
+37
+00:01:35,000 --> 00:01:38,390
+ Then on our server, we are going to run a little bit of code that
+
+38
+00:01:38,390 --> 00:01:41,000
+ will go and get the information that Claude asked for,
+
+39
+00:01:41,000 --> 00:01:45,000
+ and then respond with that on a follow-up request back to Claude.
+
+40
+00:01:45,000 --> 00:01:49,120
+ Now Claude has all the information it needs, in theory, to give us a
+
+41
+00:01:49,120 --> 00:01:50,000
+ response.
+
+42
+00:01:50,000 --> 00:01:54,000
+ So it will generate a final response that will be hopefully augmented
+
+43
+00:01:54,000 --> 00:01:56,000
+ or improved by that extra data.
+
+44
+00:01:56,000 --> 00:01:59,570
+ Now I'm going to show you the same exact flow, but I'm going to
+
+45
+00:01:59,570 --> 00:02:01,000
+ customize each of these little steps for this scenario
+
+46
+00:02:01,000 --> 00:02:04,220
+ where a user asks us for some current weather in a particular
+
+47
+00:02:04,220 --> 00:02:05,000
+ location.
+
+48
+00:02:05,000 --> 00:02:07,000
+ So here's what happened.
+
+49
+00:02:07,000 --> 00:02:09,900
+ We would send an initial query off to Claude, and it would include a
+
+50
+00:02:09,900 --> 00:02:12,000
+ prompt where the user asks about the weather.
+
+51
+00:02:12,000 --> 00:02:15,860
+ And inside of that initial request, we're going to include details on
+
+52
+00:02:15,860 --> 00:02:19,000
+ specifically how to retrieve current weather data.
+
+53
+00:02:19,000 --> 00:02:22,090
+ Claude would take a look at the prompt and decide, "Hey, to answer
+
+54
+00:02:22,090 --> 00:02:25,000
+ this question, I need to get some current weather data."
+
+55
+00:02:25,000 --> 00:02:28,310
+ It sends a response back to us where we would then run some code that
+
+56
+00:02:28,310 --> 00:02:32,000
+ would reach out to some maybe third-party weather API
+
+57
+00:02:32,000 --> 00:02:35,560
+ and actually get some live details on what the current weather is for
+
+58
+00:02:35,560 --> 00:02:37,000
+ a particular location.
+
+59
+00:02:37,000 --> 00:02:41,740
+ Once we have those details from that outside API, we would then make
+
+60
+00:02:41,740 --> 00:02:45,000
+ a follow-up request to Claude with that current weather data.
+
+61
+00:02:45,000 --> 00:02:48,710
+ And now Claude has all the information it needs. It has the original
+
+62
+00:02:48,710 --> 00:02:51,000
+ prompt along with the up-to-date weather data
+
+63
+00:02:51,000 --> 00:02:55,000
+ so it can generate a final response and send it back to us.
+
+64
+00:02:55,000 --> 00:02:59,150
+ Now, this entire process seems really simple. That's fantastic. And
+
+65
+00:02:59,150 --> 00:03:02,000
+ if it seems really confusing, that's totally fine as well.
+
+66
+00:03:02,000 --> 00:03:05,250
+ As I mentioned earlier, understanding tool use can be a little bit
+
+67
+00:03:05,250 --> 00:03:06,000
+ challenging.
+
+68
+00:03:06,000 --> 00:03:08,470
+ And I think one of the reasons for that is that there's a really big
+
+69
+00:03:08,470 --> 00:03:12,000
+ disconnect between the order in which things actually occur,
+
+70
+00:03:12,000 --> 00:03:15,770
+ so like this diagram you see right here, and the actual code that we
+
+71
+00:03:15,770 --> 00:03:18,000
+ write to implement this process.
+
+72
+00:03:18,000 --> 00:03:21,220
+ You see, each of these different steps needs to be implemented with
+
+73
+00:03:21,220 --> 00:03:23,000
+ some actual code that you and I write.
+
+74
+00:03:23,000 --> 00:03:26,600
+ And it turns out that the way we actually often structure our code
+
+75
+00:03:26,600 --> 00:03:30,000
+ inside of real projects doesn't quite match this flow.
+
+76
+00:03:30,000 --> 00:03:33,400
+ So we end up kind of jumping all over the place. We very often start
+
+77
+00:03:33,400 --> 00:03:36,000
+ off by first writing a tool function
+
+78
+00:03:36,000 --> 00:03:39,420
+ and then we go up to writing out the JSON schema spec, and then we
+
+79
+00:03:39,420 --> 00:03:43,000
+ might actually handle the actual tool use part in a tool result,
+
+80
+00:03:43,000 --> 00:03:46,230
+ and then actually go back and make sure that we include the original
+
+81
+00:03:46,230 --> 00:03:48,000
+ JSON schema spec with request.
+
+82
+00:03:48,000 --> 00:03:52,140
+ So very often we end up jumping all around as we implement this stuff
+
+83
+00:03:52,140 --> 00:03:55,150
+, and that tends to be a big reason on why this ends up being
+
+84
+00:03:55,150 --> 00:03:56,000
+ complicated.
+
+85
+00:03:56,000 --> 00:03:58,530
+ So in the coming videos, when we start to implement tool use
+
+86
+00:03:58,530 --> 00:04:00,000
+ ourselves in a Jupyter notebook,
+
+87
+00:04:00,000 --> 00:04:02,420
+ I'm going to do my best to come back to this diagram rather
+
+88
+00:04:02,420 --> 00:04:05,000
+ frequently and make sure it's really clear what piece of the puzzle
+
+89
+00:04:05,000 --> 00:04:09,460
+ we are currently implementing. All right, so with that in mind, let's
+
+90
+00:04:09,460 --> 00:04:10,000
+ come back in the next video
+
+91
+00:04:10,000 --> 00:04:14,000
+ and we're going to start to implement our own tool use pipeline.

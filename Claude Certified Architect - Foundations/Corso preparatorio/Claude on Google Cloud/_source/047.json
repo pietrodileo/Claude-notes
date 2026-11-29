@@ -1,0 +1,91 @@
+{
+  "section": "Retrieval Augmented Generation",
+  "title": "Text chunking strategies",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289208",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620820%2F07_-_002_-_Text_Chunking_Strategies_01.1748620819902.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620820%2F07_-_002_-_Text_Chunking_Strategies_03.1748620820757.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620821%2F07_-_002_-_Text_Chunking_Strategies_04.1748620821630.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620822%2F07_-_002_-_Text_Chunking_Strategies_05.1748620822407.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620823%2F07_-_002_-_Text_Chunking_Strategies_06.1748620823143.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620824%2F07_-_002_-_Text_Chunking_Strategies_07.1748620823862.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620824%2F07_-_002_-_Text_Chunking_Strategies_08.1748620824409.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620825%2F07_-_002_-_Text_Chunking_Strategies_09.1748620825351.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289208#"
+    },
+    {
+      "text": "001_chunking.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748559716/001_chunking.ipynb"
+    },
+    {
+      "text": "report.md\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748559721/report.md"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_wbJIxbN0_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Text chunking is one of the most critical steps in building a RAG (Retrieval Augmented Generation) pipeline. How you break up your documents directly impacts the quality of your entire system. A poor chunking strategy can lead to irrelevant context being inserted into your prompts, causing your AI to give completely wrong answers.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620820%2F07_-_002_-_Text_Chunking_Strategies_01.1748620819902.png\"/>\n<p>Consider this example: you have a document with sections on medical research and software engineering. If you chunk poorly, a user asking \"How many bugs did engineers fix this year?\" might get information about medical research instead of software engineering, simply because the medical section happened to contain the word \"bug\" in a different context.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620820%2F07_-_002_-_Text_Chunking_Strategies_03.1748620820757.png\"/>\n<p>This demonstrates why chunking strategy matters so much. The goal is to create chunks that maintain semantic coherence and provide meaningful context when retrieved.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620821%2F07_-_002_-_Text_Chunking_Strategies_04.1748620821630.png\"/>\n<h2>Three Main Chunking Strategies</h2>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620822%2F07_-_002_-_Text_Chunking_Strategies_05.1748620822407.png\"/>\n<p>There are three primary approaches to chunking text, each with distinct advantages and trade-offs:</p>\n<ul>\n<li><strong>Size-based:</strong> Divide text into strings of equal length</li>\n<li><strong>Structure-based:</strong> Split based on document structure (headers, paragraphs, sections)</li>\n<li><strong>Semantic-based:</strong> Group related sentences or sections using NLP techniques</li>\n</ul>\n<h2>Size-Based Chunking</h2>\n<p>Size-based chunking is the most straightforward approach. You simply divide your document into chunks of approximately equal character or word count. It's easy to implement and works reliably across different document types.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620823%2F07_-_002_-_Text_Chunking_Strategies_06.1748620823143.png\"/>\n<p>However, this approach has clear downsides. Words get cut off mid-sentence, and chunks lose important context. For example, a chunk might not include the section header that would explain what the content is actually about.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620824%2F07_-_002_-_Text_Chunking_Strategies_07.1748620823862.png\"/>\n<p>The solution is to add overlap between chunks. Each chunk includes some characters from neighboring chunks, ensuring better context preservation and avoiding abrupt cutoffs.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620824%2F07_-_002_-_Text_Chunking_Strategies_08.1748620824409.png\"/>\n<p>Here's a basic implementation of character-based chunking with overlap:</p>\n<pre><code>def chunk_by_char(text, chunk_size=150, chunk_overlap=20):\n    chunks = []\n    start_idx = 0\n    \n    while start_idx &lt; len(text):\n        end_idx = min(start_idx + chunk_size, len(text))\n        chunk_text = text[start_idx:end_idx]\n        chunks.append(chunk_text)\n        \n        start_idx = (\n            end_idx - chunk_overlap if end_idx &lt; len(text) else len(text)\n        )\n    \n    return chunks</code></pre>\n<h2>Structure-Based Chunking</h2>\n<p>Structure-based chunking leverages the natural organization of your documents. If you're working with markdown files, you can split on headers. For other formats, you might split on paragraphs or other structural elements.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620825%2F07_-_002_-_Text_Chunking_Strategies_09.1748620825351.png\"/>\n<p>This approach works beautifully when you have guarantees about document structure. For markdown documents, you can split on section headers:</p>\n<pre><code>def chunk_by_section(document_text):\n    pattern = r'\\n## '\n    return re.split(pattern, document_text)</code></pre>\n<p>The major limitation is that many documents don't have consistent structure. Plain text files, PDFs, or user-uploaded documents might not have clear structural markers to split on.</p>\n<h2>Semantic-Based Chunking</h2>\n<p>Semantic-based chunking is the most sophisticated approach. It analyzes the meaning and relationships between sentences to group related content together. This typically involves:</p>\n<ul>\n<li>Breaking text into sentences</li>\n<li>Using NLP techniques to measure semantic similarity</li>\n<li>Grouping related sentences into coherent chunks</li>\n</ul>\n<p>While this can produce the highest quality chunks, it's computationally expensive and more complex to implement. For most applications, the simpler approaches work well enough.</p>\n<h2>Practical Implementation</h2>\n<p>Here's a sentence-based chunking function that offers a good middle ground:</p>\n<pre><code>def chunk_by_sentence(text, max_sentences_per_chunk=5, overlap_sentences=1):\n    sentences = re.split(r'(?&lt;=[.!?])\\s+', text)\n    chunks = []\n    start_idx = 0\n    \n    while start_idx &lt; len(sentences):\n        end_idx = min(start_idx + max_sentences_per_chunk, len(sentences))\n        current_chunk = sentences[start_idx:end_idx]\n        chunks.append(' '.join(current_chunk))\n        \n        start_idx += max_sentences_per_chunk - overlap_sentences\n        \n        if start_idx &lt; 0:\n            start_idx = 0\n    \n    return chunks</code></pre>\n<h2>Choosing the Right Strategy</h2>\n<p>Your choice of chunking strategy depends entirely on your specific use case:</p>\n<ul>\n<li><strong>Consistent document structure:</strong> Use structure-based chunking for the cleanest results</li>\n<li><strong>Mixed document types:</strong> Sentence-based chunking often works well</li>\n<li><strong>Code or technical content:</strong> Character-based chunking is most reliable</li>\n<li><strong>Unknown document formats:</strong> Character-based chunking is your safest bet</li>\n</ul>\n<p>Remember that chunking is often an iterative process. Start with a simple approach, test it with your specific documents and use cases, then refine based on the results. The \"best\" chunking strategy is the one that works reliably for your particular data and requirements.</p>\n</div>\n</div>\n<div>\n<h4 class=\"sj-text-downloads\"><span>Downloads</span></h4>\n<ul class=\"no-bullet\">\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748559716/001_chunking.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>001_chunking.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748559721/report.md\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>report.md</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n</ul>\n</div>\n",
+  "videoIds": [
+    "botr_wbJIxbN0_Akyo8gQO_div",
+    "botr_wbJIxbN0_Akyo8gQO_div_jwpsrv",
+    "botr_wbJIxbN0_Akyo8gQO_div_gapro",
+    "botr_wbJIxbN0_Akyo8gQO_div_related"
+  ],
+  "duration": 788,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/afq9z1qE.srt",
+    "https://cdn.jwplayer.com/tracks/LhosuP23.srt",
+    "https://cdn.jwplayer.com/tracks/Zzv3yCXQ.srt",
+    "https://cdn.jwplayer.com/tracks/aPeLlFj1.srt",
+    "https://cdn.jwplayer.com/tracks/kkIFYZrr.srt",
+    "https://cdn.jwplayer.com/tracks/PS1AVMXO.srt",
+    "https://cdn.jwplayer.com/tracks/pFNNCCGf.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/aPeLlFj1.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

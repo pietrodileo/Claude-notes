@@ -1,0 +1,443 @@
+1
+00:00:00,000 --> 00:00:02,520
+The next portion of model context protocol that we're going to
+
+2
+00:00:02,520 --> 00:00:04,400
+investigate is the client.
+
+3
+00:00:04,400 --> 00:00:07,280
+The purpose of the client is to provide a means of communication
+
+4
+00:00:07,280 --> 00:00:09,840
+between your server and a MCP server.
+
+5
+00:00:09,840 --> 00:00:12,630
+This client is going to be your access point to all the tools
+
+6
+00:00:12,630 --> 00:00:13,680
+implemented by that server.
+
+7
+00:00:13,680 --> 00:00:18,400
+Now MCP is transport agnostic. This is a fancy term that just says
+
+8
+00:00:18,400 --> 00:00:19,520
+that the client and the
+
+9
+00:00:19,520 --> 00:00:23,390
+server can communicate over a variety of different protocols. A very
+
+10
+00:00:23,390 --> 00:00:25,360
+common way to run a MCP server
+
+11
+00:00:25,360 --> 00:00:29,180
+right now is on the same physical machine as the MCP client and if
+
+12
+00:00:29,180 --> 00:00:30,800
+these two things are running on
+
+13
+00:00:30,800 --> 00:00:34,210
+the same machine then they can communicate over standard input output
+
+14
+00:00:34,210 --> 00:00:35,280
+and that's what we are
+
+15
+00:00:35,280 --> 00:00:38,490
+going to be setting up later on inside this section. There are
+
+16
+00:00:38,490 --> 00:00:40,320
+however other ways we can connect the
+
+17
+00:00:40,320 --> 00:00:45,460
+MCP client with the MCP server so they can also connect over HTTP or
+
+18
+00:00:45,460 --> 00:00:47,520
+WebSockets or any of a number
+
+19
+00:00:47,520 --> 00:00:51,370
+of other varieties or techniques. Once a connection has been formed
+
+20
+00:00:51,370 --> 00:00:53,280
+between the client and the server
+
+21
+00:00:53,280 --> 00:00:57,160
+they communicate by exchanging messages. The exact messages that are
+
+22
+00:00:57,160 --> 00:00:58,480
+allowed are all defined
+
+23
+00:00:58,480 --> 00:01:02,380
+inside of the MCP spec. Some of the message types that you and I are
+
+24
+00:01:02,380 --> 00:01:04,080
+going to be focusing are the
+
+25
+00:01:04,080 --> 00:01:08,960
+list tools request and the list tools result. As you guessed list
+
+26
+00:01:08,960 --> 00:01:10,400
+tools request is sent from the
+
+27
+00:01:10,400 --> 00:01:13,170
+client to the server and it asks the server to list out all the
+
+28
+00:01:13,170 --> 00:01:14,720
+different tools that it provides.
+
+29
+00:01:14,720 --> 00:01:18,430
+The server will then respond with a list tools result message which
+
+30
+00:01:18,430 --> 00:01:19,760
+contains a list of all the
+
+31
+00:01:19,760 --> 00:01:23,070
+different tools that it can provide. Two other common message types
+
+32
+00:01:23,070 --> 00:01:24,320
+that you and I are going to see
+
+33
+00:01:24,320 --> 00:01:28,320
+are the call tool request and call tool result. The first will ask
+
+34
+00:01:28,320 --> 00:01:29,920
+the server to run a tool with
+
+35
+00:01:29,920 --> 00:01:33,410
+some particular arguments and the second will contain the result of
+
+36
+00:01:33,410 --> 00:01:35,680
+the tool run. Now at this
+
+37
+00:01:35,680 --> 00:01:39,890
+point in time we've got this idea of a server and a client but I
+
+38
+00:01:39,890 --> 00:01:41,760
+suspect it's probably not really
+
+39
+00:01:41,760 --> 00:01:44,850
+clear how all this stuff really works together. So here's what we're
+
+40
+00:01:44,850 --> 00:01:46,080
+going to do in the remainder
+
+41
+00:01:46,080 --> 00:01:50,190
+of this video. We are going to walk through an example call between a
+
+42
+00:01:50,190 --> 00:01:51,760
+lot of different things.
+
+43
+00:01:51,760 --> 00:01:54,090
+So this will be kind of an involved process but we're going to
+
+44
+00:01:54,090 --> 00:01:55,360
+imagine the communication that goes
+
+45
+00:01:55,360 --> 00:01:59,380
+on between a user, our server that we're putting together, a MCP
+
+46
+00:01:59,380 --> 00:02:01,920
+client, the MCP server, GitHub as
+
+47
+00:02:01,920 --> 00:02:05,640
+some provider that we're trying to access some data from, and Claude.
+
+48
+00:02:05,640 --> 00:02:06,960
+So let's get to it again step
+
+49
+00:02:06,960 --> 00:02:09,990
+by step. First thing we would expect to happen is a user to submit
+
+50
+00:02:09,990 --> 00:02:11,360
+some kind of query or question
+
+51
+00:02:11,360 --> 00:02:14,970
+to our server, like what repositories do I have? At this point it
+
+52
+00:02:14,970 --> 00:02:16,720
+would be up to our server to
+
+53
+00:02:16,720 --> 00:02:19,730
+make a request off to Claude, but in that request we want to list out
+
+54
+00:02:19,730 --> 00:02:21,200
+all the different tools that
+
+55
+00:02:21,200 --> 00:02:24,480
+Claude has access to. So before our server can make the request off to
+
+56
+00:02:24,480 --> 00:02:25,920
+Claude, it's first going to go
+
+57
+00:02:25,920 --> 00:02:29,400
+through a little side detour through the MCP client and the server.
+
+58
+00:02:29,400 --> 00:02:30,560
+So here's what happens.
+
+59
+00:02:30,560 --> 00:02:34,860
+The server is going to realize that it needs to see a list of tools
+
+60
+00:02:34,860 --> 00:02:35,920
+to send off to Claude,
+
+61
+00:02:35,920 --> 00:02:39,040
+along with the user's query. So it's going to ask the MCP client to
+
+62
+00:02:39,040 --> 00:02:40,000
+get a list of tools.
+
+63
+00:02:40,560 --> 00:02:44,840
+The MCP client in turn is going to send a list tools request off to
+
+64
+00:02:44,840 --> 00:02:45,520
+the server,
+
+65
+00:02:45,520 --> 00:02:49,670
+and the server will respond with a list tools result. Now that our M
+
+66
+00:02:49,670 --> 00:02:51,440
+CP client has a list of the
+
+67
+00:02:51,440 --> 00:02:54,750
+tools, it will give that list of tools back to the server. And now
+
+68
+00:02:54,750 --> 00:02:56,240
+our server has everything it
+
+69
+00:02:56,240 --> 00:02:59,580
+needs to make an initial request off to Claude. It has both the
+
+70
+00:02:59,580 --> 00:03:01,360
+original message from the user
+
+71
+00:03:01,360 --> 00:03:05,440
+and a list of tools to include. So our server can make request off to
+
+72
+00:03:05,440 --> 00:03:06,560
+Claude with that query
+
+73
+00:03:06,560 --> 00:03:10,040
+and the set of tools. Claude is going to take a look at the tools and
+
+74
+00:03:10,040 --> 00:03:11,120
+realize, you know what,
+
+75
+00:03:11,120 --> 00:03:14,730
+in order to answer the user's original question right here, I really
+
+76
+00:03:14,730 --> 00:03:15,920
+want to call a tool.
+
+77
+00:03:15,920 --> 00:03:21,020
+So Claude would respond with some tool use message part. At this
+
+78
+00:03:21,020 --> 00:03:22,160
+point, our server is going to
+
+79
+00:03:22,160 --> 00:03:25,920
+realize that Claude wants to run a tool, but our server is no longer
+
+80
+00:03:25,920 --> 00:03:27,840
+really in charge of executing
+
+81
+00:03:27,840 --> 00:03:31,290
+any tools. Instead, our tools are going to be executed by the MCP
+
+82
+00:03:31,290 --> 00:03:33,680
+server. So in order to run
+
+83
+00:03:33,680 --> 00:03:37,760
+the tool that Claude is asking for, our server is going to ask the M
+
+84
+00:03:37,760 --> 00:03:39,280
+CP client to run a tool
+
+85
+00:03:39,280 --> 00:03:42,500
+with some particular arguments that were provided by Claude. The MCP
+
+86
+00:03:42,500 --> 00:03:44,000
+client, however, doesn't actually
+
+87
+00:03:44,000 --> 00:03:48,270
+run the tool is going to send a call tool request off to the MCP
+
+88
+00:03:48,270 --> 00:03:50,800
+server. The MCP server will receive
+
+89
+00:03:50,800 --> 00:03:54,780
+that request and make a follow request off to GitHub. So this is
+
+90
+00:03:54,780 --> 00:03:56,480
+where we would actually be getting
+
+91
+00:03:56,480 --> 00:04:00,430
+a list of repositories that belong to this particular user. GitHub
+
+92
+00:04:00,430 --> 00:04:02,000
+would respond with that
+
+93
+00:04:02,000 --> 00:04:06,490
+list of repositories. Then the MCP server would wrap up that data
+
+94
+00:04:06,490 --> 00:04:08,720
+inside of a call tool result
+
+95
+00:04:08,720 --> 00:04:12,780
+and send that back to the MCP client. Then the MCP client, in turn,
+
+96
+00:04:12,780 --> 00:04:14,400
+would hand the result off to
+
+97
+00:04:14,400 --> 00:04:19,220
+our server. Now our server has the list of repositories, and it can
+
+98
+00:04:19,220 --> 00:04:21,680
+make a follow up request to Claude
+
+99
+00:04:21,680 --> 00:04:25,610
+with the tool result part inside of a user message. So this tool
+
+100
+00:04:25,610 --> 00:04:26,960
+result would include the
+
+101
+00:04:26,960 --> 00:04:30,890
+list of repositories that Claude was asking for. And now Claude has
+
+102
+00:04:30,890 --> 00:04:32,480
+all the information it needs
+
+103
+00:04:32,480 --> 00:04:35,520
+to formulate a final response. So it'll write out some text of
+
+104
+00:04:35,520 --> 00:04:37,600
+something like your repositories are,
+
+105
+00:04:37,600 --> 00:04:40,580
+and then send that back to our server. And our server would send it
+
+106
+00:04:40,580 --> 00:04:41,440
+on back to our user.
+
+107
+00:04:41,440 --> 00:04:46,470
+All right, so this flow, yes, it is rather complicated. The reason I
+
+108
+00:04:46,470 --> 00:04:48,000
+want to show you this is that we
+
+109
+00:04:48,000 --> 00:04:51,310
+are going to see all these different pieces as you and I start to
+
+110
+00:04:51,310 --> 00:04:53,760
+implement our own custom MCP client
+
+111
+00:04:53,760 --> 00:04:56,160
+and MCP server a little bit later on.

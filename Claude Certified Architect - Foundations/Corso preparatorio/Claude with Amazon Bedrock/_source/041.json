@@ -1,0 +1,73 @@
+{
+  "section": "Tool use",
+  "title": "The text editor tool",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276767",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558131%2F08_-_012_-_The_Text_Editor_Tool_02.1748558131131.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558132%2F08_-_012_-_The_Text_Editor_Tool_15.1748558132756.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558133%2F08_-_012_-_The_Text_Editor_Tool_12.1748558133215.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276767#"
+    },
+    {
+      "text": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-parameters-anthropic-claude-messages-tool-use.html#model-parameters-anthropic-anthropic-defined-tools",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-parameters-anthropic-claude-messages-tool-use.html#model-parameters-anthropic-anthropic-defined-tools"
+    },
+    {
+      "text": "005_text_editor_tool.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1746807134/005_text_editor_tool.ipynb"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_8KXWsUp4_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p><span style=\"font-size: 16pt;\"><strong>Important Note: Up-to-date tool ID's for the text editor tool can be found in the AWS documentation here: </strong></span><a href=\"https://docs.aws.amazon.com/bedrock/latest/userguide/model-parameters-anthropic-claude-messages-tool-use.html#model-parameters-anthropic-anthropic-defined-tools\" target=\"_self\"><span style=\"font-size: 16pt;\"><strong>https://docs.aws.amazon.com/bedrock/latest/userguide/model-parameters-anthropic-claude-messages-tool-use.html#model-parameters-anthropic-anthropic-defined-tools</strong></span></a></p>\n<p>The Text Editor Tool is Claude's built-in capability that gives it file system access and text editing abilities. Unlike other tools where you write both the schema and implementation, Claude already knows how to request text editor operations - you just need to handle those requests.</p>\n<h2>What the Text Editor Tool Does</h2>\n<p>This tool gives Claude the ability to work with files and directories like a software engineer would:</p>\n<ul>\n<li>View file or directory contents</li>\n<li>View specific ranges of lines in a file</li>\n<li>Replace text in files</li>\n<li>Create new files</li>\n<li>Insert text at specific line numbers</li>\n<li>Undo recent edits</li>\n</ul>\n<h2>How It Works</h2>\n<p>The Text Editor Tool is different from custom tools because only the JSON schema is built into Claude. You still need to provide the actual implementation.</p>\n<p><img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558131%2F08_-_012_-_The_Text_Editor_Tool_02.1748558131131.png\"/></p>\n<p>When you create custom tools, you write both sides - the schema that tells Claude about the tool, and the function that actually does the work. With the Text Editor Tool, Claude already has the schema, but you must write functions to handle Claude's requests to view, edit, or create files.</p>\n<h2>Setting Up the Tool</h2>\n<p>To use the Text Editor Tool, you need to provide specific tool names that vary by Claude version:</p>\n<pre><code># For Claude 3.7\ntext_editor = \"text_editor_20250124\"\n\n# For Claude 3.5  \ntext_editor = \"text_editor_20241022\"</code></pre>\n<p>You'll also need to modify your chat function to accept the text editor parameter and include it in the model configuration.</p>\n<h2>Tool Commands</h2>\n<p>When Claude wants to use the text editor, it sends back tool use requests with specific commands:</p>\n<p><img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558132%2F08_-_012_-_The_Text_Editor_Tool_15.1748558132756.png\"/></p>\n<p>Your implementation needs to handle all five commands. Here's the basic structure for processing these requests:</p>\n<pre><code>def run_tool(tool_name, tool_input):\n    if tool_name == \"str_replace_editor\":\n        command = tool_input.get(\"command\", \"\")\n        if command == \"view\":\n            path = tool_input.get(\"path\", \"\")\n            return text_editor_tool.view(path)\n        elif command == \"str_replace\":\n            path = tool_input.get(\"path\", \"\")\n            old_str = tool_input.get(\"old_str\", \"\")\n            new_str = tool_input.get(\"new_str\", \"\")\n            return text_editor_tool.str_replace(path, old_str, new_str)\n        # ... handle other commands</code></pre>\n<h2>Example: File Analysis</h2>\n<p>Here's how the tool works in practice. When you ask Claude to \"Write a one sentence description of the code in the ./main.py file\", this happens:</p>\n<p><img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558133%2F08_-_012_-_The_Text_Editor_Tool_12.1748558133215.png\"/></p>\n<p>Claude sends a tool use request with <code>{\"command\": \"view\", \"path\": \"./main.py\"}</code>. Your server uses the TextEditorTool class to read the file and returns the contents. Claude then provides its analysis based on the code it read.</p>\n<h2>Practical Applications</h2>\n<p>The Text Editor Tool essentially turns Claude into a code assistant that can:</p>\n<ul>\n<li>Read existing code and provide analysis</li>\n<li>Create new files and functions</li>\n<li>Modify existing code</li>\n<li>Set up test files</li>\n<li>Refactor code across multiple files</li>\n</ul>\n<p>For example, you could ask Claude to \"write a function to calculate pi to the 5th digit in main.py, then create a test.py file to test it.\" Claude will read the existing file, add the new function, create the test file, and write comprehensive tests - all automatically using the text editor commands.</p>\n<p>This makes it possible to build AI-powered development tools similar to modern code editors with integrated AI features, where you can ask for code changes and have them implemented directly in your file system.</p>\n</div>\n</div>\n<div>\n<h4 class=\"sj-text-downloads\"><span>Downloads</span></h4>\n<ul class=\"no-bullet\">\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1746807134/005_text_editor_tool.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>005_text_editor_tool.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n</ul>\n</div>\n",
+  "videoIds": [
+    "botr_8KXWsUp4_Akyo8gQO_div",
+    "botr_8KXWsUp4_Akyo8gQO_div_jwpsrv",
+    "botr_8KXWsUp4_Akyo8gQO_div_gapro",
+    "botr_8KXWsUp4_Akyo8gQO_div_related"
+  ],
+  "duration": 683.2333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Hindi",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/ptUDdusF.srt",
+    "https://cdn.jwplayer.com/tracks/PFbnfLbi.srt",
+    "https://cdn.jwplayer.com/tracks/BJ2ET5px.srt",
+    "https://cdn.jwplayer.com/tracks/kxr9aTKR.srt",
+    "https://cdn.jwplayer.com/tracks/A9Y9ryxA.srt",
+    "https://cdn.jwplayer.com/tracks/vAudVGz2.srt",
+    "https://cdn.jwplayer.com/tracks/AX2iKYK3.srt",
+    "https://cdn.jwplayer.com/tracks/grrdGXrA.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/ptUDdusF.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

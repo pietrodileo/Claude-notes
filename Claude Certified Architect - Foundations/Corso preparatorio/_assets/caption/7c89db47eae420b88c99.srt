@@ -1,0 +1,768 @@
+1
+00:00:00,000 --> 00:00:04,160
+On to the next step where we are going to actually run a tool using a
+
+2
+00:00:04,160 --> 00:00:06,600
+tool use part that was sent back to us.
+
+3
+00:00:06,600 --> 00:00:09,750
+So in other words, when we get that initial response back that
+
+4
+00:00:09,750 --> 00:00:11,500
+contains a list of parts,
+
+5
+00:00:11,500 --> 00:00:15,050
+we're going to find all the different tool use parts based upon this
+
+6
+00:00:15,050 --> 00:00:16,200
+criteria right here.
+
+7
+00:00:16,200 --> 00:00:18,900
+We're going to run one of our different tool functions.
+
+8
+00:00:18,900 --> 00:00:22,210
+Now there is just one little gotcha here that I want you to be aware
+
+9
+00:00:22,210 --> 00:00:22,600
+of.
+
+10
+00:00:22,600 --> 00:00:27,230
+You see, whenever Claude decides to respond back to us and send back
+
+11
+00:00:27,230 --> 00:00:28,500
+a tool use part,
+
+12
+00:00:28,500 --> 00:00:32,090
+there is a potential that Claude might decide to use multiple tools
+
+13
+00:00:32,090 --> 00:00:32,900
+in parallel.
+
+14
+00:00:32,900 --> 00:00:36,000
+So we need to write our code to be a little bit defensive here
+
+15
+00:00:36,000 --> 00:00:40,160
+and assume that when Claude sends us back this tool use part, there
+
+16
+00:00:40,160 --> 00:00:41,400
+might be more than one.
+
+17
+00:00:41,400 --> 00:00:44,780
+So when we get that assistant message back, we might have a leading
+
+18
+00:00:44,780 --> 00:00:45,300
+text part
+
+19
+00:00:45,300 --> 00:00:49,350
+and then there might be maybe one or two or potentially even more
+
+20
+00:00:49,350 --> 00:00:51,100
+tool use parts in there as well.
+
+21
+00:00:51,100 --> 00:00:54,450
+So again, we just want to make sure we write code to handle this case
+
+22
+00:00:54,450 --> 00:00:55,100
+as well.
+
+23
+00:00:55,100 --> 00:00:57,800
+All right, let's go back over to our Jupyter notebook.
+
+24
+00:00:57,800 --> 00:01:00,860
+We're going to write out some code that's going to extract all these
+
+25
+00:01:00,860 --> 00:01:02,000
+different tool use parts
+
+26
+00:01:02,000 --> 00:01:05,100
+and then run the appropriate tool for each one.
+
+27
+00:01:05,100 --> 00:01:08,600
+Okay, so back over here, I'm going to make a new cell
+
+28
+00:01:08,600 --> 00:01:12,400
+and I'll write out a new function called run tools
+
+29
+00:01:12,400 --> 00:01:15,400
+and that's going to receive all the different parts that we get back
+
+30
+00:01:15,400 --> 00:01:16,800
+from a chat request.
+
+31
+00:01:16,800 --> 00:01:20,420
+So remember whenever we call chat now, we're going to get back text
+
+32
+00:01:20,420 --> 00:01:21,300
+and parts.
+
+33
+00:01:21,300 --> 00:01:24,520
+All we have to do is take parts right there and feed it into this
+
+34
+00:01:24,520 --> 00:01:25,000
+function.
+
+35
+00:01:25,000 --> 00:01:28,710
+Then inside this function, we're going to iterate over that parts
+
+36
+00:01:28,710 --> 00:01:29,000
+list
+
+37
+00:01:29,000 --> 00:01:32,000
+and find all the different tool use requests inside there.
+
+38
+00:01:32,000 --> 00:01:36,000
+So in other words, we want to extract this part and this part
+
+39
+00:01:36,000 --> 00:01:38,500
+and not extract the text part.
+
+40
+00:01:38,500 --> 00:01:45,000
+To do so, I will say tool request is going to be a comprehension
+
+41
+00:01:45,000 --> 00:01:52,500
+with part for part in parts if tool use in part.
+
+42
+00:01:52,500 --> 00:01:56,180
+So in other words, if the part object of that dictionary has the key
+
+43
+00:01:56,180 --> 00:01:57,500
+tool use inside of it,
+
+44
+00:01:57,500 --> 00:01:59,000
+that is a part that we care about.
+
+45
+00:01:59,000 --> 00:02:02,700
+So we are grabbing all the objects that have that key right there
+
+46
+00:02:02,700 --> 00:02:05,000
+specifically.
+
+47
+00:02:05,000 --> 00:02:08,930
+Then after that, I'm going to make a list that we're going to build
+
+48
+00:02:08,930 --> 00:02:10,000
+up over time.
+
+49
+00:02:10,000 --> 00:02:14,000
+Of all the different results, we'll use that in a little bit.
+
+50
+00:02:14,000 --> 00:02:17,300
+And then I will start to iterate over all these different tool
+
+51
+00:02:17,300 --> 00:02:17,500
+requests
+
+52
+00:02:17,500 --> 00:02:22,000
+for tool request in tool request.
+
+53
+00:02:22,000 --> 00:02:26,200
+I'm going to extract out the tool use ID, the name and the input to
+
+54
+00:02:26,200 --> 00:02:27,500
+send into the tool.
+
+55
+00:02:27,500 --> 00:02:35,000
+So I will get tool use ID from tool request tool use ID.
+
+56
+00:02:35,000 --> 00:02:38,000
+And to save a little time, I'm going to paste that down twice.
+
+57
+00:02:38,000 --> 00:02:41,000
+The next one, I'm going to extract out the tool name.
+
+58
+00:02:41,000 --> 00:02:43,000
+Then update the key on the right hand side.
+
+59
+00:02:43,000 --> 00:02:46,000
+It's not tool name. That's not the key that we need to extract.
+
+60
+00:02:46,000 --> 00:02:49,330
+So it's actually name. That's what the key is right there that we
+
+61
+00:02:49,330 --> 00:02:50,000
+need to get out.
+
+62
+00:02:50,000 --> 00:02:53,000
+So I will make sure I get name.
+
+63
+00:02:53,000 --> 00:02:56,000
+And then finally, the last one we care about is the input.
+
+64
+00:02:56,000 --> 00:03:00,000
+So the tool input and the key is simply input.
+
+65
+00:03:00,000 --> 00:03:03,000
+Now, just to make sure that we are going down the right path,
+
+66
+00:03:03,000 --> 00:03:06,000
+I'm going to add in a little print statement here really quickly.
+
+67
+00:03:06,000 --> 00:03:09,300
+So I'm going to print out. I need to run this given tool name with
+
+68
+00:03:09,300 --> 00:03:11,000
+these given arguments.
+
+69
+00:03:11,000 --> 00:03:16,800
+Then I'm going to test this by calling down here run tools with parts
+.
+
+70
+00:03:16,800 --> 00:03:17,000
+.
+
+71
+00:03:17,000 --> 00:03:21,460
+I'll make sure I rerun the cell above to get a list of parts and then
+
+72
+00:03:21,460 --> 00:03:22,000
+test this out.
+
+73
+00:03:22,000 --> 00:03:27,000
+And I get, all right, I need to run the tool get current day time.
+
+74
+00:03:27,000 --> 00:03:29,000
+And here are the arguments I want to pass into it.
+
+75
+00:03:29,000 --> 00:03:31,000
+Well, that definitely looks good.
+
+76
+00:03:31,000 --> 00:03:34,030
+Next up, I'm going to make a helper function, which is going to be
+
+77
+00:03:34,030 --> 00:03:36,000
+responsible for actually running the tool.
+
+78
+00:03:36,000 --> 00:03:40,000
+So right above run tools, I'm going to make a separate function
+
+79
+00:03:40,000 --> 00:03:42,000
+called run tool.
+
+80
+00:03:42,000 --> 00:03:46,310
+This will take in the name, the tool to run and the arguments to it
+
+81
+00:03:46,310 --> 00:03:47,000
+as well.
+
+82
+00:03:47,000 --> 00:03:50,290
+And then inside of here, I'll put in a very simple series of if
+
+83
+00:03:50,290 --> 00:03:51,000
+statements,
+
+84
+00:03:51,000 --> 00:03:53,000
+many different ways we can do this, but we'll keep it simple.
+
+85
+00:03:53,000 --> 00:04:00,000
+I'll say if tool name is equal to our get current date time function.
+
+86
+00:04:00,000 --> 00:04:03,190
+So if that is the function that Claude wants to run, then I will
+
+87
+00:04:03,190 --> 00:04:07,000
+return get current date time.
+
+88
+00:04:07,000 --> 00:04:12,000
+And I will pass in tool input with star star tool input.
+
+89
+00:04:12,000 --> 00:04:15,000
+So little gotcha here, just something to be aware of,
+
+90
+00:04:15,000 --> 00:04:17,550
+you're always going to get back an object containing all the
+
+91
+00:04:17,550 --> 00:04:21,000
+different arguments that Claude wants to shove into your function.
+
+92
+00:04:21,000 --> 00:04:23,880
+So you're going to take that dictionary and you're going to splat it
+
+93
+00:04:23,880 --> 00:04:28,000
+in with star star into your tool function as I'm showing right here.
+
+94
+00:04:28,000 --> 00:04:32,320
+I'm going to also handle the case where Claude might mistakenly try
+
+95
+00:04:32,320 --> 00:04:34,000
+to ask for a tool that doesn't exist.
+
+96
+00:04:34,000 --> 00:04:36,000
+Now Claude is probably not going to make a mistake here.
+
+97
+00:04:36,000 --> 00:04:39,210
+It's actually much more likely that you are going to make a typo
+
+98
+00:04:39,210 --> 00:04:40,000
+somewhere.
+
+99
+00:04:40,000 --> 00:04:43,880
+For example, I might leave off the word time on here and put in just
+
+100
+00:04:43,880 --> 00:04:45,000
+get current date.
+
+101
+00:04:45,000 --> 00:04:48,000
+And this name needs to match up with our actual tool schema.
+
+102
+00:04:48,000 --> 00:04:51,000
+So entirely possible that we're going to make a typo ourselves.
+
+103
+00:04:51,000 --> 00:04:54,000
+And to handle that case, I'm just going to put in an else here.
+
+104
+00:04:54,000 --> 00:04:57,000
+So if I fall into the else case and I don't find the tool to run,
+
+105
+00:04:57,000 --> 00:05:02,870
+I will raise an exception with unknown tool name and then print out
+
+106
+00:05:02,870 --> 00:05:09,000
+the tool name and make sure that I make that a f string.
+
+107
+00:05:09,000 --> 00:05:14,500
+Okay, so now down here inside of our run tools function, I will
+
+108
+00:05:14,500 --> 00:05:21,330
+replace the print statement and I'll say tool output is run tool with
+
+109
+00:05:21,330 --> 00:05:24,000
+tool name and the input to it.
+
+110
+00:05:24,000 --> 00:05:27,000
+And now once again, let's try to run the cell.
+
+111
+00:05:27,000 --> 00:05:29,000
+We need to do a print first.
+
+112
+00:05:29,000 --> 00:05:32,000
+Let's make sure we actually see the output.
+
+113
+00:05:32,000 --> 00:05:33,000
+There we go.
+
+114
+00:05:33,000 --> 00:05:34,000
+So now run that.
+
+115
+00:05:34,000 --> 00:05:35,000
+And all right, that looks good.
+
+116
+00:05:35,000 --> 00:05:38,000
+So we got the current time right now in real life.
+
+117
+00:05:38,000 --> 00:05:41,000
+For me, it is 1224 roughly in fact.
+
+118
+00:05:41,000 --> 00:05:44,000
+So at this point, we have achieved this step right here.
+
+119
+00:05:44,000 --> 00:05:47,000
+We have written out some code to call a tool function.
+
+120
+00:05:47,000 --> 00:05:49,700
+So now we need to take the result of that function, whatever the
+
+121
+00:05:49,700 --> 00:05:52,000
+output was in our case, the current time.
+
+122
+00:05:52,000 --> 00:05:55,750
+And we need to send it back to Claude inside of something called a
+
+123
+00:05:55,750 --> 00:05:57,000
+tool result part.
+
+124
+00:05:57,000 --> 00:06:01,000
+So let me show you how we create these tool result parts.
+
+125
+00:06:01,000 --> 00:06:04,510
+Okay, the tool result part looks a little bit like the tool use parts
+
+126
+00:06:04,510 --> 00:06:06,000
+we looked at previously.
+
+127
+00:06:06,000 --> 00:06:08,000
+So these are dictionaries.
+
+128
+00:06:08,000 --> 00:06:10,720
+They're going to have a tool result key and inside a couple of
+
+129
+00:06:10,720 --> 00:06:12,000
+different properties.
+
+130
+00:06:12,000 --> 00:06:14,000
+The first is the tool use ID.
+
+131
+00:06:14,000 --> 00:06:16,000
+And I'm going to tell you about that in just a moment.
+
+132
+00:06:16,000 --> 00:06:19,420
+The second is content that's going to be simply the output that we
+
+133
+00:06:19,420 --> 00:06:23,050
+got from running our tool and we're going to serialize it as a string
+
+134
+00:06:23,050 --> 00:06:26,240
+just in case our tool function end up returning something like a list
+
+135
+00:06:26,240 --> 00:06:27,000
+or a dictionary.
+
+136
+00:06:27,000 --> 00:06:30,140
+So we're going to make sure we turn that into a string and put it
+
+137
+00:06:30,140 --> 00:06:31,000
+right there.
+
+138
+00:06:31,000 --> 00:06:34,540
+Then we're going to also provide a status flag of either success or
+
+139
+00:06:34,540 --> 00:06:35,000
+air.
+
+140
+00:06:35,000 --> 00:06:38,790
+Now it really is important to do air handling here because Claude is
+
+141
+00:06:38,790 --> 00:06:42,000
+rather intelligent when it comes to calling tools.
+
+142
+00:06:42,000 --> 00:06:45,240
+If Claude tries to call the tool and we end up returning an air to it
+
+143
+00:06:45,240 --> 00:06:48,820
+, Claude might try to figure out what's going wrong and maybe it'll
+
+144
+00:06:48,820 --> 00:06:52,020
+adjust the argument that it is providing and eventually figure out
+
+145
+00:06:52,020 --> 00:06:53,000
+how to correctly use your tool.
+
+146
+00:06:53,000 --> 00:06:56,240
+So we do want to make sure that we put in some reasonable air
+
+147
+00:06:56,240 --> 00:07:00,000
+handling here and add in that status of either success or air.
+
+148
+00:07:00,000 --> 00:07:03,410
+So now let me very briefly describe what this tool use ID is all
+
+149
+00:07:03,410 --> 00:07:07,150
+about because we saw this previously when we are looking at the tool
+
+150
+00:07:07,150 --> 00:07:08,000
+use parts.
+
+151
+00:07:08,000 --> 00:07:11,610
+So remember, these are kind of like our inputs, they had a tool use
+
+152
+00:07:11,610 --> 00:07:15,000
+ID and now the outputs, the tool results have an ID as well.
+
+153
+00:07:15,000 --> 00:07:17,000
+So here's what they are all about.
+
+154
+00:07:17,000 --> 00:07:20,000
+Remember what I told you at the start of this video.
+
+155
+00:07:20,000 --> 00:07:23,880
+Claude can potentially give us multiple tool use requests inside of a
+
+156
+00:07:23,880 --> 00:07:25,000
+single message.
+
+157
+00:07:25,000 --> 00:07:28,920
+So let's imagine a scenario in which we define a tool called
+
+158
+00:07:28,920 --> 00:07:30,000
+calculator.
+
+159
+00:07:30,000 --> 00:07:33,420
+Claude might decide that it needs to run that calculator twice in
+
+160
+00:07:33,420 --> 00:07:36,000
+parallel to execute two different operations.
+
+161
+00:07:36,000 --> 00:07:40,000
+Maybe one is evaluating 10 plus 10 and the second is 30 plus 30.
+
+162
+00:07:40,000 --> 00:07:44,670
+So when we receive these two tool use requests, we're going to
+
+163
+00:07:44,670 --> 00:07:47,000
+eventually have to send back to tool results.
+
+164
+00:07:47,000 --> 00:07:50,350
+And on this scenario, it would be kind of hard for Claude to figure
+
+165
+00:07:50,350 --> 00:07:53,380
+out which of these two results match up with the two original
+
+166
+00:07:53,380 --> 00:07:54,000
+requests.
+
+167
+00:07:54,000 --> 00:07:56,000
+And that's where the ID comes in.
+
+168
+00:07:56,000 --> 00:08:00,330
+So we need to make sure that the result of this operation of 10 plus
+
+169
+00:08:00,330 --> 00:08:03,000
+10, which might have an ID of 83,
+
+170
+00:08:03,000 --> 00:08:07,770
+has that same ID in the output as well with the appropriate output of
+
+171
+00:08:07,770 --> 00:08:09,000
+, in this case, 20.
+
+172
+00:08:09,000 --> 00:08:13,510
+And then the result of 30 plus 30 with an ID of P09 might be right
+
+173
+00:08:13,510 --> 00:08:16,000
+here, P09 with an output of 60.
+
+174
+00:08:16,000 --> 00:08:21,000
+So in short, the entire goal of this tool use ID key inside of here
+
+175
+00:08:21,000 --> 00:08:25,000
+is just to help Claude identify which result is which.
+
+176
+00:08:25,000 --> 00:08:28,250
+All right, let's go back over to our notebook and for every tool use
+
+177
+00:08:28,250 --> 00:08:29,000
+part we got,
+
+178
+00:08:29,000 --> 00:08:33,100
+we are going to generate one of these different tool request parts
+
+179
+00:08:33,100 --> 00:08:36,000
+that will eventually be sent back over to Claude.
+
+180
+00:08:36,000 --> 00:08:39,000
+Back inside of my notebook, I'm going to remove the print statement
+
+181
+00:08:39,000 --> 00:08:44,650
+and make a tool result part that will be a dictionary that has a tool
+
+182
+00:08:44,650 --> 00:08:46,000
+result key.
+
+183
+00:08:46,000 --> 00:08:54,000
+And inside of here, we will add in tool use ID content.
+
+184
+00:08:54,000 --> 00:08:59,610
+That will be a list with a dictionary in there with a text of JSON
+
+185
+00:08:59,610 --> 00:09:03,000
+dump string with the tool output.
+
+186
+00:09:03,000 --> 09:09:930
+And I need to make sure I import JSON really quickly, which I will do
+
+187
+00:09:09,930 --> 00:09:14,000
+at the top of this cell.
+
+188
+00:09:14,000 --> 00:09:19,000
+And then finally, we need our status flag of success.
+
+189
+00:09:19,000 --> 00:09:21,890
+Now, this is assuming that everything always goes perfectly, but it's
+
+190
+00:09:21,890 --> 00:09:24,530
+entirely possible that one of our tool functions might fail in some
+
+191
+00:09:24,530 --> 00:09:25,000
+way.
+
+192
+00:09:25,000 --> 00:09:30,310
+So to really handle things

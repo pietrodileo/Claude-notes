@@ -1,0 +1,34 @@
+{
+  "section": "Prompt engineering techniques",
+  "title": "Exercise on prompting",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289173",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 439px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289173#"
+    },
+    {
+      "text": "003_exercise.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748559570/003_exercise.ipynb"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_hlYSjyD6_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-downloads\"><span>Downloads</span></h4>\n<ul class=\"no-bullet\">\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748559570/003_exercise.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>003_exercise.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n</ul>\n</div>\n",
+  "videoIds": [
+    "botr_hlYSjyD6_Akyo8gQO_div",
+    "botr_hlYSjyD6_Akyo8gQO_div_jwpsrv",
+    "botr_hlYSjyD6_Akyo8gQO_div_gapro",
+    "botr_hlYSjyD6_Akyo8gQO_div_related"
+  ],
+  "duration": 322.1333,
+  "captionLabels": [],
+  "captionUrls": []
+}

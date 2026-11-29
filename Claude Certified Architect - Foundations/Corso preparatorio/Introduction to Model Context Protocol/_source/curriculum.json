@@ -1,0 +1,86 @@
+[
+  {
+    "section": "Introduction",
+    "title": "Welcome to the course",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/303756"
+  },
+  {
+    "section": "Introduction",
+    "title": "Introducing MCP",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296689"
+  },
+  {
+    "section": "Introduction",
+    "title": "MCP clients",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296690"
+  },
+  {
+    "section": "Hands-on with MCP servers",
+    "title": "Project setup",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296694"
+  },
+  {
+    "section": "Hands-on with MCP servers",
+    "title": "Defining tools with MCP",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296697"
+  },
+  {
+    "section": "Hands-on with MCP servers",
+    "title": "The server inspector",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296693"
+  },
+  {
+    "section": "Hands-on with MCP servers",
+    "title": "Course satisfaction survey",
+    "type": "fa fa-check-square-o",
+    "url": "https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/297281"
+  },
+  {
+    "section": "Connecting with MCP clients",
+    "title": "Implementing a client",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296696"
+  },
+  {
+    "section": "Connecting with MCP clients",
+    "title": "Defining resources",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296699"
+  },
+  {
+    "section": "Connecting with MCP clients",
+    "title": "Accessing resources",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296695"
+  },
+  {
+    "section": "Connecting with MCP clients",
+    "title": "Defining prompts",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296698"
+  },
+  {
+    "section": "Connecting with MCP clients",
+    "title": "Prompts in the client",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296692"
+  },
+  {
+    "section": "Assessment and wrap Up",
+    "title": "Final assessment on MCP",
+    "type": "fa fa-check-square-o",
+    "url": "https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/297196"
+  },
+  {
+    "section": "Assessment and wrap Up",
+    "title": "MCP review",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296691"
+  }
+]

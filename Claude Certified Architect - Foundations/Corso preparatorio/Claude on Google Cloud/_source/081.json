@@ -1,0 +1,45 @@
+{
+  "section": "Anthropic apps - Claude Code and computer use",
+  "title": "Automated debugging",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289238",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [],
+  "links": [],
+  "videos": [
+    {
+      "id": "botr_E27xmF2B_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "",
+  "videoIds": [
+    "botr_E27xmF2B_Akyo8gQO_div",
+    "botr_E27xmF2B_Akyo8gQO_div_jwpsrv",
+    "botr_E27xmF2B_Akyo8gQO_div_gapro",
+    "botr_E27xmF2B_Akyo8gQO_div_related"
+  ],
+  "duration": 264.7333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/L1NWg54W.srt",
+    "https://cdn.jwplayer.com/tracks/nroxbXUe.srt",
+    "https://cdn.jwplayer.com/tracks/RzYxIugJ.srt",
+    "https://cdn.jwplayer.com/tracks/bkVlu34Z.srt",
+    "https://cdn.jwplayer.com/tracks/n7xrnJ7p.srt",
+    "https://cdn.jwplayer.com/tracks/xlCHyNAp.srt",
+    "https://cdn.jwplayer.com/tracks/MOiKj8YG.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/nroxbXUe.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

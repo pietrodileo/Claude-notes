@@ -1,0 +1,79 @@
+{
+  "section": "Tool use with Claude",
+  "title": "Using multiple tools",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289185",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619943%2F06_-_009_-_Using_Multiple_Tools_00.1748619943580.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619944%2F06_-_009_-_Using_Multiple_Tools_03.1748619944451.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619945%2F06_-_009_-_Using_Multiple_Tools_07.1748619945276.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619946%2F06_-_009_-_Using_Multiple_Tools_10.1748619945988.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619946%2F06_-_009_-_Using_Multiple_Tools_15.1748619946641.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619947%2F06_-_009_-_Using_Multiple_Tools_17.1748619947288.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289185#"
+    },
+    {
+      "text": "001_tools_009.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748559656/001_tools_009.ipynb"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_CGahRhZU_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Adding multiple tools to your Claude implementation becomes straightforward once you have the core tool-handling infrastructure in place. This tutorial shows how to integrate additional tools by following a simple pattern.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619943%2F06_-_009_-_Using_Multiple_Tools_00.1748619943580.png\"/>\n<h2>The Tools We're Adding</h2>\n<p>We need three main capabilities for our reminder system:</p>\n<ul>\n<li><strong>Get current date time</strong> - Claude needs to know the current date and time</li>\n<li><strong>Add duration to date time</strong> - Claude isn't perfect with date time addition</li>\n<li><strong>Set a reminder</strong> - Need a way to set a reminder</li>\n</ul>\n<p>The good news is that most of the implementation work is already done. The <code>add_duration_to_datetime</code> function handles various time units (seconds, minutes, hours, days, weeks, months) and returns properly formatted datetime strings.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619944%2F06_-_009_-_Using_Multiple_Tools_03.1748619944451.png\"/>\n<p>The <code>set_reminder</code> function is a simple placeholder that prints out confirmation details rather than actually setting system reminders.</p>\n<h2>Adding Tools to the Conversation</h2>\n<p>The process follows the same pattern we established earlier. First, update the <code>run_conversation</code> function to include the new tool schemas:</p>\n<pre><code>response = chat(messages, tools=[\n    get_current_datetime_schema,\n    add_duration_to_datetime_schema,\n    set_reminder_schema\n])</code></pre>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619945%2F06_-_009_-_Using_Multiple_Tools_07.1748619945276.png\"/>\n<p>This tells Claude about all available tools it can use during the conversation.</p>\n<h2>Handling Tool Execution</h2>\n<p>Next, update the <code>run_tool</code> function to handle the new tool calls:</p>\n<pre><code>def run_tool(tool_name, tool_input):\n    if tool_name == \"get_current_datetime\":\n        return get_current_datetime(**tool_input)\n    elif tool_name == \"add_duration_to_datetime\":\n        return add_duration_to_datetime(**tool_input)\n    elif tool_name == \"set_reminder\":\n        return set_reminder(**tool_input)</code></pre>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619946%2F06_-_009_-_Using_Multiple_Tools_10.1748619945988.png\"/>\n<p>The pattern is consistent: check the tool name, call the corresponding function with the provided input, and return the result.</p>\n<h2>Testing Multiple Tool Usage</h2>\n<p>Let's test with a complex request that requires multiple tools: \"Set a reminder for my doctors appointment. Its 177 days after Jan 1st, 2050.\"</p>\n<p>This request forces Claude to:</p>\n<ol>\n<li>Calculate the date 177 days after January 1st, 2050</li>\n<li>Set a reminder for that calculated date</li>\n</ol>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619946%2F06_-_009_-_Using_Multiple_Tools_15.1748619946641.png\"/>\n<p>Claude handles this by first explaining what it needs to do, then using the <code>add_duration_to_datetime</code> tool to calculate June 27, 2050, and finally calling <code>set_reminder</code> with the correct date.</p>\n<h2>Understanding the Message Flow</h2>\n<p>Looking at the conversation history reveals how Claude manages multiple tools in a single response. The assistant message contains both a text block explaining the process and a tool use block for the first calculation.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619947%2F06_-_009_-_Using_Multiple_Tools_17.1748619947288.png\"/>\n<p>After receiving the tool result, Claude continues with another message containing both text and another tool use block for setting the reminder. This demonstrates how Claude can chain multiple tool calls together to complete complex tasks.</p>\n<h2>Key Takeaways</h2>\n<p>Once you have the basic tool infrastructure set up, adding new tools follows a simple three-step process:</p>\n<ul>\n<li>Add the tool schema to the tools list in <code>run_conversation</code></li>\n<li>Add a case for the new tool in the <code>run_tool</code> function</li>\n<li>Implement the actual tool function</li>\n</ul>\n<p>The framework handles all the message passing, tool result formatting, and conversation flow automatically. This makes it easy to build sophisticated AI assistants that can perform multiple related tasks in sequence.</p>\n</div>\n</div>\n<div>\n<h4 class=\"sj-text-downloads\"><span>Downloads</span></h4>\n<ul class=\"no-bullet\">\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748559656/001_tools_009.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>001_tools_009.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n</ul>\n</div>\n",
+  "videoIds": [
+    "botr_CGahRhZU_Akyo8gQO_div",
+    "botr_CGahRhZU_Akyo8gQO_div_jwpsrv",
+    "botr_CGahRhZU_Akyo8gQO_div_gapro",
+    "botr_CGahRhZU_Akyo8gQO_div_related"
+  ],
+  "duration": 218.4,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/t0puR1iT.srt",
+    "https://cdn.jwplayer.com/tracks/xv7rYrAb.srt",
+    "https://cdn.jwplayer.com/tracks/DjtfYTbP.srt",
+    "https://cdn.jwplayer.com/tracks/GaPlQxWb.srt",
+    "https://cdn.jwplayer.com/tracks/XtscO2G4.srt",
+    "https://cdn.jwplayer.com/tracks/y6CPn9qd.srt",
+    "https://cdn.jwplayer.com/tracks/yG0W88gW.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/xv7rYrAb.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

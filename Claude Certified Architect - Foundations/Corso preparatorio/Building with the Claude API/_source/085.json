@@ -1,0 +1,45 @@
+{
+  "section": "Wrapping up!",
+  "title": "Course Wrap Up",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287802",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [],
+  "links": [],
+  "videos": [
+    {
+      "id": "botr_FlKckv4Z_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "",
+  "videoIds": [
+    "botr_FlKckv4Z_Akyo8gQO_div",
+    "botr_FlKckv4Z_Akyo8gQO_div_jwpsrv",
+    "botr_FlKckv4Z_Akyo8gQO_div_gapro",
+    "botr_FlKckv4Z_Akyo8gQO_div_related"
+  ],
+  "duration": 192.1333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/okkUKI9l.srt",
+    "https://cdn.jwplayer.com/tracks/tnXMGKKc.srt",
+    "https://cdn.jwplayer.com/tracks/mkE5tPEG.srt",
+    "https://cdn.jwplayer.com/tracks/cS0S25GW.srt",
+    "https://cdn.jwplayer.com/tracks/3eEQvWuu.srt",
+    "https://cdn.jwplayer.com/tracks/ZL3gVUED.srt",
+    "https://cdn.jwplayer.com/tracks/sTCiUBdo.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/3eEQvWuu.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

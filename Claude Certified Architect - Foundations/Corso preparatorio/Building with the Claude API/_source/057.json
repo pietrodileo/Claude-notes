@@ -1,0 +1,59 @@
+{
+  "section": "Features of Claude",
+  "title": "Prompt caching in action",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287774",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542595%2F08_-_007_-_Prompt_Caching_in_Action_19.1748542594923.jpg"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287774#"
+    },
+    {
+      "text": "003_caching.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic/assets/1762980904/003_caching.ipynb"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_ir6DA8Ye_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Prompt caching is a powerful optimization feature that makes your API requests both faster and cheaper when you're repeatedly sending the same content to Claude. Let's explore how to implement it effectively in your applications.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542595%2F08_-_007_-_Prompt_Caching_in_Action_19.1748542594923.jpg\"/>\n<h2>How Prompt Caching Works</h2>\n<p>When you enable prompt caching, the first request writes content to a cache that lives for one hour. Follow-up requests can then read from this cache instead of processing the same content again. This is particularly valuable when you're sending:</p>\n<ul>\n<li>Large system prompts (like a 6K token coding assistant prompt)</li>\n<li>Complex tool schemas (around 1.7K tokens for multiple tools)</li>\n<li>Repeated message content</li>\n</ul>\n<p>The key insight is that caching only helps if you're repeatedly sending identical content - but in many applications, this happens extremely frequently.</p>\n<h2>Setting Up Tool Schema Caching</h2>\n<p>To cache your tool schemas, you need to add a cache control field to the last tool in your list. Here's the proper way to do it without modifying your original tool definitions:</p>\n<pre><code>if tools:\n    tools_clone = tools.copy()\n    last_tool = tools_clone[-1].copy()\n    last_tool[\"cache_control\"] = {\"type\": \"ephemeral\"}\n    tools_clone[-1] = last_tool\n    params[\"tools\"] = tools_clone</code></pre>\n<p>This approach creates copies of both the tools list and the last tool schema before adding the cache control field. While you could directly modify <code>tools[-1][\"cache_control\"]</code>, the copying approach prevents issues if you later reorder your tools.</p>\n<h2>System Prompt Caching</h2>\n<p>For system prompts, you need to structure them as a text block with cache control:</p>\n<pre><code>if system:\n    params[\"system\"] = [\n        {\n            \"type\": \"text\",\n            \"text\": system,\n            \"cache_control\": {\"type\": \"ephemeral\"}\n        }\n    ]</code></pre>\n<p>This converts your system prompt from a simple string into a structured format that supports caching.</p>\n<h2>Understanding Cache Behavior</h2>\n<p>When you run requests with caching enabled, you'll see different usage patterns in the response:</p>\n<ul>\n<li><strong>First request:</strong> <code>cache_creation_input_tokens=1772</code> - Claude writes to cache</li>\n<li><strong>Follow-up requests:</strong> <code>cache_read_input_tokens=1772</code> - Claude reads from cache</li>\n<li><strong>Changed content:</strong> New cache creation tokens appear</li>\n</ul>\n<p>The cache is extremely sensitive - changing even a single character in your tools or system prompt invalidates the entire cache for that component.</p>\n<h2>Cache Ordering and Breakpoints</h2>\n<p>You can set multiple cache breakpoints in a single request. The order matters:</p>\n<ol>\n<li>Tools (if provided)</li>\n<li>System prompt (if provided)</li>\n<li>Messages</li>\n</ol>\n<p>If you change your system prompt but keep the same tools, you'll see a partial cache read (for tools) and a cache write (for the new system prompt). This granular caching means you only pay for processing the parts that actually changed.</p>\n<h2>Practical Considerations</h2>\n<p>Prompt caching is most effective when you have:</p>\n<ul>\n<li>Consistent tool schemas across requests</li>\n<li>Stable system prompts</li>\n<li>Applications that make multiple requests with similar context</li>\n</ul>\n<p>Remember that the cache only lasts for one hour, so it's designed for applications with relatively frequent API usage rather than long-term storage.</p>\n</div>\n</div>\n<div>\n<h4 class=\"sj-text-downloads\"><span>Downloads</span></h4>\n<ul class=\"no-bullet\">\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic/assets/1762980904/003_caching.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>003_caching.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n</ul>\n</div>\n",
+  "videoIds": [
+    "botr_ir6DA8Ye_Akyo8gQO_div",
+    "botr_ir6DA8Ye_Akyo8gQO_div_jwpsrv",
+    "botr_ir6DA8Ye_Akyo8gQO_div_gapro",
+    "botr_ir6DA8Ye_Akyo8gQO_div_related"
+  ],
+  "duration": 441.1666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/RbN1JjEv.srt",
+    "https://cdn.jwplayer.com/tracks/cNABLntQ.srt",
+    "https://cdn.jwplayer.com/tracks/AaMXVnTG.srt",
+    "https://cdn.jwplayer.com/tracks/eN1p9QwO.srt",
+    "https://cdn.jwplayer.com/tracks/sDeKE5xJ.srt",
+    "https://cdn.jwplayer.com/tracks/ReZRFd98.srt",
+    "https://cdn.jwplayer.com/tracks/olHggv17.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/RbN1JjEv.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

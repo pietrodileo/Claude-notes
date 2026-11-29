@@ -1,0 +1,62 @@
+{
+  "section": "Introduction",
+  "title": "Welcome to the course",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/303756",
+  "html": "\n<div>\n<sjwc-lesson-content-item class=\"sjwc-course-flexible-content\">\n<sjwc-video aspect-ratio=\"1.7777777777777777\" error-copy=\"Uh oh! Something went wrong, please try again.\" fullscreen-lesson=\"false\" player-complete-callback=\"lessonPlayerCompleteCallback\" player-id=\"Akyo8gQO\" processing-copy=\"This video is still being processed. Please check back later and refresh the page.\" type=\"VIDEO_JWPLAYER\" video-id=\"yddVFhdH\"><div class=\"course-fixed-content-video course-fixed-content-video-flexible-lesson sjwc-video\"><div class=\"video-max\" style=\"width: 100%;\"><sjwc-jwplayer aspect-ratio=\"1.7777777777777777\" error-copy=\"Uh oh! Something went wrong, please try again.\" player-complete-callback=\"lessonPlayerCompleteCallback\" player-id=\"Akyo8gQO\" processing-copy=\"This video is still being processed. Please check back later and refresh the page.\" video-id=\"yddVFhdH\"><div></div></sjwc-jwplayer></div></div>\n</sjwc-video></sjwc-lesson-content-item>\n</div>\n",
+  "iframes": [],
+  "images": [],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/303756#"
+    },
+    {
+      "text": "https://docs.astral.sh/uv/",
+      "url": "https://docs.astral.sh/uv/"
+    },
+    {
+      "text": "https://modelcontextprotocol.io/introduction",
+      "url": "https://modelcontextprotocol.io/introduction"
+    }
+  ],
+  "videos": [
+    {
+      "id": "yddVFhdH",
+      "label": "Video Player - 001 - Welcome to the Course.mp4"
+    },
+    {
+      "id": "botr_yddVFhdH_Akyo8gQO_4d0ce199-2d3c-4c03-9534-4de611bf3681_div",
+      "label": "Video Player - 001 - Welcome to the Course.mp4"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<ul>\n<li>Direct link to the UV install guide: <a href=\"https://docs.astral.sh/uv/\" target=\"_self\">https://docs.astral.sh/uv/</a></li>\n<li>Model Context Protocol introduction: <a href=\"https://modelcontextprotocol.io/introduction\" target=\"_self\">https://modelcontextprotocol.io/introduction</a></li>\n</ul>\n<p> </p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_yddVFhdH_Akyo8gQO_75c73874-2b89-4e29-8488-948c6a58c26a_div",
+    "botr_yddVFhdH_Akyo8gQO_75c73874-2b89-4e29-8488-948c6a58c26a_div_jwpsrv",
+    "botr_yddVFhdH_Akyo8gQO_75c73874-2b89-4e29-8488-948c6a58c26a_div_gapro"
+  ],
+  "duration": 64.3,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://content.jwplatform.com/tracks/NfNVaT6h.srt",
+    "https://content.jwplatform.com/tracks/NBA0SUfv.srt",
+    "https://content.jwplatform.com/tracks/ErP2WDEv.srt",
+    "https://content.jwplatform.com/tracks/U1XBzDrb.srt",
+    "https://content.jwplatform.com/tracks/tmAFrP1J.srt",
+    "https://content.jwplatform.com/tracks/M1X4KZa4.srt",
+    "https://content.jwplatform.com/tracks/IMcWy8Ec.srt"
+  ],
+  "englishCaptionUrl": "https://content.jwplatform.com/tracks/U1XBzDrb.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

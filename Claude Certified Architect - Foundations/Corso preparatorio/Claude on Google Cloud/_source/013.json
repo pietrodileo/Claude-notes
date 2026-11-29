@@ -1,0 +1,63 @@
+{
+  "section": "Accessing Claude with the API",
+  "title": "Controlling model output",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289160",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619499%2F03_-_010_-_Controlling_Model_Output_01.1748619499244.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619499%2F03_-_010_-_Controlling_Model_Output_05.1748619499761.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619500%2F03_-_010_-_Controlling_Model_Output_15.1748619500461.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289160#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_8KnOMbZd_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Beyond crafting better prompts, there are two powerful techniques for controlling Claude's output: prefilled assistant messages and stop sequences. These methods give you precise control over how Claude responds and when it stops generating text.</p>\n<h2>Prefilled Assistant Messages</h2>\n<p>Message prefilling lets you provide the beginning of Claude's response, which it will then continue from that starting point. This technique is incredibly useful for steering Claude in a specific direction.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619499%2F03_-_010_-_Controlling_Model_Output_01.1748619499244.png\"/>\n<p>Here's how it works: instead of just sending a user message, you add an assistant message at the end of your message list. Claude sees this assistant message and thinks \"I've already started responding to this question, so I should continue from where I left off.\"</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619499%2F03_-_010_-_Controlling_Model_Output_05.1748619499761.png\"/>\n<p>For example, if you ask \"Is tea or coffee better at breakfast?\" without prefilling, Claude typically gives a balanced response mentioning both options. But if you add an assistant message saying \"Coffee is better because\", Claude will continue from there and build a case for coffee.</p>\n<p>The key thing to understand is that Claude continues from exactly where your prefilled text ends. If you write \"Coffee is better because\", Claude won't repeat that text - it will pick up right after \"because\" and complete the thought.</p>\n<p>Here's the code structure:</p>\n<pre><code>messages = []\nadd_user_message(messages, \"Is tea or coffee better at breakfast?\")\nadd_assistant_message(messages, \"Coffee is better because\")\nanswer = chat(messages)</code></pre>\n<p>You can steer Claude in any direction using this technique:</p>\n<ul>\n<li>Favor coffee: \"Coffee is better because\"</li>\n<li>Favor tea: \"Tea is better because\"</li>\n<li>Take a contrarian stance: \"Neither is very good because\"</li>\n</ul>\n<h2>Stop Sequences</h2>\n<p>Stop sequences force Claude to end its response as soon as it generates a specific string of characters. This is perfect for controlling the length or endpoint of responses.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619500%2F03_-_010_-_Controlling_Model_Output_15.1748619500461.png\"/>\n<p>The concept is straightforward: you provide a list of strings, and when Claude generates any of those strings, it immediately stops and returns whatever it has generated up to that point.</p>\n<p>For example, if you ask Claude to \"Count from 1 to 10\" with a stop sequence of \"5\", you'll get:</p>\n<pre><code>add_user_message(messages, \"Count from 1 to 10\")\nanswer = chat(messages, stop_sequences=[\"5\"])</code></pre>\n<p>This returns: \"1, 2, 3, 4, \" - stopping right before the \"5\" is included in the output.</p>\n<p>You can be more precise with your stop sequences. If you want to avoid the trailing comma and space, use <code>stop_sequences=[\", 5\"]</code> instead. This will give you a cleaner result: \"1, 2, 3, 4\".</p>\n<p>Stop sequences are particularly useful for:</p>\n<ul>\n<li>Limiting list lengths</li>\n<li>Stopping at specific markers or delimiters</li>\n<li>Creating consistent output formats</li>\n<li>Preventing overly long responses</li>\n</ul>\n<p>Both techniques give you fine-grained control over Claude's behavior, allowing you to create more predictable and targeted responses for your applications.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_8KnOMbZd_Akyo8gQO_div",
+    "botr_8KnOMbZd_Akyo8gQO_div_jwpsrv",
+    "botr_8KnOMbZd_Akyo8gQO_div_gapro",
+    "botr_8KnOMbZd_Akyo8gQO_div_related"
+  ],
+  "duration": 387.4333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/IAUMNS8D.srt",
+    "https://cdn.jwplayer.com/tracks/O5cDEY3O.srt",
+    "https://cdn.jwplayer.com/tracks/xHbi3pwV.srt",
+    "https://cdn.jwplayer.com/tracks/gAT49ePw.srt",
+    "https://cdn.jwplayer.com/tracks/WxREMf3H.srt",
+    "https://cdn.jwplayer.com/tracks/sBs1XIw6.srt",
+    "https://cdn.jwplayer.com/tracks/Y036gDz3.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/IAUMNS8D.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

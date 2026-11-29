@@ -1,0 +1,85 @@
+{
+  "section": "Features of Claude",
+  "title": "Prompt caching",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276786",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559581%2F10_-_003_-_Prompt_Caching_01.1748559581315.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559582%2F10_-_003_-_Prompt_Caching_04.1748559581783.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559582%2F10_-_003_-_Prompt_Caching_06.1748559582304.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559583%2F10_-_003_-_Prompt_Caching_08.1748559582865.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559583%2F10_-_003_-_Prompt_Caching_10.1748559583299.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559583%2F10_-_003_-_Prompt_Caching_14.1748559583675.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559584%2F10_-_003_-_Prompt_Caching_16.1748559584103.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559584%2F10_-_003_-_Prompt_Caching_18.1748559584591.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276786#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_DZKGhoZr_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Prompt caching is a feature that speeds up Claude's responses and reduces the cost of text generation by reusing computational work from previous requests. To understand how this works, let's first look at what normally happens inside Claude during a typical request.</p>\n<h2>How Claude Normally Processes Requests</h2>\n<p>When you send a message to Claude, a lot happens behind the scenes before you get a response back. Claude doesn't just immediately start generating text - it first does extensive work on your input message.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559581%2F10_-_003_-_Prompt_Caching_01.1748559581315.png\"/>\n<p>Here's what Claude does with your message:</p>\n<ul>\n<li>Tokenize the prompt</li>\n<li>Create embeddings for each token</li>\n<li>Add context based on surrounding text</li>\n<li>Generate output text</li>\n</ul>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559582%2F10_-_003_-_Prompt_Caching_04.1748559581783.png\"/>\n<p>All of this preprocessing work happens before Claude generates any actual response. Once Claude finishes processing your request and sends back the response, it throws away all the computational work it just did.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559582%2F10_-_003_-_Prompt_Caching_06.1748559582304.png\"/>\n<h2>The Problem with Throwing Away Work</h2>\n<p>This creates an inefficiency when you're having conversations with Claude. Let's say you make a follow-up request that includes the same message from earlier, plus Claude's previous response, plus a new message to continue the conversation.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559583%2F10_-_003_-_Prompt_Caching_08.1748559582865.png\"/>\n<p>When Claude sees that original message again, it has to redo all the same computational work it just threw away moments earlier. Claude essentially thinks: \"I just processed this exact message and did all this work, then threw it away. Now I have to do it all over again.\"</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559583%2F10_-_003_-_Prompt_Caching_10.1748559583299.png\"/>\n<h2>How Prompt Caching Solves This</h2>\n<p>Prompt caching addresses this inefficiency by saving the computational work instead of discarding it. Here's how it works:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559583%2F10_-_003_-_Prompt_Caching_14.1748559583675.png\"/>\n<p>When Claude processes your initial request, instead of throwing away all the preprocessing work, it stores that work in a cache. The cache acts like a lookup table that maps specific input messages to their corresponding computational results.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559584%2F10_-_003_-_Prompt_Caching_16.1748559584103.png\"/>\n<p>When you make a follow-up request that includes the same content, Claude can check its cache and reuse the previous work instead of starting from scratch.</p>\n<h2>Key Benefits and Limitations</h2>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559584%2F10_-_003_-_Prompt_Caching_18.1748559584591.png\"/>\n<p>Prompt caching offers several advantages:</p>\n<ul>\n<li>Requests that use cached content are cheaper and faster to execute</li>\n<li>Initial request will write to the cache</li>\n<li>Follow up requests can read from the cache</li>\n<li>Cache lives for 5 minutes</li>\n<li>Only useful if you're repeatedly sending the same content (but this happens extremely frequently)</li>\n</ul>\n<p>The cache has a 5-minute lifespan, so it's most beneficial for conversations or workflows where you're making multiple requests with overlapping content within a short timeframe. This pattern is actually very common in real applications - think about chatbots, document analysis tools, or any system that maintains conversation context.</p>\n<p>Prompt caching is particularly valuable because many AI applications do repeatedly send the same content. Whether it's system prompts, conversation history, or large documents being analyzed, the same text often appears across multiple requests in a session.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_DZKGhoZr_Akyo8gQO_div",
+    "botr_DZKGhoZr_Akyo8gQO_div_jwpsrv",
+    "botr_DZKGhoZr_Akyo8gQO_div_gapro",
+    "botr_DZKGhoZr_Akyo8gQO_div_related"
+  ],
+  "duration": 216.1666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Hindi",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/6fdUlpBD.srt",
+    "https://cdn.jwplayer.com/tracks/phQXcrGq.srt",
+    "https://cdn.jwplayer.com/tracks/939WaRVt.srt",
+    "https://cdn.jwplayer.com/tracks/AOjs8Opw.srt",
+    "https://cdn.jwplayer.com/tracks/JwHvMs8Y.srt",
+    "https://cdn.jwplayer.com/tracks/8g9FtwOp.srt",
+    "https://cdn.jwplayer.com/tracks/QOMfqr2D.srt",
+    "https://cdn.jwplayer.com/tracks/cc6pcK1M.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/6fdUlpBD.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

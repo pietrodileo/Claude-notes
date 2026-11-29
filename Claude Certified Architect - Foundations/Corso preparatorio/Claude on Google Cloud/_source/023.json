@@ -1,0 +1,52 @@
+{
+  "section": "Prompt evaluation",
+  "title": "Exercise on prompt evals",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289164",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289164#"
+    },
+    {
+      "text": "001_prompt_evals_complete.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748559523/001_prompt_evals_complete.ipynb"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_uVMdD8U9_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-downloads\"><span>Downloads</span></h4>\n<ul class=\"no-bullet\">\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748559523/001_prompt_evals_complete.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>001_prompt_evals_complete.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n</ul>\n</div>\n",
+  "videoIds": [
+    "botr_uVMdD8U9_Akyo8gQO_div",
+    "botr_uVMdD8U9_Akyo8gQO_div_jwpsrv",
+    "botr_uVMdD8U9_Akyo8gQO_div_gapro",
+    "botr_uVMdD8U9_Akyo8gQO_div_related"
+  ],
+  "duration": 284.3666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/mXXbnRCZ.srt",
+    "https://cdn.jwplayer.com/tracks/oHT8CdHQ.srt",
+    "https://cdn.jwplayer.com/tracks/IsSMS8lU.srt",
+    "https://cdn.jwplayer.com/tracks/rucONgj6.srt",
+    "https://cdn.jwplayer.com/tracks/baq4T3tl.srt",
+    "https://cdn.jwplayer.com/tracks/tilSppo5.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/mXXbnRCZ.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

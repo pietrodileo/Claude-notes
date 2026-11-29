@@ -1,0 +1,55 @@
+{
+  "section": "Agents and workflows",
+  "title": "Workflows vs agents",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289245",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621354%2F11_-_007_-_Workflows_vs_Agents_00.1748621354021.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289245#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_52mRUzqB_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>When building AI-powered applications, you'll need to choose between two main architectural patterns: workflows and agents. Each has distinct advantages and trade-offs that make them suitable for different scenarios.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621354%2F11_-_007_-_Workflows_vs_Agents_00.1748621354021.png\"/>\n<h2>Workflows</h2>\n<p>Workflows are a predefined series of calls to Claude designed to solve a known problem or set of problems. Think of them as a recipe - you know exactly what ingredients you need and what steps to follow.</p>\n<p>You'll want to use workflows when you can picture the flow of steps ahead of time. The key insight is breaking down a big task into much smaller, more specific subtasks.</p>\n<h3>Benefits of Workflows</h3>\n<ul>\n<li>Claude can focus on one subtask at a time, generally leading to higher accuracy</li>\n<li>Far easier to evaluate and test, since you know each exact step</li>\n<li>More predictable and reliable execution</li>\n</ul>\n<h3>Downsides of Workflows</h3>\n<ul>\n<li>Far less flexible - dedicated to solving specific types of tasks</li>\n<li>Generally more constrained user experience - you need to know the exact inputs to the flow</li>\n</ul>\n<h2>Agents</h2>\n<p>With agents, Claude is given a set of basic tools and we expect it to formulate a plan to use these tools to complete a task. Instead of following a predetermined path, Claude creatively figures out how to handle challenges.</p>\n<h3>Benefits of Agents</h3>\n<ul>\n<li>Allow for more flexible user experience</li>\n<li>Far more flexible task completion - Claude can combine tools in unexpected ways to complete a wide variety of tasks</li>\n<li>Can create their own inputs based on user queries and ask for more input when needed</li>\n</ul>\n<h3>Downsides of Agents</h3>\n<ul>\n<li>Lower successful task completion rate compared to workflows</li>\n<li>More challenging to instrument, test, and evaluate since you often don't know what series of steps the agent will execute</li>\n</ul>\n<h2>Choosing the Right Approach</h2>\n<p>While agents are really interesting from a technical perspective, remember that your primary goal as an engineer is to solve problems reliably. Users probably don't care that you've built a fancy agent - they want a product that works 100% of the time.</p>\n<p>The general recommendation is to always focus on implementing workflows where possible, and only resort to agents when they are truly required. Workflows give you the predictability and reliability that most production applications need, while agents provide flexibility for scenarios where the exact solution path can't be predetermined.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_52mRUzqB_Akyo8gQO_div",
+    "botr_52mRUzqB_Akyo8gQO_div_jwpsrv",
+    "botr_52mRUzqB_Akyo8gQO_div_gapro",
+    "botr_52mRUzqB_Akyo8gQO_div_related"
+  ],
+  "duration": 120.0666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/gXsHGE8X.srt",
+    "https://cdn.jwplayer.com/tracks/ifoATHV8.srt",
+    "https://cdn.jwplayer.com/tracks/DfIrpYOv.srt",
+    "https://cdn.jwplayer.com/tracks/iGhxwWnS.srt",
+    "https://cdn.jwplayer.com/tracks/EukhXkfQ.srt",
+    "https://cdn.jwplayer.com/tracks/vXbKZr9S.srt",
+    "https://cdn.jwplayer.com/tracks/yRaI8L1h.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/iGhxwWnS.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

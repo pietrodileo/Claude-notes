@@ -1,0 +1,69 @@
+{
+  "section": "Agents",
+  "title": "Qualities of agents",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276808",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559833%2F12_-_009_-_Qualities_of_Agents_02.1748559833134.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559833%2F12_-_009_-_Qualities_of_Agents_07.1748559833660.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559834%2F12_-_009_-_Qualities_of_Agents_09.1748559834119.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559834%2F12_-_009_-_Qualities_of_Agents_17.1748559834793.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276808#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_WdmqOCWa_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>After exploring Claude Code and Computer Use, we can identify key patterns that reveal what makes agents successful. Both tools demonstrate a systematic approach to problem-solving that relies on focused tool usage, environmental awareness, and iterative execution.</p>\n<h2>How Agents Work in Practice</h2>\n<p>When Claude was asked to add a test for a specific corner case, it followed a clear pattern of tool usage. The agent made four distinct tool calls: two to read existing files, one to update a file, and one to run tests. This breakdown reveals something important about agent behavior.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559833%2F12_-_009_-_Qualities_of_Agents_02.1748559833134.png\"/>\n<p>Three of these calls were purely about gathering information from the environment - understanding the existing codebase before making changes. Only one call actually modified the environment. This pattern of \"observe first, then act\" appears consistently across both Claude Code and Computer Use.</p>\n<p>Computer Use follows the same approach when testing web applications. Each tool call returns a screenshot, giving Claude immediate visual feedback about the current state of the interface. This constant feedback loop allows the agent to understand what's happening and adjust its next actions accordingly.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559833%2F12_-_009_-_Qualities_of_Agents_07.1748559833660.png\"/>\n<h2>Comparing Agent Approaches</h2>\n<p>Both Claude Code and Computer Use share several fundamental characteristics that make them effective:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559834%2F12_-_009_-_Qualities_of_Agents_09.1748559834119.png\"/>\n<ul>\n<li><strong>Tool-based execution:</strong> Both systems use tools extensively and run them in loops until reaching success criteria or hitting an error</li>\n<li><strong>Environmental context:</strong> Rather than relying on detailed prompts or RAG processes, they gather context directly through tool interactions</li>\n<li><strong>Focused toolsets:</strong> Each agent has a small, well-defined set of tools with clear purposes</li>\n<li><strong>High-value, low-risk tasks:</strong> Both tackle complex problems where mistakes are manageable</li>\n<li><strong>Low error costs:</strong> Computer Use has very low error costs, while Claude Code has low but not negligible costs</li>\n</ul>\n<h2>Key Qualities of Effective Agents</h2>\n<p>Based on these observations, successful agents share four critical qualities:</p>\n<h3>Focused Tool Sets Running in Loops</h3>\n<p>Agents work best with a small number of simple, well-defined tools. They keep executing these tools until reaching an iteration limit, encountering an error, or meeting success criteria. This iterative approach allows for course correction and refinement.</p>\n<h3>Context is Everything</h3>\n<p>Claude has no inherent knowledge of your specific environment. It needs tools to read from and understand the current state of whatever system it's working with. The quality of context gathering directly impacts agent performance.</p>\n<h3>High Value Tasks with Low Error Costs</h3>\n<p>Agents excel at complex, knowledge-intensive work where mistakes won't cause major damage. Writing code is a perfect example - it requires significant expertise, but errors can be caught and fixed without catastrophic consequences. Avoid using agents for high-stakes decisions where errors could have serious economic or safety impacts.</p>\n<h3>Continuous Evaluation</h3>\n<p>The only reliable way to build effective agents is through rigorous testing. Create evaluation criteria and continuously test your agent's performance against real scenarios. This feedback loop is essential for identifying weaknesses and improving reliability.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559834%2F12_-_009_-_Qualities_of_Agents_17.1748559834793.png\"/>\n<p>Understanding these patterns helps explain why Claude Code and Computer Use work so well - they're designed around these fundamental principles of effective agent architecture. When building your own agents, keep these qualities in mind to create systems that are both powerful and reliable.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_WdmqOCWa_Akyo8gQO_div",
+    "botr_WdmqOCWa_Akyo8gQO_div_jwpsrv",
+    "botr_WdmqOCWa_Akyo8gQO_div_gapro",
+    "botr_WdmqOCWa_Akyo8gQO_div_related"
+  ],
+  "duration": 208.2666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Hindi",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/FOJ8x6mb.srt",
+    "https://cdn.jwplayer.com/tracks/COCK2whh.srt",
+    "https://cdn.jwplayer.com/tracks/P0PHxIru.srt",
+    "https://cdn.jwplayer.com/tracks/t16lGVsK.srt",
+    "https://cdn.jwplayer.com/tracks/UJJkaKf8.srt",
+    "https://cdn.jwplayer.com/tracks/TW98axtf.srt",
+    "https://cdn.jwplayer.com/tracks/WI7n2VOb.srt",
+    "https://cdn.jwplayer.com/tracks/uszbyhp2.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/FOJ8x6mb.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

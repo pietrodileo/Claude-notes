@@ -1,0 +1,739 @@
+1
+00:00:00,000 --> 00:00:02,520
+ Next up we need to implement our code grader.
+
+2
+00:00:02,520 --> 00:00:04,400
+ So our code grader is gonna take in some output
+
+3
+00:00:04,400 --> 00:00:06,480
+ from the model and make sure that we get back
+
+4
+00:00:06,480 --> 00:00:09,480
+ just plain Python, JSON or regular expression
+
+5
+00:00:09,480 --> 00:00:11,320
+ without any kind of explanation.
+
+6
+00:00:11,320 --> 00:00:13,000
+ In addition, we should also make sure
+
+7
+00:00:13,000 --> 00:00:15,640
+ that we have valid syntax for whatever type of code
+
+8
+00:00:15,640 --> 00:00:16,960
+ we actually got.
+
+9
+00:00:16,960 --> 00:00:18,080
+ You might be kind of curious,
+
+10
+00:00:18,080 --> 00:00:20,440
+ how are we going to validate the syntax
+
+11
+00:00:20,440 --> 00:00:22,320
+ of say, Python at all?
+
+12
+00:00:22,320 --> 00:00:24,880
+ Well, we use a little trick for this.
+
+13
+00:00:24,880 --> 00:00:27,480
+ We're going to define three helper functions.
+
+14
+00:00:27,480 --> 00:00:30,840
+ One would be called validate JSON, another validate Python,
+
+15
+00:00:30,840 --> 00:00:32,800
+ and another validate RegEx.
+
+16
+00:00:32,800 --> 00:00:34,200
+ Then inside of each of those,
+
+17
+00:00:34,200 --> 00:00:36,240
+ we're gonna take whatever output we got from the model
+
+18
+00:00:36,240 --> 00:00:39,160
+ and try to either parse it as JSON,
+
+19
+00:00:39,160 --> 00:00:42,600
+ we'll try to parse it as a Python abstract syntax tree
+
+20
+00:00:42,600 --> 00:00:47,440
+ or AST, or we'll try to compile it as a regular expression.
+
+21
+00:00:47,440 --> 00:00:48,320
+ And then for each of these,
+
+22
+00:00:48,320 --> 00:00:51,600
+ if we successfully parse or load or whatever else,
+
+23
+00:00:51,600 --> 00:00:53,960
+ we'll return a full score of 10.
+
+24
+00:00:53,960 --> 00:00:56,800
+ Otherwise, if we get an error during this parsing operation,
+
+25
+00:00:56,800 --> 00:00:59,160
+ we'll assume that we completely failed the syntax check
+
+26
+00:00:59,160 --> 00:01:00,960
+ and return a zero.
+
+27
+00:01:00,960 --> 00:01:03,080
+ There is one other thing to be aware of here.
+
+28
+00:01:03,080 --> 00:01:05,760
+ In order to know which of these different validators
+
+29
+00:01:05,760 --> 00:01:07,680
+ or these kind of grading functions to run,
+
+30
+00:01:07,680 --> 00:01:09,800
+ we need our test case data set
+
+31
+00:01:09,800 --> 00:01:11,800
+ to include the expected format
+
+32
+00:01:11,800 --> 00:01:13,680
+ that we're going to get back for each output.
+
+33
+00:01:13,680 --> 00:01:17,000
+ So in other words, back here inside of our data set,
+
+34
+00:01:17,000 --> 00:01:18,880
+ on our first task, for me at least,
+
+35
+00:01:18,880 --> 00:01:21,240
+ I was expecting to get back a Python function
+
+36
+00:01:21,240 --> 00:01:23,280
+ and then JSON and then a RegEx.
+
+37
+00:01:23,280 --> 00:01:24,840
+ So we need to update our data set
+
+38
+00:01:24,840 --> 00:01:27,000
+ to include something like a format key
+
+39
+00:01:27,000 --> 00:01:30,560
+ that will say, hey, this output should probably be Python.
+
+40
+00:01:30,560 --> 00:01:34,600
+ This one should be JSON and this one a RegEx.
+
+41
+00:01:34,600 --> 00:01:36,840
+ Now, of course, I could just edit this file manually,
+
+42
+00:01:36,840 --> 00:01:38,800
+ but instead we will update our prompt
+
+43
+00:01:38,800 --> 00:01:40,360
+ that is generating our data set
+
+44
+00:01:40,360 --> 00:01:41,680
+ so that we can eventually generate
+
+45
+00:01:41,680 --> 00:01:44,720
+ really large data sets for testing purposes.
+
+46
+00:01:44,720 --> 00:01:46,560
+ Now in total, to do all this stuff,
+
+47
+00:01:46,560 --> 00:01:48,480
+ couple of different steps we have to go through.
+
+48
+00:01:48,480 --> 00:01:50,680
+ So just to help you understand the code side of it
+
+49
+00:01:50,680 --> 00:01:51,960
+ and keep everything in line,
+
+50
+00:01:51,960 --> 00:01:53,560
+ I came up with this quick checklist
+
+51
+00:01:53,560 --> 00:01:55,080
+ of items that we're going to go through.
+
+52
+00:01:55,080 --> 00:01:56,080
+ So our first item,
+
+53
+00:01:56,080 --> 00:01:58,640
+ add in functions to validate JSON, Python,
+
+54
+00:01:58,640 --> 00:02:00,160
+ and regular expressions.
+
+55
+00:02:00,160 --> 00:02:03,080
+ For this, I'm going to flip back over to my notebook.
+
+56
+00:02:03,080 --> 00:02:05,920
+ I'm going to find the run test case cell.
+
+57
+00:02:05,920 --> 00:02:07,920
+ I'm going to add a new cell right above it.
+
+58
+00:02:07,920 --> 00:02:08,760
+ And then inside there,
+
+59
+00:02:08,760 --> 00:02:10,400
+ I'm going to add those three functions
+
+60
+00:02:10,400 --> 00:02:12,360
+ that you just saw inside that diagram.
+
+61
+00:02:12,360 --> 00:02:13,960
+ Once again, to save a little bit of time,
+
+62
+00:02:13,960 --> 00:02:15,560
+ I'm going to paste them in here.
+
+63
+00:02:15,560 --> 00:02:17,600
+ You can always copy the completed code
+
+64
+00:02:17,600 --> 00:02:20,160
+ out of the finished version of this notebook.
+
+65
+00:02:20,160 --> 00:02:21,200
+ So at the top of the cell,
+
+66
+00:02:21,200 --> 00:02:23,240
+ I'm importing these two helper modules.
+
+67
+00:02:23,240 --> 00:02:25,320
+ I've then got the three different validator functions
+
+68
+00:02:25,320 --> 00:02:26,240
+ that we just saw.
+
+69
+00:02:26,240 --> 00:02:28,280
+ And then at the bottom,
+
+70
+00:02:28,280 --> 00:02:30,840
+ I have kind of a general purpose function
+
+71
+00:02:30,840 --> 00:02:33,560
+ to figure out which these different validators to use.
+
+72
+00:02:33,560 --> 00:02:35,520
+ So I've got grades syntax right here.
+
+73
+00:02:35,520 --> 00:02:38,360
+ That's going to take a look at the test case.
+
+74
+00:02:38,360 --> 00:02:40,360
+ It's going to look at the format in particular.
+
+75
+00:02:40,360 --> 00:02:42,200
+ So we need to make sure our test cases
+
+76
+00:02:42,200 --> 00:02:43,360
+ have that format property
+
+77
+00:02:43,360 --> 00:02:44,800
+ that I just mentioned a moment ago.
+
+78
+00:02:44,800 --> 00:02:46,040
+ And then depending upon that,
+
+79
+00:02:46,040 --> 00:02:49,160
+ we're going to call the appropriate format function.
+
+80
+00:02:49,160 --> 00:02:51,400
+ Okay, that is step one.
+
+81
+00:02:51,400 --> 00:02:53,680
+ So step two, we need to update our data set
+
+82
+00:02:53,680 --> 00:02:56,480
+ to make sure we include that format key.
+
+83
+00:02:56,480 --> 00:02:58,600
+ So for that, we'll scroll up a little bit
+
+84
+00:02:58,600 --> 00:03:03,620
+ and find our data set.
+
+85
+00:03:03,620 --> 00:03:05,880
+ Here it is right here.
+
+86
+00:03:05,880 --> 00:03:09,160
+ So generate data set.
+
+87
+00:03:09,160 --> 00:03:12,040
+ And I'm going to add onto the example output.
+
+88
+00:03:12,040 --> 00:03:14,840
+ On task, I'm going to add a comma at the very end,
+
+89
+00:03:14,840 --> 00:03:17,080
+ and I'll add in a format key.
+
+90
+00:03:17,080 --> 00:03:20,800
+ And inside of here, we'll say simply JSON or Python.
+
+91
+00:03:21,440 --> 00:03:22,600
+ Or regex.
+
+92
+00:03:22,600 --> 00:03:24,600
+ That's really all we have to do.
+
+93
+00:03:24,600 --> 00:03:26,680
+ So now if I rerun that cell
+
+94
+00:03:26,680 --> 00:03:29,880
+ and rerun the cell underneath it,
+
+95
+00:03:29,880 --> 00:03:31,720
+ that actually generates the data set.
+
+96
+00:03:31,720 --> 00:03:35,320
+ There we go.
+
+97
+00:03:35,320 --> 00:03:37,920
+ Now I'll go back over to my data set file.
+
+98
+00:03:37,920 --> 00:03:38,760
+ And I'll see, yes,
+
+99
+00:03:38,760 --> 00:03:40,920
+ I did in fact get the format inside there.
+
+100
+00:03:40,920 --> 00:03:43,440
+ And it looks like it matches up with the task perfectly.
+
+101
+00:03:43,440 --> 00:03:46,120
+ So the first task is create a JSON configuration.
+
+102
+00:03:46,120 --> 00:03:48,960
+ Got JSON, write Python, got Python,
+
+103
+00:03:48,960 --> 00:03:52,040
+ and then write a regular expression, and I got regex.
+
+104
+00:03:52,040 --> 00:03:55,800
+ Okay, onto step number three.
+
+105
+00:03:55,800 --> 00:04:00,240
+ Now this, we're going to update our draft prompt template,
+
+106
+00:04:00,240 --> 00:04:01,640
+ just to make sure that it's really clear
+
+107
+00:04:01,640 --> 00:04:04,840
+ that we only want JSON, Python, or regular expression.
+
+108
+00:04:04,840 --> 00:04:07,240
+ 'Cause right now our draft prompt just kind of says,
+
+109
+00:04:07,240 --> 00:04:08,760
+ "Yeah, try to solve the task."
+
+110
+00:04:08,760 --> 00:04:12,040
+ So inevitably, we're going to get back some non-JSON
+
+111
+00:04:12,040 --> 00:04:13,520
+ or non-Python content,
+
+112
+00:04:13,520 --> 00:04:16,840
+ and we'll always be failing the actual validation check.
+
+113
+00:04:16,840 --> 00:04:18,960
+ So we're just going to give our prompt a little help here,
+
+114
+00:04:18,960 --> 00:04:22,080
+ give it some work that we know that it needs.
+
+115
+00:04:22,080 --> 00:04:25,880
+ So for step three, we'll go back down to our run prompt,
+
+116
+00:04:25,880 --> 00:04:27,800
+ which is where our draft prompt is,
+
+117
+00:04:27,800 --> 00:04:31,480
+ and I'm going to update the prompt just a little bit.
+
+118
+00:04:31,480 --> 00:04:33,200
+ I'm going to add in some notes,
+
+119
+00:04:33,200 --> 00:04:38,200
+ and I'll ask it to respond only with Python, JSON,
+
+120
+00:04:38,200 --> 00:04:42,100
+ or a plain regex.
+
+121
+00:04:43,240 --> 00:04:48,240
+ And do not add any comments or commentary or explanation.
+
+122
+00:04:48,240 --> 00:04:55,000
+ Next up, I'm going to make sure that we get back
+
+123
+00:04:55,000 --> 00:04:57,240
+ just that raw content that we really care about.
+
+124
+00:04:57,240 --> 00:04:58,600
+ And once again, to do so,
+
+125
+00:04:58,600 --> 00:05:01,200
+ we'll use a pre-filled Assistant message
+
+126
+00:05:01,200 --> 00:05:03,640
+ along with a stop sequence.
+
+127
+00:05:03,640 --> 00:05:07,320
+ So I'll add in a Assistant message right here.
+
+128
+00:05:07,320 --> 00:05:11,520
+ In my Assistant message, in this case,
+
+129
+00:05:11,520 --> 00:05:13,680
+ I'm going to put in three back ticks,
+
+130
+00:05:13,680 --> 00:05:15,800
+ and then usually, as we saw previously,
+
+131
+00:05:15,800 --> 00:05:19,640
+ we might put in something like JSON, or Bash,
+
+132
+00:05:19,640 --> 00:05:21,040
+ or Python right here.
+
+133
+00:05:21,040 --> 00:05:22,440
+ But in this particular case,
+
+134
+00:05:22,440 --> 00:05:24,440
+ we don't really know ahead of time
+
+135
+00:05:24,440 --> 00:05:26,700
+ the exact format that we expect to get back.
+
+136
+00:05:26,700 --> 00:05:28,280
+ We don't know if we're going to get back Python,
+
+137
+00:05:28,280 --> 00:05:29,920
+ or JSON, or regex.
+
+138
+00:05:29,920 --> 00:05:33,240
+ So one little cheat code here, one will work around,
+
+139
+00:05:33,240 --> 00:05:34,440
+ we could just put in code,
+
+140
+00:05:34,440 --> 00:05:36,440
+ and that kind of pre-filled Assistant message
+
+141
+00:05:36,440 --> 00:05:37,600
+ and tells Claude, hey,
+
+142
+00:05:37,600 --> 00:05:39,560
+ you're going to put some code inside of here
+
+143
+00:05:39,560 --> 00:05:41,600
+ without us having to specifically say
+
+144
+00:05:41,600 --> 00:05:44,080
+ this is going to be Python, or JSON, or regex.
+
+145
+00:05:44,080 --> 00:05:47,480
+ I'm then going to add on the closing stop sequence
+
+146
+00:05:47,480 --> 00:05:51,600
+ with back ticks like so.
+
+147
+00:05:51,600 --> 00:05:53,760
+ Lastly, we need to actually merge the scores
+
+148
+00:05:53,760 --> 00:05:57,040
+ from our model grader and the code grader together.
+
+149
+00:05:57,040 --> 00:05:58,800
+ So for that, back over here,
+
+150
+00:05:58,800 --> 00:06:01,240
+ I'm going to scroll down once again,
+
+151
+00:06:01,240 --> 00:06:06,160
+ and we will find our run test case function.
+
+152
+00:06:06,160 --> 00:06:08,400
+ So this is where we are running our model grader.
+
+153
+00:06:08,400 --> 00:06:09,280
+ Right underneath it,
+
+154
+00:06:09,280 --> 00:06:12,720
+ I'm going to put together the syntax grader for code grader,
+
+155
+00:06:12,720 --> 00:06:14,160
+ whichever you want to call it.
+
+156
+00:06:14,160 --> 00:06:15,800
+ So I'll say my syntax score,
+
+157
+00:06:15,800 --> 00:06:18,640
+ it's grade syntax.
+
+158
+00:06:18,640 --> 00:06:23,640
+ We need to pass in the output and our test case.
+
+159
+00:06:23,640 --> 00:06:24,800
+ And then finally,
+
+160
+00:06:24,800 --> 00:06:26,680
+ we're going to merge the syntax score together
+
+161
+00:06:26,680 --> 00:06:28,600
+ with the model score.
+
+162
+00:06:28,600 --> 00:06:30,480
+ I'm going to first rename score right here
+
+163
+00:06:30,480 --> 00:06:33,720
+ to model score just to be clear.
+
+164
+00:06:33,720 --> 00:06:36,280
+ And I'm going to take the average of these two scores.
+
+165
+00:06:36,280 --> 00:06:41,280
+ So I'll say score is going to be model score plus syntax score
+
+166
+00:06:41,280 --> 00:06:42,520
+ divided by two.
+
+167
+00:06:42,520 --> 00:06:45,120
+ And that should be it.
+
+168
+00:06:45,120 --> 00:06:48,360
+ So that's all it took to add in a little bit of code grading.
+
+169
+00:06:48,360 --> 00:06:50,720
+ So last thing to do is test this all out.
+
+170
+00:06:50,720 --> 00:06:53,000
+ To do so, we'll go down just a little bit here.
+
+171
+00:06:53,000 --> 00:06:55,720
+ So right underneath the run eval function
+
+172
+00:06:55,720 --> 00:06:57,680
+ is where we actually call run eval
+
+173
+00:06:57,680 --> 00:06:59,720
+ and calculate our overall average score.
+
+174
+00:06:59,720 --> 00:07:00,560
+ So I'm going to rerun this
+
+175
+00:07:00,560 --> 00:07:03,000
+ and remember it usually takes a decent number of seconds
+
+176
+00:07:03,000 --> 00:07:04,480
+ to complete.
+
+177
+00:07:04,480 --> 00:07:08,520
+ And after a short pause, I get a final score of 8.166.
+
+178
+00:07:08,520 --> 00:07:11,360
+ So now the question is, is this good or not?
+
+179
+00:07:11,360 --> 00:07:14,280
+ Well, the real answer to that is that we just don't know.
+
+180
+00:07:14,280 --> 00:07:15,400
+ The only way we're going to know
+
+181
+00:07:15,400 --> 00:07:17,880
+ is if we now try to change our prompt in some way
+
+182
+00:07:17,880 --> 00:07:19,760
+ and hopefully get a better score.
+
+183
+00:07:19,760 --> 00:07:22,120
+ So let's try out an exercise in the next video
+
+184
+00:07:22,120 --> 00:07:24,360
+ where we will try to change our prompt a little bit
+
+185
+00:07:24,360 --> 00:07:26,080
+ and hopefully improve our score.

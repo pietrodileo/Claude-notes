@@ -1,0 +1,75 @@
+{
+  "section": "Accessing Claude with the API",
+  "title": "Response streaming",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289162",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 439px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619503%2F03_-_009_-_Response_Streaming_00.1748619503472.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619504%2F03_-_009_-_Response_Streaming_02.1748619503994.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619504%2F03_-_009_-_Response_Streaming_03.1748619504478.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619505%2F03_-_009_-_Response_Streaming_04.1748619504964.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619505%2F03_-_009_-_Response_Streaming_11.1748619505385.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619506%2F03_-_009_-_Response_Streaming_12.1748619505920.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289162#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_zbg0Xwrx_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>When building chat applications with Claude, there's a significant user experience challenge: responses can take 10-30 seconds to generate, leaving users staring at a loading spinner. The solution is response streaming, which lets users see text appear chunk by chunk as Claude generates it, creating a much more responsive feel.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619503%2F03_-_009_-_Response_Streaming_00.1748619503472.png\"/>\n<h2>The Problem with Standard Responses</h2>\n<p>In a typical chat setup, your server sends a user message to Claude and waits for the complete response before sending anything back to the client. This creates an awkward delay where users have no feedback that anything is happening.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619504%2F03_-_009_-_Response_Streaming_02.1748619503994.png\"/>\n<h2>How Streaming Works</h2>\n<p>With streaming enabled, Claude immediately sends back an initial response indicating it has received your request and is starting to generate text. Then you receive a series of events, each containing a small piece of the overall response.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619504%2F03_-_009_-_Response_Streaming_03.1748619504478.png\"/>\n<p>Your server can forward these text chunks to your client application as they arrive, allowing users to see the response building up word by word. All of these events are part of a single request to Claude.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619505%2F03_-_009_-_Response_Streaming_04.1748619504964.png\"/>\n<h2>Understanding Stream Events</h2>\n<p>When you enable streaming, Claude sends back several types of events:</p>\n<ul>\n<li><strong>MessageStart</strong> - A new message is being sent</li>\n<li><strong>ContentBlockStart</strong> - Start of a new block containing text, tool use, or other content</li>\n<li><strong>ContentBlockDelta</strong> - Chunks of the actual generated text</li>\n<li><strong>ContentBlockStop</strong> - The current content block has been completed</li>\n<li><strong>MessageDelta</strong> - The current message is complete</li>\n<li><strong>MessageStop</strong> - End of information about the current message</li>\n</ul>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619505%2F03_-_009_-_Response_Streaming_11.1748619505385.png\"/>\n<p>The <code>ContentBlockDelta</code> events contain the actual generated text that you'll want to display to users.</p>\n<h2>Basic Streaming Implementation</h2>\n<p>To enable streaming, add <code>stream=True</code> to your messages.create call:</p>\n<pre><code>messages = []\nadd_user_message(messages, \"Write a 1 sentence description of a fake database\")\n\nstream = client.messages.create(\n    model=model,\n    max_tokens=1000,\n    messages=messages,\n    stream=True\n)\n\nfor event in stream:\n    print(event)</code></pre>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619506%2F03_-_009_-_Response_Streaming_12.1748619505920.png\"/>\n<h2>Simplified Text Streaming</h2>\n<p>Rather than manually parsing events, you can use the SDK's simplified streaming interface that extracts just the text content:</p>\n<pre><code>with client.messages.stream(\n    model=model,\n    max_tokens=1000,\n    messages=messages\n) as stream:\n    for text in stream.text_stream:\n        print(text, end=\"\")</code></pre>\n<p>This approach automatically filters out everything except the actual text content, which is usually what you need for displaying responses to users.</p>\n<h2>Getting the Final Message</h2>\n<p>While streaming is great for user experience, you often need the complete message for storage or further processing. After streaming completes, you can get the assembled final message:</p>\n<pre><code>with client.messages.stream(\n    model=model,\n    max_tokens=1000,\n    messages=messages\n) as stream:\n    for text in stream.text_stream:\n        pass  # Send to client in real application\n    \n    final_message = stream.get_final_message()</code></pre>\n<p>This gives you both the streaming capability for user experience and the complete message object for database storage or conversation history.</p>\n<h2>Practical Considerations</h2>\n<p>Each text chunk in the stream can contain multiple words or even complete sentences - you're not guaranteed to receive exactly one word per event. The chunk size depends on how quickly Claude generates each portion of text.</p>\n<p>In production applications, you'll typically forward these text chunks immediately to your client application through WebSockets or Server-Sent Events, allowing users to see responses appear in real-time while maintaining the complete conversation history on your server.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_zbg0Xwrx_Akyo8gQO_div",
+    "botr_zbg0Xwrx_Akyo8gQO_div_jwpsrv",
+    "botr_zbg0Xwrx_Akyo8gQO_div_gapro",
+    "botr_zbg0Xwrx_Akyo8gQO_div_related"
+  ],
+  "duration": 503.9333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/I1D64uFB.srt",
+    "https://cdn.jwplayer.com/tracks/AGKtQ4TT.srt",
+    "https://cdn.jwplayer.com/tracks/CPJT4CYL.srt",
+    "https://cdn.jwplayer.com/tracks/TSvUo7wb.srt",
+    "https://cdn.jwplayer.com/tracks/UjrcxXNG.srt",
+    "https://cdn.jwplayer.com/tracks/CKyZKmfz.srt",
+    "https://cdn.jwplayer.com/tracks/ixC0kXo5.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/I1D64uFB.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

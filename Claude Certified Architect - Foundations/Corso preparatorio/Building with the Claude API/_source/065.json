@@ -1,0 +1,63 @@
+{
+  "section": "Model Context Protocol",
+  "title": "Implementing a client",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287793",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 439px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542735%2F09_-_006_-_Implementing_a_Client_01.1748542735212.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542735%2F09_-_006_-_Implementing_a_Client_02.1748542735805.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542736%2F09_-_006_-_Implementing_a_Client_06.1748542736441.jpg"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287793#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_g63nVOui_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Now that we have our MCP server working, it's time to build the client side. The client is what allows our application to communicate with the MCP server and access its functionality.</p>\n<h2>Understanding the Client Architecture</h2>\n<p>In most real-world projects, you'll either implement an MCP client OR an MCP server - not both. We're building both in this project just so you can see how they work together.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542735%2F09_-_006_-_Implementing_a_Client_01.1748542735212.jpg\"/>\n<p>The MCP client consists of two main components:</p>\n<ul>\n<li><strong>MCP Client</strong> - A custom class we create to make using the session easier</li>\n<li><strong>Client Session</strong> - The actual connection to the server (part of the MCP Python SDK)</li>\n</ul>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542735%2F09_-_006_-_Implementing_a_Client_02.1748542735805.jpg\"/>\n<p>The client session requires proper resource cleanup when we're done with it. That's why we wrap it in our custom MCP Client class - to handle all that cleanup automatically.</p>\n<h2>How the Client Fits Into Our Application</h2>\n<p>Remember our application flow? Our CLI code needs to do two main things with the MCP server:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542736%2F09_-_006_-_Implementing_a_Client_06.1748542736441.jpg\"/>\n<ol>\n<li>Get a list of available tools to send to Claude</li>\n<li>Execute tools when Claude requests them</li>\n</ol>\n<p>The MCP client provides these capabilities through simple method calls that our application code can use.</p>\n<h2>Implementing the Core Methods</h2>\n<p>We need to implement two key methods in our client: <code>list_tools()</code> and <code>call_tool()</code>.</p>\n<h3>List Tools Method</h3>\n<p>This method gets all available tools from the server:</p>\n<pre><code>async def list_tools(self) -&gt; list[types.Tool]:\n    result = await self.session().list_tools()\n    return result.tools</code></pre>\n<p>It's straightforward - we access our session (the connection to the server), call the built-in <code>list_tools()</code> function, and return the tools from the result.</p>\n<h3>Call Tool Method</h3>\n<p>This method executes a specific tool on the server:</p>\n<pre><code>async def call_tool(\n    self, tool_name: str, tool_input: dict\n) -&gt; types.CallToolResult | None:\n    return await self.session().call_tool(tool_name, tool_input)</code></pre>\n<p>We pass the tool name and input parameters (provided by Claude) to the server and return the result.</p>\n<h2>Testing the Client</h2>\n<p>To test our implementation, we can run the client directly. The file includes a testing harness that connects to our MCP server and calls our methods:</p>\n<pre><code>async with MCPClient(\n    command=\"uv\", args=[\"run\", \"mcp_server.py\"]\n) as client:\n    result = await client.list_tools()\n    print(result)</code></pre>\n<p>When we run this test, we should see our tool definitions printed out, including the <code>read_doc_contents</code> and <code>edit_document</code> tools we created earlier.</p>\n<h2>Putting It All Together</h2>\n<p>Now that our client can list tools and call them, we can test the complete flow. When we run our main application and ask Claude about a document:</p>\n<ol>\n<li>Our code uses the client to get available tools</li>\n<li>These tools are sent to Claude along with the user's question</li>\n<li>Claude decides to use the <code>read_doc_contents</code> tool</li>\n<li>Our code uses the client to execute that tool</li>\n<li>The result is sent back to Claude, who then responds to the user</li>\n</ol>\n<p>For example, asking \"What is the contents of the report.pdf document?\" will trigger Claude to use our document reading tool, and we'll get back information about the 20m condenser tower document we set up in our server.</p>\n<p>The client acts as the bridge between our application logic and the MCP server, making it easy to access server functionality without worrying about the underlying connection details.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_g63nVOui_Akyo8gQO_div",
+    "botr_g63nVOui_Akyo8gQO_div_jwpsrv",
+    "botr_g63nVOui_Akyo8gQO_div_gapro",
+    "botr_g63nVOui_Akyo8gQO_div_related"
+  ],
+  "duration": 446.3333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/JD2UmYkS.srt",
+    "https://cdn.jwplayer.com/tracks/YOk6TtGw.srt",
+    "https://cdn.jwplayer.com/tracks/6q1SCkWr.srt",
+    "https://cdn.jwplayer.com/tracks/zZjvJag7.srt",
+    "https://cdn.jwplayer.com/tracks/3Xyv2gjv.srt",
+    "https://cdn.jwplayer.com/tracks/NvfmMlI7.srt",
+    "https://cdn.jwplayer.com/tracks/eUVkWJir.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/JD2UmYkS.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

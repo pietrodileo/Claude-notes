@@ -1,0 +1,63 @@
+{
+  "section": "Prompt engineering techniques",
+  "title": "Being specific",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287740",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 439px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623570%2F05_-_003_-_Being_Specific_00.1748623570613.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623571%2F05_-_003_-_Being_Specific_05.1748623571451.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623572%2F05_-_003_-_Being_Specific_18.1748623572246.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287740#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_egQ7zod3_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>When working with Claude, one of the most effective ways to improve your results is to be specific about what you want. Instead of leaving everything up to the model's interpretation, you can provide clear guidelines or steps that direct Claude toward the kind of output you're looking for.</p>\n<p>Think about it this way: if you ask Claude to \"write a short story about a character who discovers a hidden talent,\" Claude could go in countless directions. The story might be 200 words or 2,000 words. It might have one character or five. It could focus on any type of talent discovery scenario.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623570%2F05_-_003_-_Being_Specific_00.1748623570613.png\"/>\n<p>By adding specific guidelines, you give Claude a clearer target to aim for. This dramatically improves both the consistency and quality of the output.</p>\n<h2>Two Types of Guidelines</h2>\n<p>There are two main approaches to being specific in your prompts, and you'll often see them used together in professional applications.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623571%2F05_-_003_-_Being_Specific_05.1748623571451.png\"/>\n<h3>Output Quality Guidelines</h3>\n<p>The first type focuses on listing qualities that your output should have. These guidelines help you control:</p>\n<ul>\n<li>Length of the response</li>\n<li>Structure and format</li>\n<li>Specific attributes or elements to include</li>\n<li>Tone or style requirements</li>\n</ul>\n<p>For example, you might specify that a story should be under 1,000 words, include a clear action that reveals the character's talent, and feature at least one supporting character.</p>\n<h3>Process Steps</h3>\n<p>The second type provides specific steps for Claude to follow. This approach is particularly useful when you want Claude to think through a problem systematically or consider multiple perspectives before arriving at a final answer.</p>\n<p>Instead of jumping straight to writing, you might ask Claude to:</p>\n<ol>\n<li>Brainstorm three talents that would create dramatic tension</li>\n<li>Pick the most interesting talent</li>\n<li>Outline a pivotal scene that reveals the talent</li>\n<li>Brainstorm supporting character types that could increase the impact</li>\n</ol>\n<h2>Real-World Impact</h2>\n<p>The difference that specificity makes is dramatic. In testing a meal planning prompt, adding guidelines improved the evaluation score from 3.92 to 7.86 - more than doubling the quality of the output simply by telling Claude exactly what elements to include.</p>\n<pre><code>Guidelines:\n1. Include accurate daily calorie amount\n2. Show protein, fat, and carb amounts  \n3. Specify when to eat each meal\n4. Use only foods that fit restrictions\n5. List all portion sizes in grams\n6. Keep budget-friendly if mentioned</code></pre>\n<h2>When to Use Each Approach</h2>\n<p>Here's a practical guide for when to use each type of specificity:</p>\n<h3>Always Use Output Guidelines</h3>\n<p>You should include quality guidelines in almost every prompt you write. They're your safety net for getting consistent, useful results.</p>\n<h3>Use Process Steps For Complex Problems</h3>\n<p>Add step-by-step instructions when you're dealing with:</p>\n<ul>\n<li>Troubleshooting complex problems</li>\n<li>Decision-making scenarios</li>\n<li>Critical thinking tasks</li>\n<li>Any situation where you want Claude to consider multiple angles</li>\n</ul>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623572%2F05_-_003_-_Being_Specific_18.1748623572246.png\"/>\n<p>For instance, if you're asking Claude to analyze why a sales team's performance dropped, you'd want to guide it through examining market metrics, industry changes, individual performance, organizational changes, and customer feedback - rather than letting it focus on just one potential cause.</p>\n<h2>Combining Both Approaches</h2>\n<p>In professional prompting, you'll often see both techniques used together. You might have guidelines that control the format and content of your output, plus steps that ensure Claude thinks through the problem thoroughly before responding.</p>\n<p>This combination gives you both consistency in your results and confidence that Claude has considered all the important factors in reaching its conclusion.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_egQ7zod3_Akyo8gQO_div",
+    "botr_egQ7zod3_Akyo8gQO_div_jwpsrv",
+    "botr_egQ7zod3_Akyo8gQO_div_gapro",
+    "botr_egQ7zod3_Akyo8gQO_div_related"
+  ],
+  "duration": 314.4666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/ngrzcCEm.srt",
+    "https://cdn.jwplayer.com/tracks/PFqv7Uhi.srt",
+    "https://cdn.jwplayer.com/tracks/NB0hhyfP.srt",
+    "https://cdn.jwplayer.com/tracks/9NzYRyMw.srt",
+    "https://cdn.jwplayer.com/tracks/1P4zn1Hx.srt",
+    "https://cdn.jwplayer.com/tracks/36M8P66e.srt",
+    "https://cdn.jwplayer.com/tracks/zjswnDfv.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/PFqv7Uhi.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

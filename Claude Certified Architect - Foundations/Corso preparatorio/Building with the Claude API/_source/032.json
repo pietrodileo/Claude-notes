@@ -1,0 +1,59 @@
+{
+  "section": "Tool use with Claude",
+  "title": "Project overview",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287751",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623630%2F06_-_002_-_Project_Overview_00.1748623629884.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623630%2F06_-_002_-_Project_Overview_17.1748623630589.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287751#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_qekJHNw6_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>We're going to build a practical project that teaches Claude how to set reminders for future dates. This might sound simple at first, but it reveals several interesting challenges that we'll solve using custom tools.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623630%2F06_-_002_-_Project_Overview_00.1748623629884.png\"/>\n<p>The goal is straightforward: we want to be able to tell Claude \"Set a reminder for my doctor's appointment. It's a week from Thursday\" and have Claude respond with \"OK, I will remind you.\" But to make this work, we need to address some limitations in how Claude handles time and reminders.</p>\n<h2>Why This Is Challenging</h2>\n<p>While Claude knows the current date, there are three specific problems we need to solve:</p>\n<ul>\n<li><strong>Limited time awareness:</strong> Claude might know the current date, but not the exact time</li>\n<li><strong>Date calculation issues:</strong> Claude doesn't always handle time-based addition well, especially when looking many days into the future</li>\n<li><strong>No reminder capability:</strong> Claude doesn't know how to set a reminder - it has no built-in mechanism for this</li>\n</ul>\n<p>Each of these limitations represents a gap between what Claude can do naturally and what we need for our reminder system. Tools are how we bridge these gaps.</p>\n<h2>Tools We Need</h2>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623630%2F06_-_002_-_Project_Overview_17.1748623630589.png\"/>\n<p>We'll create three separate tools to handle each challenge:</p>\n<ul>\n<li><strong>Get the current date time:</strong> Claude needs to know the current date and time precisely</li>\n<li><strong>Add duration to date time:</strong> Claude isn't perfect with date time addition, so we'll give it a reliable tool for this</li>\n<li><strong>Set a reminder:</strong> We need a way to actually set a reminder in the system</li>\n</ul>\n<p>We'll implement these tools one at a time, starting with the simplest one. This approach lets us understand how tool calling works before building more complex functionality. By the end, Claude will be able to handle natural language requests like \"remind me in a week\" by combining these tools to calculate the exact time and set the reminder.</p>\n<p>This project demonstrates a key principle of working with AI: when the model has limitations, we extend its capabilities through tools rather than trying to work around those limitations in our prompts.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_qekJHNw6_Akyo8gQO_div",
+    "botr_qekJHNw6_Akyo8gQO_div_jwpsrv",
+    "botr_qekJHNw6_Akyo8gQO_div_gapro",
+    "botr_qekJHNw6_Akyo8gQO_div_related"
+  ],
+  "duration": 143.1666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/trmwljX9.srt",
+    "https://cdn.jwplayer.com/tracks/tZTSIwbb.srt",
+    "https://cdn.jwplayer.com/tracks/soJ8XpXm.srt",
+    "https://cdn.jwplayer.com/tracks/VOb1c8po.srt",
+    "https://cdn.jwplayer.com/tracks/RnYqi2or.srt",
+    "https://cdn.jwplayer.com/tracks/8yd9PlwW.srt",
+    "https://cdn.jwplayer.com/tracks/L4fpZo2i.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/trmwljX9.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

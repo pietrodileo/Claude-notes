@@ -1,0 +1,243 @@
+1
+00:00:00,000 --> 00:00:03,120
+ Welcome to the final video. We've covered a ton of information in
+
+2
+00:00:03,120 --> 00:00:03,600
+ this course.
+
+3
+00:00:03,600 --> 00:00:08,000
+ We really just have two goals in this video. We want to review, recap
+
+4
+00:00:08,000 --> 00:00:08,640
+ some of the things we
+
+5
+00:00:08,640 --> 00:00:12,930
+ talked about, and then explore some next steps. So as a recap, we
+
+6
+00:00:12,930 --> 00:00:14,800
+ covered a lot. We learned about
+
+7
+00:00:14,800 --> 00:00:18,440
+ Anthropic and some of the research we do. We talked about the family
+
+8
+00:00:18,440 --> 00:00:20,880
+ of models and various use cases.
+
+9
+00:00:20,880 --> 00:00:24,600
+ We covered fundamental topics in the world of generative AI. And then
+
+10
+00:00:24,600 --> 00:00:25,440
+ we covered working with
+
+11
+00:00:25,440 --> 00:00:29,390
+ the API to actually send requests to the model. And we covered things
+
+12
+00:00:29,390 --> 00:00:31,280
+ like sending basic text prompts,
+
+13
+00:00:31,280 --> 00:00:35,310
+ parameters, like max tokens, what stop sequences are, what stop
+
+14
+00:00:35,310 --> 00:00:37,040
+ reason means, what temperature
+
+15
+00:00:37,040 --> 00:00:41,100
+ does, what system prompts do. We covered prompt engineering. We
+
+16
+00:00:41,100 --> 00:00:42,800
+ talked about tool use and computer
+
+17
+00:00:42,800 --> 00:00:47,140
+ use and some agentic workflow basics. We talked about writing emails.
+
+18
+00:00:47,140 --> 00:00:48,960
+ Really, really critical. I
+
+19
+00:00:48,960 --> 00:00:51,970
+ know I've said that a million times, but I'm going to use this video
+
+20
+00:00:51,970 --> 00:00:53,440
+ to highlight the importance of
+
+21
+00:00:53,440 --> 00:00:58,320
+ evaluations again. Do not forget them. Do not let customers skip them
+
+22
+00:00:58,320 --> 00:00:59,760
+ or try and convince you to
+
+23
+00:00:59,760 --> 00:01:03,080
+ skip them. They are critical. And then we talked about some more
+
+24
+00:01:03,080 --> 00:01:04,960
+ advanced topics, including rag
+
+25
+00:01:04,960 --> 00:01:10,160
+ and fine tuning. A lot of information here. So what is there left?
+
+26
+00:01:10,160 --> 00:01:11,760
+ Where to go next? There are
+
+27
+00:01:11,760 --> 00:01:15,810
+ some topics that we recommend you look into as next steps. Always
+
+28
+00:01:15,810 --> 00:01:17,760
+ stay up to date with the latest
+
+29
+00:01:17,760 --> 00:01:21,580
+ in Anthropic's research. We published quite a bit. And then moving
+
+30
+00:01:21,580 --> 00:01:23,360
+ beyond that to more specific
+
+31
+00:01:23,360 --> 00:01:27,810
+ actionable topics, large language model orchestration. Basically,
+
+32
+00:01:27,810 --> 00:01:29,760
+ workflows involving more than one
+
+33
+00:01:29,760 --> 00:01:33,770
+ model, different models, maybe just from the Anthropic family,
+
+34
+00:01:33,770 --> 00:01:35,760
+ orchestrating Haiku alongside
+
+35
+00:01:35,760 --> 00:01:39,210
+ Sonnet as an example. We hinted at some of this when we talked about
+
+36
+00:01:39,210 --> 00:01:41,040
+ agents and agentic workflows.
+
+37
+00:01:41,040 --> 00:01:46,500
+ We can have a slower but smarter model dispatch actions to a whole
+
+38
+00:01:46,500 --> 00:01:48,400
+ bunch of, you know, a team of
+
+39
+00:01:48,400 --> 00:01:52,920
+ cheaper Haiku models or something like that. Explore rag alternatives
+
+40
+00:01:52,920 --> 00:01:54,000
+ and then explore
+
+41
+00:01:54,000 --> 00:01:57,570
+ agentic workflows. This is still very much an emerging field that is
+
+42
+00:01:57,570 --> 00:01:58,720
+ changing constantly,
+
+43
+00:01:58,720 --> 00:02:03,390
+ but we expect this to be the big trend going forward. The thing that
+
+44
+00:02:03,390 --> 00:02:05,040
+ companies are most interested in
+
+45
+00:02:05,040 --> 00:02:09,580
+ and that customers are probably also going to be most interested in
+
+46
+00:02:09,580 --> 00:02:10,640
+ implementing.
+
+47
+00:02:10,640 --> 00:02:13,640
+ The trouble is that it's still a new field. There's a lot of
+
+48
+00:02:13,640 --> 00:02:14,720
+ exploration to be done,
+
+49
+00:02:14,720 --> 00:02:18,280
+ a lot of research that's being done and experimentation that you can
+
+50
+00:02:18,280 --> 00:02:18,960
+ do yourself
+
+51
+00:02:18,960 --> 00:02:22,750
+ to decide and understand which of these workflows work. Are there
+
+52
+00:02:22,750 --> 00:02:24,720
+ novel approaches? I showed a slide
+
+53
+00:02:24,720 --> 00:02:28,440
+ with seven or eight different possible agentic workflows. There are
+
+54
+00:02:28,440 --> 00:02:30,160
+ many, many others out there.
+
+55
+00:02:30,160 --> 00:02:33,280
+ There are libraries and frameworks out there to help you build agent
+
+56
+00:02:33,280 --> 00:02:34,560
+ic workflows. This is an
+
+57
+00:02:34,560 --> 00:02:38,250
+ emerging field and again, something we expect to be a big trend going
+
+58
+00:02:38,250 --> 00:02:39,760
+ forward. So thanks for joining
+
+59
+00:02:39,760 --> 00:02:43,200
+ us. I hope you learned something. I know it's a lot of content and
+
+60
+00:02:43,200 --> 00:02:44,800
+ this slide alone is three
+
+61
+00:02:44,800 --> 00:02:49,040
+ or four separate courses easily worth of content. All right.

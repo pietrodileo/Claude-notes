@@ -1,0 +1,67 @@
+{
+  "section": "Accessing Claude with the API",
+  "title": "Structured data",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289158",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619492%2F03_-_011_-_Structured_Data_02.1748619492360.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619493%2F03_-_011_-_Structured_Data_05.1748619492885.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619493%2F03_-_011_-_Structured_Data_06.1748619493294.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619493%2F03_-_011_-_Structured_Data_15.1748619493726.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289158#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_59KRt7As_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>When you need Claude to generate structured data like JSON, Python code, or bulleted lists, you'll often run into a common problem: Claude wants to be helpful and add explanatory text around your content. While this is usually great, sometimes you need just the raw data with nothing else.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619492%2F03_-_011_-_Structured_Data_02.1748619492360.png\"/>\n<p>Consider building a web app that generates AWS EventBridge rules. Users enter a description, click generate, and expect to see clean JSON they can immediately copy and use. If Claude returns the JSON wrapped in markdown code blocks with explanatory headers and footers, users can't simply hit \"copy all\" - they'd have to manually select just the JSON portion.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619493%2F03_-_011_-_Structured_Data_05.1748619492885.png\"/>\n<p>This pattern shows up whenever you're generating structured data. Claude naturally wants to explain its work, but in many cases, you want only the content you're asking for and nothing else.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619493%2F03_-_011_-_Structured_Data_06.1748619493294.png\"/>\n<h2>Combining Stop Sequences with Assistant Message Prefilling</h2>\n<p>The solution combines two techniques we've covered: stop sequences and assistant message prefilling. Here's how it works in practice:</p>\n<pre><code>messages = []\n\nadd_user_message(messages, \"Generate a very short event bridge rule as json\")\nadd_assistant_message(messages, \"```json\")\n\ntext = chat(messages, stop_sequences=[\"```\"])\n</code></pre>\n<p>When you run this code, you get back just the JSON content without any markdown formatting or additional commentary.</p>\n<h2>How It Works Behind the Scenes</h2>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619493%2F03_-_011_-_Structured_Data_15.1748619493726.png\"/>\n<p>Here's what happens when Claude processes your request:</p>\n<ol>\n<li>Claude reads your user message and thinks \"I need to write a full rule and probably describe it\"</li>\n<li>It sees the prefilled assistant message and assumes it already started writing the JSON markdown block</li>\n<li>Claude thinks \"Oh, I've already started the JSON part, so I just need to write the actual JSON content\"</li>\n<li>It generates the JSON content</li>\n<li>When Claude tries to close the markdown block with <code>```</code>, it hits the stop sequence and generation stops immediately</li>\n</ol>\n<p>The result is that you get everything between the prefilled start and the stop sequence - exactly the content you wanted.</p>\n<h2>Cleaning Up the Output</h2>\n<p>The returned text might have some extra newlines, but you can easily clean this up:</p>\n<pre><code>import json\n\n# Parse as JSON to validate and format\nparsed_json = json.loads(text.strip())\n</code></pre>\n<p>This technique works for any structured data format, not just JSON. Whether you're generating Python code, bulleted lists, or any other specific content format, you can use assistant message prefilling to start the response and stop sequences to end it exactly where you want.</p>\n<p>This approach gives you precise control over Claude's output format, ensuring your applications get clean, usable data without extra formatting or commentary that might interfere with downstream processing.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_59KRt7As_Akyo8gQO_div",
+    "botr_59KRt7As_Akyo8gQO_div_jwpsrv",
+    "botr_59KRt7As_Akyo8gQO_div_gapro",
+    "botr_59KRt7As_Akyo8gQO_div_related"
+  ],
+  "duration": 359.8333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/eijKSy5D.srt",
+    "https://cdn.jwplayer.com/tracks/Y5wntIJl.srt",
+    "https://cdn.jwplayer.com/tracks/xw7Ft80w.srt",
+    "https://cdn.jwplayer.com/tracks/Z3Er5go6.srt",
+    "https://cdn.jwplayer.com/tracks/3Mbq4ap3.srt",
+    "https://cdn.jwplayer.com/tracks/yJW601RN.srt",
+    "https://cdn.jwplayer.com/tracks/WHD4xgpM.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/eijKSy5D.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

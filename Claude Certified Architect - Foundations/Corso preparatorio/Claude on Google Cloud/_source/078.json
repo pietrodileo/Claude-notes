@@ -1,0 +1,54 @@
+{
+  "section": "Anthropic apps - Claude Code and computer use",
+  "title": "Claude Code in action",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289246",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289246#"
+    },
+    {
+      "text": "app_starter.zip\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748560168/app_starter.zip"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_0AM0y19P_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-downloads\"><span>Downloads</span></h4>\n<ul class=\"no-bullet\">\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748560168/app_starter.zip\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>app_starter.zip</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n</ul>\n</div>\n",
+  "videoIds": [
+    "botr_0AM0y19P_Akyo8gQO_div",
+    "botr_0AM0y19P_Akyo8gQO_div_jwpsrv",
+    "botr_0AM0y19P_Akyo8gQO_div_gapro",
+    "botr_0AM0y19P_Akyo8gQO_div_related"
+  ],
+  "duration": 629.5333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/C9Nyo21T.srt",
+    "https://cdn.jwplayer.com/tracks/QYPHLRpD.srt",
+    "https://cdn.jwplayer.com/tracks/KMtCOzIO.srt",
+    "https://cdn.jwplayer.com/tracks/Fb1VYXjL.srt",
+    "https://cdn.jwplayer.com/tracks/9NzMHZ9A.srt",
+    "https://cdn.jwplayer.com/tracks/BbmzlWTE.srt",
+    "https://cdn.jwplayer.com/tracks/8X3bZCA6.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/QYPHLRpD.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

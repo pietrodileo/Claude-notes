@@ -1,0 +1,59 @@
+{
+  "section": "Accessing Claude with the API",
+  "title": "System prompts",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289153",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 439px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619444%2F03_-_006_-_System_Prompts_00.1748619444467.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619445%2F03_-_006_-_System_Prompts_05.1748619444941.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289153#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_zo0BCYZu_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>System prompts are a powerful way to customize how Claude responds to user input. Instead of getting generic answers, you can shape Claude's tone, style, and approach to match your specific use case.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619444%2F03_-_006_-_System_Prompts_00.1748619444467.png\"/>\n<h2>Why System Prompts Matter</h2>\n<p>Consider building a math tutor chatbot. When a student asks \"How do I solve 5x + 2 = 3 for x?\", you want Claude to act like a real tutor, not just spit out the answer. A good math tutor should:</p>\n<ul>\n<li>Initially give hints rather than complete solutions</li>\n<li>Patiently walk students through problems step by step</li>\n<li>Show solutions for similar problems as examples</li>\n</ul>\n<p>You definitely don't want Claude to:</p>\n<ul>\n<li>Immediately give direct answers</li>\n<li>Tell students to just use a calculator</li>\n</ul>\n<h2>How System Prompts Work</h2>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619445%2F03_-_006_-_System_Prompts_05.1748619444941.png\"/>\n<p>System prompts provide Claude with guidance on how to respond. You define them as plain strings and pass them into the create function call. The key benefits are:</p>\n<ul>\n<li>System prompts provide Claude guidance on how to respond</li>\n<li>Claude will try to respond in the same way someone in the specified role would respond</li>\n<li>Helps keep Claude on task</li>\n</ul>\n<p>Here's the basic structure:</p>\n<pre><code>system_prompt = \"\"\"\nYou are a patient math tutor.\nDo not directly answer a student's questions.\nGuide them to a solution step by step.\n\"\"\"\n\nclient.messages.create(\n    model=model,\n    messages=messages,\n    max_tokens=1000,\n    system=system_prompt\n)</code></pre>\n<h2>Seeing the Difference</h2>\n<p>Without a system prompt, Claude gives a complete step-by-step solution immediately. This might be helpful, but it doesn't encourage the student to think through the problem themselves.</p>\n<p>With the math tutor system prompt, Claude's response changes dramatically. Instead of providing the full solution, Claude asks guiding questions like \"What do you think would be a good first step to isolate x? Consider what operation we might need to perform on both sides to start moving terms around.\"</p>\n<h2>Building a Flexible Chat Function</h2>\n<p>Rather than hard-coding system prompts, you can make your chat function more reusable by accepting system prompts as parameters:</p>\n<pre><code>def chat(messages, system=None):\n    params = {\n        \"model\": model,\n        \"max_tokens\": 1000,\n        \"messages\": messages,\n    }\n    \n    if system:\n        params[\"system\"] = system\n    \n    message = client.messages.create(**params)\n    return message.content[0].text</code></pre>\n<p>This approach handles an important detail: Claude's API doesn't accept <code>system=None</code>, so you need to conditionally include the system parameter only when it's provided.</p>\n<p>Now you can call your chat function with or without a system prompt:</p>\n<pre><code># Without system prompt\nanswer = chat(messages)\n\n# With system prompt\nsystem = \"\"\"\nYou are a patient math tutor.\nDo not directly answer a student's questions.\nGuide them to a solution step by step.\n\"\"\"\nanswer = chat(messages, system=system)</code></pre>\n<p>System prompts are essential for creating AI applications that behave consistently and appropriately for their intended purpose. They transform generic AI responses into specialized, role-appropriate interactions.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_zo0BCYZu_Akyo8gQO_div",
+    "botr_zo0BCYZu_Akyo8gQO_div_jwpsrv",
+    "botr_zo0BCYZu_Akyo8gQO_div_gapro",
+    "botr_zo0BCYZu_Akyo8gQO_div_related"
+  ],
+  "duration": 380.4666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/Nt3oCU0e.srt",
+    "https://cdn.jwplayer.com/tracks/sL3LQ1pS.srt",
+    "https://cdn.jwplayer.com/tracks/VOUyRCM6.srt",
+    "https://cdn.jwplayer.com/tracks/I7E8eG85.srt",
+    "https://cdn.jwplayer.com/tracks/XoQnnoas.srt",
+    "https://cdn.jwplayer.com/tracks/j97uAa7c.srt",
+    "https://cdn.jwplayer.com/tracks/rWBQBULR.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/sL3LQ1pS.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

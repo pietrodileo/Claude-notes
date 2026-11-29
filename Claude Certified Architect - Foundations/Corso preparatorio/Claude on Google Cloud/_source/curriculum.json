@@ -1,0 +1,560 @@
+[
+  {
+    "section": "Introduction",
+    "title": "Welcome to the course",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289145"
+  },
+  {
+    "section": "Anthropic overview",
+    "title": "Overview of Claude models",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289146"
+  },
+  {
+    "section": "Accessing Claude with the API",
+    "title": "Accessing the API",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289151"
+  },
+  {
+    "section": "Accessing Claude with the API",
+    "title": "Vertex AI Setup",
+    "type": "icon-text",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/307525"
+  },
+  {
+    "section": "Accessing Claude with the API",
+    "title": "Making a request",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289155"
+  },
+  {
+    "section": "Accessing Claude with the API",
+    "title": "Multi-turn conversations",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289156"
+  },
+  {
+    "section": "Accessing Claude with the API",
+    "title": "Chat exercise",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289150"
+  },
+  {
+    "section": "Accessing Claude with the API",
+    "title": "System prompts",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289153"
+  },
+  {
+    "section": "Accessing Claude with the API",
+    "title": "System prompts exercise",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289157"
+  },
+  {
+    "section": "Accessing Claude with the API",
+    "title": "Temperature",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289154"
+  },
+  {
+    "section": "Accessing Claude with the API",
+    "title": "Course satisfaction survey",
+    "type": "fa fa-check-square-o",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/297285"
+  },
+  {
+    "section": "Accessing Claude with the API",
+    "title": "Response streaming",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289162"
+  },
+  {
+    "section": "Accessing Claude with the API",
+    "title": "Controlling model output",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289160"
+  },
+  {
+    "section": "Accessing Claude with the API",
+    "title": "Structured data",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289158"
+  },
+  {
+    "section": "Accessing Claude with the API",
+    "title": "Structured data exercise",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289152"
+  },
+  {
+    "section": "Accessing Claude with the API",
+    "title": "Quiz on accessing Claude with the API",
+    "type": "fa fa-check-square-o",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289281"
+  },
+  {
+    "section": "Prompt evaluation",
+    "title": "Prompt evaluation",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289159"
+  },
+  {
+    "section": "Prompt evaluation",
+    "title": "A typical eval workflow",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289161"
+  },
+  {
+    "section": "Prompt evaluation",
+    "title": "Generating test datasets",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289163"
+  },
+  {
+    "section": "Prompt evaluation",
+    "title": "Running the eval",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289166"
+  },
+  {
+    "section": "Prompt evaluation",
+    "title": "Model based grading",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289168"
+  },
+  {
+    "section": "Prompt evaluation",
+    "title": "Code based grading",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289167"
+  },
+  {
+    "section": "Prompt evaluation",
+    "title": "Exercise on prompt evals",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289164"
+  },
+  {
+    "section": "Prompt evaluation",
+    "title": "Quiz on prompt evaluation",
+    "type": "fa fa-check-square-o",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289279"
+  },
+  {
+    "section": "Prompt engineering techniques",
+    "title": "Prompt engineering",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289169"
+  },
+  {
+    "section": "Prompt engineering techniques",
+    "title": "Being clear and direct",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289170"
+  },
+  {
+    "section": "Prompt engineering techniques",
+    "title": "Being specific",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289165"
+  },
+  {
+    "section": "Prompt engineering techniques",
+    "title": "Structure with XML tags",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289171"
+  },
+  {
+    "section": "Prompt engineering techniques",
+    "title": "Providing examples",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289177"
+  },
+  {
+    "section": "Prompt engineering techniques",
+    "title": "Exercise on prompting",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289173"
+  },
+  {
+    "section": "Prompt engineering techniques",
+    "title": "Quiz on prompt engineering techniques",
+    "type": "fa fa-check-square-o",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289278"
+  },
+  {
+    "section": "Tool use with Claude",
+    "title": "Introducing tool use",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289172"
+  },
+  {
+    "section": "Tool use with Claude",
+    "title": "Project overview",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289175"
+  },
+  {
+    "section": "Tool use with Claude",
+    "title": "Tool functions",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289176"
+  },
+  {
+    "section": "Tool use with Claude",
+    "title": "Tool schemas",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289174"
+  },
+  {
+    "section": "Tool use with Claude",
+    "title": "Handling message blocks",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289179"
+  },
+  {
+    "section": "Tool use with Claude",
+    "title": "Sending tool results",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289184"
+  },
+  {
+    "section": "Tool use with Claude",
+    "title": "Multi-turn conversations with tools",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289178"
+  },
+  {
+    "section": "Tool use with Claude",
+    "title": "Implementing multiple turns",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289182"
+  },
+  {
+    "section": "Tool use with Claude",
+    "title": "Using multiple tools",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289185"
+  },
+  {
+    "section": "Tool use with Claude",
+    "title": "The batch tool",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289189"
+  },
+  {
+    "section": "Tool use with Claude",
+    "title": "Tools for structured data",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289181"
+  },
+  {
+    "section": "Tool use with Claude",
+    "title": "The text edit tool",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289180"
+  },
+  {
+    "section": "Tool use with Claude",
+    "title": "The web search tool",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289183"
+  },
+  {
+    "section": "Tool use with Claude",
+    "title": "Quiz on tool use with Claude",
+    "type": "fa fa-check-square-o",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289280"
+  },
+  {
+    "section": "Retrieval Augmented Generation",
+    "title": "Introducing Retrieval Augmented Generation",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289191"
+  },
+  {
+    "section": "Retrieval Augmented Generation",
+    "title": "Text chunking strategies",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289208"
+  },
+  {
+    "section": "Retrieval Augmented Generation",
+    "title": "Text embeddings",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289188"
+  },
+  {
+    "section": "Retrieval Augmented Generation",
+    "title": "The full RAG flow",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289190"
+  },
+  {
+    "section": "Retrieval Augmented Generation",
+    "title": "Implementing the RAG flow",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289186"
+  },
+  {
+    "section": "Retrieval Augmented Generation",
+    "title": "BM25 lexical search",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289195"
+  },
+  {
+    "section": "Retrieval Augmented Generation",
+    "title": "A Multi-index RAG pipeline",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289193"
+  },
+  {
+    "section": "Retrieval Augmented Generation",
+    "title": "Reranking results",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289192"
+  },
+  {
+    "section": "Retrieval Augmented Generation",
+    "title": "Contextual retrieval",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289187"
+  },
+  {
+    "section": "Retrieval Augmented Generation",
+    "title": "Quiz on Retrieval Augmented Generation",
+    "type": "fa fa-check-square-o",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289277"
+  },
+  {
+    "section": "Features of Claude",
+    "title": "Extended thinking",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289197"
+  },
+  {
+    "section": "Features of Claude",
+    "title": "Image support",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289203"
+  },
+  {
+    "section": "Features of Claude",
+    "title": "PDF support",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289198"
+  },
+  {
+    "section": "Features of Claude",
+    "title": "Citations",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289202"
+  },
+  {
+    "section": "Features of Claude",
+    "title": "Prompt caching",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289196"
+  },
+  {
+    "section": "Features of Claude",
+    "title": "Rules of prompt caching",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289194"
+  },
+  {
+    "section": "Features of Claude",
+    "title": "Prompt caching in action",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289200"
+  },
+  {
+    "section": "Features of Claude",
+    "title": "Quiz on features of Claude",
+    "type": "fa fa-check-square-o",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289275"
+  },
+  {
+    "section": "Model Context Protocol",
+    "title": "Introducing MCP",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289201"
+  },
+  {
+    "section": "Model Context Protocol",
+    "title": "MCP clients",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289204"
+  },
+  {
+    "section": "Model Context Protocol",
+    "title": "Project setup",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289199"
+  },
+  {
+    "section": "Model Context Protocol",
+    "title": "Defining tools with MCP",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289235"
+  },
+  {
+    "section": "Model Context Protocol",
+    "title": "The server inspector",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289207"
+  },
+  {
+    "section": "Model Context Protocol",
+    "title": "Implementing a client",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289206"
+  },
+  {
+    "section": "Model Context Protocol",
+    "title": "Defining resources",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289248"
+  },
+  {
+    "section": "Model Context Protocol",
+    "title": "Accessing resources",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289247"
+  },
+  {
+    "section": "Model Context Protocol",
+    "title": "Defining prompts",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289249"
+  },
+  {
+    "section": "Model Context Protocol",
+    "title": "Prompts in the client",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289209"
+  },
+  {
+    "section": "Model Context Protocol",
+    "title": "MCP review",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289205"
+  },
+  {
+    "section": "Model Context Protocol",
+    "title": "Quiz on Model Context Protocol",
+    "type": "fa fa-check-square-o",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289276"
+  },
+  {
+    "section": "Anthropic apps - Claude Code and computer use",
+    "title": "Anthropic apps",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289230"
+  },
+  {
+    "section": "Anthropic apps - Claude Code and computer use",
+    "title": "Claude Code setup",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289232"
+  },
+  {
+    "section": "Anthropic apps - Claude Code and computer use",
+    "title": "Claude Code in action",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289246"
+  },
+  {
+    "section": "Anthropic apps - Claude Code and computer use",
+    "title": "Enhancements with MCP servers",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289231"
+  },
+  {
+    "section": "Anthropic apps - Claude Code and computer use",
+    "title": "Parallelizing Claude Code",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289241"
+  },
+  {
+    "section": "Anthropic apps - Claude Code and computer use",
+    "title": "Automated debugging",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289238"
+  },
+  {
+    "section": "Anthropic apps - Claude Code and computer use",
+    "title": "Computer use",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289233"
+  },
+  {
+    "section": "Anthropic apps - Claude Code and computer use",
+    "title": "How computer use works",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289234"
+  },
+  {
+    "section": "Agents and workflows",
+    "title": "Agents and workflows",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289244"
+  },
+  {
+    "section": "Agents and workflows",
+    "title": "Parallelization workflows",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289236"
+  },
+  {
+    "section": "Agents and workflows",
+    "title": "Chaining workflows",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289239"
+  },
+  {
+    "section": "Agents and workflows",
+    "title": "Routing workflows",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289242"
+  },
+  {
+    "section": "Agents and workflows",
+    "title": "Agents and tools",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289243"
+  },
+  {
+    "section": "Agents and workflows",
+    "title": "Environment inspection",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289237"
+  },
+  {
+    "section": "Agents and workflows",
+    "title": "Workflows vs agents",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289245"
+  },
+  {
+    "section": "Agents and workflows",
+    "title": "Quiz on agents and workflows",
+    "type": "fa fa-check-square-o",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289274"
+  },
+  {
+    "section": "Final assessment",
+    "title": "Final assessment quiz",
+    "type": "fa fa-check-square-o",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/290880"
+  },
+  {
+    "section": "Wrapping up!",
+    "title": "Course Wrap Up",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289240"
+  }
+]

@@ -1,0 +1,63 @@
+{
+  "section": "Tool use with Claude",
+  "title": "Project overview",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289175",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 439px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619691%2F06_-_002_-_Project_Overview_00.1748619691746.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619692%2F06_-_002_-_Project_Overview_08.1748619692245.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619693%2F06_-_002_-_Project_Overview_17.1748619693561.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289175#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_gt8UkFUZ_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>We're going to build a practical project that teaches Claude how to set reminders for future dates. This might sound simple at first, but it reveals several interesting challenges that we'll solve using custom tools.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619691%2F06_-_002_-_Project_Overview_00.1748619691746.png\"/>\n<p>The goal is to have a conversation like this: you tell Claude \"Set a reminder for my doctor's appointment. It's a week from Thursday,\" and Claude responds \"OK, I will remind you.\" To make this work, we need to understand why this is actually harder than it looks.</p>\n<h2>Why This Is Challenging</h2>\n<p>Claude has some built-in knowledge about dates and times, but it also has some significant limitations:</p>\n<ul>\n<li>Claude might know the current date, but not the exact time</li>\n<li>Claude doesn't always handle time-based addition well, especially if looking many days into the future</li>\n<li>Claude doesn't know how to set a reminder!</li>\n</ul>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619692%2F06_-_002_-_Project_Overview_08.1748619692245.png\"/>\n<p>These limitations mean that even a simple request like \"set a reminder for 24 hours from now\" becomes problematic. Claude doesn't know what \"24 hours from now\" actually means without knowing the current time. And even if it could calculate the right date, it has no mechanism to actually create a reminder.</p>\n<h2>Tools We Need</h2>\n<p>To solve these problems, we'll create three custom tools that work together:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619693%2F06_-_002_-_Project_Overview_17.1748619693561.png\"/>\n<h2>Get the Current Date Time</h2>\n<p>This is our starting tool - it gives Claude access to both the current date and the exact time. This solves the problem of Claude not knowing when \"now\" actually is.</p>\n<h2>Add Duration to Date Time</h2>\n<p>This tool handles the math of adding time periods to dates. Instead of relying on Claude to correctly calculate \"what date is 379 days from January 13th, 1973,\" we give it a reliable tool that can handle these calculations accurately.</p>\n<h2>Set a Reminder</h2>\n<p>Finally, we need a way for Claude to actually create reminders. This tool will provide the mechanism that Claude lacks for setting up future notifications.</p>\n<p>We'll implement these tools one at a time, starting with the datetime tool to understand how tool calling works, then building up to the more complex functionality. By the end, Claude will be able to handle natural language requests about setting reminders and convert them into actual scheduled notifications.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_gt8UkFUZ_Akyo8gQO_div",
+    "botr_gt8UkFUZ_Akyo8gQO_div_jwpsrv",
+    "botr_gt8UkFUZ_Akyo8gQO_div_gapro",
+    "botr_gt8UkFUZ_Akyo8gQO_div_related"
+  ],
+  "duration": 143.1666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/a3sbeZwW.srt",
+    "https://cdn.jwplayer.com/tracks/tuSHzOvl.srt",
+    "https://cdn.jwplayer.com/tracks/W0vQMtrC.srt",
+    "https://cdn.jwplayer.com/tracks/L9vRkBy5.srt",
+    "https://cdn.jwplayer.com/tracks/FflAmI66.srt",
+    "https://cdn.jwplayer.com/tracks/86iFqv58.srt",
+    "https://cdn.jwplayer.com/tracks/kbZJe9nn.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/W0vQMtrC.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

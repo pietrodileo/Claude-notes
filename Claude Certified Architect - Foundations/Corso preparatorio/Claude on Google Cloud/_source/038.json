@@ -1,0 +1,67 @@
+{
+  "section": "Tool use with Claude",
+  "title": "Multi-turn conversations with tools",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289178",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619954%2F06_-_007_-_Multi-Turn_Conversations_with_Tools_02.1748619954762.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619955%2F06_-_007_-_Multi-Turn_Conversations_with_Tools_03.1748619955529.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619956%2F06_-_007_-_Multi-Turn_Conversations_with_Tools_05.1748619956267.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289178#"
+    },
+    {
+      "text": "001_tools_007.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748559631/001_tools_007.ipynb"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_MFzyTG49_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>When building applications with multiple tools, you need to handle scenarios where Claude might need to call several tools in sequence to answer a single user question. For example, if a user asks \"What day is 103 days from today?\", Claude needs to first get the current date, then add 103 days to it.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619954%2F06_-_007_-_Multi-Turn_Conversations_with_Tools_02.1748619954762.png\"/>\n<p>This creates a multi-turn conversation pattern where Claude makes multiple tool requests before providing a final answer. Your application needs to handle this automatically.</p>\n<h2>The Multi-Turn Tool Pattern</h2>\n<p>Here's what happens behind the scenes when Claude needs multiple tools:</p>\n<ol>\n<li>User asks: \"What day is 103 days from today?\"</li>\n<li>Claude responds with a tool use block requesting <code>get_current_datetime</code></li>\n<li>Your server calls the function and returns the result</li>\n<li>Claude realizes it needs more information and requests <code>add_duration_to_datetime</code></li>\n<li>Your server calls that function and returns the result</li>\n<li>Claude now has enough information to provide the final answer</li>\n</ol>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619955%2F06_-_007_-_Multi-Turn_Conversations_with_Tools_03.1748619955529.png\"/>\n<h2>Building a Conversation Loop</h2>\n<p>To handle this pattern, you need a conversation loop that continues until Claude stops requesting tools:</p>\n<pre><code>def run_conversation(messages):\n    while True:\n        response = chat(messages)\n\n        add_assistant_message(messages, response)\n\n        # Pseudo code\n        if response isn't asking for a tool:\n            break\n\n        tool_result_blocks = run_tools(response)\n        add_user_message(messages, tool_result_blocks)\n        \n    return messages</code></pre>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619956%2F06_-_007_-_Multi-Turn_Conversations_with_Tools_05.1748619956267.png\"/>\n<h2>Refactoring Helper Functions</h2>\n<p>Before implementing the conversation loop, you need to update your helper functions to handle multiple message blocks properly.</p>\n<h3>Updating Message Handlers</h3>\n<p>Your <code>add_user_message</code> and <code>add_assistant_message</code> functions currently assume they're always working with plain text. Update them to handle full message objects:</p>\n<pre><code>from anthropic.types import Message\n\ndef add_user_message(messages, message):\n    user_message = {\n        \"role\": \"user\",\n        \"content\": message.content if isinstance(message, Message) else message\n    }\n    messages.append(user_message)</code></pre>\n<p>This allows you to pass in either a string, a list of blocks, or a complete message object.</p>\n<h3>Updating the Chat Function</h3>\n<p>Modify your chat function to accept a list of tools and return the full message instead of just text:</p>\n<pre><code>def chat(messages, system=None, temperature=1.0, stop_sequences=[], tools=None):\n    params = {\n        \"model\": model,\n        \"max_tokens\": 1000,\n        \"messages\": messages,\n        \"temperature\": temperature,\n        \"stop_sequences\": stop_sequences,\n    }\n    \n    if tools:\n        params[\"tools\"] = tools\n        \n    if system:\n        params[\"system\"] = system\n        \n    message = client.messages.create(**params)\n    return message</code></pre>\n<h3>Extracting Text from Messages</h3>\n<p>Since the chat function now returns full messages instead of just text, add a helper to extract text when needed:</p>\n<pre><code>def text_from_message(message):\n    return \"\\n\".join(\n        [block.text for block in message.content if block.type == \"text\"]\n    )</code></pre>\n<p>This function finds all text blocks in a message and joins them together, which is useful when you need to display the final response to users.</p>\n<h2>Why These Changes Matter</h2>\n<p>These refactoring steps prepare your code for the reality of tool-enabled conversations:</p>\n<ul>\n<li><strong>Multiple blocks per message</strong> - Claude's responses can contain both text and tool use blocks</li>\n<li><strong>Flexible message handling</strong> - Your functions can now work with various message formats</li>\n<li><strong>Full message preservation</strong> - You maintain all the information Claude provides, not just the text portions</li>\n<li><strong>Tool list support</strong> - Your chat function can now receive and use multiple tools</li>\n</ul>\n<p>With these foundations in place, you're ready to implement the full conversation loop that handles multiple tool calls automatically, creating a seamless experience where Claude can use whatever tools it needs to answer user questions completely.</p>\n</div>\n</div>\n<div>\n<h4 class=\"sj-text-downloads\"><span>Downloads</span></h4>\n<ul class=\"no-bullet\">\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748559631/001_tools_007.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>001_tools_007.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n</ul>\n</div>\n",
+  "videoIds": [
+    "botr_MFzyTG49_Akyo8gQO_div",
+    "botr_MFzyTG49_Akyo8gQO_div_jwpsrv",
+    "botr_MFzyTG49_Akyo8gQO_div_gapro",
+    "botr_MFzyTG49_Akyo8gQO_div_related"
+  ],
+  "duration": 551.7333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/qMUsjzXt.srt",
+    "https://cdn.jwplayer.com/tracks/8UWDZBFA.srt",
+    "https://cdn.jwplayer.com/tracks/DYiOWRpS.srt",
+    "https://cdn.jwplayer.com/tracks/BvNdrWeg.srt",
+    "https://cdn.jwplayer.com/tracks/nZCbyp1c.srt",
+    "https://cdn.jwplayer.com/tracks/IGdShNmt.srt",
+    "https://cdn.jwplayer.com/tracks/Ey8CzxDC.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/nZCbyp1c.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

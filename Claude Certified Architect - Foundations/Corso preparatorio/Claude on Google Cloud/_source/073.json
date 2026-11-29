@@ -1,0 +1,59 @@
+{
+  "section": "Model Context Protocol",
+  "title": "Prompts in the client",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289209",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621239%2F09_-_010_-_Prompts_in_the_Client_04.1748621239421.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621240%2F09_-_010_-_Prompts_in_the_Client_17.1748621240459.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289209#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_yEMACCX9_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>The final step in building our MCP client is implementing prompt functionality. This allows us to list all available prompts from the server and retrieve specific prompts with variables interpolated into them.</p>\n<h2>Implementing List Prompts</h2>\n<p>The <code>list_prompts</code> method is straightforward. We call the session's list prompts method and return the prompts:</p>\n<pre><code>async def list_prompts(self) -&gt; list[types.Prompt]:\n    result = await self.session().list_prompts()\n    return result.prompts</code></pre>\n<h2>Getting Individual Prompts</h2>\n<p>The <code>get_prompt</code> method is more interesting because it handles argument interpolation. When we request a specific prompt, we pass arguments that get injected into the prompt function. For example, if our server has a \"format\" prompt that expects a <code>doc_id</code> parameter, we provide that value in the arguments dictionary:</p>\n<pre><code>async def get_prompt(self, prompt_name, args: dict[str, str]):\n    result = await self.session().get_prompt(prompt_name, args)\n    return result.messages</code></pre>\n<p>The method returns messages that form a conversation ready to be fed directly into Claude.</p>\n<h2>How Prompt Arguments Work</h2>\n<p>When you define a prompt function in your MCP server, any parameters become available as interpolation variables. The arguments dictionary you pass to <code>get_prompt</code> provides values for these parameters. The server then generates the complete prompt with your values substituted in the appropriate places.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621239%2F09_-_010_-_Prompts_in_the_Client_04.1748621239421.png\"/>\n<h2>Testing the Implementation</h2>\n<p>Once implemented, you can test prompts through the CLI. When you type a forward slash, available prompts appear as commands. Selecting a prompt like \"format\" will prompt you to choose values for any required arguments (like selecting a document to format). The system then:</p>\n<ol>\n<li>Retrieves the prompt with your arguments interpolated</li>\n<li>Sends the complete prompt to Claude</li>\n<li>Claude executes any necessary tool calls to fulfill the request</li>\n<li>Returns the formatted result</li>\n</ol>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621240%2F09_-_010_-_Prompts_in_the_Client_17.1748621240459.png\"/>\n<h2>Prompts in Practice</h2>\n<p>Prompts define reusable sets of user and assistant messages that clients can invoke. They should be high-quality, well-tested, and relevant to your MCP server's purpose. Think of them as pre-built workflows that combine your server's tools and resources to accomplish specific tasks.</p>\n<p>The prompt system creates a clean separation between the prompt logic (defined on the server) and the execution (handled by the client and Claude). This makes it easy to create sophisticated, multi-step workflows that users can trigger with simple commands.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_yEMACCX9_Akyo8gQO_div",
+    "botr_yEMACCX9_Akyo8gQO_div_jwpsrv",
+    "botr_yEMACCX9_Akyo8gQO_div_gapro",
+    "botr_yEMACCX9_Akyo8gQO_div_related"
+  ],
+  "duration": 181.9666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/uAYtAtOI.srt",
+    "https://cdn.jwplayer.com/tracks/mu9rLm1w.srt",
+    "https://cdn.jwplayer.com/tracks/LkGvgOei.srt",
+    "https://cdn.jwplayer.com/tracks/72PrZ6Lo.srt",
+    "https://cdn.jwplayer.com/tracks/zf0fpnP4.srt",
+    "https://cdn.jwplayer.com/tracks/8ShkYLSR.srt",
+    "https://cdn.jwplayer.com/tracks/2rom0IwB.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/uAYtAtOI.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

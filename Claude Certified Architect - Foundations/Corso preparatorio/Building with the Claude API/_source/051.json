@@ -1,0 +1,79 @@
+{
+  "section": "Features of Claude",
+  "title": "Extended thinking",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287773",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542429%2F08_-_001_-_Extended_Thinking_04.1748542429342.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542429%2F08_-_001_-_Extended_Thinking_05.1748542429732.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542430%2F08_-_001_-_Extended_Thinking_06.1748542430208.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542430%2F08_-_001_-_Extended_Thinking_08.1748542430775.jpg"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287773#"
+    },
+    {
+      "text": "https://docs.anthropic.com/en/docs/build-with-claude/extended-thinking#feature-compatibility",
+      "url": "https://docs.anthropic.com/en/docs/build-with-claude/extended-thinking#feature-compatibility"
+    },
+    {
+      "text": "001_thinking_complete.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic/assets/1762980359/001_thinking_complete.ipynb"
+    },
+    {
+      "text": "001_thinking.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic/assets/1762980359/001_thinking.ipynb"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_LRMLW8RN_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p><span style=\"font-size: 16pt;\"><strong>Important Note: Extended Thinking is not compatible with some other features, notable message pre-filling and temperature. See the full list of restrictions here: </strong></span><a href=\"https://docs.anthropic.com/en/docs/build-with-claude/extended-thinking#feature-compatibility\" target=\"_self\"><span style=\"font-size: 16pt;\"><strong>https://docs.anthropic.com/en/docs/build-with-claude/extended-thinking#feature-compatibility</strong></span></a></p>\n<p> </p>\n<p>Extended thinking is Claude's advanced reasoning feature that gives the model time to work through complex problems before generating a final response. Think of it as Claude's \"scratch paper\" - you can see the reasoning process that leads to the answer, which helps with transparency and often results in better quality responses.</p>\n<h2>How Extended Thinking Works</h2>\n<p>When extended thinking is enabled, Claude's response changes from a simple text block to a structured response containing two parts:</p>\n<p><img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542429%2F08_-_001_-_Extended_Thinking_04.1748542429342.jpg\"/></p>\n<p>With thinking enabled, you get both the reasoning process and the final answer:</p>\n<p><img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542429%2F08_-_001_-_Extended_Thinking_05.1748542429732.jpg\"/></p>\n<p>The key benefits include:</p>\n<ul>\n<li>Better reasoning capabilities for complex tasks</li>\n<li>Increased accuracy on difficult problems</li>\n<li>Transparency into Claude's thought process</li>\n</ul>\n<p>However, there are important trade-offs:</p>\n<ul>\n<li>Higher costs (you pay for thinking tokens)</li>\n<li>Increased latency (thinking takes time)</li>\n<li>More complex response handling in your code</li>\n</ul>\n<h2>When to Use Extended Thinking</h2>\n<p>The decision is straightforward: use your prompt evaluations. Run your prompts without thinking first, and if the accuracy isn't meeting your requirements after you've already optimized your prompt, then consider enabling extended thinking. It's a tool for when standard prompting isn't quite getting you there.</p>\n<h2>Response Structure and Security</h2>\n<p>Extended thinking responses include a special signature system for security:</p>\n<p><img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542430%2F08_-_001_-_Extended_Thinking_06.1748542430208.jpg\"/></p>\n<p>The signature is a cryptographic token that ensures you haven't modified the thinking text. This prevents developers from tampering with Claude's reasoning process, which could potentially lead the model in unsafe directions.</p>\n<h2>Redacted Thinking</h2>\n<p>Sometimes you'll receive a redacted thinking block instead of readable reasoning text:</p>\n<p><img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542430%2F08_-_001_-_Extended_Thinking_08.1748542430775.jpg\"/></p>\n<p>This happens when Claude's thinking process gets flagged by internal safety systems. The redacted content contains the actual thinking in encrypted form, allowing you to pass the complete message back to Claude in future conversations without losing context.</p>\n<h2>Implementation</h2>\n<p>To enable extended thinking in your code, you need to add two parameters to your chat function:</p>\n<pre><code>def chat(\n    messages,\n    system=None,\n    temperature=1.0,\n    stop_sequences=[],\n    tools=None,\n    thinking=False,\n    thinking_budget=1024\n):</code></pre>\n<p>The thinking budget sets the maximum tokens Claude can use for reasoning. The minimum value is 1024 tokens, and your <code>max_tokens</code> parameter must be greater than your thinking budget.</p>\n<p>Add the thinking configuration to your API parameters:</p>\n<pre><code>if thinking:\n    params[\"thinking\"] = {\n        \"type\": \"enabled\",\n        \"budget\": thinking_budget\n    }</code></pre>\n<p>Then call it with thinking enabled:</p>\n<pre><code>chat(messages, thinking=True)</code></pre>\n<h2>Testing Redacted Responses</h2>\n<p>For testing purposes, you can force Claude to return a redacted thinking block by sending a special trigger string. This helps ensure your application handles redacted responses gracefully without crashing.</p>\n<p>Extended thinking is a powerful feature when you need Claude to tackle complex reasoning tasks, but use it judiciously given the cost and latency implications. Start with standard prompting, optimize thoroughly, then add thinking when you need that extra reasoning capability.</p>\n</div>\n</div>\n<div>\n<h4 class=\"sj-text-downloads\"><span>Downloads</span></h4>\n<ul class=\"no-bullet\">\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic/assets/1762980359/001_thinking_complete.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>001_thinking_complete.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic/assets/1762980359/001_thinking.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>001_thinking.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n</ul>\n</div>\n",
+  "videoIds": [
+    "botr_LRMLW8RN_Akyo8gQO_div",
+    "botr_LRMLW8RN_Akyo8gQO_div_jwpsrv",
+    "botr_LRMLW8RN_Akyo8gQO_div_gapro",
+    "botr_LRMLW8RN_Akyo8gQO_div_related"
+  ],
+  "duration": 421.4666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/0hsfWGTZ.srt",
+    "https://cdn.jwplayer.com/tracks/qYnW1fg3.srt",
+    "https://cdn.jwplayer.com/tracks/fVKlgUhw.srt",
+    "https://cdn.jwplayer.com/tracks/eqQC5Bgv.srt",
+    "https://cdn.jwplayer.com/tracks/LHez9e1T.srt",
+    "https://cdn.jwplayer.com/tracks/Xk9lkEh7.srt",
+    "https://cdn.jwplayer.com/tracks/cAjWcBrN.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/0hsfWGTZ.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

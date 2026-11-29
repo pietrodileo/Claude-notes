@@ -1,0 +1,91 @@
+{
+  "section": "Accessing Claude with the API",
+  "title": "Accessing the API",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287726",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 439px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623274%2F03_-_001_-_Accessing_the_API_01.1748623274598.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623275%2F03_-_001_-_Accessing_the_API_03.1748623275310.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623276%2F03_-_001_-_Accessing_the_API_05.1748623276722.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623277%2F03_-_001_-_Accessing_the_API_08.1748623277503.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623278%2F03_-_001_-_Accessing_the_API_10.1748623278148.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623278%2F03_-_001_-_Accessing_the_API_11.1748623278717.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623279%2F03_-_001_-_Accessing_the_API_13.1748623279317.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623280%2F03_-_001_-_Accessing_the_API_15.1748623279963.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623281%2F03_-_001_-_Accessing_the_API_17.1748623281653.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623282%2F03_-_001_-_Accessing_the_API_19.1748623282180.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287726#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_Ju43Csrd_Akyo8gQO_div"
+    }
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/fY9L5XMD.srt",
+    "https://cdn.jwplayer.com/tracks/UHv8B36j.srt",
+    "https://cdn.jwplayer.com/tracks/3AiBaVAo.srt",
+    "https://cdn.jwplayer.com/tracks/XYN8iz1C.srt",
+    "https://cdn.jwplayer.com/tracks/j4YyB11x.srt",
+    "https://cdn.jwplayer.com/tracks/hw1sJ9EQ.srt",
+    "https://cdn.jwplayer.com/tracks/o1qYhbev.srt"
+  ],
+  "duration": 318.3,
+  "videoIds": [
+    "botr_Ju43Csrd_Akyo8gQO_div",
+    "botr_Ju43Csrd_Akyo8gQO_div_jwpsrv",
+    "botr_Ju43Csrd_Akyo8gQO_div_gapro",
+    "botr_Ju43Csrd_Akyo8gQO_div_related"
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>When building applications with Claude, understanding the complete request lifecycle helps you make better architectural decisions and debug issues more effectively. Let's walk through what happens from the moment a user clicks \"send\" in your chat interface to when Claude's response appears on screen.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623274%2F03_-_001_-_Accessing_the_API_01.1748623274598.png\"/>\n<h2>The Five-Step Request Flow</h2>\n<p>Every interaction with Claude follows a predictable pattern with five distinct phases: request to server, request to Anthropic API, model processing, response to server, and response to client.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623275%2F03_-_001_-_Accessing_the_API_03.1748623275310.png\"/>\n<h2>Why You Need a Server</h2>\n<p>You should never make requests to the Anthropic API directly from client-side code. Here's why:</p>\n<ul>\n<li>API requests require a secret API key for authentication</li>\n<li>Exposing this key in client code creates a serious security vulnerability</li>\n<li>Anyone could extract the key and make unauthorized requests</li>\n</ul>\n<p>Instead, your web or mobile app sends requests to your own server, which then communicates with the Anthropic API using the securely stored key.</p>\n<h2>Making API Requests</h2>\n<p>When your server contacts the Anthropic API, you can use either an official SDK or make plain HTTP requests. Anthropic provides SDKs for Python, TypeScript, JavaScript, Go, and Ruby.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623276%2F03_-_001_-_Accessing_the_API_05.1748623276722.png\"/>\n<p>Every request must include these essential fields:</p>\n<ul>\n<li><strong>API Key</strong> - Identifies your request to Anthropic</li>\n<li><strong>Model</strong> - Name of the model to use (like \"claude-3-sonnet\")</li>\n<li><strong>Messages</strong> - List containing the user's input text</li>\n<li><strong>Max Tokens</strong> - Limit for how many tokens Claude can generate</li>\n</ul>\n<h2>Inside Claude's Processing</h2>\n<p>Once Anthropic receives your request, Claude processes it through four main stages: tokenization, embedding, contextualization, and generation.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623277%2F03_-_001_-_Accessing_the_API_08.1748623277503.png\"/>\n<h3>Tokenization</h3>\n<p>Claude first breaks your input text into smaller chunks called tokens. These can be whole words, parts of words, spaces, or symbols. For simplicity, think of each word as one token.</p>\n<h3>Embedding</h3>\n<p>Each token gets converted into an embedding - a long list of numbers that represents all possible meanings of that word. Think of embeddings as numerical definitions that capture semantic relationships.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623278%2F03_-_001_-_Accessing_the_API_10.1748623278148.png\"/>\n<p>Words often have multiple meanings. For example, \"quantum\" could refer to:</p>\n<ul>\n<li>A discrete unit of physical quantity (physics)</li>\n<li>Quantum mechanics or quantum physics concepts</li>\n<li>Something extremely small or subatomic</li>\n<li>Quantum computing applications</li>\n</ul>\n<h3>Contextualization</h3>\n<p>Claude refines each embedding based on surrounding words to determine the most likely meaning in context. This process adjusts the numerical representations to highlight the appropriate definition.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623278%2F03_-_001_-_Accessing_the_API_11.1748623278717.png\"/>\n<h3>Generation</h3>\n<p>The contextualized embeddings pass through an output layer that calculates probabilities for each possible next word. Claude doesn't always pick the highest probability word - it uses a mix of probability and controlled randomness to create natural, varied responses.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623279%2F03_-_001_-_Accessing_the_API_13.1748623279317.png\"/>\n<p>After selecting each word, Claude adds it to the sequence and repeats the entire process for the next word.</p>\n<h2>When Claude Stops Generating</h2>\n<p>After each token, Claude checks several conditions to decide whether to continue:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623280%2F03_-_001_-_Accessing_the_API_15.1748623279963.png\"/>\n<ul>\n<li><strong>Max tokens reached</strong> - Has it hit the limit you specified?</li>\n<li><strong>Natural ending</strong> - Did it generate an end-of-sequence token?</li>\n<li><strong>Stop sequence</strong> - Did it encounter a predefined stop phrase?</li>\n</ul>\n<h2>The API Response</h2>\n<p>When generation completes, the API sends back a structured response containing:</p>\n<ul>\n<li><strong>Message</strong> - The generated text</li>\n<li><strong>Usage</strong> - Count of input and output tokens</li>\n<li><strong>Stop Reason</strong> - Why generation ended</li>\n</ul>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623281%2F03_-_001_-_Accessing_the_API_17.1748623281653.png\"/>\n<p>Your server receives this response and forwards the generated text back to your client application, where it appears in the user interface.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623282%2F03_-_001_-_Accessing_the_API_19.1748623282180.png\"/>\n<h2>Key Takeaways</h2>\n<p>Understanding this flow helps you:</p>\n<ul>\n<li>Design secure architectures that protect your API keys</li>\n<li>Set appropriate token limits for your use case</li>\n<li>Handle different stop reasons in your application logic</li>\n<li>Debug issues by understanding where they might occur in the pipeline</li>\n</ul>\n<p>Don't worry about memorizing every detail - the goal is familiarizing yourself with the terminology and overall process you'll encounter when working with Claude's API.</p>\n</div>\n</div>\n",
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/fY9L5XMD.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

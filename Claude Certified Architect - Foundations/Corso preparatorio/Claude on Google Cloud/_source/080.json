@@ -1,0 +1,45 @@
+{
+  "section": "Anthropic apps - Claude Code and computer use",
+  "title": "Parallelizing Claude Code",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289241",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [],
+  "links": [],
+  "videos": [
+    {
+      "id": "botr_pKm8CLzM_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "",
+  "videoIds": [
+    "botr_pKm8CLzM_Akyo8gQO_div",
+    "botr_pKm8CLzM_Akyo8gQO_div_jwpsrv",
+    "botr_pKm8CLzM_Akyo8gQO_div_gapro",
+    "botr_pKm8CLzM_Akyo8gQO_div_related"
+  ],
+  "duration": 492.6333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/gPhAhRpV.srt",
+    "https://cdn.jwplayer.com/tracks/1Y8aTCQj.srt",
+    "https://cdn.jwplayer.com/tracks/cowobBsL.srt",
+    "https://cdn.jwplayer.com/tracks/HVQhmCJ7.srt",
+    "https://cdn.jwplayer.com/tracks/yt4rJrpW.srt",
+    "https://cdn.jwplayer.com/tracks/LUlPu43P.srt",
+    "https://cdn.jwplayer.com/tracks/iaYOZRUP.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/gPhAhRpV.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

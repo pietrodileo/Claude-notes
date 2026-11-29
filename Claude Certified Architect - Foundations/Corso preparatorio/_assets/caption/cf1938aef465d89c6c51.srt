@@ -1,0 +1,519 @@
+1
+00:00:00,031 --> 00:00:02,956
+The hybrid-based retrieval approach that we have implemented
+
+2
+00:00:02,996 --> 00:00:05,522
+is working pretty well. So as we saw at the
+
+3
+00:00:05,602 --> 00:00:08,648
+end of the last video, if we search for what happened with this incident,
+
+4
+00:00:09,109 --> 00:00:11,936
+we're going to get first the cybersecurity and then software engineering.
+
+5
+00:00:12,718 --> 00:00:15,704
+However, there are still some weak points inside
+
+6
+00:00:15,724 --> 00:00:18,951
+our retrieval process. Let me show you an example.
+
+7
+00:00:18,931 --> 00:00:21,614
+I'm going to update the query here to be, what
+
+8
+00:00:21,653 --> 00:00:24,356
+do the engineering team? And notice I put in not engineering,
+
+9
+00:00:24,376 --> 00:00:27,079
+but just in abbreviation of ENG. What
+
+10
+00:00:27,100 --> 00:00:29,623
+do the engineering team do with incident 2023?
+
+11
+00:00:30,504 --> 00:00:33,146
+So now that I am asking specifically about the engineering
+
+12
+00:00:33,186 --> 00:00:35,969
+team and the incident, I would kind of expect
+
+13
+00:00:36,170 --> 00:00:38,933
+to see section two pop up a little bit. Because remember,
+
+14
+00:00:39,194 --> 00:00:41,716
+section two is about software engineering and the
+
+15
+00:00:41,737 --> 00:00:44,240
+software engineering team and inside of the body
+
+16
+00:00:44,320 --> 00:00:47,182
+of the section, there is mention of this incident.
+
+17
+00:00:47,162 --> 00:00:49,671
+So now this query in my mind personally, I think
+
+18
+00:00:49,731 --> 00:00:52,502
+this really is the most relevant section. But
+
+19
+00:00:52,542 --> 00:00:55,191
+if I rerun this, we're going to see that we still end
+
+20
+00:00:55,252 --> 00:00:57,780
+up getting section 10 and then section
+
+21
+00:00:57,801 --> 00:01:00,351
+2. So it's clear that even though
+
+22
+00:01:00,371 --> 00:01:03,256
+we have added in a lot of complexity, well, again,
+
+23
+00:01:03,377 --> 00:01:06,100
+still a couple of rough edges. So in this video,
+
+24
+00:01:06,120 --> 00:01:08,905
+we're going to take a look at yet another technique that we can add in to
+
+25
+00:01:08,924 --> 00:01:11,728
+improve our retrieval accuracy. This technique
+
+26
+00:01:11,808 --> 00:01:14,453
+is referred to as re-ranking. And the
+
+27
+00:01:14,632 --> 00:01:17,376
+idea behind this is super simple. After
+
+28
+00:01:17,417 --> 00:01:20,021
+going through everything that we just covered in the last video, so we're going
+
+29
+00:01:20,040 --> 00:01:22,584
+to still run our vector index and the BM25 index
+
+30
+00:01:22,945 --> 00:01:25,468
+and merge the results, we're then going to add in another
+
+31
+00:01:25,709 --> 00:01:28,894
+post-processing step. Something called a re-ranker.
+
+32
+00:01:29,174 --> 00:01:31,799
+The re-ranker is going to take some number of our search
+
+33
+00:01:31,838 --> 00:01:34,462
+results and pass them off to Claude inside of a prompt.
+
+34
+00:01:35,063 --> 00:01:37,668
+So here's a sample prompt that we might use for
+
+35
+00:01:37,787 --> 00:01:40,292
+a re-ranker. We are going to ask Claude to take
+
+36
+00:01:40,311 --> 00:01:42,816
+a look at the user's question, specifically what
+
+37
+00:01:42,876 --> 00:01:45,400
+happened with incident so and so, and then we're going to
+
+38
+00:01:45,439 --> 00:01:48,123
+provide all the different documents that we have currently found
+
+39
+00:01:48,164 --> 00:01:50,727
+that seem to be somehow related to the user's
+
+40
+00:01:50,787 --> 00:01:53,371
+question. And then we're going to give Claude a very simple
+
+41
+00:01:53,451 --> 00:01:56,477
+task. We're going to ask Claude to return the three
+
+42
+00:01:56,716 --> 00:01:59,281
+most relevant. And it doesn't have to be three, just me
+
+43
+00:01:59,421 --> 00:02:02,245
+some number of the most relevant documents in
+
+44
+00:02:02,424 --> 00:02:05,069
+order of decreasing relevance. So in other words,
+
+45
+00:02:05,390 --> 00:02:08,354
+go through all the supposedly relevant documents and
+
+46
+00:02:08,394 --> 00:02:11,358
+just reorder them or re-rank them so
+
+47
+00:02:11,399 --> 00:02:14,443
+that the most relevant document is at the top.
+
+48
+00:02:14,423 --> 00:02:17,045
+So Claude is going to take in the instructions and of course it's
+
+49
+00:02:17,086 --> 00:02:19,810
+going to execute the task perfectly and send us back
+
+50
+00:02:19,949 --> 00:02:23,033
+a reorder list of relevant documents.
+
+51
+00:02:23,054 --> 00:02:25,717
+To understand how this really works, let's take a look at a notebook
+
+52
+00:02:25,798 --> 00:02:29,081
+where I have implemented this reranking strategy. So
+
+53
+00:02:29,163 --> 00:02:31,945
+back over here, I've opened up a new notebook called 006
+
+54
+00:02:32,586 --> 00:02:35,110
+underscore reranking. There is a ton of
+
+55
+00:02:35,211 --> 00:02:37,734
+setup code inside of here, and then eventually we get to the
+
+56
+00:02:37,813 --> 00:02:40,437
+implementation of a function called re-rankerfn.
+
+57
+00:02:40,938 --> 00:02:44,082
+This function is going to be called automatically by the retriever, after
+
+58
+00:02:44,103 --> 00:02:46,606
+we have ran the initial search process with the
+
+59
+00:02:46,727 --> 00:02:49,450
+vector index and the BM25 index. So we've already
+
+60
+00:02:49,471 --> 00:02:52,174
+gotten back the initial results, we've already merged them, and
+
+61
+00:02:52,193 --> 00:02:54,798
+now we're going to take these merge results and pass them into
+
+62
+00:02:54,837 --> 00:02:57,991
+this re-ranker function. So
+
+63
+00:02:58,111 --> 00:03:00,656
+we are going to iterate over all those documents that we found.
+
+64
+00:03:01,157 --> 00:03:04,080
+We're going to print them up in a nicely formatted XML structure.
+
+65
+00:03:04,823 --> 00:03:07,445
+We're then going to insert that list into a larger prompt,
+
+66
+00:03:07,586 --> 00:03:10,390
+the one you see right here. This prompt is asking Claude
+
+67
+00:03:10,570 --> 00:03:13,115
+to take a look at the user's question and take
+
+68
+00:03:13,175 --> 00:03:15,778
+a look at the documents that we have found already. We are then
+
+69
+00:03:15,818 --> 00:03:18,703
+going to ask Claude to return a list of documents
+
+70
+00:03:18,903 --> 00:03:21,828
+in order of decreasing relevance. So the first
+
+71
+00:03:21,867 --> 00:03:24,491
+documents we get back should be the most relevant
+
+72
+00:03:24,551 --> 00:03:27,064
+results. Then as usual,
+
+73
+00:03:27,305 --> 00:03:30,510
+we're going to go ahead and use a Assistant
+
+74
+00:03:30,671 --> 00:03:33,236
+Message Prefill and a Stop Sequence just to ensure that we get
+
+75
+00:03:33,276 --> 00:03:36,021
+back some well-formatted JSON. Remember, we could
+
+76
+00:03:36,143 --> 00:03:38,687
+use tools here to ensure that we get back well-structured
+
+77
+00:03:38,728 --> 00:03:41,233
+JSON, but in this case, it would be a lot of
+
+78
+00:03:41,293 --> 00:03:44,038
+extra work just to get some structured data back.
+
+79
+00:03:44,057 --> 00:03:46,582
+And I think using this Prefill with the Stop Sequence is
+
+80
+00:03:46,723 --> 00:03:49,469
+definitely appropriate. Now, before I say anything
+
+81
+00:03:49,530 --> 00:03:52,275
+else, there's something I want to clarify that might be a little confusing.
+
+82
+00:03:52,514 --> 00:03:55,580
+You'll notice that in this prompt, I'm referring to some document
+
+83
+00:03:55,700 --> 00:03:58,526
+IDs all over the place. But in the diagram
+
+84
+00:03:58,545 --> 00:04:01,390
+I showed you just a moment ago, there is no mention of any IDs
+
+85
+00:04:01,431 --> 00:04:04,856
+whatsoever. So what are these document IDs exactly?
+
+86
+00:04:04,836 --> 00:04:07,341
+Well, it really comes down to efficiency. If we
+
+87
+00:04:07,420 --> 00:04:10,145
+use the prompt I showed you in that diagram just a moment ago and
+
+88
+00:04:10,186 --> 00:04:12,810
+asked Claude to just give us back the most
+
+89
+00:04:12,871 --> 00:04:15,735
+relevant documents or text chunks, we're essentially asking
+
+90
+00:04:15,794 --> 00:04:18,420
+Claude to send us back the full text of every
+
+91
+00:04:18,459 --> 00:04:21,043
+single text chunk. This would be extremely inefficient
+
+92
+00:04:21,165 --> 00:04:24,430
+because we would just be sitting around and waiting for Claude to copy
+
+93
+00:04:24,470 --> 00:04:27,074
+the text out of each individual chunk. So a
+
+94
+00:04:27,113 --> 00:04:29,737
+better solution would be to generate some random
+
+95
+00:04:29,836 --> 00:04:32,620
+IDs ahead of time and assign them to each document
+
+96
+00:04:32,699 --> 00:04:35,382
+or essentially text chunk. And then ask Claude to
+
+97
+00:04:35,663 --> 00:04:38,766
+just return those IDs. This will be significantly
+
+98
+00:04:38,906 --> 00:04:41,610
+more efficient because Claude can return just a very
+
+99
+00:04:41,709 --> 00:04:44,271
+simple little bit of text that's going to tell us the exact order
+
+100
+00:04:44,353 --> 00:04:47,115
+of chunks that we should be making use of. Well,
+
+101
+00:04:47,196 --> 00:04:49,958
+now that we understand how everything is working, let's actually run
+
+102
+00:04:49,999 --> 00:04:53,322
+the notebook and see if we get some reasonable results.
+
+103
+00:04:53,302 --> 00:04:55,846
+Now, I've already ran all the different cells inside of here. Make
+
+104
+00:04:55,886 --> 00:04:58,610
+sure you run all the cells as well. I'll
+
+105
+00:04:58,630 --> 00:05:01,435
+go down a little bit and get
+
+106
+00:05:01,454 --> 00:05:04,160
+down to the very bottom here. We're going to ask that same question as
+
+107
+00:05:04,220 --> 00:05:07,365
+before. What happened with incident 2023? So
+
+108
+00:05:07,384 --> 00:05:09,968
+I'll run that and I'll get back same results we
+
+109
+00:05:10,009 --> 00:05:12,552
+had previously back when we had the just hybrid
+
+110
+00:05:12,653 --> 00:05:15,197
+approach. So I got section 10 and then section
+
+111
+00:05:15,257 --> 00:05:18,021
+two. So nothing bad. But now I'm going to update
+
+112
+00:05:18,062 --> 00:05:20,781
+the query. to the one that gave us just a little
+
+113
+00:05:20,821 --> 00:05:23,524
+bit of trouble a moment ago with the hybrid approach.
+
+114
+00:05:23,865 --> 00:05:26,670
+So what did the engineering team do with Incident
+
+115
+00:05:26,690 --> 00:05:29,375
+2023? And again, my expectation here, my
+
+116
+00:05:29,415 --> 00:05:31,980
+real hope is to see section two pop up
+
+117
+00:05:32,000 --> 00:05:34,624
+to the top. There's no guarantee that's going to happen. You
+
+118
+00:05:34,665 --> 00:05:37,189
+might get different results than I, but that's personally what
+
+119
+00:05:37,209 --> 00:05:40,165
+I'm going to hope for. So I'm going to run this. And
+
+120
+00:05:40,204 --> 00:05:42,911
+then sure enough, we do, in fact, get software engineering
+
+121
+00:05:42,990 --> 00:05:45,817
+popped up to the top. So that's definitely a good
+
+122
+00:05:45,956 --> 00:05:48,843
+result. Claude has noticed that the user
+
+123
+00:05:48,884 --> 00:05:51,870
+query here really cared about specifically the software
+
+124
+00:05:51,949 --> 00:05:54,656
+engineering team and their relationship to this incident.
+
+125
+00:05:55,677 --> 00:05:58,262
+Well, adding in this re-ranker was definitely a success.
+
+126
+00:05:58,824 --> 00:06:01,329
+On the downside, it increases the latency of our
+
+127
+00:06:01,350 --> 00:06:03,975
+search pipeline, because now we have to wait for a Claude
+
+128
+00:06:04,016 --> 00:06:06,581
+to resolve. But on the plus side, it also
+
+129
+00:06:06,620 --> 00:06:09,286
+without a doubt increases the accuracy of our search
+
+130
+00:06:09,307 --> 00:06:09,968
+pipeline.

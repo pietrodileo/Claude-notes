@@ -1,0 +1,73 @@
+{
+  "section": "Prompt engineering",
+  "title": "Prompt engineering",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276749",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 439px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557936%2F07_-_001_-_Prompt_Engineering_00.1748557935959.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557936%2F07_-_001_-_Prompt_Engineering_01.1748557936587.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557937%2F07_-_001_-_Prompt_Engineering_19.1748557937125.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276749#"
+    },
+    {
+      "text": "002_prompting_completed.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1746565669/002_prompting_completed.ipynb"
+    },
+    {
+      "text": "001_prompting.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1746565669/001_prompting.ipynb"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_tyuXJDAP_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Prompt engineering is about taking a prompt you've written and improving it to get more reliable, higher-quality outputs. This process involves writing an initial prompt, evaluating its performance, then systematically applying engineering techniques to improve it step by step.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557936%2F07_-_001_-_Prompt_Engineering_00.1748557935959.png\"/>\n<h2>The Iterative Improvement Process</h2>\n<p>The approach follows a clear cycle: set a goal, write an initial prompt, evaluate it, apply a prompt engineering technique, then re-evaluate to verify better performance. This cycle repeats as you refine your prompt.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557936%2F07_-_001_-_Prompt_Engineering_01.1748557936587.png\"/>\n<p>For this tutorial series, we'll work on a practical example: creating a prompt that generates one-day meal plans for athletes based on their height, weight, physical goals, and dietary restrictions.</p>\n<h2>Setting Up the Evaluation Pipeline</h2>\n<p>The evaluation uses an improved version of the pipeline from previous modules, wrapped in a <code>PromptEvaluator</code> class that handles dataset generation and model grading. The class supports concurrency to speed up the evaluation process:</p>\n<pre><code>evaluator = PromptEvaluator(max_concurrent_tasks=5)</code></pre>\n<p>Start with a low concurrency value (like 3) to avoid rate limit errors. You can adjust this based on your API quota.</p>\n<h2>Generating Test Data</h2>\n<p>The <code>generate_dataset</code> method creates test cases for your prompt. You need to specify:</p>\n<ul>\n<li>A task description explaining what your prompt should do</li>\n<li>A specification of the inputs your prompt requires</li>\n<li>The number of test cases to generate</li>\n</ul>\n<p>For the meal planning example:</p>\n<pre><code>dataset = evaluator.generate_dataset(\n    task_description=\"Write a compact, concise 1 day meal plan for a single athlete\",\n    prompt_inputs_spec={\n        \"height\": \"Athlete's height in cm\",\n        \"weight\": \"Athlete's weight in kg\", \n        \"goal\": \"Goal of the athlete\",\n        \"restrictions\": \"Dietary restrictions of the athlete\"\n    },\n    num_cases=3\n)</code></pre>\n<h2>Writing Your Initial Prompt</h2>\n<p>Start with a simple, naive prompt to establish a baseline. The <code>run_prompt</code> function receives the test case inputs and should return the model's response:</p>\n<pre><code>def run_prompt(prompt_inputs):\n    prompt = f\"\"\"\n    What should this person eat?\n    \n    - Height: {prompt_inputs[\"height\"]}\n    - Weight: {prompt_inputs[\"weight\"]}\n    - Goal: {prompt_inputs[\"goal\"]}\n    - Dietary restrictions: {prompt_inputs[\"restrictions\"]}\n    \"\"\"\n    \n    messages = []\n    add_user_message(messages, prompt)\n    return chat(messages)\n</code></pre>\n<h2>Running the Evaluation</h2>\n<p>The evaluation process compares your prompt's output against expected criteria. You can add extra criteria to guide the grading:</p>\n<pre><code>results = evaluator.run_evaluation(\n    run_prompt_function=run_prompt,\n    dataset_file=\"dataset.json\",\n    extra_criteria=\"\"\"\n    The output should include:\n    - Daily caloric total\n    - Macronutrient breakdown  \n    - Meals with exact foods, portions, and timing\n    \"\"\"\n)</code></pre>\n<h2>Analyzing Results</h2>\n<p>The evaluation generates an <code>output.html</code> file that you can open in your browser. This report shows detailed results for each test case, including scores, reasoning, and the actual output generated by your prompt.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557937%2F07_-_001_-_Prompt_Engineering_19.1748557937125.png\"/>\n<p>Don't be discouraged by low initial scores - that's expected! The initial prompt in this example scored only 2.3 out of 10, but this gives you a clear baseline to improve from.</p>\n<h2>What's Next</h2>\n<p>With your baseline established, you can now systematically apply prompt engineering techniques like being more specific, adding output formatting requirements, using structured prompts, and implementing multi-shot examples. Each technique should improve your evaluation score, giving you measurable progress toward your goal.</p>\n</div>\n</div>\n<div>\n<h4 class=\"sj-text-downloads\"><span>Downloads</span></h4>\n<ul class=\"no-bullet\">\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1746565669/002_prompting_completed.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>002_prompting_completed.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1746565669/001_prompting.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>001_prompting.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n</ul>\n</div>\n",
+  "videoIds": [
+    "botr_tyuXJDAP_Akyo8gQO_div",
+    "botr_tyuXJDAP_Akyo8gQO_div_jwpsrv",
+    "botr_tyuXJDAP_Akyo8gQO_div_gapro",
+    "botr_tyuXJDAP_Akyo8gQO_div_related"
+  ],
+  "duration": 650.4,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Hindi",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/SGkmoEZa.srt",
+    "https://cdn.jwplayer.com/tracks/2MuR1WBe.srt",
+    "https://cdn.jwplayer.com/tracks/2dMFggh4.srt",
+    "https://cdn.jwplayer.com/tracks/SWAI74tJ.srt",
+    "https://cdn.jwplayer.com/tracks/NUVSuSx0.srt",
+    "https://cdn.jwplayer.com/tracks/jLJiPePt.srt",
+    "https://cdn.jwplayer.com/tracks/JZgkNvZO.srt",
+    "https://cdn.jwplayer.com/tracks/LRn1zFuH.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/SGkmoEZa.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

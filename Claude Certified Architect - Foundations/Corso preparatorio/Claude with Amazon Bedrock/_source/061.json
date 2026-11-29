@@ -1,0 +1,77 @@
+{
+  "section": "Model Context Protocol",
+  "title": "Introducing MCP",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276798",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559635%2F11_-_001_-_Introducing_MCP_01.1748559635516.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559636%2F11_-_001_-_Introducing_MCP_03.1748559636106.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559636%2F11_-_001_-_Introducing_MCP_05.1748559636704.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559637%2F11_-_001_-_Introducing_MCP_08.1748559637200.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559637%2F11_-_001_-_Introducing_MCP_09.1748559637601.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559638%2F11_-_001_-_Introducing_MCP_12.1748559637997.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276798#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_dAITNpmW_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Model Context Protocol (MCP) is a communication layer that provides Claude with context and tools without requiring you to write a bunch of tedious integration code. Instead of building every tool function yourself, MCP shifts that burden to specialized servers that handle the heavy lifting.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559635%2F11_-_001_-_Introducing_MCP_01.1748559635516.png\"/>\n<p>When you first encounter MCP, you'll see diagrams showing the basic architecture: an MCP Client (your server) connects to MCP Servers that contain tools, prompts, and resources. Each MCP Server acts as an interface to outside services like GitHub, AWS, or databases.</p>\n<h2>The Problem MCP Solves</h2>\n<p>Let's say you're building a chat interface where users can ask Claude about their GitHub data - questions like \"What open pull requests are there across all my repositories?\" To handle this without MCP, you'd need to create tools for every GitHub operation you want to support.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559636%2F11_-_001_-_Introducing_MCP_03.1748559636106.png\"/>\n<p>GitHub has massive functionality - repositories, pull requests, issues, projects, and much more. Building a complete GitHub integration means authoring an incredible number of tool schemas and functions:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559636%2F11_-_001_-_Introducing_MCP_05.1748559636704.png\"/>\n<p>This creates a lot of code that you have to write, test, and maintain. That's where MCP comes in.</p>\n<h2>How MCP Works</h2>\n<p>MCP shifts the burden of tool definitions and execution from your server to dedicated MCP Servers. Instead of writing all those GitHub tools yourself, you connect to a GitHub MCP Server that already has them implemented.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559637%2F11_-_001_-_Introducing_MCP_08.1748559637200.png\"/>\n<p>The MCP Server acts as a wrapper around the outside service, providing pre-built tools that Claude can use. You get access to all that GitHub functionality without writing any of the integration code yourself.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559637%2F11_-_001_-_Introducing_MCP_09.1748559637601.png\"/>\n<h2>Common Questions</h2>\n<h3>Who authors MCP Servers?</h3>\n<p>Anyone can create an MCP Server implementation. Often, service providers themselves will make their own official implementations. For example, AWS might release an official MCP Server with tools for their various services.</p>\n<h3>How is this different from calling APIs directly?</h3>\n<p>When you call a service's API directly, you still have to write the tool schemas and function implementations yourself. MCP Servers provide those tool schemas and functions already defined for you, saving you development time.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559638%2F11_-_001_-_Introducing_MCP_12.1748559637997.png\"/>\n<h3>Isn't MCP just the same as tool use?</h3>\n<p>This is a common misconception. MCP Servers and tool use are complementary but different concepts. Tool use is about Claude calling functions to accomplish tasks. MCP is about who provides those functions - instead of you writing them, someone else has already implemented them in an MCP Server.</p>\n<p>The key insight is that MCP Servers provide tool schemas and functions already defined for you, while direct tool use requires you to author everything yourself. Both involve Claude using tools, but MCP dramatically reduces the development work required on your end.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_dAITNpmW_Akyo8gQO_div",
+    "botr_dAITNpmW_Akyo8gQO_div_jwpsrv",
+    "botr_dAITNpmW_Akyo8gQO_div_gapro",
+    "botr_dAITNpmW_Akyo8gQO_div_related"
+  ],
+  "duration": 280.9333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Hindi",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/89SMQPfv.srt",
+    "https://cdn.jwplayer.com/tracks/IJNFoPZH.srt",
+    "https://cdn.jwplayer.com/tracks/5v8OIV3W.srt",
+    "https://cdn.jwplayer.com/tracks/gvKwND5W.srt",
+    "https://cdn.jwplayer.com/tracks/j5neCkMQ.srt",
+    "https://cdn.jwplayer.com/tracks/TM2gKjFL.srt",
+    "https://cdn.jwplayer.com/tracks/ir3GjbcV.srt",
+    "https://cdn.jwplayer.com/tracks/RKtCpFhb.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/89SMQPfv.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

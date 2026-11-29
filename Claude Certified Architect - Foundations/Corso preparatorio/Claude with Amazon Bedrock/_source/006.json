@@ -1,0 +1,47 @@
+{
+  "section": "Working with the API",
+  "title": "Chat bot exercise",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276725",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 439px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [],
+  "links": [],
+  "videos": [
+    {
+      "id": "botr_jIDW8lGe_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "",
+  "videoIds": [
+    "botr_jIDW8lGe_Akyo8gQO_div",
+    "botr_jIDW8lGe_Akyo8gQO_div_jwpsrv",
+    "botr_jIDW8lGe_Akyo8gQO_div_gapro",
+    "botr_jIDW8lGe_Akyo8gQO_div_related"
+  ],
+  "duration": 313.2666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Hindi",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/UiWupPt4.srt",
+    "https://cdn.jwplayer.com/tracks/hLCijg1I.srt",
+    "https://cdn.jwplayer.com/tracks/7PdGij0T.srt",
+    "https://cdn.jwplayer.com/tracks/oY2ZjSIY.srt",
+    "https://cdn.jwplayer.com/tracks/qlSvXUYe.srt",
+    "https://cdn.jwplayer.com/tracks/Tc8W8UFy.srt",
+    "https://cdn.jwplayer.com/tracks/VJRf0aDo.srt",
+    "https://cdn.jwplayer.com/tracks/jr94WhZR.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/UiWupPt4.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

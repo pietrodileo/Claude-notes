@@ -1,0 +1,67 @@
+{
+  "section": "Agents and workflows",
+  "title": "Agents and workflows",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287796",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748543103%2F11_-_001_-_Agents_and_Workflows_01.1748543103044.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748543103%2F11_-_001_-_Agents_and_Workflows_06.1748543103613.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748543104%2F11_-_001_-_Agents_and_Workflows_07.1748543103955.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748543104%2F11_-_001_-_Agents_and_Workflows_15.1748543104283.jpg"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287796#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_ZVhWpyWr_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Workflows and agents are strategies for handling user tasks that can't be completed by Claude in a single request. You've actually been creating both throughout this course - when you used tools and let Claude figure out how to complete tasks, that was an agent.</p>\n<h2>When to Use Workflows vs Agents</h2>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748543103%2F11_-_001_-_Agents_and_Workflows_01.1748543103044.jpg\"/>\n<p>The decision comes down to how well you understand the task:</p>\n<ul>\n<li><strong>Use workflows</strong> when you can picture the exact flow or steps that Claude should go through to solve a problem, or when your app's UX constrains users to a set of tasks</li>\n<li><strong>Use agents</strong> when you're not sure exactly what task or task parameters you'll give to Claude</li>\n</ul>\n<p>Workflows are a series of calls to Claude meant to solve a specific problem through a predetermined series of steps. Agents give Claude a goal and a set of tools, expecting Claude to figure out how to complete the goal through the provided tools.</p>\n<h2>Example: Image to CAD Workflow</h2>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748543103%2F11_-_001_-_Agents_and_Workflows_06.1748543103613.jpg\"/>\n<p>Let's look at a practical workflow example. Imagine building a web app where users drag and drop an image of a metal part, and you create a STEP file (an industry standard for 3D models) from it.</p>\n<p>Since we have a pretty good idea of exactly what to do when a user supplies an image file, and we can easily write all of this out with code as a predefined series of steps, this makes a perfect workflow candidate.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748543104%2F11_-_001_-_Agents_and_Workflows_07.1748543103955.jpg\"/>\n<p>Here's how the workflow breaks down:</p>\n<ol>\n<li>Feed an image into Claude, asking it to describe the object</li>\n<li>Based on the description, ask Claude to use the CadQuery library to model the object</li>\n<li>Create a rendering</li>\n<li>Ask Claude to grade the rendering against the original image. If there are issues, fix them</li>\n</ol>\n<h2>The Evaluator-Optimizer Pattern</h2>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748543104%2F11_-_001_-_Agents_and_Workflows_15.1748543104283.jpg\"/>\n<p>This modeling workflow is an example of an evaluator-optimizer pattern. Here's how it works:</p>\n<ul>\n<li><strong>Producer</strong>: Takes input and creates output (Claude using CadQuery to model the part and create a rendering)</li>\n<li><strong>Grader</strong>: Evaluates the output against some criteria</li>\n<li><strong>Feedback loop</strong>: If the grader doesn't accept the output, feedback goes back to the producer for improvement</li>\n<li><strong>Iteration</strong>: The cycle repeats until the grader accepts the output</li>\n</ul>\n<h2>Why Learn Workflow Patterns</h2>\n<p>The goal of identifying different workflows is to give you a set of repeatable recipes for implementing your own features. The Evaluator-Optimizer is one workflow pattern that has worked well for other engineers - consider using it in your own app!</p>\n<p>Remember, identifying workflows doesn't inherently do anything for us - we still have to write the actual code to implement them. But these patterns have proven successful for many engineers, so they're worth understanding and applying to your own projects.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_ZVhWpyWr_Akyo8gQO_div",
+    "botr_ZVhWpyWr_Akyo8gQO_div_jwpsrv",
+    "botr_ZVhWpyWr_Akyo8gQO_div_gapro",
+    "botr_ZVhWpyWr_Akyo8gQO_div_related"
+  ],
+  "duration": 262.1333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/aFFDcTyR.srt",
+    "https://cdn.jwplayer.com/tracks/wGkqKjiB.srt",
+    "https://cdn.jwplayer.com/tracks/8hCMcMrB.srt",
+    "https://cdn.jwplayer.com/tracks/pBXiwy8b.srt",
+    "https://cdn.jwplayer.com/tracks/eVyC52BX.srt",
+    "https://cdn.jwplayer.com/tracks/tP1gB2nc.srt",
+    "https://cdn.jwplayer.com/tracks/yT91dSAC.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/wGkqKjiB.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

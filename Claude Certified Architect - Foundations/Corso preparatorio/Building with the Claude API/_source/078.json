@@ -1,0 +1,79 @@
+{
+  "section": "Agents and workflows",
+  "title": "Chaining workflows",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287800",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 439px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748543144%2F11_-_003_-_Chaining_Workflows_03.1748543144730.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748543145%2F11_-_003_-_Chaining_Workflows_08.1748543145309.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748543145%2F11_-_003_-_Chaining_Workflows_09.1748543145813.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748543146%2F11_-_003_-_Chaining_Workflows_11.1748543146214.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748543146%2F11_-_003_-_Chaining_Workflows_13.1748543146542.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748543147%2F11_-_003_-_Chaining_Workflows_14.1748543146936.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748543148%2F11_-_003_-_Chaining_Workflows_17.1748543148012.jpg"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287800#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_HsDhRagL_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Chaining workflows might seem obvious at first, but they're actually one of the most useful patterns you'll encounter when working with Claude. This approach becomes especially valuable when you're dealing with complex tasks or long prompts that Claude struggles to handle consistently.</p>\n<h2>What is Workflow Chaining?</h2>\n<p>A chaining workflow breaks down a large, complex task into smaller, sequential subtasks. Instead of asking Claude to do everything at once, you split the work into focused steps that build on each other.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748543144%2F11_-_003_-_Chaining_Workflows_03.1748543144730.jpg\"/>\n<p>Here's a practical example: imagine you're building a social media marketing tool that creates and posts videos automatically. Rather than asking Claude to handle everything in one massive prompt, you could break it down like this:</p>\n<ul>\n<li>Find related trending topics on Twitter</li>\n<li>Select the most interesting topic (using Claude)</li>\n<li>Research the topic (using Claude)</li>\n<li>Write a script for a short format video (using Claude)</li>\n<li>Use an AI avatar and text-to-speech to create a video</li>\n<li>Post the video to social media</li>\n</ul>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748543145%2F11_-_003_-_Chaining_Workflows_08.1748543145309.jpg\"/>\n<h2>Why Chain Instead of One Big Prompt?</h2>\n<p>You might wonder why not just combine all the Claude tasks into a single prompt. The key benefit is focus - when you give Claude one specific task at a time, it can concentrate on doing that task well rather than juggling multiple requirements simultaneously.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748543145%2F11_-_003_-_Chaining_Workflows_09.1748543145813.jpg\"/>\n<p>The chaining approach offers several advantages:</p>\n<ul>\n<li>Split large tasks into smaller, non-parallelizable subtasks</li>\n<li>Optionally do non-LLM processing between each task</li>\n<li>Keep Claude focused on one aspect of the overall task</li>\n</ul>\n<h2>The Long Prompt Problem</h2>\n<p>Here's where chaining becomes really valuable. You'll often encounter situations where you need Claude to write content with many specific constraints. Let's say you want Claude to write a technical article, and you specify that it should:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748543146%2F11_-_003_-_Chaining_Workflows_11.1748543146214.jpg\"/>\n<ul>\n<li>Not mention that it's written by an AI</li>\n<li>Avoid using emojis</li>\n<li>Skip clichéd or overly casual language</li>\n<li>Write in a professional, technical tone</li>\n</ul>\n<p>Even with all these constraints clearly stated, Claude might still produce content that violates some of your rules. You might get back an article that still uses emojis, mentions AI authorship, or sounds unprofessional.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748543146%2F11_-_003_-_Chaining_Workflows_13.1748543146542.jpg\"/>\n<h2>The Chaining Solution</h2>\n<p>Instead of fighting with one massive prompt, use a two-step chaining approach:</p>\n<p><strong>Step 1:</strong> Send your initial prompt and accept that the first result might not be perfect. Claude will generate an article, but it might violate some of your constraints.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748543147%2F11_-_003_-_Chaining_Workflows_14.1748543146936.jpg\"/>\n<p><strong>Step 2:</strong> Make a follow-up request that focuses specifically on fixing the issues. Provide the article Claude just wrote and give it targeted revision instructions:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748543148%2F11_-_003_-_Chaining_Workflows_17.1748543148012.jpg\"/>\n<code>Revise the article provided below.\n\nFollow these steps to rewrite the article:\n1. Identify any location where the text identifies the author as an AI and remove them\n2. Find and remove all emojis  \n3. Locate any cringey writing and replace it with text that would be written by a technical writer</code>\n<p>This approach works because Claude can focus entirely on the revision task rather than trying to balance content creation with constraint adherence.</p>\n<h2>When to Use Chaining</h2>\n<p>Chaining workflows are particularly useful when:</p>\n<ul>\n<li>You have complex tasks with multiple requirements</li>\n<li>Claude consistently ignores some constraints in long prompts</li>\n<li>You need to process or validate outputs between steps</li>\n<li>You want to keep each interaction focused and manageable</li>\n</ul>\n<p>While chaining might seem like extra work, it often produces better results than trying to cram everything into a single prompt. The key is recognizing when a task is complex enough to benefit from being broken down into focused, sequential steps.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_HsDhRagL_Akyo8gQO_div",
+    "botr_HsDhRagL_Akyo8gQO_div_jwpsrv",
+    "botr_HsDhRagL_Akyo8gQO_div_gapro",
+    "botr_HsDhRagL_Akyo8gQO_div_related"
+  ],
+  "duration": 277.5,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/UpUu87iH.srt",
+    "https://cdn.jwplayer.com/tracks/Q9bS0Kay.srt",
+    "https://cdn.jwplayer.com/tracks/1nVMvIvh.srt",
+    "https://cdn.jwplayer.com/tracks/WT4Fd4Yx.srt",
+    "https://cdn.jwplayer.com/tracks/qXERXf82.srt",
+    "https://cdn.jwplayer.com/tracks/VdEEbUaB.srt",
+    "https://cdn.jwplayer.com/tracks/PLZnLABi.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/UpUu87iH.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

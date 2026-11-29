@@ -1,0 +1,93 @@
+{
+  "section": "Agents",
+  "title": "Parallelizing Claude Code",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276810",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559790%2F12_-_005_-_Parallelizing_Claude_Code_00.1748559790559.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559791%2F12_-_005_-_Parallelizing_Claude_Code_02.1748559791393.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559792%2F12_-_005_-_Parallelizing_Claude_Code_03.1748559791903.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559792%2F12_-_005_-_Parallelizing_Claude_Code_04.1748559792621.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559793%2F12_-_005_-_Parallelizing_Claude_Code_05.1748559792995.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559793%2F12_-_005_-_Parallelizing_Claude_Code_06.1748559793589.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559794%2F12_-_005_-_Parallelizing_Claude_Code_10.1748559794142.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559794%2F12_-_005_-_Parallelizing_Claude_Code_15.1748559794596.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559795%2F12_-_005_-_Parallelizing_Claude_Code_16.1748559795172.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559796%2F12_-_005_-_Parallelizing_Claude_Code_17.1748559796410.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276810#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_J2Ae5yre_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Running multiple instances of Claude Code in parallel is one of the biggest productivity gains you can achieve. Since Claude is lightweight, you can easily spin up several copies, assign each a different task, and have them work simultaneously. This effectively gives you a team of virtual software engineers working on your project.</p>\n<h2>The Challenge: File Conflicts</h2>\n<p>The main problem with parallel instances is that they might try to modify the same files at the same time. This can lead to conflicting or invalid code since each instance isn't aware of what the others are doing.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559790%2F12_-_005_-_Parallelizing_Claude_Code_00.1748559790559.png\"/>\n<p>The solution is to give each Claude instance its own separate workspace. Each instance works with its own copy of your project, makes changes in isolation, and then merges those changes back into your main project.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559791%2F12_-_005_-_Parallelizing_Claude_Code_02.1748559791393.png\"/>\n<h2>Git Worktrees</h2>\n<p>Git worktrees are perfect for this workflow. If your project is already managed by Git, you can use worktrees immediately. They're like an extension of Git's branching functionality that lets you create complete copies of your project in separate directories on your machine.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559792%2F12_-_005_-_Parallelizing_Claude_Code_03.1748559791903.png\"/>\n<p>Each worktree corresponds to a separate branch. You can have one folder for feature A and another for feature B, each containing a complete copy of your codebase. Then you run separate Claude Code instances in each worktree, working in total isolation.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559792%2F12_-_005_-_Parallelizing_Claude_Code_04.1748559792621.png\"/>\n<p>Once each Claude instance finishes its feature, you commit the work and merge it back into your main branch, just like merging any normal Git branch.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559793%2F12_-_005_-_Parallelizing_Claude_Code_05.1748559792995.png\"/>\n<h2>Automating Worktree Creation</h2>\n<p>This might sound complicated to manage, but you can delegate the entire workflow to Claude Code itself. You can write a prompt that asks Claude to:</p>\n<ol>\n<li>Create a new git worktree in a specific folder</li>\n<li>Symlink dependencies that aren't tracked by Git</li>\n<li>Launch a new VS Code instance in that directory</li>\n</ol>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559793%2F12_-_005_-_Parallelizing_Claude_Code_06.1748559793589.png\"/>\n<h2>Custom Commands</h2>\n<p>Rather than copying and pasting long prompts every time, you can create custom slash commands in Claude Code. Add a <code>.md</code> file to <code>.claude/commands</code> to create a custom command.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559794%2F12_-_005_-_Parallelizing_Claude_Code_10.1748559794142.png\"/>\n<p>The custom command can reference <code>$ARGUMENTS</code>, which gets replaced with whatever arguments you pass to your command. For example:</p>\n<ul>\n<li><code>/project:create_worktree feature_a</code> creates a worktree named \"feature_a\"</li>\n<li><code>/project:create_worktree develop</code> creates a worktree named \"develop\"</li>\n</ul>\n<h2>Parallel Development in Action</h2>\n<p>Here's how the complete workflow looks in practice. You can create multiple worktrees for different features:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559794%2F12_-_005_-_Parallelizing_Claude_Code_15.1748559794596.png\"/>\n<p>Each Claude instance works on its assigned task:</p>\n<ul>\n<li>Update document tests</li>\n<li>Add logging</li>\n<li>Add note-taking tools</li>\n<li>Add a subtract tool</li>\n</ul>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559795%2F12_-_005_-_Parallelizing_Claude_Code_16.1748559795172.png\"/>\n<h2>Merging Changes</h2>\n<p>When the features are complete, you can automate the merge process too. Create another custom command that tells Claude to:</p>\n<ol>\n<li>Change into the worktree directory</li>\n<li>Examine the latest commit</li>\n<li>Change back to the root directory</li>\n<li>Merge the worktree branch</li>\n<li>Handle any merge conflicts automatically</li>\n</ol>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559796%2F12_-_005_-_Parallelizing_Claude_Code_17.1748559796410.png\"/>\n<p>Claude can even resolve merge conflicts automatically based on its understanding of the changes made in each branch.</p>\n<h2>Results</h2>\n<p>This approach scales to as many parallel instances as you can manage. Instead of working on features sequentially, you can have multiple Claude instances developing different parts of your project simultaneously. It's like having your own team of developers, each working in their own isolated environment before bringing their work together.</p>\n<p>The productivity gains are substantial - you're essentially multiplying your development capacity by the number of parallel instances you run.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_J2Ae5yre_Akyo8gQO_div",
+    "botr_J2Ae5yre_Akyo8gQO_div_jwpsrv",
+    "botr_J2Ae5yre_Akyo8gQO_div_gapro",
+    "botr_J2Ae5yre_Akyo8gQO_div_related"
+  ],
+  "duration": 492.6333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Hindi",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/hhPaM6ls.srt",
+    "https://cdn.jwplayer.com/tracks/JbO0caTL.srt",
+    "https://cdn.jwplayer.com/tracks/DxbMWBcL.srt",
+    "https://cdn.jwplayer.com/tracks/HYPWMM8u.srt",
+    "https://cdn.jwplayer.com/tracks/CfUm4nem.srt",
+    "https://cdn.jwplayer.com/tracks/avsrc6Tf.srt",
+    "https://cdn.jwplayer.com/tracks/LQ3Ga9Ng.srt",
+    "https://cdn.jwplayer.com/tracks/JXBUO4gV.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/JbO0caTL.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

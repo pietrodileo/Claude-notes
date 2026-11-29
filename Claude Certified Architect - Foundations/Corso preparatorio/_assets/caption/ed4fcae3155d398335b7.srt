@@ -1,0 +1,447 @@
+1
+00:00:00,824 --> 00:00:03,390
+I think we've done enough talking, so it's time for us to actually write out
+
+2
+00:00:03,410 --> 00:00:05,937
+some code and get our hands dirty. In this video, we're going
+
+3
+00:00:05,956 --> 00:00:08,602
+to go through three different steps in order to make a request off to
+
+4
+00:00:08,782 --> 00:00:11,310
+Vertex. Step one, we're going to first create
+
+5
+00:00:11,390 --> 00:00:14,157
+a notebook and install the Anthropic Python SDK.
+
+6
+00:00:14,577 --> 00:00:17,083
+This SDK is going to allow us to make a request off to
+
+7
+00:00:17,123 --> 00:00:19,769
+Vertex. I've already created a notebook
+
+8
+00:00:19,809 --> 00:00:22,513
+ahead of time, and I would encourage you to do the same so you can follow
+
+9
+00:00:22,553 --> 00:00:25,077
+along. So for step one up here, we're going to write
+
+10
+00:00:25,117 --> 00:00:28,062
+out a magic command so we can install the Anthropic SDK.
+
+11
+00:00:28,603 --> 00:00:31,306
+We're going to do that with a percent, pip install,
+
+12
+00:00:31,507 --> 00:00:34,271
+and then inside of double quotes, Anthropic,
+
+13
+00:00:34,290 --> 00:00:36,875
+square brackets, vertex. I'm going
+
+14
+00:00:36,895 --> 00:00:40,090
+to run that cell. Alright, after
+
+15
+00:00:40,130 --> 00:00:43,597
+that, we're going to create an API client. From
+
+16
+00:00:43,658 --> 00:00:46,204
+the Anthropic package that we just installed, I'm going
+
+17
+00:00:46,223 --> 00:00:49,049
+to import Anthropic Vertex. This
+
+18
+00:00:49,149 --> 00:00:51,996
+is a special version of the Anthropic client that is designed
+
+19
+00:00:52,057 --> 00:00:54,762
+to connect specifically to Vertex. I'm
+
+20
+00:00:54,783 --> 00:00:58,304
+going to create an instance of that. And
+
+21
+00:00:58,344 --> 00:01:01,268
+whenever we create this instance, we also have to pass in two keyword
+
+22
+00:01:01,368 --> 00:01:03,892
+arguments. The first will be region. I'm going to put
+
+23
+00:01:03,911 --> 00:01:06,415
+in global and our project ID.
+
+24
+00:01:06,894 --> 00:01:09,438
+Now, your project ID is not going to be the same as mine. You will have
+
+25
+00:01:09,477 --> 00:01:12,081
+to go over to your Google Cloud console and look up your
+
+26
+00:01:12,162 --> 00:01:14,665
+project ID using the project selector in the
+
+27
+00:01:14,724 --> 00:01:17,548
+header. For me, my project ID is course
+
+28
+00:01:17,567 --> 00:01:20,290
+460319. But
+
+29
+00:01:20,311 --> 00:01:23,376
+again, you're not going to use the same ID as I. After
+
+30
+00:01:23,417 --> 00:01:25,980
+that, I'm going to specify the specific model version
+
+31
+00:01:26,000 --> 00:01:28,501
+that I want to use and assign it to a variable just so I don't
+
+32
+00:01:28,522 --> 00:01:31,025
+have to type this out everywhere repeatedly throughout all the
+
+33
+00:01:31,224 --> 00:01:33,828
+following notebooks we make inside this course. So
+
+34
+00:01:34,028 --> 00:01:36,650
+to model, I'm going to assign the specific model version that
+
+35
+00:01:36,691 --> 00:01:39,694
+I want to run. I'm going to use Claude,
+
+36
+00:01:39,914 --> 00:01:43,076
+Sonnet, Dash 4, then AtSign,
+
+37
+00:01:43,617 --> 00:01:46,159
+and 20, 25, 0, 5, 1,
+
+38
+00:01:46,180 --> 00:01:48,703
+4. Now, before we move
+
+39
+00:01:48,783 --> 00:01:51,486
+on to step number three, where we are going to make a request, I
+
+40
+00:01:51,525 --> 00:01:54,588
+want to go over just a little bit of terminology. So
+
+41
+00:01:54,608 --> 00:01:57,271
+the first thing to understand here is that we are going to access Claude
+
+42
+00:01:57,411 --> 00:02:00,093
+by using the create function inside the Anthropic
+
+43
+00:02:00,213 --> 00:02:02,837
+SDK. This function requires three different
+
+44
+00:02:02,876 --> 00:02:05,519
+keyword arguments, a model, max tokens,
+
+45
+00:02:05,739 --> 00:02:08,361
+and messages. The model keyword argument is
+
+46
+00:02:08,401 --> 00:02:11,064
+just going to be the name of the model we want to run. We already
+
+47
+00:02:11,125 --> 00:02:14,307
+defined that variable ahead of time in our previous cell.
+
+48
+00:02:14,288 --> 00:02:17,193
+The second required keyword argument is max underscore
+
+49
+00:02:17,293 --> 00:02:19,798
+tokens. This sets a maximum budget
+
+50
+00:02:19,937 --> 00:02:22,703
+on a number of tokens that Claude can generate. For
+
+51
+00:02:22,782 --> 00:02:25,548
+example, if we pass in a max tokens of 1000, if
+
+52
+00:02:25,608 --> 00:02:28,312
+Claude tries to generate anything longer than that, then
+
+53
+00:02:28,352 --> 00:02:30,956
+the generation will be automatically stopped, and we will
+
+54
+00:02:30,997 --> 00:02:34,423
+receive back the first 1000 tokens that were generated.
+
+55
+00:02:34,402 --> 00:02:37,389
+One thing to note here is that Claude doesn't try to target
+
+56
+00:02:37,609 --> 00:02:40,354
+your number of max tokens. In other words, Claude
+
+57
+00:02:40,375 --> 00:02:43,060
+won't try to write a response of 1000 tokens,
+
+58
+00:02:43,501 --> 00:02:46,347
+it'll just write whatever response it thinks is appropriate.
+
+59
+00:02:46,987 --> 00:02:49,633
+And as such, you should really view max tokens as being
+
+60
+00:02:49,673 --> 00:02:52,258
+like a safety mechanism to ensure that you're not
+
+61
+00:02:52,378 --> 00:02:55,612
+generating too much text. Finally, messages.
+
+62
+00:02:55,832 --> 00:02:58,377
+And this is the part that I really want to focus on because
+
+63
+00:02:58,418 --> 00:03:01,201
+messages are going to be a huge focus for us in the coming videos.
+
+64
+00:03:01,984 --> 00:03:04,487
+To understand what messages are all about, I would like
+
+65
+00:03:04,508 --> 00:03:07,111
+you to think back to the chat application we discussed a
+
+66
+00:03:07,151 --> 00:03:09,817
+moment ago. So a user might type
+
+67
+00:03:09,896 --> 00:03:12,882
+in some question to Claude and then expect to get an answer back.
+
+68
+00:03:14,076 --> 00:03:16,760
+The messages that we're talking about when we pass these things
+
+69
+00:03:16,800 --> 00:03:19,764
+into this create function are meant to represent exchanges
+
+70
+00:03:19,844 --> 00:03:22,707
+like this. There are two types of messages, a
+
+71
+00:03:22,868 --> 00:03:25,893
+user message and assistant message. User
+
+72
+00:03:25,913 --> 00:03:28,796
+messages contain text that we want to feed into Claude.
+
+73
+00:03:29,396 --> 00:03:32,140
+The content inside of a user message is text that either
+
+74
+00:03:32,161 --> 00:03:35,004
+a user or you and I as developers have
+
+75
+00:03:35,064 --> 00:03:37,929
+authored. So in other words, a user message will contain
+
+76
+00:03:37,968 --> 00:03:40,472
+text that has been written by some person.
+
+77
+00:03:41,633 --> 00:03:44,556
+The second type of message is an assistant message. These
+
+78
+00:03:44,616 --> 00:03:47,479
+messages contain text that have been produced by a model
+
+79
+00:03:47,840 --> 00:03:50,542
+and sent back to us. Now, at this point,
+
+80
+00:03:50,842 --> 00:03:53,465
+I think we have enough knowledge to at least make our
+
+81
+00:03:53,544 --> 00:03:56,048
+first request. So let's do that and then discuss
+
+82
+00:03:56,108 --> 00:03:58,790
+messages a little bit more. Back inside of my notebook,
+
+83
+00:03:58,811 --> 00:04:01,794
+in the very last cell, I'm going to declare a variable of message.
+
+84
+00:04:02,194 --> 00:04:05,497
+Now we'll come from client messages create.
+
+85
+00:04:05,478 --> 00:04:08,182
+And I'm going to pass in those different arguments that we just discussed.
+
+86
+00:04:08,203 --> 00:04:11,109
+So I'll put in a model of model, a max tokens,
+
+87
+00:04:11,209 --> 00:04:13,774
+and I'll use 1000 here, which I think is definitely a safe
+
+88
+00:04:13,834 --> 00:04:17,141
+limit, and then a list of input messages. So
+
+89
+00:04:17,201 --> 00:04:19,706
+inside here, I'm going to put in one single user message,
+
+90
+00:04:19,725 --> 00:04:22,310
+and it will contain my question or my query that I want to
+
+91
+00:04:22,350 --> 00:04:25,055
+send off to Claude. To create a user message,
+
+92
+00:04:25,175 --> 00:04:28,262
+we'll create a dictionary that will have a role
+
+93
+00:04:28,326 --> 00:04:30,910
+of user, and then a content that will
+
+94
+00:04:30,930 --> 00:04:33,514
+contain the actual string that we want to send into Claude.
+
+95
+00:04:33,954 --> 00:04:36,658
+So in this case, I'm going to ask Claude to define quantum computing
+
+96
+00:04:36,757 --> 00:04:39,480
+with something like what is quantum
+
+97
+00:04:39,560 --> 00:04:42,245
+computing answer in one sentence.
+
+98
+00:04:44,427 --> 00:04:46,971
+Then I'm going to run this. We'll take a moment or two
+
+99
+00:04:47,011 --> 00:04:49,774
+to run because we are actually accessing Claude here. And
+
+100
+00:04:49,814 --> 00:04:52,538
+then in the next cell down, I'm going to try to print out the message
+
+101
+00:04:52,577 --> 00:04:55,584
+variable. We'll see what we get. All
+
+102
+00:04:55,605 --> 00:04:58,149
+right, so inside of here, we can see there's a lot of stuff coming
+
+103
+00:04:58,209 --> 00:05:00,793
+out, but noticeably, we have a definition
+
+104
+00:05:00,834 --> 00:05:03,617
+right around here of what quantum computing actually
+
+105
+00:05:03,798 --> 00:05:06,343
+is. So inside of this message variable that
+
+106
+00:05:06,362 --> 00:05:08,927
+we got back, our text is kind of deeply nested.
+
+107
+00:05:09,507 --> 00:05:12,291
+We very often want to get just the text that Claude has generated,
+
+108
+00:05:12,612 --> 00:05:15,216
+and very often we don't really care about any of these other properties that
+
+109
+00:05:15,237 --> 00:05:17,762
+are contained inside this thing. So to access
+
+110
+00:05:17,944 --> 00:05:23,343
+just the generated text, we would write out message.content[0].text
+
+111
+00:05:23,644 --> 00:05:26,154
+like so. And if I run that cell again, now I'll
+
+112
+00:05:26,175 --> 00:05:28,624
+see just the generated text and nothing else.

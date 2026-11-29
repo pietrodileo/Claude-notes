@@ -1,0 +1,119 @@
+{
+  "section": "Retrieval Augmented Generation",
+  "title": "A Multi-index RAG pipeline",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289193",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 439px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620887%2F07_-_007_-_A_Multi-Index_Rag_Pipeline_00.1748620887431.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620888%2F07_-_007_-_A_Multi-Index_Rag_Pipeline_01.1748620888208.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620889%2F07_-_007_-_A_Multi-Index_Rag_Pipeline_02.1748620888938.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620889%2F07_-_007_-_A_Multi-Index_Rag_Pipeline_04.1748620889568.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620890%2F07_-_007_-_A_Multi-Index_Rag_Pipeline_05.1748620890357.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620891%2F07_-_007_-_A_Multi-Index_Rag_Pipeline_06.1748620890893.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620891%2F07_-_007_-_A_Multi-Index_Rag_Pipeline_07.1748620891653.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620893%2F07_-_007_-_A_Multi-Index_Rag_Pipeline_08.1748620893017.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620894%2F07_-_007_-_A_Multi-Index_Rag_Pipeline_09.1748620894616.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620895%2F07_-_007_-_A_Multi-Index_Rag_Pipeline_11.1748620895209.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620896%2F07_-_007_-_A_Multi-Index_Rag_Pipeline_12.1748620895862.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620897%2F07_-_007_-_A_Multi-Index_Rag_Pipeline_14.1748620896778.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620897%2F07_-_007_-_A_Multi-Index_Rag_Pipeline_16.1748620897641.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620898%2F07_-_007_-_A_Multi-Index_Rag_Pipeline_18.1748620898355.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620899%2F07_-_007_-_A_Multi-Index_Rag_Pipeline_17.1748620899059.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289193#"
+    },
+    {
+      "text": "report.md\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748559845/report.md"
+    },
+    {
+      "text": "005_hybrid.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748559845/005_hybrid.ipynb"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_3zv8Q7Fq_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>When you have both semantic search (vector embeddings) and lexical search (BM25) working independently, the next step is combining them into a unified search pipeline. This hybrid approach leverages the strengths of both methods to deliver more accurate results.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620887%2F07_-_007_-_A_Multi-Index_Rag_Pipeline_00.1748620887431.png\"/>\n<h2>Creating a Unified Interface</h2>\n<p>Both search implementations share nearly identical APIs - they both have <code>add_document()</code> and <code>search()</code> methods that work the same way. This consistency makes it straightforward to wrap them in a single <code>Retriever</code> class.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620888%2F07_-_007_-_A_Multi-Index_Rag_Pipeline_01.1748620888208.png\"/>\n<p>The Retriever acts as a coordinator that forwards user queries to both indexes, collects their results, and merges them into a single ranked list.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620889%2F07_-_007_-_A_Multi-Index_Rag_Pipeline_02.1748620888938.png\"/>\n<h2>Reciprocal Rank Fusion</h2>\n<p>The challenge is merging results from different search methods that use different scoring systems. Vector search returns cosine similarity scores, while BM25 returns relevance scores - you can't simply combine these numbers directly.</p>\n<p>Instead, we use a technique called Reciprocal Rank Fusion (RRF). This method focuses on the rank position of results rather than their raw scores.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620889%2F07_-_007_-_A_Multi-Index_Rag_Pipeline_04.1748620889568.png\"/>\n<p>Here's how it works with an example. Say your vector search returns sections 2, 7, and 6 in that order, while BM25 returns sections 6, 2, and 7. To merge these:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620890%2F07_-_007_-_A_Multi-Index_Rag_Pipeline_05.1748620890357.png\"/>\n<p>First, create a table showing each text chunk and its rank from both search methods:</p>\n<ul>\n<li>Section 2: Rank 1 from vector, rank 2 from BM25</li>\n<li>Section 7: Rank 2 from vector, rank 3 from BM25</li>\n<li>Section 6: Rank 3 from vector, rank 1 from BM25</li>\n</ul>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620891%2F07_-_007_-_A_Multi-Index_Rag_Pipeline_06.1748620890893.png\"/>\n<p>Then apply the RRF formula to calculate a combined score for each chunk:</p>\n<pre><code>RRF_score(d) = Σ(1 / (k + rank_i(d)))</code></pre>\n<p>Where <code>k</code> is a constant (typically 60, but we'll use 1 for clearer results) and <code>rank_i(d)</code> is the rank of document <code>d</code> in the i-th search result.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620891%2F07_-_007_-_A_Multi-Index_Rag_Pipeline_07.1748620891653.png\"/>\n<p>For our example:</p>\n<ul>\n<li>Section 2: 1.0/(1+1) + 1.0/(1+2) = 0.833</li>\n<li>Section 7: 1.0/(1+2) + 1.0/(1+3) = 0.583</li>\n<li>Section 6: 1.0/(1+3) + 1.0/(1+1) = 0.75</li>\n</ul>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620893%2F07_-_007_-_A_Multi-Index_Rag_Pipeline_08.1748620893017.png\"/>\n<p>The final ranking becomes: Section 2 (0.833), Section 6 (0.75), Section 7 (0.583). This makes intuitive sense - Section 2 performed well in both searches, Section 6 had mixed results, and Section 7 ranked lower overall.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620894%2F07_-_007_-_A_Multi-Index_Rag_Pipeline_09.1748620894616.png\"/>\n<h2>Implementation</h2>\n<p>The Retriever class implementation is straightforward:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620895%2F07_-_007_-_A_Multi-Index_Rag_Pipeline_11.1748620895209.png\"/>\n<pre><code>class Retriever:\n    def __init__(self, *indexes):\n        self._indexes = list(indexes)\n    \n    def add_document(self, document):\n        for index in self._indexes:\n            index.add_document(document)\n    \n    def search(self, query_text, k=1, k_rrf=60):\n        # Get results from all indexes\n        all_results = [index.search(query_text, k) for index in self._indexes]\n        \n        # Apply reciprocal rank fusion\n        # ... merge logic here ...</code></pre>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620896%2F07_-_007_-_A_Multi-Index_Rag_Pipeline_12.1748620895862.png\"/>\n<p>The merge logic tracks document ranks across all search results, calculates RRF scores, and returns the top-k documents sorted by their combined scores.</p>\n<h2>Testing the Hybrid Approach</h2>\n<p>When testing with the query \"what happened with INC-2023-Q4-011?\", the hybrid approach delivers much better results than vector search alone:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620897%2F07_-_007_-_A_Multi-Index_Rag_Pipeline_14.1748620896778.png\"/>\n<p>The results now correctly prioritize:</p>\n<ol>\n<li>Section 10: Cybersecurity Analysis (the actual incident report)</li>\n<li>Section 2: Software Engineering (relevant context)</li>\n<li>Section 5: Legal Developments (less relevant but still related)</li>\n</ol>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620897%2F07_-_007_-_A_Multi-Index_Rag_Pipeline_16.1748620897641.png\"/>\n<h2>Benefits of the Hybrid Architecture</h2>\n<p>This design offers several advantages:</p>\n<ul>\n<li><strong>Modular design</strong>: Each search index is implemented independently with the same API</li>\n<li><strong>Easy extensibility</strong>: You can add new search methods by implementing the same <code>search()</code> and <code>add_document()</code> interface</li>\n<li><strong>Better accuracy</strong>: Combines semantic understanding with exact keyword matching</li>\n<li><strong>Flexible fusion</strong>: The RRF algorithm works regardless of how many search indexes you combine</li>\n</ul>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620898%2F07_-_007_-_A_Multi-Index_Rag_Pipeline_18.1748620898355.png\"/>\n<p>The consistent API means you could easily add a third search index - perhaps one that specializes in named entity recognition or handles specific document types - and the Retriever would automatically incorporate its results into the final ranking.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620899%2F07_-_007_-_A_Multi-Index_Rag_Pipeline_17.1748620899059.png\"/>\n<p>This hybrid search foundation provides significantly more robust retrieval than either method alone, setting up your RAG pipeline for better performance across a wider range of query types.</p>\n</div>\n</div>\n<div>\n<h4 class=\"sj-text-downloads\"><span>Downloads</span></h4>\n<ul class=\"no-bullet\">\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748559845/report.md\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>report.md</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748559845/005_hybrid.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>005_hybrid.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n</ul>\n</div>\n",
+  "videoIds": [
+    "botr_3zv8Q7Fq_Akyo8gQO_div",
+    "botr_3zv8Q7Fq_Akyo8gQO_div_jwpsrv",
+    "botr_3zv8Q7Fq_Akyo8gQO_div_gapro",
+    "botr_3zv8Q7Fq_Akyo8gQO_div_related"
+  ],
+  "duration": 405.5333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/Q2YFtXrp.srt",
+    "https://cdn.jwplayer.com/tracks/6Lc03VfH.srt",
+    "https://cdn.jwplayer.com/tracks/xHGWaPlC.srt",
+    "https://cdn.jwplayer.com/tracks/qMDzudg2.srt",
+    "https://cdn.jwplayer.com/tracks/DeALlbIh.srt",
+    "https://cdn.jwplayer.com/tracks/N0OfpZzZ.srt",
+    "https://cdn.jwplayer.com/tracks/kQPfwnqs.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/Q2YFtXrp.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

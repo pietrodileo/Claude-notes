@@ -1,0 +1,57 @@
+{
+  "section": "Prompt evaluations",
+  "title": "Code based grading",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276735",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557928%2F06_-_006_-_Code_Based_Grading_00.1748557927749.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276735#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_f2Jw2sER_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Code-based grading adds an extra layer of validation to your prompt evaluations by checking whether the model's output follows the correct format and has valid syntax. This is especially useful when you're asking models to generate code, JSON, or regular expressions.</p>\n<h2>How Code Grading Works</h2>\n<p>The code grader evaluates two main criteria:</p>\n<ul>\n<li><strong>Format compliance</strong> - Does the output contain only the requested format (Python, JSON, or regex) without explanations?</li>\n<li><strong>Valid syntax</strong> - Can the output actually be parsed or compiled successfully?</li>\n</ul>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557928%2F06_-_006_-_Code_Based_Grading_00.1748557927749.png\"/>\n<p>The system uses separate validation functions for each format type. If the code parses successfully, it gets a perfect score of 10. If parsing fails with an error, it gets a score of 0.</p>\n<h2>Setting Up Validation Functions</h2>\n<p>You'll need three helper functions to validate different output types:</p>\n<pre><code>def validate_json(text):\n    try:\n        json.loads(text.strip())\n        return 10\n    except json.JSONDecodeError:\n        return 0\n\ndef validate_python(text):\n    try:\n        ast.parse(text.strip())\n        return 10\n    except SyntaxError:\n        return 0\n\ndef validate_regex(text):\n    try:\n        re.compile(text.strip())\n        return 10\n    except re.error:\n        return 0</code></pre>\n<p>These functions use Python's built-in parsing capabilities to check syntax validity. The <code>json.loads()</code> function validates JSON, <code>ast.parse()</code> creates a Python abstract syntax tree, and <code>re.compile()</code> validates regular expressions.</p>\n<h2>Adding Format Information to Test Cases</h2>\n<p>Your test dataset needs to specify the expected output format for each task. Update your dataset generation prompt to include a format field:</p>\n<pre><code>{\n    \"task\": \"Description of task\",\n    \"format\": \"python\"\n}</code></pre>\n<p>The format field should contain \"json\", \"python\", or \"regex\" depending on what type of output you expect from that particular task.</p>\n<h2>Improving Your Prompt</h2>\n<p>To get better results from the code grader, make your prompt instructions more specific:</p>\n<pre><code>* Respond only with Python, JSON, or a plain Regex\n* Do not add any comments or commentary or explanation</code></pre>\n<p>You can also use a pre-filled assistant message with code blocks and stop sequences to ensure clean output formatting.</p>\n<h2>Combining Scores</h2>\n<p>The final step is merging your model grader score with the syntax grader score. A simple approach is to take the average of both scores:</p>\n<pre><code>model_grade = grade_by_model(test_case, output)\nmodel_score = model_grade[\"score\"]\nsyntax_score = grade_syntax(output, test_case)\n\nscore = (model_score + syntax_score) / 2</code></pre>\n<p>This gives equal weight to both content quality (from the model grader) and technical correctness (from the code grader). You can adjust this weighting based on what matters more for your specific use case.</p>\n<h2>Interpreting Results</h2>\n<p>Once you run your evaluation, you'll get a combined score that reflects both the semantic quality and technical correctness of the generated code. Remember that a single score in isolation doesn't tell you much - the real value comes from comparing scores as you iterate on your prompt design.</p>\n<p>Use this baseline score to test prompt improvements and see if your changes actually lead to better, more reliable code generation.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_f2Jw2sER_Akyo8gQO_div",
+    "botr_f2Jw2sER_Akyo8gQO_div_jwpsrv",
+    "botr_f2Jw2sER_Akyo8gQO_div_gapro",
+    "botr_f2Jw2sER_Akyo8gQO_div_related"
+  ],
+  "duration": 446.3333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Hindi",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/50mFOGlH.srt",
+    "https://cdn.jwplayer.com/tracks/gJj5qPX9.srt",
+    "https://cdn.jwplayer.com/tracks/tUhJkaKl.srt",
+    "https://cdn.jwplayer.com/tracks/T5uh5E22.srt",
+    "https://cdn.jwplayer.com/tracks/QRCWLmLb.srt",
+    "https://cdn.jwplayer.com/tracks/Nj7pDFgg.srt",
+    "https://cdn.jwplayer.com/tracks/fWP0exnr.srt",
+    "https://cdn.jwplayer.com/tracks/HK6II5Aq.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/50mFOGlH.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

@@ -1,0 +1,87 @@
+{
+  "section": "Working with the API",
+  "title": "Making a request",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276719",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557580%2F05_-_002_-_Making_a_Request_04.1748557580294.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557581%2F05_-_002_-_Making_a_Request_05.1748557580814.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557581%2F05_-_002_-_Making_a_Request_06.1748557581635.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557582%2F05_-_002_-_Making_a_Request_07.1748557582083.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557583%2F05_-_002_-_Making_a_Request_10.1748557583183.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557584%2F05_-_002_-_Making_a_Request_18.1748557583888.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557584%2F05_-_002_-_Making_a_Request_17.1748557584391.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276719#"
+    },
+    {
+      "text": "001_Api_Requests.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745960047/001_Api_Requests.ipynb"
+    },
+    {
+      "text": "001_Api_Requests_complete.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic/assets/1752091299/001_Api_Requests_complete.ipynb"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_WZfVrXpY_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Making your first API request to AWS Bedrock requires three essential components: a Bedrock Runtime Client to connect to the service, a Model ID to specify which model you want to run, and a User Message containing the text you want to feed into the model.</p>\n<h2>Setting Up the Bedrock Client</h2>\n<p>Start by creating a client using boto3 to connect to the Bedrock runtime service:</p>\n<pre><code>import boto3\n\nclient = boto3.client(\"bedrock-runtime\", region_name=\"us-west-2\")</code></pre>\n<h2>Understanding Model IDs and Regional Availability</h2>\n<p>Here's where things get tricky. Not every model is available in every AWS region. If you try to run a model that doesn't exist in your chosen region, you'll get a cryptic error message saying the model doesn't exist.</p>\n<p><img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557580%2F05_-_002_-_Making_a_Request_04.1748557580294.png\"/></p>\n<p>For example, if Claude Sonnet is available in us-west-2 but you're making requests from us-east-1, your request will fail.</p>\n<p><img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557581%2F05_-_002_-_Making_a_Request_05.1748557580814.png\"/></p>\n<h2>Using Inference Profiles</h2>\n<p>Inference profiles solve the regional availability problem by automatically routing your requests to a region where your chosen model is actually hosted.</p>\n<p><img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557581%2F05_-_002_-_Making_a_Request_06.1748557581635.png\"/></p>\n<p>Instead of tracking which models are in which regions, you can use an inference profile that knows the model is available in multiple regions like us-west-2 and us-east-2.</p>\n<p><img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557582%2F05_-_002_-_Making_a_Request_07.1748557582083.png\"/></p>\n<p>When you make a request using an inference profile, AWS automatically routes it to the correct region where your model exists, even if you're connecting from a different region.</p>\n<p>To find inference profile IDs, go to the AWS Bedrock console and look under \"Cross-region inference\" rather than using the model ID from the main model catalog page.</p>\n<p><img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557583%2F05_-_002_-_Making_a_Request_10.1748557583183.png\"/></p>\n<p>Copy the inference profile ID for your chosen model.</p>\n<h2>Creating User Messages</h2>\n<p>User messages have a specific structure that might look overly complex at first, but there's a good reason for it:</p>\n<pre><code>user_message = {\n    \"role\": \"user\",\n    \"content\": [\n        {\"text\": \"What's 1+1?\"}\n    ]\n}</code></pre>\n<p>The content is a list because a single message can contain different types of content - text, images, or other media types. This structure allows you to send multimodal requests.</p>\n<p><img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557584%2F05_-_002_-_Making_a_Request_18.1748557583888.png\"/></p>\n<h2>Making the Request</h2>\n<p>Now you can make your API call using the converse method:</p>\n<pre><code>response = client.converse(\n    modelId=model_id,\n    messages=[user_message]\n)</code></pre>\n<p>The response contains a lot of metadata, but to get just the generated text, you need to navigate through the response structure:</p>\n<pre><code>response[\"output\"][\"message\"][\"content\"][0][\"text\"]</code></pre>\n<h2>Understanding Message Types</h2>\n<p>There are two main message types you'll work with:</p>\n<ul>\n<li><strong>User messages</strong> - Content you want to feed into the model (role: \"user\")</li>\n<li><strong>Assistant messages</strong> - Content the model has produced (role: \"assistant\")</li>\n</ul>\n<p><img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557584%2F05_-_002_-_Making_a_Request_17.1748557584391.png\"/></p>\n<p>Both message types follow the same structure with a role and content list. This consistency makes it easy to build conversations by alternating between user and assistant messages.</p>\n<p>The assistant message you get back from Bedrock follows the exact same format as your user message, just with a different role. This standardized structure makes it straightforward to chain multiple requests together for longer conversations.</p>\n</div>\n</div>\n<div>\n<h4 class=\"sj-text-downloads\"><span>Downloads</span></h4>\n<ul class=\"no-bullet\">\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745960047/001_Api_Requests.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>001_Api_Requests.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic/assets/1752091299/001_Api_Requests_complete.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>001_Api_Requests_complete.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n</ul>\n</div>\n",
+  "videoIds": [
+    "botr_WZfVrXpY_Akyo8gQO_div",
+    "botr_WZfVrXpY_Akyo8gQO_div_gapro",
+    "botr_WZfVrXpY_Akyo8gQO_div_jwpsrv",
+    "botr_WZfVrXpY_Akyo8gQO_div_related"
+  ],
+  "duration": 454.8333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/YLfXrzT3.srt",
+    "https://cdn.jwplayer.com/tracks/E6U19Y7z.srt",
+    "https://cdn.jwplayer.com/tracks/Uyx0ZSCt.srt",
+    "https://cdn.jwplayer.com/tracks/StyIhjRB.srt",
+    "https://cdn.jwplayer.com/tracks/DrHYRpvj.srt",
+    "https://cdn.jwplayer.com/tracks/NAxlaFzv.srt",
+    "https://cdn.jwplayer.com/tracks/M4Hgttta.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/YLfXrzT3.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

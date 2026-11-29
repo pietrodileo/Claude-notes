@@ -1,0 +1,45 @@
+{
+  "section": "Prompt engineering techniques",
+  "title": "Exercise on prompting",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287748",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 439px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [],
+  "links": [],
+  "videos": [
+    {
+      "id": "botr_hYMCWYnk_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "",
+  "videoIds": [
+    "botr_hYMCWYnk_Akyo8gQO_div",
+    "botr_hYMCWYnk_Akyo8gQO_div_jwpsrv",
+    "botr_hYMCWYnk_Akyo8gQO_div_gapro",
+    "botr_hYMCWYnk_Akyo8gQO_div_related"
+  ],
+  "duration": 322.1333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/13TXlg59.srt",
+    "https://cdn.jwplayer.com/tracks/aoEwQ7yz.srt",
+    "https://cdn.jwplayer.com/tracks/FxPADiVR.srt",
+    "https://cdn.jwplayer.com/tracks/feZ9Oan1.srt",
+    "https://cdn.jwplayer.com/tracks/65ySR0hq.srt",
+    "https://cdn.jwplayer.com/tracks/bkGF7DjH.srt",
+    "https://cdn.jwplayer.com/tracks/aVYJInuc.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/FxPADiVR.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

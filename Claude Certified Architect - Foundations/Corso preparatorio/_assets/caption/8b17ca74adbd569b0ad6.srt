@@ -1,0 +1,507 @@
+1
+00:00:00,000 --> 00:00:02,160
+Let's go through a very quick exercise,
+
+2
+00:00:02,160 --> 00:00:04,200
+just make sure the idea of stop sequences
+
+3
+00:00:04,200 --> 00:00:06,460
+and message pre-filling are super clear.
+
+4
+00:00:06,460 --> 00:00:07,480
+So in this exercise,
+
+5
+00:00:07,480 --> 00:00:09,000
+I'd like you to write out the exact code
+
+6
+00:00:09,000 --> 00:00:10,600
+I've got right here on the screen.
+
+7
+00:00:10,600 --> 00:00:12,460
+All this code should be really familiar.
+
+8
+00:00:12,460 --> 00:00:13,920
+If you take a look at the prompt,
+
+9
+00:00:13,920 --> 00:00:17,840
+it says generate three different sample AWS CLI commands.
+
+10
+00:00:17,840 --> 00:00:18,960
+Now when you run this code,
+
+11
+00:00:18,960 --> 00:00:20,440
+you're probably gonna get back some output
+
+12
+00:00:20,440 --> 00:00:22,840
+that looks vaguely like this right here.
+
+13
+00:00:22,840 --> 00:00:24,360
+Just make it a little bit easier to read.
+
+14
+00:00:24,360 --> 00:00:27,080
+I rendered it as markdown down here.
+
+15
+00:00:27,080 --> 00:00:30,560
+So here's the sample starting output that I get.
+
+16
+00:00:30,560 --> 00:00:32,640
+You'll notice that it does give us three different sample
+
+17
+00:00:32,640 --> 00:00:35,480
+commands, but it has a lot of commentary around them.
+
+18
+00:00:35,480 --> 00:00:37,400
+So I've got a header and then some numbers
+
+19
+00:00:37,400 --> 00:00:39,880
+listing out each individual command.
+
+20
+00:00:39,880 --> 00:00:43,480
+For this exercise, I would like you to take this code
+
+21
+00:00:43,480 --> 00:00:46,840
+and using all new message pre-filling and stop sequences,
+
+22
+00:00:46,840 --> 00:00:48,880
+I want you to get all three different commands
+
+23
+00:00:48,880 --> 00:00:50,800
+in a single response,
+
+24
+00:00:50,800 --> 00:00:52,080
+all right next to each other
+
+25
+00:00:52,080 --> 00:00:54,680
+without any additional comments or explanation
+
+26
+00:00:54,680 --> 00:00:56,600
+or anything like that.
+
+27
+00:00:56,600 --> 00:00:59,400
+I don't like you to do this using only message pre-filling
+
+28
+00:00:59,400 --> 00:01:00,800
+and stop sequences.
+
+29
+00:01:00,800 --> 00:01:03,480
+So no adjusting this prompt at all.
+
+30
+00:01:03,480 --> 00:01:04,840
+So go ahead and give this a shot.
+
+31
+00:01:04,840 --> 00:01:07,800
+I did put a little hint on here, just as a reminder,
+
+32
+00:01:07,800 --> 00:01:09,680
+with message pre-filling, it's not limited
+
+33
+00:01:09,680 --> 00:01:12,880
+just to using characters like the Bactik, Bactik, Bactik.
+
+34
+00:01:12,880 --> 00:01:15,800
+You can put any kind of pre-filling response you want.
+
+35
+00:01:15,800 --> 00:01:17,520
+I would encourage you to pause this video now
+
+36
+00:01:17,520 --> 00:01:19,800
+and give this an exercise a shot.
+
+37
+00:01:19,800 --> 00:01:22,480
+Otherwise, I'll go over a solution right away.
+
+38
+00:01:22,480 --> 00:01:25,360
+So here we go. Here's how we're gonna solve this.
+
+39
+00:01:25,360 --> 00:01:27,360
+To solve this, the first thing I recommend you do
+
+40
+00:01:27,360 --> 00:01:28,800
+is take a look at the output
+
+41
+00:01:28,800 --> 00:01:31,680
+without any kind of pre-filling or stop sequences
+
+42
+00:01:31,680 --> 00:01:33,280
+or anything like that.
+
+43
+00:01:33,280 --> 00:01:35,200
+So if we take a look at what we have right here,
+
+44
+00:01:35,200 --> 00:01:37,160
+we'll notice that each of our three commands
+
+45
+00:01:37,160 --> 00:01:39,720
+are wrapped in a series of three Bactics.
+
+46
+00:01:39,720 --> 00:01:40,920
+So a good place to get started
+
+47
+00:01:40,920 --> 00:01:43,920
+would probably be to put in a pre-filled assistant message
+
+48
+00:01:43,920 --> 00:01:46,680
+of three Bactics to kind of tell Claude,
+
+49
+00:01:46,680 --> 00:01:49,240
+just go right into the command writing right away
+
+50
+00:01:49,240 --> 00:01:51,720
+and skip any initial commentary.
+
+51
+00:01:51,720 --> 00:01:53,080
+And then we might also decide to put in
+
+52
+00:01:53,080 --> 00:01:55,400
+a stop sequence of three Bactics as well.
+
+53
+00:01:55,400 --> 00:01:57,520
+Let's see how far that gets us.
+
+54
+00:01:57,520 --> 00:02:00,640
+So I'll put in a add assistant message
+
+55
+00:02:00,640 --> 00:02:05,920
+and I'll start everything off with three Bactics
+
+56
+00:02:05,920 --> 00:02:09,240
+and I'll put in a stop sequences
+
+57
+00:02:09,240 --> 00:02:12,120
+of closing three Bactics.
+
+58
+00:02:12,120 --> 00:02:14,840
+Let's run this and see how far it gets us.
+
+59
+00:02:14,840 --> 00:02:17,040
+My initial output looks kind of reasonable,
+
+60
+00:02:17,040 --> 00:02:18,680
+but it's not perfect just yet.
+
+61
+00:02:18,680 --> 00:02:20,040
+I do get three commands.
+
+62
+00:02:20,040 --> 00:02:21,680
+There's one, two, and three.
+
+63
+00:02:21,680 --> 00:02:23,840
+But you'll notice that I also get the word bash
+
+64
+00:02:23,840 --> 00:02:25,200
+added at the very start.
+
+65
+00:02:25,200 --> 00:02:28,120
+So where's that word coming from exactly?
+
+66
+00:02:28,120 --> 00:02:31,440
+Well, let me show you what Claude is really trying to do here.
+
+67
+00:02:31,440 --> 00:02:34,400
+We provided the initial assistant message
+
+68
+00:02:34,400 --> 00:02:36,280
+of those three Bactics.
+
+69
+00:02:36,280 --> 00:02:37,800
+Whenever you put down three Bactics,
+
+70
+00:02:37,800 --> 00:02:39,600
+it's kind of indicating that you are writing out some
+
+71
+00:02:39,600 --> 00:02:42,400
+Markdown and when you are writing a Markdown code block
+
+72
+00:02:42,400 --> 00:02:44,360
+with Bactics, you can optionally put in
+
+73
+00:02:44,360 --> 00:02:46,560
+a language identifier right here.
+
+74
+00:02:46,560 --> 00:02:47,960
+If you choose to put one in,
+
+75
+00:02:47,960 --> 00:02:50,040
+that whenever you render this as Markdown,
+
+76
+00:02:50,040 --> 00:02:52,240
+the content inside of those Bactics,
+
+77
+00:02:52,240 --> 00:02:55,800
+we rendered using that language's syntax highlighting.
+
+78
+00:02:55,800 --> 00:02:58,600
+So in this case, Claude decided to put in a bash right here
+
+79
+00:02:58,600 --> 00:03:02,480
+just to say, hey, we should use bash style syntax highlighting
+
+80
+00:03:02,480 --> 00:03:04,080
+when we render this stuff out.
+
+81
+00:03:04,080 --> 00:03:06,400
+Now for us, we don't want that at all.
+
+82
+00:03:06,400 --> 00:03:08,560
+So one way we could address this
+
+83
+00:03:08,560 --> 00:03:11,840
+would be to adjust our pre-filled message right here
+
+84
+00:03:11,840 --> 00:03:14,320
+and just include bash ourselves.
+
+85
+00:03:14,320 --> 00:03:16,880
+So that's now gonna make it super clear to Claude itself
+
+86
+00:03:16,880 --> 00:03:20,240
+that yes, you are inside of a Markdown code block
+
+87
+00:03:20,240 --> 00:03:21,840
+and inside this code block,
+
+88
+00:03:21,840 --> 00:03:24,840
+you should be writing out bash formatted commands.
+
+89
+00:03:24,840 --> 00:03:27,320
+So let me try run this again and see how I do now.
+
+90
+00:03:27,320 --> 00:03:30,080
+Okay, so that looks better.
+
+91
+00:03:30,080 --> 00:03:31,800
+Now I will tell you that from this point,
+
+92
+00:03:31,800 --> 00:03:33,480
+there are probably two additional errors
+
+93
+00:03:33,480 --> 00:03:35,040
+that you might want to address.
+
+94
+00:03:35,040 --> 00:03:38,400
+The first is sometimes you will get back a single command,
+
+95
+00:03:38,400 --> 00:03:40,240
+which is kind of an indication that Claude might want
+
+96
+00:03:40,240 --> 00:03:43,040
+to write out three separate Markdown code blocks.
+
+97
+00:03:43,040 --> 00:03:44,720
+The other problem that you might run into
+
+98
+00:03:44,720 --> 00:03:47,600
+because we are now using a bash code block,
+
+99
+00:03:47,600 --> 00:03:50,360
+Claude might try to insert some bash formatted comments
+
+100
+00:03:50,360 --> 00:03:51,360
+in there as well.
+
+101
+00:03:51,360 --> 00:03:56,360
+So it might be something like this command does xyz
+
+102
+00:03:56,360 --> 00:03:59,040
+and you might see that repeated.
+
+103
+00:03:59,040 --> 00:04:00,800
+And so we definitely don't want those comments
+
+104
+00:04:00,800 --> 00:04:02,920
+really just because that was one of the requirements
+
+105
+00:04:02,920 --> 00:04:04,440
+of this exercise.
+
+106
+00:04:04,440 --> 00:04:07,040
+So to get rid of those comments
+
+107
+00:04:07,040 --> 00:04:09,280
+and to also make sure that we get all three commands
+
+108
+00:04:09,280 --> 00:04:12,120
+more reliably, we can use that hint I gave you.
+
+109
+00:04:12,120 --> 00:04:14,320
+Remember the hint was message prefilling
+
+110
+00:04:14,320 --> 00:04:16,720
+isn't just limited to designating characters
+
+111
+00:04:16,720 --> 00:04:18,560
+like back ticks or stuff like that.
+
+112
+00:04:18,560 --> 00:04:20,640
+We can also use the message prefill
+
+113
+00:04:20,640 --> 00:04:22,760
+to dramatically guide Claude
+
+114
+00:04:22,760 --> 00:04:25,120
+in how it's going to answer us.
+
+115
+00:04:25,120 --> 00:04:28,280
+So in this case, we could add in something like
+
+116
+00:04:28,280 --> 00:04:33,280
+here are all three commands in a single block
+
+117
+00:04:33,280 --> 00:04:35,420
+without any comments.
+
+118
+00:04:35,420 --> 00:04:39,080
+And then I'll put in a colon right there
+
+119
+00:04:39,080 --> 00:04:40,000
+and then a new line.
+
+120
+00:04:40,000 --> 00:04:41,400
+Just so it starts all the Markdown stuff
+
+121
+00:04:41,400 --> 00:04:43,280
+on the next line down.
+
+122
+00:04:43,280 --> 00:04:44,600
+So I'm going to try running this
+
+123
+00:04:44,600 --> 00:04:48,240
+and we should now get some much more reliable output.
+
+124
+00:04:48,240 --> 00:04:49,520
+Okay, that looks good.
+
+125
+00:04:49,520 --> 00:04:52,040
+And of course I can keep running all day
+
+126
+00:04:52,040 --> 00:04:55,600
+and we're probably going to see exactly the result we want.
+
+127
+00:04:55,600 --> 00:04:56,680
+Okay, this looks good.

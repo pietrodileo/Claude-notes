@@ -1,0 +1,643 @@
+1
+00:00:00,031 --> 00:00:02,576
+Let's get our hands dirty and write out a little bit
+
+2
+00:00:02,596 --> 00:00:05,322
+of code. In this video we're going to focus on making our first
+
+3
+00:00:05,442 --> 00:00:07,966
+API request off to AWS Bedrock.
+
+4
+00:00:07,987 --> 00:00:10,551
+We are going to run a model and just generate a very small amount
+
+5
+00:00:10,571 --> 00:00:13,417
+of text. Now you'll notice that I've already created a Python
+
+6
+00:00:13,458 --> 00:00:15,983
+notebook. I would encourage you to pause the video right here and
+
+7
+00:00:16,042 --> 00:00:18,608
+create a notebook of your own so you can code along with
+
+8
+00:00:18,647 --> 00:00:21,954
+me just to get some experience in making these API requests.
+
+9
+00:00:21,934 --> 00:00:24,739
+In order to make our first request, we are going to need three
+
+10
+00:00:24,798 --> 00:00:27,443
+different things. First, we need a client to
+
+11
+00:00:27,623 --> 00:00:30,227
+actually access Bedrock. We're going to make this client
+
+12
+00:00:30,347 --> 00:00:33,212
+using the Bodo3 Python module. Second,
+
+13
+00:00:33,311 --> 00:00:35,856
+we need a model ID. This is going to be the ID
+
+14
+00:00:35,956 --> 00:00:38,679
+of the exact model that is hosted inside of Bedrock that
+
+15
+00:00:38,719 --> 00:00:41,323
+we actually want to run. And then finally, we also
+
+16
+00:00:41,384 --> 00:00:43,906
+need something called a user message. This
+
+17
+00:00:43,987 --> 00:00:46,610
+is going to be a very specially formatted object that
+
+18
+00:00:46,631 --> 00:00:49,274
+contains some amount of text that we want to feed into
+
+19
+00:00:49,314 --> 00:00:51,838
+the model. So back inside of my notebook, let me
+
+20
+00:00:51,859 --> 00:00:54,482
+show you how we're going to create that client, get the model ID, and
+
+21
+00:00:54,523 --> 00:00:57,487
+create a user message. First, I'm going to make a client
+
+22
+00:00:57,648 --> 00:01:00,432
+using the Bodo3 module. I'm going to specifically
+
+23
+00:01:00,512 --> 00:01:03,036
+connect to the Bedrock runtime and specify a
+
+24
+00:01:03,276 --> 00:01:06,081
+region name. In my case, I'm going to use US West
+
+25
+00:01:06,200 --> 00:01:08,844
+2. Next up, we need to designate our model
+
+26
+00:01:08,965 --> 00:01:11,590
+ID, which is going to be a string. Now, unfortunately,
+
+27
+00:01:11,629 --> 00:01:14,174
+the model ID is actually going to end up being a little bit
+
+28
+00:01:14,234 --> 00:01:16,819
+more complex than it might seem at first glance.
+
+29
+00:01:17,079 --> 00:01:19,784
+So let me show you a couple of diagrams, help you understand what's
+
+30
+00:01:19,825 --> 00:01:22,430
+going on. Now, as a reminder, whenever we
+
+31
+00:01:22,609 --> 00:01:25,493
+make a request off to Bedrock, we need to include the ID
+
+32
+00:01:25,653 --> 00:01:28,257
+of the actual model that we want to run. And we're going to send
+
+33
+00:01:28,298 --> 00:01:30,840
+that request off to a very specific region. In my case,
+
+34
+00:01:30,941 --> 00:01:33,644
+I put in US-S2. But there is a really
+
+35
+00:01:33,724 --> 00:01:36,328
+big gotcha here, something that's not super clearly
+
+36
+00:01:36,408 --> 00:01:39,031
+outlined in the documentation, but something that you very much
+
+37
+00:01:39,111 --> 00:01:41,795
+need to be aware of. It turns out that not every
+
+38
+00:01:41,875 --> 00:01:44,659
+single model is hosted in every region.
+
+39
+00:01:44,638 --> 00:01:47,183
+So for example, US East 1 is
+
+40
+00:01:47,224 --> 00:01:49,929
+another region in AWS. And US East 1
+
+41
+00:01:50,170 --> 00:01:52,775
+might not be actually running the exact model that I want
+
+42
+00:01:52,814 --> 00:01:55,439
+to execute. So if I were to send this request
+
+43
+00:01:55,599 --> 00:01:58,265
+into US East 1, I would probably end up getting an air message,
+
+44
+00:01:58,626 --> 00:02:01,230
+saying something about this model just plain not being available.
+
+45
+00:02:01,772 --> 00:02:04,498
+To fix that error, I could try to figure out which region actually
+
+46
+00:02:04,537 --> 00:02:07,141
+is hosting the model that I'm looking for. Or,
+
+47
+00:02:07,302 --> 00:02:09,866
+alternatively, I could try to keep track of what model
+
+48
+00:02:09,985 --> 00:02:12,750
+is hosted in which region. But there's an easier
+
+49
+00:02:12,810 --> 00:02:15,353
+way to solve this problem using something called an inference
+
+50
+00:02:15,413 --> 00:02:17,977
+profile. Inference profiles are used to route
+
+51
+00:02:18,016 --> 00:02:20,580
+requests to a different region where your chosen model
+
+52
+00:02:20,699 --> 00:02:23,343
+is actually hosted. So as an example, we might
+
+53
+00:02:23,383 --> 00:02:25,986
+have an inference profile that says that this particular
+
+54
+00:02:26,046 --> 00:02:28,610
+model is guaranteed to be hosted in U.S. West
+
+55
+00:02:28,629 --> 00:02:31,413
+2 and U.S. East 2. Here's what the inference
+
+56
+00:02:31,454 --> 00:02:34,258
+profile does behind the scenes. We are still going to make a request
+
+57
+00:02:34,337 --> 00:02:37,122
+off to some particular region hosted in AWS.
+
+58
+00:02:37,602 --> 00:02:40,145
+But rather than specifying a specific model ID,
+
+59
+00:02:40,366 --> 00:02:43,169
+we're going to instead specify the ID of an inference
+
+60
+00:02:43,330 --> 00:02:46,554
+profile. When we then send that request in, AWS
+
+61
+00:02:46,674 --> 00:02:49,478
+is going to automatically reroute our request to another
+
+62
+00:02:49,557 --> 00:02:52,901
+region where the model that we are looking for actually is hosted.
+
+63
+00:02:52,882 --> 00:02:55,485
+So the reason that I mentioned that this model ID
+
+64
+00:02:55,504 --> 00:02:58,368
+right here is a little bit tricky to understand is that it is referred
+
+65
+00:02:58,408 --> 00:03:01,292
+to as a model ID all over the place. But
+
+66
+00:03:01,332 --> 00:03:03,955
+in reality, we usually don't actually put in a model
+
+67
+00:03:04,056 --> 00:03:06,579
+ID. Instead, we provide the ID of an inference
+
+68
+00:03:06,639 --> 00:03:09,423
+profile so that we get that automatic request routing.
+
+69
+00:03:09,862 --> 00:03:12,366
+Let me very quickly show you an example of this inside of the
+
+70
+00:03:12,406 --> 00:03:15,310
+bedrock dashboard, just so this idea of an inference profile
+
+71
+00:03:15,349 --> 00:03:18,274
+is super clear. So inside of my bedrock dashboard,
+
+72
+00:03:18,554 --> 00:03:21,758
+I've gone to the model catalog on the left-hand side.
+
+73
+00:03:21,737 --> 00:03:24,282
+I'm then going to take a look at one of the Claude series of models.
+
+74
+00:03:24,883 --> 00:03:27,608
+Then on this page, if I scroll down a little bit, I
+
+75
+00:03:27,647 --> 00:03:30,252
+will see right here, yes, I have a model ID.
+
+76
+00:03:30,693 --> 00:03:33,538
+But again, this model ID is probably not what we actually
+
+77
+00:03:33,618 --> 00:03:36,263
+want to add into our request. Instead, what we're
+
+78
+00:03:36,362 --> 00:03:39,068
+probably going to want to use over here on the left hand side, I'll
+
+79
+00:03:39,108 --> 00:03:41,611
+find cross region inference. And if I click on
+
+80
+00:03:41,671 --> 00:03:44,336
+that, I'll then find the model that I'm looking for.
+
+81
+00:03:46,156 --> 00:03:48,723
+Here we go. And then on this page, I'll find
+
+82
+00:03:48,784 --> 00:03:51,614
+my inference profile ID. And that inference profile
+
+83
+00:03:51,713 --> 00:03:54,443
+ID is what we want, because that's what's going to automatically
+
+84
+00:03:54,483 --> 00:03:57,231
+route our request off to some region where our model
+
+85
+00:03:57,312 --> 00:04:00,168
+is guaranteed to be hosted. So I'm going to take that
+
+86
+00:04:00,288 --> 00:04:02,873
+inference profile ID, I'm going to copy it, and then
+
+87
+00:04:02,913 --> 00:04:05,580
+put it back over here inside of my notebook and assign it to
+
+88
+00:04:05,621 --> 00:04:08,407
+model ID. The last thing that we need to create before
+
+89
+00:04:08,427 --> 00:04:11,294
+we make a request is our user message. Remember
+
+90
+00:04:11,335 --> 00:04:14,181
+that this is a very specially formatted object that contains
+
+91
+00:04:14,222 --> 00:04:16,766
+the text that we want to feed into the model. I'm going
+
+92
+00:04:16,807 --> 00:04:19,610
+to make a variable down here called user message. It's
+
+93
+00:04:19,630 --> 00:04:22,454
+going to be a Python dictionary with a role of user
+
+94
+00:04:22,956 --> 00:04:25,660
+and a content that's going to be a list with another
+
+95
+00:04:25,819 --> 00:04:28,524
+nested dictionary inside of it with some text. The
+
+96
+00:04:28,564 --> 00:04:31,307
+text value is going to be whatever I want to feed into my model.
+
+97
+00:04:31,668 --> 00:04:34,192
+So in my case, I'm going to ask the model, what's
+
+98
+00:04:34,432 --> 00:04:37,115
+one plus one? Now, I'm going to tell you more about
+
+99
+00:04:37,136 --> 00:04:39,699
+the structure of the user message in just a moment. But
+
+100
+00:04:39,720 --> 00:04:42,302
+for right now, let's just focus on making a request to make sure
+
+101
+00:04:42,322 --> 00:04:45,026
+that we can actually generate some text. To make our actual
+
+102
+00:04:45,067 --> 00:04:47,629
+request, I'm going to go down a little bit and add in a call
+
+103
+00:04:47,689 --> 00:04:50,192
+to client.converse. We're going to
+
+104
+00:04:50,232 --> 00:04:52,973
+feed in our model ID and notice that the keyword argument here
+
+105
+00:04:52,994 --> 00:04:56,478
+is model ID with a capital I. I'm
+
+106
+00:04:56,517 --> 00:04:59,401
+also going to add in messages. That's going to be our list of messages.
+
+107
+00:04:59,620 --> 00:05:02,283
+In this case, we only have one. It's going to be the user message that we just
+
+108
+00:05:02,343 --> 00:05:04,846
+created. Then I'm going to make sure that I run both
+
+109
+00:05:04,906 --> 00:05:07,687
+cells. Then I'm going to add in a new cell
+
+110
+00:05:07,809 --> 00:05:10,331
+underneath this one and print out
+
+111
+00:05:10,571 --> 00:05:13,201
+response. There's a lot of information
+
+112
+00:05:13,262 --> 00:05:15,848
+inside this response, but if we look very closely, we can see that
+
+113
+00:05:15,867 --> 00:05:18,632
+we actually do get a answer to the question that I put in,
+
+114
+00:05:18,973 --> 00:05:21,499
+which was what is 1 plus 1? So I got an output
+
+115
+00:05:21,720 --> 00:05:24,225
+of 1 plus 1 equals 2. So if we wanted
+
+116
+00:05:24,264 --> 00:05:26,790
+to get just the generated text by itself, we would have to
+
+117
+00:05:26,810 --> 00:05:29,776
+write out something like response and then look up output
+
+118
+00:05:30,939 --> 00:05:34,182
+message. Content, zero,
+
+119
+00:05:34,843 --> 00:05:37,449
+text. So that's going to look at the output property,
+
+120
+00:05:37,850 --> 00:05:40,593
+look at message inside there, look at the content inside
+
+121
+00:05:40,613 --> 00:05:43,178
+there, look at the first element inside this list, and then get
+
+122
+00:05:43,259 --> 00:05:45,822
+our text, and that's where our generated text actually
+
+123
+00:05:45,882 --> 00:05:48,668
+sits. So if I now run this cell again, I'll see just
+
+124
+00:05:48,708 --> 00:05:51,473
+the generated text of 1 plus 1 equals 2.
+
+125
+00:05:51,807 --> 00:05:54,329
+Now very quickly, I'm going to make a change to this line. I'm
+
+126
+00:05:54,350 --> 00:05:56,971
+going to remove the content, the zero in text lookups,
+
+127
+00:05:57,572 --> 00:06:00,175
+and then run that cell again. Now I'm going to get a dictionary
+
+128
+00:06:00,216 --> 00:06:02,757
+that has a role of assistant and some content assigned to it.
+
+129
+00:06:03,418 --> 00:06:06,101
+And if you look at this dictionary, it might actually look a little
+
+130
+00:06:06,141 --> 00:06:08,723
+bit familiar. It looks rather similar to a structure we
+
+131
+00:06:08,764 --> 00:06:11,466
+created just a moment ago, specifically the user
+
+132
+00:06:11,526 --> 00:06:14,069
+message right here. So let me help you understand
+
+133
+00:06:14,129 --> 00:06:16,732
+what these message things are all about and what they do
+
+134
+00:06:16,831 --> 00:06:19,629
+for us. Messages contain the text
+
+135
+00:06:19,769 --> 00:06:22,293
+that we want to feed into our model, and they also contain the
+
+136
+00:06:22,333 --> 00:06:25,036
+text that eventually gets generated by the model as well. There
+
+137
+00:06:25,076 --> 00:06:27,961
+are two different types of messages, user messages and assistant
+
+138
+00:06:28,002 --> 00:06:30,526
+messages. So a user message is always going to
+
+139
+00:06:30,586 --> 00:06:33,389
+contain the text that we want to feed into the model. And
+
+140
+00:06:33,449 --> 00:06:36,375
+assistant messages are going to contain the text that was generated
+
+141
+00:06:36,454 --> 00:06:38,959
+by the model itself. The structure of these two different
+
+142
+00:06:38,999 --> 00:06:41,843
+message types are always going to be a very similar nature. The
+
+143
+00:06:42,024 --> 00:06:44,588
+only big difference between them is that a user message will always
+
+144
+00:06:44,649 --> 00:06:47,153
+have a role of user, and an assistant will always
+
+145
+00:06:47,194 --> 00:06:49,757
+have a role of assistant. Both message types
+
+146
+00:06:49,838 --> 00:06:53,264
+will always have a content property that we refer to a list.
+
+147
+00:06:53,283 --> 00:06:55,807
+And you might be a little bit curious why there's a list there at
+
+148
+00:06:55,889 --> 00:06:58,593
+all, why isn't it just some simple text property that tells
+
+149
+00:06:58,692 --> 00:07:01,317
+us whatever we fed into the model or what we got out.
+
+150
+00:07:01,298 --> 00:07:03,841
+The content property is a list because eventually
+
+151
+00:07:03,880 --> 00:07:06,625
+we're going to see that a single message can have many different parts
+
+152
+00:07:06,865 --> 00:07:09,389
+tied to it. For example, we might to send
+
+153
+00:07:09,408 --> 00:07:11,932
+a message into our model that contains both an image
+
+154
+00:07:12,432 --> 00:07:15,216
+and some amount of text as well. We would encode
+
+155
+00:07:15,235 --> 00:07:18,120
+the image and the text as separate parts inside
+
+156
+00:07:18,220 --> 00:07:20,843
+of this list of content items. We are not going
+
+157
+00:07:20,863 --> 00:07:23,666
+to worry about messages with multiple content parts inside
+
+158
+00:07:23,706 --> 00:07:26,571
+them just yet. I only mentioned it to help you understand why
+
+159
+00:07:26,630 --> 00:07:29,468
+there's that extra little bit of syntax. Okay,
+
+160
+00:07:29,529 --> 00:07:32,141
+so now we've made our first request successfully. Let's come back
+
+161
+00:07:32,180 --> 00:07:34,831
+in just a moment and go into a little bit more detail.

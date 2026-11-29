@@ -1,0 +1,69 @@
+{
+  "section": "Tool use",
+  "title": "Introducing tool use",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276756",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 439px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557981%2F08_-_001_-_Introducing_Tool_Use_04.1748557980911.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557981%2F08_-_001_-_Introducing_Tool_Use_05.1748557981486.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557982%2F08_-_001_-_Introducing_Tool_Use_10.1748557982048.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557982%2F08_-_001_-_Introducing_Tool_Use_15.1748557982462.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276756#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_2c1FuAuv_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Tools allow Claude to access information from the outside world, solving one of its key limitations. By default, Claude only has access to information it was trained on, which means it can't provide current information like today's weather or recent news.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557981%2F08_-_001_-_Introducing_Tool_Use_04.1748557980911.png\"/>\n<p>When a user asks \"What's the weather in San Francisco, California?\" Claude will typically respond with \"I'm sorry, but I don't have access to up-to-date weather information.\" Tools fix this problem by creating a bridge between Claude and external data sources.</p>\n<h2>How Tool Use Works</h2>\n<p>The tool use process follows a specific flow that involves multiple back-and-forth communications between your server and Claude:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557981%2F08_-_001_-_Introducing_Tool_Use_05.1748557981486.png\"/>\n<ol>\n<li><strong>Initial Request:</strong> You send Claude a question along with instructions on how to get extra data</li>\n<li><strong>Tool Request:</strong> Claude analyzes the question and asks for specific external data it needs</li>\n<li><strong>Data Retrieval:</strong> Your server runs code to fetch the requested information</li>\n<li><strong>Final Response:</strong> Claude uses the external data to provide a complete, informed answer</li>\n</ol>\n<h2>Weather Example in Practice</h2>\n<p>Here's how the tool use flow works for a weather query:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557982%2F08_-_001_-_Introducing_Tool_Use_10.1748557982048.png\"/>\n<p>When a user asks about weather, you include details on how to retrieve current weather data in your initial request to Claude. Claude recognizes it needs current weather information and asks your server to get it. Your server calls a weather API, retrieves the live data, and sends it back to Claude. Finally, Claude combines the original question with the fresh weather data to provide an accurate, current response.</p>\n<h2>Implementation Challenges</h2>\n<p>Tool use can feel confusing because there's a disconnect between the logical flow and how you actually write the code. The implementation doesn't follow the same order as the conceptual steps:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557982%2F08_-_001_-_Introducing_Tool_Use_15.1748557982462.png\"/>\n<p>In practice, you often need to:</p>\n<ul>\n<li>Write the tool function first</li>\n<li>Create a JSON schema specification</li>\n<li>Handle the ToolUse and ToolResult parts</li>\n<li>Include the schema with your request</li>\n</ul>\n<p>This jumping around between different parts of the implementation is why tool use initially seems complex. The key is understanding that each step in the logical flow requires specific code components that you'll build in a different order than they execute.</p>\n<p>In the following videos, we'll implement tool use step by step, frequently referencing this flow diagram to keep track of which piece we're currently building.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_2c1FuAuv_Akyo8gQO_div",
+    "botr_2c1FuAuv_Akyo8gQO_div_jwpsrv",
+    "botr_2c1FuAuv_Akyo8gQO_div_gapro",
+    "botr_2c1FuAuv_Akyo8gQO_div_related"
+  ],
+  "duration": 254.2333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Hindi",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/ILmeRDvi.srt",
+    "https://cdn.jwplayer.com/tracks/lwWmdbz5.srt",
+    "https://cdn.jwplayer.com/tracks/ZICpASsL.srt",
+    "https://cdn.jwplayer.com/tracks/LQhyqhhV.srt",
+    "https://cdn.jwplayer.com/tracks/udJkppds.srt",
+    "https://cdn.jwplayer.com/tracks/QbQbaX22.srt",
+    "https://cdn.jwplayer.com/tracks/kU9HxSpk.srt",
+    "https://cdn.jwplayer.com/tracks/YBXTSTSv.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/ILmeRDvi.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

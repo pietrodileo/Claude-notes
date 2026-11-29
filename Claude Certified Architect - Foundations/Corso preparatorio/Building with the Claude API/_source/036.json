@@ -1,0 +1,71 @@
+{
+  "section": "Tool use with Claude",
+  "title": "Sending tool results",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287752",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 439px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623700%2F06_-_006_-_Sending_Tool_Results_03.1748623700363.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623701%2F06_-_006_-_Sending_Tool_Results_05.1748623701131.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623702%2F06_-_006_-_Sending_Tool_Results_07.1748623702036.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623703%2F06_-_006_-_Sending_Tool_Results_08.1748623703510.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623704%2F06_-_006_-_Sending_Tool_Results_04.1748623704156.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287752#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_0jrBmtEo_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>After Claude requests a tool call, you need to execute the function and send the results back. This completes the tool use workflow by providing Claude with the information it requested.</p>\n<h2>Running the Tool Function</h2>\n<p>When Claude responds with a tool use block, you extract the input parameters and call your function. Here's how to access the tool parameters:</p>\n<pre><code>response.content[1].input</code></pre>\n<p>This gives you a dictionary of the arguments Claude wants to pass to your function. Since your function expects keyword arguments rather than a dictionary, you use Python's unpacking syntax:</p>\n<pre><code>get_current_datetime(**response.content[1].input)</code></pre>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623700%2F06_-_006_-_Sending_Tool_Results_03.1748623700363.png\"/>\n<h2>Tool Result Block</h2>\n<p>After running the tool function, you need to send the results back to Claude using a tool result block. This block goes inside a user message and tells Claude what happened when you executed the tool.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623701%2F06_-_006_-_Sending_Tool_Results_05.1748623701131.png\"/>\n<p>The tool result block has several important properties:</p>\n<ul>\n<li><strong>tool_use_id</strong> - Must match the id of the ToolUse block that this ToolResult corresponds to</li>\n<li><strong>content</strong> - Output from running your tool, serialized as a string</li>\n<li><strong>is_error</strong> - True if an error occurred</li>\n</ul>\n<h2>Handling Multiple Tool Calls</h2>\n<p>Claude can request multiple tool calls in a single response. For example, if a user asks \"What's 10 + 10 and what's 30 + 30?\", Claude might respond with two separate ToolUse blocks.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623702%2F06_-_006_-_Sending_Tool_Results_07.1748623702036.png\"/>\n<p>Each tool call gets a unique ID, and you must match these IDs when sending back results. This ensures Claude knows which result corresponds to which request, even if the results arrive in a different order.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623703%2F06_-_006_-_Sending_Tool_Results_08.1748623703510.png\"/>\n<h2>Building the Follow-up Request</h2>\n<p>Your follow-up request to Claude must include the complete conversation history plus the new tool result. Here's the structure:</p>\n<pre><code>messages.append({\n    \"role\": \"user\",\n    \"content\": [{\n        \"type\": \"tool_result\",\n        \"tool_use_id\": response.content[1].id,\n        \"content\": \"15:04:22\",\n        \"is_error\": False\n    }]\n})</code></pre>\n<p>The complete message history now contains:</p>\n<ul>\n<li>Original user message</li>\n<li>Assistant message with tool use block</li>\n<li>User message with tool result block</li>\n</ul>\n<h2>Making the Final Request</h2>\n<p>When sending the follow-up request, you must still include the tool schema even though you're not expecting Claude to make another tool call. Claude needs the schema to understand the tool references in your conversation history.</p>\n<pre><code>client.messages.create(\n    model=model,\n    max_tokens=1000,\n    messages=messages,\n    tools=[get_current_datetime_schema]\n)</code></pre>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623704%2F06_-_006_-_Sending_Tool_Results_04.1748623704156.png\"/>\n<p>Claude will then respond with a final message that incorporates the tool results into a natural response for the user. The tool use workflow is now complete - you've successfully enabled Claude to access real-time information through your custom function.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_0jrBmtEo_Akyo8gQO_div",
+    "botr_0jrBmtEo_Akyo8gQO_div_jwpsrv",
+    "botr_0jrBmtEo_Akyo8gQO_div_gapro",
+    "botr_0jrBmtEo_Akyo8gQO_div_related"
+  ],
+  "duration": 562.3333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/Rwxed4jp.srt",
+    "https://cdn.jwplayer.com/tracks/kelqoxIU.srt",
+    "https://cdn.jwplayer.com/tracks/nB0USg1D.srt",
+    "https://cdn.jwplayer.com/tracks/pAMkoBd5.srt",
+    "https://cdn.jwplayer.com/tracks/ra43evFq.srt",
+    "https://cdn.jwplayer.com/tracks/b9msVbU7.srt",
+    "https://cdn.jwplayer.com/tracks/2YJmL7Jd.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/kelqoxIU.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

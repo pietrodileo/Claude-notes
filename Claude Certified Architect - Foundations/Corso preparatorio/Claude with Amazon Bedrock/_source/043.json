@@ -1,0 +1,47 @@
+{
+  "section": "Retrieval Augmented Generation",
+  "title": "Introducing Retrieval Augmented Generation",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276780",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559472%2F09_-_001_-_Introducing_Retrieval_Augmented_Generation_01.1748559472317.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559473%2F09_-_001_-_Introducing_Retrieval_Augmented_Generation_04.1748559473609.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559475%2F09_-_001_-_Introducing_Retrieval_Augmented_Generation_08.1748559474835.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559475%2F09_-_001_-_Introducing_Retrieval_Augmented_Generation_09.1748559475445.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276780#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_h63mMcLg_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Retrieval Augmented Generation (RAG) is a technique that helps you work with large documents by breaking them into smaller pieces and only feeding Claude the most relevant chunks for each question. Instead of overwhelming the model with an entire 800-page financial report, RAG lets you extract just the sections that matter for answering specific queries.</p>\n<h2>The Problem with Large Documents</h2>\n<p>When you have a massive document and want to ask Claude specific questions about it, you face a fundamental challenge: how do you get the right information to Claude without hitting limits or degrading performance?</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559472%2F09_-_001_-_Introducing_Retrieval_Augmented_Generation_01.1748559472317.png\"/>\n<p>Consider asking \"What risk factors does this company have?\" about a lengthy financial document. The document contains the answer, but Claude needs access to the relevant content to help you.</p>\n<h2>Option 1: Include Everything in the Prompt</h2>\n<p>The straightforward approach is extracting all text from the document and stuffing it into a single prompt:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559473%2F09_-_001_-_Introducing_Retrieval_Augmented_Generation_04.1748559473609.png\"/>\n<p>This method has serious limitations:</p>\n<ul>\n<li>Hard token limits mean very long documents simply won't fit</li>\n<li>Claude becomes less effective with extremely long prompts</li>\n<li>Larger prompts cost more money and take longer to process</li>\n<li>Performance degrades when there's too much information to sift through</li>\n</ul>\n<h2>Option 2: Break Documents into Chunks</h2>\n<p>RAG takes a smarter approach by preprocessing documents into manageable pieces, then retrieving only the relevant chunks for each question.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559475%2F09_-_001_-_Introducing_Retrieval_Augmented_Generation_08.1748559474835.png\"/>\n<p>Here's how it works:</p>\n<ol>\n<li>Split the document into smaller chunks (Strategy Outlook, Risk Factors, Balance Sheet, etc.)</li>\n<li>When a user asks a question, analyze what they're looking for</li>\n<li>Find the chunks most relevant to their question</li>\n<li>Include only those relevant chunks in the prompt to Claude</li>\n</ol>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559475%2F09_-_001_-_Introducing_Retrieval_Augmented_Generation_09.1748559475445.png\"/>\n<p>For a question about company risks, the system would identify and retrieve the \"Risk Factors\" chunk, giving Claude focused, relevant context instead of the entire document.</p>\n<h2>Benefits of RAG</h2>\n<ul>\n<li>Claude can focus on only the most relevant content</li>\n<li>Scales to very large documents and multiple documents</li>\n<li>Works across document collections, not just single files</li>\n<li>Smaller prompts mean faster processing and lower costs</li>\n</ul>\n<h2>Challenges with RAG</h2>\n<p>RAG introduces complexity that you need to manage:</p>\n<ul>\n<li>Requires a preprocessing step to chunk documents</li>\n<li>Need a search mechanism to find relevant chunks</li>\n<li>Retrieved chunks might not contain all necessary context</li>\n<li>Many different ways to chunk text - which approach works best?</li>\n</ul>\n<p>You can chunk documents by equal portions, by headers and sections, by semantic meaning, or other strategies. Each approach has tradeoffs you'll need to evaluate for your specific use case.</p>\n<h2>When to Use RAG</h2>\n<p>RAG shines when you're working with large documents or document collections where users ask specific questions that only require portions of the content. The preprocessing complexity pays off when you need to scale beyond what fits in a single prompt, when you want faster responses, or when you're managing costs across many queries.</p>\n<p>The key is analyzing whether the technical overhead of implementing chunking, search, and retrieval makes sense for your particular application. Sometimes the simple \"dump everything in a prompt\" approach works fine - other times, RAG becomes essential for making your system practical and performant.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_h63mMcLg_Akyo8gQO_div",
+    "botr_h63mMcLg_Akyo8gQO_div_jwpsrv",
+    "botr_h63mMcLg_Akyo8gQO_div_gapro",
+    "botr_h63mMcLg_Akyo8gQO_div_related"
+  ],
+  "duration": 351.0666,
+  "captionLabels": [],
+  "captionUrls": []
+}

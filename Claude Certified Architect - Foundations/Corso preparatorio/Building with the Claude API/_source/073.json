@@ -1,0 +1,59 @@
+{
+  "section": "Anthropic apps - Claude Code and computer use",
+  "title": "Claude Code setup",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287788",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542849%2F10_-_002_-_Claude_Code_Setup_00.1748542849392.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542850%2F10_-_002_-_Claude_Code_Setup_10.1748542849909.jpg"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287788#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_gPMxaOUi_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Claude Code is a terminal-based coding assistant that runs directly in your command line. Think of it as having Claude available right in your terminal to help with any coding task you're working on.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542849%2F10_-_002_-_Claude_Code_Setup_00.1748542849392.jpg\"/>\n<h2>What Claude Code Can Do</h2>\n<p>Claude Code comes with a comprehensive set of tools to help with your development workflow:</p>\n<ul>\n<li><strong>File operations</strong> - Search, read, and edit files in your project</li>\n<li><strong>Terminal access</strong> - Run commands directly from the conversation</li>\n<li><strong>Web access</strong> - Search documentation, fetch code examples, and more</li>\n<li><strong>MCP Server support</strong> - Add additional tools by connecting MCP servers</li>\n</ul>\n<p>The MCP integration is particularly powerful because it means you can extend Claude Code's capabilities by adding specialized tools for databases, APIs, or any other services you work with.</p>\n<p>Claude Code works across MacOS, Windows WSL, and Linux, so you can use it regardless of your development environment.</p>\n<h2>Installation</h2>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542850%2F10_-_002_-_Claude_Code_Setup_10.1748542849909.jpg\"/>\n<p>Getting Claude Code set up takes just three steps:</p>\n<ol>\n<li><strong>Install Node.js</strong> from nodejs.org/en/download (check if you already have it by running <code>npm help</code> in your terminal)</li>\n<li><strong>Install Claude Code</strong> with the command: <code>npm install -g @anthropic-ai/claude-code</code></li>\n<li><strong>Start and login</strong> by running <code>claude</code> in your terminal</li>\n</ol>\n<p>When you run the <code>claude</code> command for the first time, it will prompt you to log in to your Anthropic account. The full setup guide is available at docs.anthropic.com if you need more detailed instructions.</p>\n<p>Once you're set up, you'll have Claude available directly in your terminal, ready to help with any coding project or task you're working on.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_gPMxaOUi_Akyo8gQO_div",
+    "botr_gPMxaOUi_Akyo8gQO_div_jwpsrv",
+    "botr_gPMxaOUi_Akyo8gQO_div_gapro",
+    "botr_gPMxaOUi_Akyo8gQO_div_related"
+  ],
+  "duration": 93.1333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/a0M48rPx.srt",
+    "https://cdn.jwplayer.com/tracks/zN4eiBwI.srt",
+    "https://cdn.jwplayer.com/tracks/ljmEOp6W.srt",
+    "https://cdn.jwplayer.com/tracks/nxKDUN8H.srt",
+    "https://cdn.jwplayer.com/tracks/kuGDichu.srt",
+    "https://cdn.jwplayer.com/tracks/jBjw0xRe.srt",
+    "https://cdn.jwplayer.com/tracks/MikbnL0B.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/a0M48rPx.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

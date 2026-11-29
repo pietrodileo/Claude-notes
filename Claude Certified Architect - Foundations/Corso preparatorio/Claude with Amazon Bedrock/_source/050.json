@@ -1,0 +1,65 @@
+{
+  "section": "Retrieval Augmented Generation",
+  "title": "Reranking results",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276775",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559531%2F09_-_008_-_Reranking_Results_05.1748559531205.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276775#"
+    },
+    {
+      "text": "006_reranking.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745959218/006_reranking.ipynb"
+    },
+    {
+      "text": "report.md\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745959263/report.md"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_DuRf3JNP_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>The hybrid retrieval approach we've built works well, but there are still some rough edges. When you search for specific terms or use abbreviations, the results might not be perfectly ordered. For example, asking \"What did the eng team do with INC-2023-Q4-011?\" might return the cybersecurity section first, even though the software engineering section is more relevant to that specific query.</p>\n<h2>LLM-Based Re-ranking</h2>\n<p>Re-ranking adds another post-processing step after merging results from your vector index and BM25 index. The concept is straightforward: take your search results and ask Claude to reorder them based on relevance to the user's question.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559531%2F09_-_008_-_Reranking_Results_05.1748559531205.png\"/>\n<p>Here's how the process works:</p>\n<ul>\n<li>Run your hybrid search (vector + BM25) as usual</li>\n<li>Merge the results like before</li>\n<li>Pass the merged results to a re-ranker function</li>\n<li>The re-ranker sends everything to Claude with a specific prompt</li>\n<li>Claude returns a reordered list of the most relevant documents</li>\n</ul>\n<h2>System Prompts</h2>\n<p>The re-ranking prompt is designed to be clear and specific. You provide Claude with the user's question and all the documents that seem relevant, then ask for a simple task: return the most relevant documents in order of decreasing relevance.</p>\n<p>A typical prompt structure looks like this:</p>\n<pre><code>You are tasked with finding the documents most relevant to a user's question.\n\n&lt;user_question&gt;\nWhat happened with INC-2023-Q4-011?\n&lt;/user_question&gt;\n\nHere are documents that may be relevant:\n&lt;documents&gt;\n&lt;document&gt;Section 10...&lt;/document&gt;\n&lt;document&gt;Section 2...&lt;/document&gt;\n&lt;document&gt;Section 7...&lt;/document&gt;\n&lt;document&gt;Section 6...&lt;/document&gt;\n&lt;/documents&gt;\n\nReturn the 3 most relevant docs, in order of decreasing relevance.</code></pre>\n<h2>Efficiency Considerations</h2>\n<p>Asking Claude to return full text chunks would be inefficient - you'd be waiting for Claude to copy large amounts of text. Instead, assign each text chunk a unique ID ahead of time. Then ask Claude to return just those IDs in the correct order.</p>\n<p>This approach is much faster because Claude only needs to return a simple list like <code>[\"1p5g\", \"51n3\", \"ab83\"]</code> instead of copying entire document sections.</p>\n<h2>Implementation</h2>\n<p>The re-ranker function gets called automatically by your retriever after the initial hybrid search. Here's the basic structure:</p>\n<pre><code>def reranker_fn(docs, query_text, k):\n    # Format documents with IDs\n    joined_docs = \"\\n\".join([\n        f\"&lt;document&gt;&lt;document_id&gt;{doc['id']}&lt;/document_id&gt;\"\n        f\"&lt;document_content&gt;{doc['content']}&lt;/document_content&gt;&lt;/document&gt;\"\n        for doc in docs\n    ])\n    \n    # Create prompt with user question and documents\n    prompt = f\"\"\"You are about to be given a set of documents...\n    {query_text}\n    {joined_docs}\n    \"\"\"\n    \n    # Get Claude's response and parse the document IDs\n    result = chat(messages, stop_sequences=[\"```\"])\n    return json.loads(result[\"text\"])[\"document_ids\"]</code></pre>\n<h2>Results</h2>\n<p>When you test the re-ranker with queries like \"What did the eng team do with INC-2023-Q4-011?\", you should see more relevant results at the top. Claude understands the context and can identify that a query about the engineering team should prioritize the software engineering section over other sections that merely mention the incident.</p>\n<p>The trade-off is clear: re-ranking increases latency because you need to wait for Claude's response, but it significantly improves search accuracy by leveraging Claude's understanding of context and relevance.</p>\n</div>\n</div>\n<div>\n<h4 class=\"sj-text-downloads\"><span>Downloads</span></h4>\n<ul class=\"no-bullet\">\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745959218/006_reranking.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>006_reranking.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745959263/report.md\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>report.md</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n</ul>\n</div>\n",
+  "videoIds": [
+    "botr_DuRf3JNP_Akyo8gQO_div",
+    "botr_DuRf3JNP_Akyo8gQO_div_jwpsrv",
+    "botr_DuRf3JNP_Akyo8gQO_div_gapro",
+    "botr_DuRf3JNP_Akyo8gQO_div_related"
+  ],
+  "duration": 369.9333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Hindi",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/ca9DSJ4D.srt",
+    "https://cdn.jwplayer.com/tracks/9HveBMaA.srt",
+    "https://cdn.jwplayer.com/tracks/gCW3LlkY.srt",
+    "https://cdn.jwplayer.com/tracks/wmcRy9L4.srt",
+    "https://cdn.jwplayer.com/tracks/6DueNn1J.srt",
+    "https://cdn.jwplayer.com/tracks/9Z4RWD1U.srt",
+    "https://cdn.jwplayer.com/tracks/fWzh00mm.srt",
+    "https://cdn.jwplayer.com/tracks/sE9qJAM2.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/ca9DSJ4D.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

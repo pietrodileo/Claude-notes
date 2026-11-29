@@ -1,0 +1,67 @@
+{
+  "section": "Model Context Protocol",
+  "title": "The server inspector",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287781",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542727%2F09_-_005_-_The_Server_Inspector_05.1748542726831.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542727%2F09_-_005_-_The_Server_Inspector_07.1748542727369.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542728%2F09_-_005_-_The_Server_Inspector_09.1748542727826.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542728%2F09_-_005_-_The_Server_Inspector_17.1748542728249.jpg"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287781#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_gU5FjxTI_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>When building MCP servers, you need a way to test your functionality without connecting to a full application. The Python MCP SDK includes a built-in browser-based inspector that lets you debug and test your server in real-time.</p>\n<h2>Starting the Inspector</h2>\n<p>First, make sure your Python environment is activated (check your project's README for the exact command). Then run the inspector with:</p>\n<pre><code>mcp dev mcp_server.py</code></pre>\n<p>This starts a development server on port 6277 and gives you a local URL to open in your browser. The inspector interface will load, showing the MCP Inspector dashboard.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542727%2F09_-_005_-_The_Server_Inspector_05.1748542726831.jpg\"/>\n<h2>Important Note About the Interface</h2>\n<p>The MCP inspector is actively being developed, so the interface you see might look different from current screenshots. However, the core functionality for testing tools, resources, and prompts should remain similar.</p>\n<h2>Connecting and Testing Tools</h2>\n<p>Click the \"Connect\" button on the left side to start your MCP server. Once connected, you'll see a navigation bar with sections for Resources, Prompts, Tools, and other features.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542727%2F09_-_005_-_The_Server_Inspector_07.1748542727369.jpg\"/>\n<p>To test your tools:</p>\n<ul>\n<li>Navigate to the Tools section</li>\n<li>Click \"List Tools\" to see all available tools</li>\n<li>Select a tool to open its testing interface</li>\n<li>Fill in the required parameters</li>\n<li>Click \"Run Tool\" to execute and see results</li>\n</ul>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542728%2F09_-_005_-_The_Server_Inspector_09.1748542727826.jpg\"/>\n<h2>Testing Document Operations</h2>\n<p>For example, to test a document reading tool, you'd enter a document ID (like \"deposition.md\") and run the tool. The inspector shows the result, including any returned content or success messages.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542728%2F09_-_005_-_The_Server_Inspector_17.1748542728249.jpg\"/>\n<p>You can chain operations to verify functionality. For instance, after editing a document by replacing text, you can immediately run the read tool again to confirm the changes were applied correctly.</p>\n<h2>Development Workflow</h2>\n<p>The inspector creates an efficient development loop:</p>\n<ul>\n<li>Make changes to your MCP server code</li>\n<li>Test individual tools through the inspector</li>\n<li>Verify results without needing a full application setup</li>\n<li>Debug issues in isolation</li>\n</ul>\n<p>This tool becomes essential as you build more complex MCP servers. It eliminates the need to wire up your server to Claude or another application just to test basic functionality, making development much faster and more focused.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_gU5FjxTI_Akyo8gQO_div",
+    "botr_gU5FjxTI_Akyo8gQO_div_jwpsrv",
+    "botr_gU5FjxTI_Akyo8gQO_div_gapro",
+    "botr_gU5FjxTI_Akyo8gQO_div_related"
+  ],
+  "duration": 232.8666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/05wcoyzC.srt",
+    "https://cdn.jwplayer.com/tracks/6sUtQchA.srt",
+    "https://cdn.jwplayer.com/tracks/YGn2cLSC.srt",
+    "https://cdn.jwplayer.com/tracks/8pRFRfhP.srt",
+    "https://cdn.jwplayer.com/tracks/PUnfuxWB.srt",
+    "https://cdn.jwplayer.com/tracks/rtE2nLyt.srt",
+    "https://cdn.jwplayer.com/tracks/oKtOSKdp.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/6sUtQchA.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

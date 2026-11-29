@@ -1,0 +1,58 @@
+{
+  "section": "Features of Claude",
+  "title": "PDF support",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/308839",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/308839#"
+    },
+    {
+      "text": "003_pdf.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic/assets/1752095335/003_pdf.ipynb"
+    },
+    {
+      "text": "earth.pdf\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic/assets/1752095335/earth.pdf"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_9ymXxg0L_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Claude can read and analyze PDF documents just as easily as it handles images. This capability opens up powerful possibilities for document analysis, summarization, and question-answering workflows.</p>\n<h2>Setting Up PDF Processing</h2>\n<p>To work with PDFs, you'll need to make a few key changes to the standard message structure. The process is similar to image handling, but with some important differences in the document specification.</p>\n<p>First, read your PDF file as binary data:</p>\n<pre><code>with open(\"./earth.pdf\", \"rb\") as f:\n    file_bytes = f.read()</code></pre>\n<h2>Document Message Structure</h2>\n<p>The message structure for PDFs differs from images in several ways. Instead of an \"image\" object, you'll use a \"document\" object with these required fields:</p>\n<pre><code>add_user_message(\n    messages,\n    [\n        {\"document\": {\"format\": \"pdf\", \"name\": \"earth\", \"source\": {\"bytes\": file_bytes}}},\n        {\"text\": \"Summarize this document in one sentence\"},\n    ],\n)</code></pre>\n<p>Key points about the document structure:</p>\n<ul>\n<li>Use <code>\"document\"</code> instead of <code>\"image\"</code></li>\n<li>Set <code>\"format\": \"pdf\"</code></li>\n<li>Include a <code>\"name\"</code> field with the filename without extension</li>\n<li>The <code>\"source\"</code> contains the file bytes</li>\n</ul>\n<p>When you run this code, Claude analyzes the entire PDF content and provides a comprehensive response. In this case, it successfully summarized the Earth Wikipedia article, demonstrating its ability to process multi-page documents with complex layouts, images, and structured information.</p>\n<h2>What Claude Can Do with PDFs</h2>\n<p>Claude can handle various PDF processing tasks:</p>\n<ul>\n<li>Extract and summarize key information</li>\n<li>Answer specific questions about document content</li>\n<li>Analyze document structure and formatting</li>\n<li>Process multi-page documents efficiently</li>\n<li>Work with PDFs containing both text and images</li>\n</ul>\n<p>The PDF processing capability becomes even more powerful when combined with other features like citations, which allow Claude to reference specific parts of the document in its responses. This makes it particularly useful for research, document analysis, and content extraction workflows.</p>\n</div>\n</div>\n<div>\n<h4 class=\"sj-text-downloads\"><span>Downloads</span></h4>\n<ul class=\"no-bullet\">\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic/assets/1752095335/003_pdf.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>003_pdf.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic/assets/1752095335/earth.pdf\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>earth.pdf</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n</ul>\n</div>\n",
+  "videoIds": [
+    "botr_9ymXxg0L_Akyo8gQO_div",
+    "botr_9ymXxg0L_Akyo8gQO_div_jwpsrv",
+    "botr_9ymXxg0L_Akyo8gQO_div_gapro",
+    "botr_9ymXxg0L_Akyo8gQO_div_related"
+  ],
+  "duration": 122.0666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/PhTsk6AT.srt",
+    "https://cdn.jwplayer.com/tracks/PpRRNBzs.srt",
+    "https://cdn.jwplayer.com/tracks/4Cr18uLT.srt",
+    "https://cdn.jwplayer.com/tracks/AtUnRQM1.srt",
+    "https://cdn.jwplayer.com/tracks/eJIF1VCc.srt",
+    "https://cdn.jwplayer.com/tracks/ZYp8YNY6.srt",
+    "https://cdn.jwplayer.com/tracks/2aFCsQ0k.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/4Cr18uLT.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

@@ -1,0 +1,103 @@
+# Flexible tool extraction
+
+[← Indice del corso](../README.md)
+
+**Sezione:** Tool use · **Lezione 40 di 83**
+
+[Lezione originale](https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276763) · Fonte acquisita il 29 novembre 2026.
+
+## Scheda del corso
+
+Writing detailed JSON schemas for structured data extraction can be a real pain point when working with AI tools. There's a clever workaround that lets you specify your desired data structure directly in your prompt instead of creating complex schemas.
+
+## The Flexible Schema Approach
+
+Instead of writing a detailed schema for every data extraction task, you can create one generic tool called `to_json` that accepts any object structure. The key is setting the input schema to allow additional properties, then specifying your exact requirements in the prompt itself.
+
+![](../../_assets/image/8c27e724e6e4d3303fdb.png)
+
+This approach removes a major pain point - constantly writing and managing large JSON schemas. The results won't be quite as good as a dedicated schema, but you'll still get high-quality JSON output with much less setup work.
+
+## How It Works
+
+The process is straightforward:
+
+- Create a single flexible schema that accepts any object structure
+- In your prompt, specify exactly what data structure you want
+- Tell Claude to call the `to_json` tool with your specified structure
+- Use `tool_choice` to force Claude to use your tool
+
+## Setting Up the Prompt
+
+When writing your prompt, be very explicit about the structure you want. Here's an example of how to structure your request:
+
+```
+Analyze the article below and extract key data. Then call the to_json tool.
+
+<article_text>
+{result["text"]}
+</article_text>
+
+When you call to_json, pass in the following structure:
+{{
+    "title": str # title of the article,
+    "author": str # author of the article,
+    "topics": List[str] # List of topics mentioned in the article
+}}
+```
+
+## Making the API Call
+
+The API call uses the flexible schema and forces tool usage:
+
+```
+flexible_result = chat(messages, tools=[to_json_schema], tool_choice="to_json")
+```
+
+## Easy Structure Changes
+
+The real advantage becomes clear when you need to modify your data structure. Instead of rewriting an entire schema, you simply update your prompt. Want to add a field for the number of topics? Just add one line:
+
+```
+"num_topics": int # Number of topics mentioned
+```
+
+That's it - no schema modifications needed.
+
+## When to Use Each Approach
+
+The flexible schema approach works great for:
+
+- Rapid prototyping and experimentation
+- Simple data extraction tasks
+- Situations where you frequently change data requirements
+
+Stick with dedicated schemas for:
+
+- Critical production data extraction tasks
+- Complex nested data structures
+- When you need the highest possible accuracy
+
+The flexible approach gives you about 90% of the quality with 10% of the setup work, making it perfect for most use cases where you need structured data extraction without the schema management overhead.
+
+## Contenuto parlato del video
+
+Testo ricavato dalla traccia inglese dei sottotitoli; i tempi indicano la posizione nel video. [Sottotitoli originali SRT](../../_assets/caption/14856d802f48b86928aa.srt). Il testo non descrive elementi esclusivamente visivi e può contenere errori dei sottotitoli.
+
+**00:00** — Without a doubt, the number one downside to making use of tools for structured data extraction is having to write and manage these really big JSON schemas. So in this video, I'm going to show you a little trick to alleviate that pain. So here's what we're going to do. We are going to make one single schema with a name of something like to JSON. And then we will tell Claude that the inputs to it is going to be an object that has as many properties as Claude wants to add. Then inside of our prompt, we will write out the actual structure that we want. So the actual listing of different properties that we expect and the different types. And then we will tell Claude to call this tool and pass in some argument that follows the structure that we listed
+
+**00:38** — out in our prompt. Now yet again, this is another scenario we're taking a look at an example is the easiest way to understand what's going on. So let's go through a quick example. All right, so back over here, I want to again scroll up a little bit and find that section with tool schemas. Inside of here is the article detail schema, which we already used. And if you scroll down, you will find to JSON schema, which has all the same properties and description as what you just saw in that diagram a moment to go. So we're going to make use of this schema as a flexible way of getting any kind of structure of data out of Claude. All right, so I will once again go down to the
+
+**01:14** — very bottom of the file and we're going to start in a brand new cell. I will then make my list of messages, add a user message. And to save time as usual, I'm going to do a little bit of copy past ing from the cell above. So I'll go just right here and take that F string, go back down and put it right there. I'm then going to update the prompt to tell Claude to call the to JSON tool. And then underneath article text, I'm going to be very clear with Claude and tell it exactly how to call that tool.
+
+**01:51** — So I'll say something to the effect of when you call to JSON, pass in the following structure. And then I will list out all the different properties that we need. Now notice we are in an F string here, so we need to use escape curly braces, which means we just need to double them up. And then I will list out the title. And I'll put in a little comment here. So I'll say it should be a string. And this is going to be the title of the article. I'll copy that and replace with author. And then topics will be a list of strings
+
+**02:26** — and say a list of topics mentioned in the article. Okay, so there is our user message. So now we are going to call Claude, we will get some flexible result. Just to distinguish from our earlier result variables, we declared early inside of this file. We'll call chat, pass in our messages. And then we do need to provide our list of tools. Don't forget about that. So we want to use our to JSON schema. And we want to force a tool use here. So we'll pass in a tool choice. And we want to use the tool that is
+
+**03:07** — named to JSON. All right, let's run this and see how we do. So I'll print out flexible results. And now once again, there's our results. So we've got our input with a title, author, and then our list of topics. And so you can see right away that life is a lot easier when we are making use of this style of tool based extraction, because now if we need to change the structure of data coming out, all we have to do is make a very simple edit inside of this prompt. So if I also want to get maybe the number topics about
+
+**03:42** — just numb topics, let's make that an integer and say number of topics mentioned. And that's all we have to do. So I'd rerun that. Once it's done, we can print out flexible results again. And now we should see number of topics listed as well. All right, so again, this is a much, much more easy way of specifying the exact structure of the data that you want when you're making use of tool based extraction. The one downside here is that your results in general are not going to be quite as good as writing out a dedicated schema. But you're still going to get
+
+**04:18** — JSON. And it's still going to be high quality JSON. Just at some extreme levels, you might notice that you're not getting quite as nice a structure as you might expect. So if you are writing a very critical data extraction task, you might want to go with the more hard coded structure, which we saw back over here, where you specifically list out all the different properties you expect to see inside of a schema like this.
+
+[← Precedente](039-structured-data-with-tools.md) · [Successiva →](041-the-text-editor-tool.md)

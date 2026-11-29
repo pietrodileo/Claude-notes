@@ -1,0 +1,45 @@
+{
+  "section": "Anthropic apps - Claude Code and computer use",
+  "title": "Computer use",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289233",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 439px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [],
+  "links": [],
+  "videos": [
+    {
+      "id": "botr_VJKEylIW_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "",
+  "videoIds": [
+    "botr_VJKEylIW_Akyo8gQO_div",
+    "botr_VJKEylIW_Akyo8gQO_div_jwpsrv",
+    "botr_VJKEylIW_Akyo8gQO_div_gapro",
+    "botr_VJKEylIW_Akyo8gQO_div_related"
+  ],
+  "duration": 185.9,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/RTJBEUoj.srt",
+    "https://cdn.jwplayer.com/tracks/wED2VJXq.srt",
+    "https://cdn.jwplayer.com/tracks/HHGufkm4.srt",
+    "https://cdn.jwplayer.com/tracks/eeiXWoWq.srt",
+    "https://cdn.jwplayer.com/tracks/fA0wKWK6.srt",
+    "https://cdn.jwplayer.com/tracks/5KaTas8P.srt",
+    "https://cdn.jwplayer.com/tracks/KEgHjcLB.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/RTJBEUoj.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

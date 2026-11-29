@@ -1,0 +1,87 @@
+{
+  "section": "Features of Claude",
+  "title": "Code execution and the Files API",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287777",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 439px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542605%2F08_-_008_-_Code_Execution_and_the_Files_API_01.1748542605372.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542606%2F08_-_008_-_Code_Execution_and_the_Files_API_02.1748542606050.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542607%2F08_-_008_-_Code_Execution_and_the_Files_API_04.1748542607054.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542607%2F08_-_008_-_Code_Execution_and_the_Files_API_06.1748542607578.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542608%2F08_-_008_-_Code_Execution_and_the_Files_API_08.1748542608112.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542608%2F08_-_008_-_Code_Execution_and_the_Files_API_13.1748542608585.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542609%2F08_-_008_-_Code_Execution_and_the_Files_API_18.1748542609010.jpg"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287777#"
+    },
+    {
+      "text": "streaming.csv\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748559110/streaming.csv"
+    },
+    {
+      "text": "005_code_execution.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic/assets/1762981347/005_code_execution.ipynb"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_C9T2ygXC_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>The Anthropic API offers two powerful features that work exceptionally well together: the Files API and Code Execution. While they might seem separate at first, combining them opens up some really interesting possibilities for delegating complex tasks to Claude.</p>\n<h2>Files API</h2>\n<p>The Files API provides an alternative way to handle file uploads. Instead of encoding images or PDFs directly in your messages as base64 data, you can upload files ahead of time and reference them later.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542605%2F08_-_008_-_Code_Execution_and_the_Files_API_01.1748542605372.jpg\"/>\n<p>Here's how it works:</p>\n<ul>\n<li>Upload your file (image, PDF, text, etc.) to Claude using a separate API call</li>\n<li>Receive a file metadata object containing a unique file ID</li>\n<li>Reference that file ID in future messages instead of including raw file data</li>\n</ul>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542606%2F08_-_008_-_Code_Execution_and_the_Files_API_02.1748542606050.jpg\"/>\n<p>This approach is particularly useful when you want to reference the same file multiple times or when working with larger files that would be cumbersome to include in every request.</p>\n<h2>Code Execution Tool</h2>\n<p>Code execution is a server-based tool that doesn't require you to provide an implementation. You simply include a predefined tool schema in your request, and Claude can optionally execute Python code in an isolated Docker container.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542607%2F08_-_008_-_Code_Execution_and_the_Files_API_04.1748542607054.jpg\"/>\n<p>Key characteristics of the code execution environment:</p>\n<ul>\n<li>Runs in an isolated Docker container</li>\n<li>No network access (can't make external API calls)</li>\n<li>Claude can execute code multiple times during a single conversation</li>\n<li>Results are captured and interpreted by Claude for the final response</li>\n</ul>\n<h2>Combining Files API and Code Execution</h2>\n<p>The real power comes from using these features together. Since the Docker containers have no network access, the Files API becomes the primary way to get data in and out of the execution environment.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542607%2F08_-_008_-_Code_Execution_and_the_Files_API_06.1748542607578.jpg\"/>\n<p>Here's a typical workflow:</p>\n<ol>\n<li>Upload your data file (like a CSV) using the Files API</li>\n<li>Include a container upload block in your message with the file ID</li>\n<li>Ask Claude to analyze the data</li>\n<li>Claude writes and executes code to process your file</li>\n<li>Claude can generate outputs (like plots) that you can download</li>\n</ol>\n<h2>Practical Example</h2>\n<p>Let's look at a real example using streaming service data. The CSV file contains user information including subscription tiers, viewing habits, and whether they've churned (canceled their subscription).</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542608%2F08_-_008_-_Code_Execution_and_the_Files_API_08.1748542608112.jpg\"/>\n<p>First, upload the file using a helper function:</p>\n<pre><code>file_metadata = upload('streaming.csv')</code></pre>\n<p>Then create a message that includes both the uploaded file and a request for analysis:</p>\n<pre><code>messages = []\nadd_user_message(\n    messages,\n    [\n        {\n            \"type\": \"text\",\n            \"text\": \"\"\"Run a detailed analysis to determine major drivers of churn.\n            Your final output should include at least one detailed plot summarizing your findings.\"\"\"\n        },\n        {\"type\": \"container_upload\", \"file_id\": file_metadata.id},\n    ],\n)\n\nchat(\n    messages,\n    tools=[{\"type\": \"code_execution_20250522\", \"name\": \"code_execution\"}]\n)</code></pre>\n<h2>Understanding the Response</h2>\n<p>When Claude uses code execution, the response contains multiple types of blocks:</p>\n<ul>\n<li><strong>Text blocks</strong> - Claude's analysis and explanations</li>\n<li><strong>Server tool use blocks</strong> - The actual code Claude decided to run</li>\n<li><strong>Code execution tool result blocks</strong> - Output from running the code</li>\n</ul>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542608%2F08_-_008_-_Code_Execution_and_the_Files_API_13.1748542608585.jpg\"/>\n<p>Claude might execute code multiple times during a single response, iteratively building up its analysis. Each execution cycle includes the code and its results.</p>\n<h2>Downloading Generated Files</h2>\n<p>One of the most powerful features is Claude's ability to generate files (like plots or reports) and make them available for download. When Claude creates a visualization, it gets stored in the container and you can download it using the Files API.</p>\n<p>Look for blocks with <code>type: \"code_execution_output\"</code> in the response - these contain file IDs for generated content:</p>\n<pre><code>download_file(\"file_id_from_response\")</code></pre>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542609%2F08_-_008_-_Code_Execution_and_the_Files_API_18.1748542609010.jpg\"/>\n<p>The result is a comprehensive analysis with professional visualizations that would have taken significant manual coding to produce.</p>\n<h2>Beyond Data Analysis</h2>\n<p>While data analysis is a natural fit, the combination of Files API and code execution opens up many possibilities:</p>\n<ul>\n<li>Image processing and manipulation</li>\n<li>Document parsing and transformation</li>\n<li>Mathematical computations and modeling</li>\n<li>Report generation with custom formatting</li>\n</ul>\n<p>The key is that you can delegate complex, computational tasks to Claude while maintaining control over the inputs and outputs through the Files API. This creates a powerful workflow where Claude becomes your coding assistant that can actually execute and iterate on solutions.</p>\n</div>\n</div>\n<div>\n<h4 class=\"sj-text-downloads\"><span>Downloads</span></h4>\n<ul class=\"no-bullet\">\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748559110/streaming.csv\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>streaming.csv</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic/assets/1762981347/005_code_execution.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>005_code_execution.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n</ul>\n</div>\n",
+  "videoIds": [
+    "botr_C9T2ygXC_Akyo8gQO_div",
+    "botr_C9T2ygXC_Akyo8gQO_div_jwpsrv",
+    "botr_C9T2ygXC_Akyo8gQO_div_gapro",
+    "botr_C9T2ygXC_Akyo8gQO_div_related"
+  ],
+  "duration": 667.4,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/K3YES3SP.srt",
+    "https://cdn.jwplayer.com/tracks/8RUHj6j0.srt",
+    "https://cdn.jwplayer.com/tracks/Wt9vKNdF.srt",
+    "https://cdn.jwplayer.com/tracks/Y2r99pA7.srt",
+    "https://cdn.jwplayer.com/tracks/60b4pROE.srt",
+    "https://cdn.jwplayer.com/tracks/zeEyGso7.srt",
+    "https://cdn.jwplayer.com/tracks/YAkAqTb4.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/8RUHj6j0.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

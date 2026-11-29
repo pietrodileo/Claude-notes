@@ -1,0 +1,69 @@
+{
+  "section": "Working with the API",
+  "title": "Temperature",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276720",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 439px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557675%2F05_-_007_-_Temperature_00.1748557675436.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557676%2F05_-_007_-_Temperature_03.1748557675981.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557676%2F05_-_007_-_Temperature_05.1748557676662.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557677%2F05_-_007_-_Temperature_08.1748557677098.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276720#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_GCb7VP4j_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Temperature is a powerful parameter that controls how creative or deterministic Claude's responses will be. Understanding how to use it effectively can dramatically improve your AI applications.</p>\n<h2>How Claude Generates Text</h2>\n<p>Before diving into temperature, it's helpful to understand Claude's text generation process. When you send Claude a prompt like \"What do you think?\", it goes through three phases:</p>\n<ul>\n<li><strong>Tokenization:</strong> Breaking your input into smaller chunks</li>\n<li><strong>Prediction:</strong> Calculating probabilities for possible next tokens</li>\n<li><strong>Sampling:</strong> Selecting a token based on those probabilities</li>\n</ul>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557675%2F05_-_007_-_Temperature_00.1748557675436.png\"/>\n<p>In the diagram above, you can see how Claude might assign different probabilities to potential next tokens. The word \"about\" has a 30% chance, \"would\" has 20%, and so on. This process repeats for each token until the response is complete.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557676%2F05_-_007_-_Temperature_03.1748557675981.png\"/>\n<h2>What Temperature Does</h2>\n<p>Temperature is a decimal value between 0 and 1 that directly influences these token selection probabilities. Think of it as a creativity dial:</p>\n<ul>\n<li><strong>Low temperature (near 0):</strong> Makes the highest probability token much more likely to be selected</li>\n<li><strong>High temperature (near 1):</strong> Distributes probability more evenly across all possible tokens</li>\n</ul>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557676%2F05_-_007_-_Temperature_05.1748557676662.png\"/>\n<p>At temperature 0, Claude becomes deterministic - it will always pick the most probable token. At temperature 1, lower-probability tokens have a much better chance of being selected, leading to more creative and varied outputs.</p>\n<h2>Temperature Ranges and Use Cases</h2>\n<p>Different tasks call for different temperature settings:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557677%2F05_-_007_-_Temperature_08.1748557677098.png\"/>\n<h3>Low Temperature (0.0 - 0.3)</h3>\n<ul>\n<li>Factual responses</li>\n<li>Coding assistance</li>\n<li>Data extraction</li>\n<li>Content moderation</li>\n</ul>\n<h3>Medium Temperature (0.4 - 0.7)</h3>\n<ul>\n<li>Summarization</li>\n<li>Educational content</li>\n<li>Problem-solving</li>\n<li>Creative writing with constraints</li>\n</ul>\n<h3>High Temperature (0.8 - 1.0)</h3>\n<ul>\n<li>Brainstorming</li>\n<li>Creative writing</li>\n<li>Marketing content</li>\n<li>Joke generation</li>\n</ul>\n<h2>Setting Temperature in Code</h2>\n<p>By default, Claude's temperature is set to 1.0, which means maximum creativity. You can override this by adding temperature to your inference configuration:</p>\n<pre><code>def chat(messages, system=None, temperature=1.0):\n    params = {\n        \"modelId\": model_id,\n        \"messages\": messages,\n        \"inferenceConfig\": {\"temperature\": temperature}\n    }\n    \n    if system:\n        params[\"system\"] = [{\"text\": system}]\n    \n    response = client.converse(**params)\n    return response[\"output\"][\"message\"][\"content\"][0][\"text\"]</code></pre>\n<h2>Temperature in Practice</h2>\n<p>Here's a practical example using movie idea generation. With temperature set to the default (1.0), you might get creative responses like:</p>\n<p><em>\"A reclusive origami master discovers her intricate paper creations come to life at night, leading her on a magical journey to save their miniature world from a mysterious shadow creature threatening to unfold their existence.\"</em></p>\n<p>But when you set temperature to 0.0 for the same prompt, you'll consistently get more predictable responses:</p>\n<p><em>\"A time-traveling archaeologist must prevent ancient artifacts from being stolen by a tech billionaire who's using them to build a doomsday device that harnesses their forgotten power.\"</em></p>\n<p>Running the low-temperature version multiple times will produce very similar responses, often with repeated themes like \"time-traveling historian\" or \"time-traveling archaeologist.\"</p>\n<h2>Key Takeaways</h2>\n<p>Temperature gives you direct control over Claude's creativity level. Use lower temperatures when you need consistent, factual responses, and higher temperatures when you want creative, varied outputs. The default temperature of 1.0 maximizes creativity, so consider lowering it for tasks requiring precision and consistency.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_GCb7VP4j_Akyo8gQO_div",
+    "botr_GCb7VP4j_Akyo8gQO_div_jwpsrv",
+    "botr_GCb7VP4j_Akyo8gQO_div_gapro",
+    "botr_GCb7VP4j_Akyo8gQO_div_related"
+  ],
+  "duration": 475.0333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Hindi",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/qLAq1qE3.srt",
+    "https://cdn.jwplayer.com/tracks/FHumQyxd.srt",
+    "https://cdn.jwplayer.com/tracks/xg4TUPUg.srt",
+    "https://cdn.jwplayer.com/tracks/Vd4qtQQT.srt",
+    "https://cdn.jwplayer.com/tracks/kirePpZT.srt",
+    "https://cdn.jwplayer.com/tracks/JfuBGHGw.srt",
+    "https://cdn.jwplayer.com/tracks/AxEJIlC9.srt",
+    "https://cdn.jwplayer.com/tracks/SPGWPLZw.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/qLAq1qE3.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

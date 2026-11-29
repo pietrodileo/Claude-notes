@@ -1,0 +1,786 @@
+1
+00:00:00,000 --> 00:00:03,070
+ The next advanced capability of Claude that we are going to investigate
+
+2
+00:00:03,070 --> 00:00:04,720
+ is Claude's vision capabilities.
+
+3
+00:00:04,720 --> 00:00:08,000
+ Whenever we send a user message off to Claude, we can optionally
+
+4
+00:00:08,000 --> 00:00:10,320
+ include images inside of the message.
+
+5
+0আমর0:10:320 --> 00:00:13,390
+ We can then ask Claude to do just about anything you can possibly
+
+6
+00:00:13,390 --> 00:00:14,720
+ imagine with those images,
+
+7
+00:00:14,720 --> 00:00:18,000
+ so we can ask Claude to tell us what is contained inside the image.
+
+8
+00:00:18,000 --> 00:00:21,520
+ We can ask Claude to compare different images. We can ask Claude to count
+
+9
+00:00:21,520 --> 00:00:22,480
+ different objects.
+
+10
+00:00:22,480 --> 00:00:25,200
+ Really, there's a lot of different possibilities here.
+
+11
+00:00:25,200 --> 00:00:27,550
+ The first thing I want you to understand around image handling is
+
+12
+00:00:27,550 --> 00:00:28,800
+ some of the different restrictions
+
+13
+00:00:28,800 --> 00:00:32,920
+ or requirements, so we can send up to 20 images across all the
+
+14
+00:00:32,920 --> 00:00:34,800
+ messages inside of a single request.
+
+15
+00:00:34,800 --> 00:00:38,040
+ There are some limitations around the size of each image and the
+
+16
+00:00:38,040 --> 00:00:40,000
+ height and width of each as well.
+
+17
+00:00:40,000 --> 00:00:42,580
+ And then finally, you need to understand that whenever we send an
+
+18
+00:00:42,580 --> 00:00:43,680
+ image off to Claude,
+
+19
+00:00:43,680 --> 00:00:46,380
+ that is going to count as some number of tokens that we are going to
+
+20
+00:00:46,380 --> 00:00:47,040
+ be charged for.
+
+21
+00:00:47,040 --> 00:00:50,240
+ And there is an equation you can use to roughly calculate how many
+
+22
+00:00:50,240 --> 00:00:51,440
+ tokens you'll be charged for
+
+23
+00:00:51,440 --> 00:00:54,240
+ based upon the height and the width of your image in pixels.
+
+24
+00:00:54,880 --> 00:00:58,830
+ Now to include an image itself, this is just yet another type of
+
+25
+00:00:58,830 --> 00:01:00,160
+ message part.
+
+26
+00:01:00,160 --> 00:01:03,600
+ So inside of our list of parts, we might add into a user message,
+
+27
+00:01:03,600 --> 00:01:07,510
+ we're going to add in a new type of image. We are going to include
+
+28
+00:01:07,510 --> 00:01:09,440
+ one image part for every image
+
+29
+00:01:09,440 --> 00:01:12,840
+ that we want to send to Claude inside of a message. So let me show you
+
+30
+00:01:12,840 --> 00:01:14,080
+ what I mean by that.
+
+31
+00:01:14,080 --> 00:01:17,280
+ If we want to include just one single image, that means we'll send a
+
+32
+00:01:17,280 --> 00:01:18,320
+ user message with
+
+33
+00:01:18,320 --> 00:01:22,440
+ one image part. And if we want to send a message off that has two
+
+34
+00:01:22,440 --> 00:01:23,520
+ separate images,
+
+35
+00:01:23,520 --> 00:01:26,420
+ those will be two separate image parts. We're just going to keep
+
+36
+00:01:26,420 --> 00:01:28,080
+ adding them to that list of parts
+
+37
+00:01:28,080 --> 00:01:30,950
+ inside of the user message. So now that we understand some of the
+
+38
+00:01:30,950 --> 00:01:32,640
+ technical limitations here and how
+
+39
+00:01:32,640 --> 00:01:35,640
+ we send an image off, there's something really important that I want
+
+40
+00:01:35,640 --> 00:01:36,640
+ to address right away.
+
+41
+00:01:36,640 --> 00:01:41,190
+ Whenever a engineer starts making use of images with Claude, well, I
+
+42
+00:01:41,190 --> 00:01:42,560
+ noticed very often they start
+
+43
+00:01:42,560 --> 00:01:45,640
+ using prompts that are very simple, even kind of like the prompt I've
+
+44
+00:01:45,640 --> 00:01:47,600
+ got in this example right here.
+
+45
+00:01:47,600 --> 00:01:50,380
+ The number one way to get a good results out of Claude when you are
+
+46
+00:01:50,380 --> 00:01:52,160
+ making use of images is to
+
+47
+00:01:52,160 --> 00:01:56,150
+ continue to have a strong focus on prompting techniques. So if you
+
+48
+00:01:56,150 --> 00:01:57,360
+ just throw a image off
+
+49
+00:01:57,360 --> 00:02:00,980
+ to Claude and then put in a very simple prompt, very often you are not
+
+50
+00:02:00,980 --> 00:02:02,320
+ going to get back a good
+
+51
+00:02:02,320 --> 00:02:06,050
+ result. For example, consider the conversation on the right hand side
+
+52
+00:02:06,050 --> 00:02:07,200
+. I put in an image with
+
+53
+00:02:07,200 --> 00:02:10,870
+ 12 marbles. I actually tested this by the way, and I asked it very
+
+54
+00:02:10,870 --> 00:02:12,400
+ simply how many marbles are
+
+55
+00:02:12,400 --> 00:02:16,550
+ in this image. And sure enough, I got back an incorrect count of 13.
+
+56
+00:02:16,550 --> 00:02:18,320
+ We can dramatically increase
+
+57
+00:02:18,320 --> 00:02:22,020
+ Claude's accuracy when working with images by using the same kind of
+
+58
+00:02:22,020 --> 00:02:23,120
+ prompting techniques
+
+59
+00:02:23,120 --> 00:02:26,300
+ that we've already learned earlier on inside this course. So
+
+60
+00:02:26,300 --> 00:02:28,320
+ techniques like providing guidelines,
+
+61
+00:02:28,320 --> 00:02:32,270
+ providing analysis steps, or by using one shot or even multi shot
+
+62
+00:02:32,270 --> 00:02:33,840
+ examples. So let me show you
+
+63
+00:02:33,840 --> 00:02:36,510
+ two ways in which we could very easily enhance this prompt and
+
+64
+00:02:36,510 --> 00:02:37,920
+ actually get back the correct
+
+65
+00:02:37,920 --> 00:02:40,870
+ result. And again, I actually tested this out and made sure that
+
+66
+00:02:40,870 --> 00:02:42,640
+ these examples at least for me
+
+67
+00:02:42,640 --> 00:02:46,670
+ worked as expected. So the first thing we might do is provide a
+
+68
+00:02:46,670 --> 00:02:48,560
+ series of steps for Claude to go
+
+69
+00:02:48,560 --> 00:02:52,250
+ through in analyzing the image. Now, of course, this is only really
+
+70
+00:02:52,250 --> 00:02:53,760
+ going to work if we kind of
+
+71
+00:02:53,760 --> 00:02:56,910
+ already understand the content of the image that we're feeding into
+
+72
+00:02:56,910 --> 00:02:58,320
+ Claude. So in this scenario,
+
+73
+00:02:58,320 --> 00:03:01,660
+ I might ask Claude to first take a look and try to identify each
+
+74
+00:03:01,660 --> 00:03:03,360
+ individual marble and just count
+
+75
+00:03:03,360 --> 00:03:07,380
+ each of them one by one, and then ask it to recount a second time to
+
+76
+00:03:07,380 --> 00:03:09,600
+ verify the initial account and
+
+77
+00:03:09,600 --> 00:03:12,980
+ provide it a different mechanism or different strategy for counting
+
+78
+00:03:12,980 --> 00:03:14,080
+ the number of marbles.
+
+79
+00:03:14,080 --> 00:03:16,630
+ And then finally, at the bottom, I ask, okay, now let's kind of
+
+80
+00:03:16,630 --> 00:03:18,480
+ compare those two different counts
+
+81
+00:03:18,480 --> 00:03:22,040
+ and figure out what the correct answer is. So by providing a more
+
+82
+00:03:22,040 --> 00:03:23,520
+ sophisticated prompt,
+
+83
+00:03:23,520 --> 00:03:27,890
+ I was able to get results with a correct count of 12 marbles. Another
+
+84
+00:03:27,890 --> 00:03:29,360
+ technique we might use here
+
+85
+00:03:29,360 --> 00:03:33,550
+ is one shot or multi shot prompting. So here's how that would work.
+
+86
+00:03:33,550 --> 00:03:35,760
+ Inside of my user message,
+
+87
+00:03:35,760 --> 00:03:40,430
+ I can alternate the presence of a image part and a text part. So in
+
+88
+00:03:40,430 --> 00:03:42,080
+ this scenario, I have a image
+
+89
+00:03:42,080 --> 00:03:45,970
+ part up here, a text part underneath it, and then another image, and
+
+90
+00:03:45,970 --> 00:03:48,160
+ then a text part. In the initial
+
+91
+00:03:48,160 --> 00:03:52,050
+ pair, I provide a image with 11 marbles and then say very plainly,
+
+92
+00:03:52,050 --> 00:03:53,840
+ the image above has 11 marbles
+
+93
+00:03:53,840 --> 00:03:57,390
+ inside of it. Providing an example like this can easily improve Claude
+
+94
+00:03:57,390 --> 00:03:58,560
+'s accuracy when it goes to
+
+95
+00:03:58,560 --> 00:04:02,620
+ tackle your image later on. As usual, I would like to test out this
+
+96
+00:04:02,620 --> 00:04:04,000
+ feature in Claude inside of a
+
+97
+00:04:04,000 --> 00:04:06,780
+ Jupiter notebook. But this time around, we're going to have a little
+
+98
+00:04:06,780 --> 00:04:08,240
+ bit more complicated example.
+
+99
+00:04:08,240 --> 00:04:10,960
+ And I want you to understand the scenario that we're going to walk
+
+100
+00:04:10,960 --> 00:04:12,080
+ through here inside of our
+
+101
+00:04:12,080 --> 00:04:16,220
+ notebook ahead of time by showing you a quick diagram. All right, so
+
+102
+00:04:16,220 --> 00:04:17,760
+ here is a sample use case
+
+103
+00:04:17,760 --> 00:04:21,750
+ of how we might use Claude's image support capability. So in case you
+
+104
+00:04:21,750 --> 00:04:23,600
+'re not aware, in many parts of
+
+105
+00:04:23,600 --> 00:04:27,730
+ the United States, we have really bad wildfire problems where
+
+106
+00:04:27,730 --> 00:04:29,440
+ wildfire fire will begin,
+
+107
+00:04:29,440 --> 00:04:33,150
+ sweet through an area, and burn down a ton of houses. And because
+
+108
+00:04:33,150 --> 00:04:34,880
+ this is a very common risk,
+
+109
+00:04:34,880 --> 00:04:37,730
+ a lot of people want fire insurance to ensure their home in a case it
+
+110
+00:04:37,730 --> 00:04:39,680
+ gets burned down. But these
+
+111
+00:04:39,680 --> 00:04:43,530
+ insurers are very much aware that a house can absolutely be burned
+
+112
+00:04:43,530 --> 00:04:45,360
+ down tomorrow or next year or
+
+113
+00:04:45,360 --> 00:04:49,440
+ very shortly. So these insurers will very often require a homeowner
+
+114
+00:04:49,440 --> 00:04:51,520
+ who wants to ensure their home
+
+115
+00:04:51,520 --> 00:04:55,920
+ to trim trees or even cut trees down entirely around their house. Now
+
+116
+00:04:55,920 --> 00:04:56,960
+, the insurer needs to
+
+117
+00:04:56,960 --> 00:04:59,730
+ actually verify and make sure that the homeowner is taking care of
+
+118
+00:04:59,730 --> 00:05:01,040
+ the trees appropriately.
+
+119
+00:05:01,040 --> 00:05:04,150
+ But to verify that, they might have to send out a person to inspect
+
+120
+00:05:04,150 --> 00:05:05,440
+ each property and probably
+
+121
+00:05:05,440 --> 00:05:08,340
+ do that inspection maybe once every year or once every two years.
+
+122
+00:05:08,340 --> 00:05:09,680
+ That would become expensive
+
+123
+00:05:09,680 --> 00:05:12,990
+ really, really quickly. So one way that we can automate this process
+
+124
+00:05:12,990 --> 00:05:14,640
+ is by getting high resolution
+
+125
+00:05:14,640 --> 00:05:18,750
+ up to date satellite imagery, and then feed it into Claude and ask Claude
+
+126
+00:05:18,750 --> 00:05:20,720
+ for a fire risk assessment.
+
+127
+00:05:20,720 --> 00:05:24,300
+ We might ask Claude in particular to try to detect the main residence
+
+128
+00:05:24,300 --> 00:05:25,920
+ on the property. So in other
+
+129
+00:05:25,920 --> 00:05:29,500
+ words, inside of a satellite image of a property, find the main home
+
+130
+00:05:29,500 --> 00:05:31,200
+ that is presumably insured.
+
+131
+00:05:31,200 --> 00:05:34,480
+ And then take a look for maybe tree branches that are overhanging the
+
+132
+00:05:34,480 --> 00:05:36,000
+ residence, which is a very
+
+133
+00:05:36,000 --> 00:05:40,230
+ common risk of fire. Maybe try to gauge how difficult it is for fire
+
+134
+00:05:40,230 --> 00:05:41,600
+ services to actually
+
+135
+00:05:41,600 --> 00:05:44,550
+ access the residence. So make sure in other words, there's kind of a
+
+136
+00:05:44,550 --> 00:05:46,240
+ clear path to get to the home.
+
+137
+00:05:46,240 --> 00:05:49,080
+ And also take a look at the trees around the home and make sure that
+
+138
+00:05:49,080 --> 00:05:50,240
+ they are not too
+
+139
+00:05:50,240 --> 00:05:53,590
+ closely or tightly packed, which in its own right could be a fire
+
+140
+00:05:53,590 --> 00:05:54,480
+ risk as well.
+
+141
+00:05:55,440 --> 00:05:57,640
+ All right, so let's go over to notebook and see how we could
+
+142
+00:05:57,640 --> 00:05:58,320
+ implement this.
+
+143
+00:05:58,320 --> 00:06:03,660
+ I'm inside of a new notebook called 002 images. Inside of here, I
+
+144
+00:06:03,660 --> 00:06:04,640
+ have already put together a
+
+145
+00:06:04,640 --> 00:06:08,840
+ starter prompt for us. Now notice that this prompt is highly detailed
+
+146
+00:06:08,840 --> 00:06:10,160
+ and walks Claude through
+
+147
+00:06:10,160 --> 00:06:13,310
+ different points or different ideas that I want analyzed inside the
+
+148
+00:06:13,310 --> 00:06:14,640
+ image. I could have written
+
+149
+00:06:14,640 --> 00:06:18,150
+ out a very simple prompt of something like provide a fire risk score
+
+150
+00:06:18,150 --> 00:06:19,600
+ based upon the satellite image
+
+151
+00:06:19,600 --> 00:06:22,890
+ of this property and just left it there. I can almost guarantee you I
+
+152
+00:06:22,890 --> 00:06:24,320
+ would not get a good result.
+
+153
+00:06:24,880 --> 00:06:27,660
+ So instead, I applied some of the different prompt engineering
+
+154
+00:06:27,660 --> 00:06:28,640
+ techniques we have learned
+
+155
+00:06:28,640 --> 00:06:32,450
+ about previously, and I provided a series of different analysis steps
+
+156
+00:06:32,450 --> 00:06:33,760
+ for Claude to go through.
+
+157
+00:06:33,760 --> 00:06:37,260
+ Step one, first find the actual primary residence inside of the
+
+158
+00:06:37,260 --> 00:06:38,240
+ satellite photo.
+
+159
+00:06:38,240 --> 00:06:42,800
+ Step two, take a look at the tree density, then take a look at the
+
+160
+00:06:42,800 --> 00:06:44,560
+ ability for fire services to
+
+161
+00:06:44,560 --> 00:06:48,310
+ actually access the property. Take a look at how many trees or
+
+162
+00:06:48,310 --> 00:06:50,080
+ specifically branches are
+
+163
+00:06:50,080 --> 00:06:53,470
+ overhanging the roof, which is a very common fire risk, and then
+
+164
+00:06:53,470 --> 00:06:55,200
+ finally assign a fire risk
+
+165
+00:06:55,200 --> 00:06:58,500
+ rating based upon all these different qualities. And I provide some
+
+166
+00:06:58,500 --> 00:07:00,480
+ criteria on helping it decide
+
+167
+00:07:00,480 --> 00:07:03,640
+ whether it should be a one, two, three, or four. And then finally at
+
+168
+00:07:03,640 --> 00:07:04,480
+ the very bottom,
+
+169
+00:07:04,480 --> 00:07:08,810
+ write a one sentence summary for each with a final score. So that's
+
+170
+00:07:08,810 --> 00:07:10,080
+ our prompt. I'm going to
+
+171
+00:07:10,080 --> 00:07:14,090
+ make sure I run that cell, and then let's go down here to the bottom,
+
+172
+00:07:14,090 --> 00:07:14,720
+ and we're going to write out
+
+173
+00:07:14,720 --> 00:07:18,710
+ some code to read in a sample image and feed it into Claude with that
+
+174
+00:07:18,710 --> 00:07:20,000
+ prompt and see what kind of
+
+175
+00:07:20,000 --> 00:07:24,570
+ result we get. One other quick item in the same directory as this 002
+
+176
+00:07:24,570 --> 00:07:25,840
+ images notebook,
+
+177
+00:07:25,840 --> 00:07:29,570
+ you should find a images directory. And inside there, I have seven
+
+178
+00:07:29,570 --> 00:07:31,280
+ different PNG files that are
+
+179
+00:07:31,280 --> 00:07:35,370
+ each a satellite photo image of a house that has some trees around it
+
+180
+00:07:35,370 --> 00:07:37,040
+. So we should have one,
+
+181
+00:07:37,040 --> 00:07:43,390
+ two has very low fire risk here, and then three, very, very low fire
+
+182
+00:07:43,390 --> 00:07:44,800
+ risk. And then we could go
+
+183
+00:07:44,800 --> 00:07:48,280
+ through and see some different examples. I think seven is pretty bad.
+
+184
+00:07:48,280 --> 00:07:49,520
+ So I would expect to see a
+
+185
+00:07:49,520 --> 00:07:52,960
+ very poor fire rating score on number seven, but let's test
+
+186
+00:07:52,960 --> 00:07:54,960
+ everything out and see if it works or
+
+187
+00:07:54,960 --> 00:07:59,420
+ not. All right, so inside of our cell down here, I'm going to first
+
+188
+00:07:59,420 --> 00:08:01,520
+ open up one of those image files
+
+189
+00:08:01,520 --> 00:08:05,110
+ and read it as a series of bytes. So I'm going to get the raw image
+
+190
+00:08:05,110 --> 00:08:08,320
+ data. I'll say with open images,
+
+191
+00:08:08,320 --> 00:08:12,880
+ and I'll start off with property seven, just because as we saw that
+
+192
+00:08:12,880 --> 00:08:14,560
+ one is particularly egregious,
+
+193
+00:08:15,920 --> 00:08:19,560
+ I'm going to read the contents of that file into a image bytes
+
+194
+00:08:19,560 --> 00:08:22,800
+ variable. I'll then make my list of
+
+195
+00:08:22,800 --> 00:08:28,940
+ messages. I'll add a user message. And in this case, I'm going to add
+
+196
+00:08:28,940 --> 00:08:31,200
+ in one single image. So
+
+197
+00:08:31,2

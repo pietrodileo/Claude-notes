@@ -1,0 +1,59 @@
+{
+  "section": "Agents and workflows",
+  "title": "Environment inspection",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289237",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621358%2F11_-_006_-_Environment_Inspection_00.1748621357911.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621359%2F11_-_006_-_Environment_Inspection_08.1748621359036.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289237#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_e2W5R84d_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Claude operates blindly - it needs to be able to observe the environment around it to understand the results of its actions. This concept, called environment inspection, is crucial for building effective AI agents.</p>\n<h2>Why Environment Inspection Matters</h2>\n<p>Think about Claude's perspective when using computer tools. When it clicks a button or types text, the interface changes, but Claude doesn't inherently know how. A button click might navigate to a new page or open a menu. Without being able to \"see\" what happened, Claude can't determine if its action was successful or plan its next move effectively.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621358%2F11_-_006_-_Environment_Inspection_00.1748621357911.png\"/>\n<p>This is why computer use tools automatically return screenshots after each action. Claude uses these visual snapshots to understand the new state of the environment and gauge its progress toward completing tasks.</p>\n<h2>Reading Before Writing</h2>\n<p>The same principle applies to file operations. Before Claude can modify code, it needs to understand what currently exists in the file. This might seem obvious, but it's a critical step that many developers overlook when building agents.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621359%2F11_-_006_-_Environment_Inspection_08.1748621359036.png\"/>\n<p>In this example, Claude first reads the contents of <code>main.py</code> to understand the current structure before safely adding new routes. This inspection step prevents errors and ensures the modifications fit properly with existing code.</p>\n<h2>Practical Applications</h2>\n<p>Environment inspection becomes especially valuable in complex workflows. Consider an agent that creates videos and posts them to social media. The agent might need to:</p>\n<ul>\n<li>Generate video content using various tools</li>\n<li>Verify the output quality and timing</li>\n<li>Check that audio and visual elements align correctly</li>\n<li>Confirm successful posting to social platforms</li>\n</ul>\n<h2>System Prompts for Inspection</h2>\n<p>You can guide Claude to inspect its environment through system prompts. For a video creation agent, you might include instructions like:</p>\n<ul>\n<li>Use the bash tool to run whisper.cpp and generate caption files with timestamps to verify dialog placement</li>\n<li>Use FFmpeg to extract screenshots from the video at regular intervals to confirm visual quality</li>\n<li>Check file sizes and formats before attempting uploads</li>\n</ul>\n<p>These inspection steps help Claude catch errors early and ensure the final output meets expectations. By building environment inspection into your agents, you create more reliable and self-correcting systems that can handle unexpected results gracefully.</p>\n<p>Remember: every action an agent takes should be followed by some form of verification or inspection to confirm the desired outcome was achieved.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_e2W5R84d_Akyo8gQO_div",
+    "botr_e2W5R84d_Akyo8gQO_div_jwpsrv",
+    "botr_e2W5R84d_Akyo8gQO_div_gapro",
+    "botr_e2W5R84d_Akyo8gQO_div_related"
+  ],
+  "duration": 185.5666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/N9iJ7VlY.srt",
+    "https://cdn.jwplayer.com/tracks/ELLjiJKJ.srt",
+    "https://cdn.jwplayer.com/tracks/2J3eJaQd.srt",
+    "https://cdn.jwplayer.com/tracks/JcJHQyxA.srt",
+    "https://cdn.jwplayer.com/tracks/5aiDB4cP.srt",
+    "https://cdn.jwplayer.com/tracks/sbsatOO7.srt",
+    "https://cdn.jwplayer.com/tracks/eMFATLFQ.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/N9iJ7VlY.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

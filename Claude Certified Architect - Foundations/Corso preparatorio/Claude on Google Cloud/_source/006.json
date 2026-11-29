@@ -1,0 +1,67 @@
+{
+  "section": "Accessing Claude with the API",
+  "title": "Multi-turn conversations",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289156",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619440%2F03_-_004_-_Multi-Turn_Conversations_01.1748619440499.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619441%2F03_-_004_-_Multi-Turn_Conversations_02.1748619441159.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619441%2F03_-_004_-_Multi-Turn_Conversations_05.1748619441704.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619442%2F03_-_004_-_Multi-Turn_Conversations_08.1748619442168.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289156#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_8yuAER3T_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>When working with the Anthropic API and Claude, there's a crucial concept you need to understand: <strong>Claude doesn't store any of your conversation history</strong>. Each request you make is completely independent, with no memory of previous exchanges.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619440%2F03_-_004_-_Multi-Turn_Conversations_01.1748619440499.png\"/>\n<p>This means if you want to have a multi-turn conversation where Claude remembers context from earlier messages, you need to handle the conversation state yourself.</p>\n<h2>The Problem with Stateless Conversations</h2>\n<p>Let's say you ask Claude \"What is quantum computing?\" and get a good response. Then you follow up with \"Write another sentence\" - Claude has no idea what you're referring to. It will write a sentence about something completely random because it has no memory of the quantum computing discussion.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619441%2F03_-_004_-_Multi-Turn_Conversations_02.1748619441159.png\"/>\n<h2>How Multi-Turn Conversations Work</h2>\n<p>To maintain conversation context, you need to do two things:</p>\n<ul>\n<li>Manually maintain a list of all messages in your code</li>\n<li>Send the complete message history with every request</li>\n</ul>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619441%2F03_-_004_-_Multi-Turn_Conversations_05.1748619441704.png\"/>\n<p>Here's the flow that actually works:</p>\n<ol>\n<li>Send your initial user message to Claude</li>\n<li>Take Claude's response and add it to your message list as an assistant message</li>\n<li>Add your follow-up question as another user message</li>\n<li>Send the entire conversation history to Claude</li>\n</ol>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619442%2F03_-_004_-_Multi-Turn_Conversations_08.1748619442168.png\"/>\n<h2>Building Helper Functions</h2>\n<p>To make conversation management easier, you can create three helper functions:</p>\n<pre><code>def add_user_message(messages, text):\n    user_message = {\"role\": \"user\", \"content\": text}\n    messages.append(user_message)\n\ndef add_assistant_message(messages, text):\n    assistant_message = {\"role\": \"assistant\", \"content\": text}\n    messages.append(assistant_message)\n\ndef chat(messages):\n    message = client.messages.create(\n        model=model,\n        max_tokens=1000,\n        messages=messages,\n    )\n    return message.content[0].text</code></pre>\n<h2>Putting It All Together</h2>\n<p>Here's how you use these functions to maintain a conversation:</p>\n<pre><code># Start with an empty message list\nmessages = []\n\n# Add the initial user question\nadd_user_message(messages, \"Define quantum computing in one sentence\")\n\n# Get Claude's response\nanswer = chat(messages)\n\n# Add Claude's response to the conversation history\nadd_assistant_message(messages, answer)\n\n# Add a follow-up question\nadd_user_message(messages, \"Write another sentence\")\n\n# Get the follow-up response with full context\nfinal_answer = chat(messages)</code></pre>\n<p>Now Claude will understand that \"Write another sentence\" refers to expanding on the quantum computing definition, because you've provided the complete conversation context.</p>\n<h2>Key Takeaways</h2>\n<p>Remember that every API call to Claude is independent. If you want conversational context, you must:</p>\n<ul>\n<li>Store all messages locally in your application</li>\n<li>Send the complete message history with each request</li>\n<li>Properly format messages with \"user\" and \"assistant\" roles</li>\n</ul>\n<p>These helper functions will be essential throughout your work with Claude, making it much easier to build applications that feel like natural conversations rather than isolated question-and-answer exchanges.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_8yuAER3T_Akyo8gQO_div",
+    "botr_8yuAER3T_Akyo8gQO_div_jwpsrv",
+    "botr_8yuAER3T_Akyo8gQO_div_gapro",
+    "botr_8yuAER3T_Akyo8gQO_div_related"
+  ],
+  "duration": 534.9666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/2bKNdTaW.srt",
+    "https://cdn.jwplayer.com/tracks/uHAu8fbi.srt",
+    "https://cdn.jwplayer.com/tracks/22cGlLCc.srt",
+    "https://cdn.jwplayer.com/tracks/yWIXG65c.srt",
+    "https://cdn.jwplayer.com/tracks/tBviWbIE.srt",
+    "https://cdn.jwplayer.com/tracks/cDKCaJcG.srt",
+    "https://cdn.jwplayer.com/tracks/8suE2n1v.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/yWIXG65c.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

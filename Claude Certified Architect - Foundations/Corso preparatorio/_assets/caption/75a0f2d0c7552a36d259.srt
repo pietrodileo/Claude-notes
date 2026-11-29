@@ -1,0 +1,287 @@
+1
+00:00:00,000 --> 00:00:02,670
+Let's try going through an exercise around system prompts very
+
+2
+00:00:02,670 --> 00:00:03,160
+quickly.
+
+3
+00:00:03,160 --> 00:00:06,240
+So in this exercise, I'd like you to write out some code like what
+
+4
+00:00:06,240 --> 00:00:07,280
+you see right here.
+
+5
+00:00:07,280 --> 00:00:11,220
+I've created a list of messages and I added in a user message of
+
+6
+00:00:11,220 --> 00:00:12,000
+right a function
+
+7
+00:00:12,000 --> 00:00:14,440
+that checks a string for duplicate characters.
+
+8
+00:00:14,440 --> 00:00:17,560
+I then get some text out of that and then print the text out.
+
+9
+00:00:17,560 --> 00:00:21,450
+Now, with this starting prompt, I end up getting a lot of output back.
+
+10
+00:00:21,450 --> 00:00:21,680
+.
+
+11
+00:00:21,680 --> 00:00:24,320
+So here's the result that I personally got.
+
+12
+00:00:24,320 --> 00:00:26,920
+You can see that there is a little bit of preamble up here.
+
+13
+00:00:27,120 --> 00:00:30,840
+I kind of explained the solution and there's a ton of comments inside
+
+14
+00:00:30,840 --> 00:00:31,400
+the code.
+
+15
+00:00:31,400 --> 00:00:36,000
+And then finally, some closing statements around the code that was
+
+16
+00:00:36,000 --> 00:00:36,000
+written.
+
+17
+00:00:36,000 --> 00:00:40,000
+Now, this is a lot of response here for a rather simple function.
+
+18
+00:00:40,000 --> 00:00:43,920
+So I want to somehow get a much more concise answer.
+
+19
+00:00:43,920 --> 00:00:47,310
+One way that we can get a more concise answer will be to adjust the
+
+20
+00:00:47,310 --> 00:00:47,520
+user
+
+21
+00:00:47,520 --> 00:00:50,320
+message and add in a ton of different requirements.
+
+22
+00:00:50,320 --> 00:00:53,800
+So for example, in the user message, we could say, do not add in any
+
+23
+00:00:53,800 --> 00:00:54,480
+comments or
+
+24
+00:00:54,680 --> 00:00:57,760
+anything like that, respond just with some code, et cetera.
+
+25
+00:00:57,760 --> 00:01:02,010
+Or alternatively, a better way we could get a more concise answer
+
+26
+00:01:02,010 --> 00:01:02,560
+would be to add
+
+27
+00:01:02,560 --> 00:01:08,040
+in a very short system prompt that assigns a role to Claude.
+
+28
+00:01:08,040 --> 00:01:12,310
+So in this exercise, I would like you to take the code you see right
+
+29
+00:01:12,310 --> 00:01:13,120
+here and then
+
+30
+00:01:13,120 --> 00:01:16,920
+just add in a system prompt to the chat function and see if you can
+
+31
+00:01:16,920 --> 00:01:17,520
+get a result
+
+32
+00:01:17,520 --> 00:01:21,820
+back that has none of the header text or the footer, no comments or
+
+33
+00:01:21,820 --> 00:01:22,480
+anything like
+
+34
+00:01:22,680 --> 00:01:25,880
+that, besides maybe a general function comment, like the one right
+
+35
+00:01:25,880 --> 00:01:26,320
+here, that's
+
+36
+00:01:26,320 --> 00:01:29,560
+totally fine. But other than that, I want really just the code and
+
+37
+00:01:29,560 --> 00:01:30,720
+nothing else.
+
+38
+00:01:30,720 --> 00:01:33,800
+So I would encourage you to pause this video right now and go ahead
+
+39
+00:01:33,800 --> 00:01:34,080
+and give
+
+40
+00:01:34,080 --> 00:01:35,720
+this exercise a shot.
+
+41
+00:01:35,720 --> 00:01:38,340
+Otherwise, if you want to stick around, I'm going to go through a
+
+42
+00:01:38,340 --> 00:01:39,360
+solution right
+
+43
+00:01:39,360 --> 00:01:42,720
+away. So here's how you would solve this problem.
+
+44
+00:01:42,720 --> 00:01:46,720
+Now I'm going to add in a system prompt to our chat function call.
+
+45
+00:01:46,720 --> 00:01:49,970
+And in this case, I'm going to put in a system prompt, something
+
+46
+00:01:49,970 --> 00:01:50,680
+really simple,
+
+47
+00:01:50,880 --> 00:01:54,450
+a role that kind of implies to Claude that it should write some very
+
+48
+00:01:54,450 --> 00:01:55,360
+concise code.
+
+49
+00:01:55,360 --> 00:02:00,330
+So I'm going to put in a system prompt of you are a Python engineer
+
+50
+00:02:00,330 --> 00:02:01,320
+who writes
+
+51
+00:02:01,320 --> 00:02:03,440
+very concise code.
+
+52
+00:02:03,440 --> 00:02:06,360
+And that's probably going to be enough to get all those extra
+
+53
+00:02:06,360 --> 00:02:07,560
+comments removed.
+
+54
+00:02:07,560 --> 00:02:11,760
+So I'm going to go ahead and run this and we'll see what we get here.
+
+55
+00:02:11,760 --> 00:02:16,380
+And yeah, I'd say that's probably very much what we're going for here.
+
+56
+00:02:16,380 --> 00:02:16,520
+.
+
+57
+00:02:16,520 --> 00:02:18,720
+So it's going to check and see if we have any duplicate characters
+
+58
+00:02:18,720 --> 00:02:19,440
+inside the string.
+
+59
+00:02:19,640 --> 00:02:21,240
+That nice function comment right there.
+
+60
+00:02:21,240 --> 00:02:24,520
+But besides that, we don't get any preamble header or footer
+
+61
+00:02:24,520 --> 00:02:25,120
+explaining what's
+
+62
+00:02:25,120 --> 00:02:27,280
+going on and no additional comments.
+
+63
+00:02:27,280 --> 00:02:31,160
+So I would say that adding in the system prompt was a lot easier than
+
+64
+00:02:31,160 --> 00:02:31,640
+trying to
+
+65
+00:02:31,640 --> 00:02:35,880
+adjust our prompt a ton or specifically the user message and add in a
+
+66
+00:02:35,880 --> 00:02:36,640
+ton of all
+
+67
+00:02:36,640 --> 00:02:37,880
+those additional requirements.
+
+68
+00:02:37,880 --> 00:02:40,480
+So let's say this is a pretty good solution.
+
+69
+00:02:40,480 --> 00:02:43,540
+Now, once again, if you had any trouble with this exercise, do not
+
+70
+00:02:43,540 --> 00:02:44,040
+sweat it.
+
+71
+00:02:44,040 --> 00:02:47,110
+We're going to continue to have a lot of exercises throughout this
+
+72
+00:02:47,110 --> 00:02:48,040
+course.

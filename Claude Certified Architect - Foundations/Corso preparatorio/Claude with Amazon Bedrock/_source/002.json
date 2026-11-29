@@ -1,0 +1,63 @@
+{
+  "section": "Course introduction",
+  "title": "Overview of Claude Models",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/303332",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1750971508%2F02_-_001_-_Overview_of_Claude_Models_02.1750971508481.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1750971509%2F02_-_001_-_Overview_of_Claude_Models_12.1750971509142.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/303332#"
+    },
+    {
+      "text": "read more in the launch announcement",
+      "url": "https://www.anthropic.com/news/claude-fable-5-mythos-5"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_jI15s29u_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Claude offers three core model families - Opus, Sonnet, and Haiku - each optimized for different priorities, plus Claude Fable 5, a new model tier that sits above Claude Opus. All of these models share Claude's core capabilities - they can handle text generation, coding, image analysis, and other tasks. The key difference is how they balance intelligence, speed, and cost.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1750971508%2F02_-_001_-_Overview_of_Claude_Models_02.1750971508481.png\"/>\n<h2>Claude Fable 5</h2>\n<p>Claude Fable 5 is our most capable model yet. It's a new model tier that sits above Claude Opus, built for your toughest challenges. Anthropic launched this new model family in June 2026 — <a href=\"https://www.anthropic.com/news/claude-fable-5-mythos-5\">read more in the launch announcement</a>.</p>\n<p>Fable 5 isn't a replacement for the core families, and it isn't the default choice for most work. It comes at a significantly higher cost than Opus, so it's best reserved for tasks where that extra capability is worth paying for.</p>\n<p>On Amazon Bedrock, Fable 5 is available with the model ID <code>anthropic.claude-fable-5</code>.</p>\n<h2>Claude Opus</h2>\n<p>Opus is the most capable of Claude's three core model families. It's designed for complex scenarios that require sophisticated reasoning and planning capabilities.</p>\n<p>Opus excels at working independently on complex projects for extended periods. It can manage multi-step processes and navigate different requirements without much human intervention. The model supports reasoning, meaning it can provide quick responses for simple tasks or spend time thinking through more complex problems.</p>\n<p>The trade-off is moderate latency and higher cost. You're paying more and waiting longer for that extra intelligence.</p>\n<h2>Claude Sonnet</h2>\n<p>Sonnet sits in the sweet spot of Claude's lineup, offering a balanced combination of intelligence, speed, and cost that works well for most practical applications.</p>\n<p>What makes Sonnet particularly valuable is its strong coding ability combined with fast text generation. Many developers appreciate its ability to make precise edits to complex codebases without breaking existing functionality.</p>\n<h2>Claude Haiku</h2>\n<p>Haiku is Claude's fastest model, built specifically for applications where response time is critical. It's optimized for speed and cost efficiency rather than maximum intelligence.</p>\n<p>One important limitation: Haiku doesn't support the reasoning capabilities that Opus and Sonnet offer. This makes it ideal for user-facing applications that need real-time interactions but less suitable for complex problem-solving tasks.</p>\n<h2>Choosing the Right Model</h2>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1750971509%2F02_-_001_-_Overview_of_Claude_Models_12.1750971509142.png\"/>\n<p>Model selection comes down to understanding the trade-offs between intelligence and cost/speed. Here's how to decide:</p>\n<ul>\n<li><strong>Choose Fable 5</strong> for your toughest challenges. If a task pushes past what Opus can handle and the outcome justifies the higher cost, Fable 5 is the most capable option available.</li>\n<li><strong>Choose Opus</strong> for complex tasks requiring strong reasoning capabilities. Among the core families, you're choosing quality over speed and cost.</li>\n<li><strong>Choose Haiku</strong> when speed matters most. For real-time user interactions or high-volume processing where you need the fastest possible responses.</li>\n<li><strong>Choose Sonnet</strong> when you need balance. Most applications benefit from Sonnet's combination of intelligence, speed, and reasonable cost.</li>\n</ul>\n<h2>Using Multiple Models</h2>\n<p>Many teams don't stick to just one model. Instead, they use different models for different parts of the same application:</p>\n<ul>\n<li>Haiku for user-facing interactions where speed is crucial</li>\n<li>Sonnet for main business logic</li>\n<li>Opus for complex tasks requiring deeper reasoning</li>\n<li>Fable 5, selectively, for the hardest problems where the extra capability justifies the cost</li>\n</ul>\n<p>This approach lets you optimize each part of your application for its specific requirements while managing overall costs and performance.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_jI15s29u_Akyo8gQO_div",
+    "botr_jI15s29u_Akyo8gQO_div_jwpsrv",
+    "botr_jI15s29u_Akyo8gQO_div_gapro",
+    "botr_jI15s29u_Akyo8gQO_div_related"
+  ],
+  "duration": 236.1666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/eUKhmKBu.srt",
+    "https://cdn.jwplayer.com/tracks/WpISjY94.srt",
+    "https://cdn.jwplayer.com/tracks/AltUXrx3.srt",
+    "https://cdn.jwplayer.com/tracks/yTbb73O0.srt",
+    "https://cdn.jwplayer.com/tracks/T3eEO7uB.srt",
+    "https://cdn.jwplayer.com/tracks/BX71pdCf.srt",
+    "https://cdn.jwplayer.com/tracks/uwqWvD5t.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/yTbb73O0.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

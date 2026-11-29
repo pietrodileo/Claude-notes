@@ -1,0 +1,575 @@
+1
+00:00:00,031 --> 00:00:02,754
+Now that we understand the theory, we are going to explore how prompt
+
+2
+00:00:02,774 --> 00:00:05,299
+caching Claude actually works. The core idea of
+
+3
+00:00:05,339 --> 00:00:08,003
+prompt caching is identical to what we discussed in the last
+
+4
+00:00:08,044 --> 00:00:10,727
+video. We will make an initial request off
+
+5
+00:00:10,747 --> 00:00:13,371
+to Claude. Claude is going to do some processing
+
+6
+00:00:13,412 --> 00:00:15,916
+on that initial message, and then Claude is going to
+
+7
+00:00:15,955 --> 00:00:18,579
+save all that work into a temporary cache.
+
+8
+00:00:19,657 --> 00:00:22,239
+Then if we make a fault request at some future point
+
+9
+00:00:22,280 --> 00:00:24,963
+in time and include the identical exact
+
+10
+00:00:25,082 --> 00:00:27,746
+same message, rather than processing that message
+
+11
+00:00:27,786 --> 00:00:30,609
+all over again, Claude is going to instead look into the cache,
+
+12
+00:00:30,990 --> 00:00:33,694
+find the work that it had already saved, and load
+
+13
+00:00:33,713 --> 00:00:36,317
+it up. Just to be clear, the work that be saved the
+
+14
+00:00:36,356 --> 00:00:38,960
+cache does not persist forever. It is only stored
+
+15
+00:00:38,979 --> 00:00:41,563
+there for five minutes. You're going to find prompt
+
+16
+00:00:41,582 --> 00:00:44,106
+caching is most useful anytime that you are
+
+17
+00:00:44,165 --> 00:00:46,889
+repeatedly sending the same content over to Claude again
+
+18
+00:00:46,908 --> 00:00:49,432
+and again and again, because it really is this kind
+
+19
+00:00:49,451 --> 00:00:52,354
+of two phase process. We have to make that initial request
+
+20
+00:00:52,515 --> 00:00:55,399
+to write some data into the cache, and then only the follow
+
+21
+00:00:55,439 --> 00:00:58,042
+up requests are going to be able to take advantage of that work
+
+22
+00:00:58,082 --> 00:01:00,844
+that was done ahead of time. This caching system is not
+
+23
+00:01:00,924 --> 00:01:03,648
+enabled by default with Claude. Instead, to turn
+
+24
+00:01:03,688 --> 00:01:06,471
+on caching, we have to manually add a cache breakpoint
+
+25
+00:01:06,450 --> 00:01:09,094
+to a block inside of one of our different messages. And
+
+26
+00:01:09,114 --> 00:01:12,019
+I've showed an example of that on the right-hand side in this example
+
+27
+00:01:12,058 --> 00:01:14,621
+user message. So all we have to do to turn on
+
+28
+00:01:14,662 --> 00:01:17,606
+caching is put in that little cache control field. And
+
+29
+00:01:17,626 --> 00:01:20,411
+there's a lot of rules around what that cache control thing actually
+
+30
+00:01:20,490 --> 00:01:23,093
+does. But before we go into those rules and really explain
+
+31
+00:01:23,134 --> 00:01:25,817
+what's going on, I want to give you a little tip
+
+32
+00:01:25,837 --> 00:01:28,662
+here, something that's going to make your life a little bit easier.
+
+33
+00:01:28,641 --> 00:01:31,506
+Throughout this course, we've been making use of a little shorthand
+
+34
+00:01:31,626 --> 00:01:34,230
+for writing out text blocks very frequently. And I'm
+
+35
+00:01:34,269 --> 00:01:36,953
+showing that on the left hand side. So this is a user message
+
+36
+00:01:37,275 --> 00:01:40,019
+that is using the shorthand for defining a text block.
+
+37
+00:01:40,700 --> 00:01:43,243
+If we have a user message that only has a little bit of
+
+38
+00:01:43,284 --> 00:01:45,927
+text signed to it, we can assign a string directly
+
+39
+00:01:46,007 --> 00:01:48,656
+to that content field. There is another way
+
+40
+00:01:48,697 --> 00:01:51,602
+in which we can write out a text block, and I'm showing this alternative
+
+41
+00:01:51,643 --> 00:01:54,388
+way of writing out a text block on the right-hand side. So
+
+42
+00:01:54,429 --> 00:01:57,073
+the alternative method is to write out a content field,
+
+43
+00:01:57,715 --> 00:02:00,340
+assign a list to it, and then side there put a dictionary
+
+44
+00:02:00,700 --> 00:02:03,346
+that has a type of text and then a text field that
+
+45
+00:02:03,387 --> 00:02:06,132
+contains your actual text. Now, we have not really been making
+
+46
+00:02:06,251 --> 00:02:08,956
+use of that long-hand form. But if you want to use
+
+47
+00:02:08,997 --> 00:02:11,741
+cache control, we want to turn on this prompt caching feature,
+
+48
+00:02:12,062 --> 00:02:14,826
+you have to write out these text fields in long form.
+
+49
+00:02:14,947 --> 00:02:17,532
+So you can actually add on that cache control
+
+50
+00:02:17,572 --> 00:02:20,175
+field. In other words, we have to write out cache
+
+51
+00:02:20,195 --> 00:02:22,901
+control somewhere. And over here on the right-hand side, we have some place
+
+52
+00:02:22,920 --> 00:02:25,466
+to put it. If we use the short form, there's no place for
+
+53
+00:02:25,526 --> 00:02:28,550
+us to put it. When we add a breakpoint into a block,
+
+54
+00:02:28,531 --> 00:02:31,193
+All the content in our entire request is going to be cached
+
+55
+00:02:31,555 --> 00:02:34,318
+up to and including that breakpoint. So
+
+56
+00:02:34,377 --> 00:02:37,021
+in this scenario, if we send in a request like this where the first
+
+57
+00:02:37,062 --> 00:02:39,685
+block has a breakpoint, Claude is going to do some amount
+
+58
+00:02:39,724 --> 00:02:42,268
+of work processing this text right here. And
+
+59
+00:02:42,307 --> 00:02:45,292
+it's going to result in some amount of work done. Because
+
+60
+00:02:45,352 --> 00:02:47,995
+this text block has a breakpoint, this work is
+
+61
+00:02:48,034 --> 00:02:50,679
+going to be stored inside the cache. But this
+
+62
+00:02:50,859 --> 00:02:53,544
+later work is after the breakpoint, so it's not
+
+63
+00:02:53,563 --> 00:02:56,269
+going to be cache. If we then send a follow-up request later
+
+64
+00:02:56,389 --> 00:02:58,953
+on, Claude is going to take a look into the cache and find
+
+65
+00:02:58,993 --> 00:03:01,717
+that some work was already done for processing this
+
+66
+00:03:01,859 --> 00:03:04,723
+very first block. So it's going to retrieve that work and
+
+67
+00:03:04,764 --> 00:03:07,348
+use it to save itself a little bit of effort. One thing to keep
+
+68
+00:03:07,407 --> 00:03:10,133
+in mind is that our follow-up request must have identical
+
+69
+00:03:10,212 --> 00:03:12,897
+content inside of it all the way up to that breakpoint.
+
+70
+00:03:12,877 --> 00:03:15,480
+So for example, if our initial text block right here
+
+71
+00:03:15,520 --> 00:03:18,304
+that had a breakpoint, if we added in just the word, please
+
+72
+00:03:18,324 --> 00:03:21,027
+do it. No longer is this content identical. And
+
+73
+00:03:21,048 --> 00:03:24,251
+so this work would not have been used as out of the cache.
+
+74
+00:03:24,270 --> 00:03:26,873
+Instead, Claude would reprocess this entire block
+
+75
+00:03:27,134 --> 00:03:29,677
+and all the content before it. Cache breakpoints can
+
+76
+00:03:29,717 --> 00:03:32,341
+span across multiple different messages and multiple different
+
+77
+00:03:32,381 --> 00:03:35,063
+blocks. So for example, if we send in a user
+
+78
+00:03:35,104 --> 00:03:37,606
+message and then an assistant and then another user,
+
+79
+00:03:38,027 --> 00:03:40,911
+and the very last message here has a block with a breakpoint,
+
+80
+00:03:40,890 --> 00:03:43,875
+Everything is going to be cached up to and including
+
+81
+00:03:43,895 --> 00:03:46,397
+this block right here. So we'd imagine that the
+
+82
+00:03:46,478 --> 00:03:49,140
+work that is done to process all three of those messages is
+
+83
+00:03:49,200 --> 00:03:51,925
+going to be stored inside the cache. Then when we make
+
+84
+00:03:52,004 --> 00:03:54,608
+our follow request later on, as long as everything up
+
+85
+00:03:54,687 --> 00:03:57,251
+to and including that break point is identical, the
+
+86
+00:03:57,311 --> 00:03:59,914
+work is going to be retrieved out of the cache. And again, we're
+
+87
+00:03:59,935 --> 00:04:02,777
+going to save ourselves a little bit of effort. We are not restricted
+
+88
+00:04:02,837 --> 00:04:05,421
+to adding cache points onto text blocks. We can
+
+89
+00:04:05,502 --> 00:04:08,086
+also add them onto almost any other type of block, like
+
+90
+00:04:08,126 --> 00:04:10,689
+an image block or a tool use or a tool result.
+
+91
+00:04:11,170 --> 00:04:13,955
+We can also add these onto tool schemas and
+
+92
+00:04:13,995 --> 00:04:16,879
+onto system prompts as well. And I've shown an example
+
+93
+00:04:16,980 --> 00:04:19,564
+of both those on the right-hand side. You are very often going
+
+94
+00:04:19,584 --> 00:04:22,088
+to enable caching for your tools and for your system
+
+95
+00:04:22,127 --> 00:04:25,211
+prompt as well. Because it turns out that for most applications,
+
+96
+00:04:25,372 --> 00:04:27,916
+not all, but for many applications, your system prompt
+
+97
+00:04:28,057 --> 00:04:30,740
+and your list of tools don't end up changing. So these
+
+98
+00:04:30,781 --> 00:04:33,504
+are excellent places to place a cache breakpoint.
+
+99
+00:04:33,886 --> 00:04:36,689
+In total, we can apply a breakpoint to tool schemas, system
+
+100
+00:04:36,709 --> 00:04:39,314
+prompts, and message blocks. Now, these are
+
+101
+00:04:39,334 --> 00:04:41,978
+not three separate cache systems. And
+
+102
+00:04:42,197 --> 00:04:45,122
+let me show you exactly what I mean by that. Whenever
+
+103
+00:04:45,182 --> 00:04:48,047
+you add in tools, a system prompt, and messages, behind
+
+104
+00:04:48,067 --> 00:04:50,630
+the scenes, these all get joined together when they are
+
+105
+00:04:50,690 --> 00:04:53,394
+fed into Claude, and they get joined together in that particular
+
+106
+00:04:53,475 --> 00:04:56,478
+order. It is first the tools, then a system prompt,
+
+107
+00:04:56,500 --> 00:04:59,064
+and then your list of messages. So if you place a
+
+108
+00:04:59,124 --> 00:05:01,829
+cache breakpoint on your very last tool, everything
+
+109
+00:05:01,850 --> 00:05:04,615
+up to and including that last tool will
+
+110
+00:05:04,656 --> 00:05:07,201
+be cached. But the system prompt and your list
+
+111
+00:05:07,240 --> 00:05:09,786
+of messages will not be cached. So if we then
+
+112
+00:05:09,846 --> 00:05:12,612
+make a follow request and we change that assistant message
+
+113
+00:05:12,632 --> 00:05:15,134
+right there, toy fine. We're still
+
+114
+00:05:15,153 --> 00:05:17,658
+going to save ourselves a little bit of work because the list
+
+115
+00:05:17,697 --> 00:05:20,242
+of tools was cash ahead of time. Last thing I
+
+116
+00:05:20,262 --> 00:05:22,906
+want to mention very quickly is that we can add in multiple different
+
+117
+00:05:22,947 --> 00:05:25,791
+cash breakpoints, up to four in total. So
+
+118
+00:05:25,872 --> 00:05:28,536
+I might decide to add in a cash breakpoint at the last
+
+119
+00:05:28,697 --> 00:05:31,262
+tool schema that I pass in, and then maybe I add
+
+120
+00:05:31,302 --> 00:05:34,226
+in a cash breakpoint on this assistant message down here.
+
+121
+00:05:34,206 --> 00:05:36,932
+If I then make a follow request and I change the user
+
+122
+00:05:36,952 --> 00:05:39,798
+message down here, no problem. We're going to save
+
+123
+00:05:39,838 --> 00:05:42,485
+ourselves the work of having to reprocess the entire
+
+124
+00:05:42,524 --> 00:05:45,130
+list of tools and assistant prompt and user message as well.
+
+125
+00:05:45,831 --> 00:05:48,579
+Likewise, if we change the first user message, well,
+
+126
+00:05:48,658 --> 00:05:51,425
+then we're going to invalidate the cache for everything down here, but
+
+127
+00:05:51,464 --> 00:05:54,290
+we'll still have the cache work for our list of tools.
+
+128
+00:05:54,271 --> 00:05:56,896
+So we are very often going to add in multiple different cache
+
+129
+00:05:56,975 --> 00:05:59,540
+breakpoints if appropriate. We might decide to
+
+130
+00:05:59,581 --> 00:06:02,225
+cache our entire list of tools and the system prompt
+
+131
+00:06:02,505 --> 00:06:05,511
+and maybe some number of messages as well. Exactly
+
+132
+00:06:05,531 --> 00:06:08,115
+where you place these different breakpoints really just comes down to
+
+133
+00:06:08,156 --> 00:06:10,779
+your particular application. The very last thing I want to share
+
+134
+00:06:10,819 --> 00:06:13,644
+with you is that there is a minimum content length for caching.
+
+135
+00:06:14,165 --> 00:06:16,988
+So in order to cache some amount of content, we must cache
+
+136
+00:06:17,108 --> 00:06:19,651
+at least 1,024 tokens. So
+
+137
+00:06:19,692 --> 00:06:22,396
+on the top right-hand example, I've got a cache breakpoint
+
+138
+00:06:22,536 --> 00:06:25,160
+on a message that has only the text high there. This
+
+139
+00:06:25,240 --> 00:06:27,762
+is definitely not 1,024 tokens long,
+
+140
+00:06:27,783 --> 00:06:30,387
+so this content would not be written to the cache.
+
+141
+00:06:30,367 --> 00:06:33,199
+But if I took that text block and duplicated
+
+142
+00:06:33,220 --> 00:06:35,730
+500 times, now I've
+
+143
+00:06:35,851 --> 00:06:38,564
+probably got greater than 1,024 tokens, so
+
+144
+00:06:38,584 --> 00:06:41,557
+this entire list of different blocks would be cash.

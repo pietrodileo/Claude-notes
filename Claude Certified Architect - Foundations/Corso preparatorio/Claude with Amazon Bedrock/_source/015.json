@@ -1,0 +1,61 @@
+{
+  "section": "Prompt evaluations",
+  "title": "Prompt evaluation",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276731",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557873%2F06_-_001_-_Prompt_Evaluation_00.1748557873297.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557874%2F06_-_001_-_Prompt_Evaluation_10.1748557874098.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276731#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_g8MgAWsn_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>When working with Claude, writing a good prompt is just the beginning. To build reliable AI applications, you need to understand two critical concepts: prompt engineering and prompt evaluation. Prompt engineering gives you techniques for crafting better prompts, while prompt evaluation helps you measure how well those prompts actually work.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557873%2F06_-_001_-_Prompt_Evaluation_00.1748557873297.png\"/>\n<h2>Prompt Engineering vs Prompt Evaluation</h2>\n<p>Prompt engineering is your toolkit for writing and improving prompts. It's a set of best practices that help Claude understand exactly what you're asking for and how you want it to respond. Think of it as the craft of prompt writing - techniques like multishot prompting, structuring with XML tags, and many other approaches we'll explore.</p>\n<p>Prompt evaluation, on the other hand, is about measurement. It's automated testing that gives you objective metrics on whether your prompts are actually effective. Instead of guessing if your prompt works well, evaluation lets you:</p>\n<ul>\n<li>Test against expected answers</li>\n<li>Compare different versions of the same prompt</li>\n<li>Review outputs for errors</li>\n</ul>\n<h2>The Three Paths After Writing a Prompt</h2>\n<p>Once you've drafted a prompt, you typically face three options for what to do next:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557874%2F06_-_001_-_Prompt_Evaluation_10.1748557874098.png\"/>\n<p><strong>Option 1:</strong> Test the prompt once and decide it's good enough. This carries a significant risk of breaking in production when users provide unexpected inputs.</p>\n<p><strong>Option 2:</strong> Test the prompt a few times and tweak it to handle a corner case or two. While better than option 1, this approach still leaves you vulnerable because users will often provide very unexpected outputs that you haven't considered.</p>\n<p><strong>Option 3:</strong> Run the prompt through an evaluation pipeline to score it, then iterate on the prompt based on objective data. This requires more work and cost upfront, but gives you much more confidence in your prompt's reliability.</p>\n<h2>Why Most Engineers Fall Into Testing Traps</h2>\n<p>Options 1 and 2 are traps that all engineers fall into, myself included. It's natural to write a prompt for a serious application and not test it thoroughly enough. We tend to test with inputs that seem obvious to us, but real users will interact with your prompts in ways you never anticipated.</p>\n<p>The solution is to embrace option 3: systematic evaluation. By running your prompts through proper evaluation pipelines, you get objective scores that tell you how well your prompt performs across a wide range of scenarios. This data-driven approach lets you iterate confidently and catch issues before they reach production.</p>\n<p>Understanding evaluation first gives you the foundation to measure improvements as you apply prompt engineering techniques. Once you can reliably measure prompt effectiveness, you can experiment with different approaches and know definitively which ones work better.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_g8MgAWsn_Akyo8gQO_div",
+    "botr_g8MgAWsn_Akyo8gQO_div_jwpsrv",
+    "botr_g8MgAWsn_Akyo8gQO_div_gapro",
+    "botr_g8MgAWsn_Akyo8gQO_div_related"
+  ],
+  "duration": 108.1666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Hindi",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/uFIrYivN.srt",
+    "https://cdn.jwplayer.com/tracks/E46mdMJ0.srt",
+    "https://cdn.jwplayer.com/tracks/OZa491dX.srt",
+    "https://cdn.jwplayer.com/tracks/xRr9ErTv.srt",
+    "https://cdn.jwplayer.com/tracks/A9uBAAOT.srt",
+    "https://cdn.jwplayer.com/tracks/z1zPHsFK.srt",
+    "https://cdn.jwplayer.com/tracks/I5sQbzmK.srt",
+    "https://cdn.jwplayer.com/tracks/YmPhoXJw.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/uFIrYivN.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

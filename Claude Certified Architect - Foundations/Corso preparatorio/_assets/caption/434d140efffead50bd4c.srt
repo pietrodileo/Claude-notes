@@ -1,0 +1,167 @@
+1
+00:00:00,655 --> 00:00:03,177
+Besides reading images, Claude can also very easily read
+
+2
+00:00:03,197 --> 00:00:05,700
+the contents of a PDF document as well. Let me
+
+3
+00:00:05,719 --> 00:00:08,362
+show you a quick example of this. First, attach
+
+4
+00:00:08,401 --> 00:00:11,664
+this lecture. You'll find a PDF file named earth.pdf.
+
+5
+00:00:12,285 --> 00:00:14,827
+This is a printout of the first three pages of
+
+6
+00:00:14,868 --> 00:00:17,390
+the Wikipedia article on earth. So it just has a couple
+
+7
+00:00:17,429 --> 00:00:19,992
+of different facts around earth and our entire planet
+
+8
+00:00:20,073 --> 00:00:22,675
+and whatnot. Make sure you download this attachment
+
+9
+00:00:23,054 --> 00:00:25,838
+and put it in the same directory as your notebook. So
+
+10
+00:00:25,917 --> 00:00:28,440
+if my notebook is inside this directory right here, I should
+
+11
+00:00:28,460 --> 00:00:31,367
+see earth.pdf right next to it. Then
+
+12
+00:00:31,428 --> 00:00:34,051
+to read the contents of that PDF and chat with it,
+
+13
+00:00:34,531 --> 00:00:37,314
+all we do is change a couple of different properties in
+
+14
+00:00:37,375 --> 00:00:40,058
+this exact same code that we have right here. So
+
+15
+00:00:40,118 --> 00:00:42,682
+first, rather than opening up that image, I'm going to
+
+16
+00:00:42,722 --> 00:00:45,524
+instead open up .slash.earth.pdf.
+
+17
+00:00:46,606 --> 00:00:49,109
+Then just to kind of do things right here, we shouldn't
+
+18
+00:00:49,128 --> 00:00:51,713
+really call this image bytes anymore, I'm going to rename it to
+
+19
+00:00:51,753 --> 00:00:54,356
+be file bytes. And I'll make sure that
+
+20
+00:00:54,435 --> 00:00:57,326
+I update the name down here as well. Now
+
+21
+00:00:57,387 --> 00:00:59,990
+here's the only tricky part. We need to make a couple
+
+22
+00:01:00,091 --> 00:01:02,674
+of updates to the structure right here, specifically the
+
+23
+00:01:02,814 --> 00:01:05,338
+image part. So I'm going to first change image
+
+24
+00:01:05,379 --> 00:01:08,022
+to document. I'm going
+
+25
+00:01:08,043 --> 00:01:11,287
+to change the format to PDF. And
+
+26
+00:01:11,307 --> 00:01:13,850
+then right after the format PDF, I'm going to add
+
+27
+00:01:13,870 --> 00:01:16,655
+in another key value pair with a name
+
+28
+00:01:17,176 --> 00:01:19,715
+of Earth. So
+
+29
+00:01:19,734 --> 00:01:22,278
+the idea here is that this is supposed to be the name of the
+
+30
+00:01:22,317 --> 00:01:25,182
+file that you are attaching, but without any extension.
+
+31
+00:01:25,621 --> 00:01:28,165
+So there should not be a earth.pdf. It's just
+
+32
+00:01:28,204 --> 00:01:30,768
+earth by itself. Then we
+
+33
+00:01:30,808 --> 00:01:33,492
+can update our prompt. I'm going to put in a hard code string
+
+34
+00:01:33,512 --> 00:01:36,435
+right here. I'll ask Claude to summarize this document
+
+35
+00:01:36,674 --> 00:01:40,459
+in one sentence. Then
+
+36
+00:01:40,500 --> 00:01:43,123
+I'm going to run this and we'll see what we get.
+
+37
+00:01:45,853 --> 00:01:48,799
+All right, so clearly, Claude was able to read that PDF,
+
+38
+00:01:49,281 --> 00:01:52,025
+take a look at all the content inside of it, and give us some reasonable
+
+39
+00:01:52,046 --> 00:01:54,751
+response. Reading the contents of a PDF
+
+40
+00:01:54,811 --> 00:01:57,537
+can be incredibly useful, especially when you combine
+
+41
+00:01:57,576 --> 00:02:00,242
+it with another feature that we'll take a look at in just
+
+42
+00:02:00,281 --> 00:02:01,905
+a moment called citations.

@@ -1,0 +1,667 @@
+1
+00:00:00,031 --> 00:00:02,815
+Earlier on inside this course, we spoke about how to get structured
+
+2
+00:00:02,835 --> 00:00:05,500
+output from Claude by using some clever techniques.
+
+3
+00:00:06,100 --> 00:00:08,686
+In particular, we discussed using a message pre-fill
+
+4
+00:00:08,865 --> 00:00:11,531
+and stop sequences, along with a carefully structured
+
+5
+00:00:11,590 --> 00:00:14,455
+prompt in order to get some JSON out of Claude.
+
+6
+00:00:14,476 --> 00:00:16,980
+Now, this definitely worked well, and it was very
+
+7
+00:00:17,059 --> 00:00:19,885
+easy to set up, but we can get some more reliable
+
+8
+00:00:19,984 --> 00:00:22,949
+output by a very clever use of tools.
+
+9
+00:00:22,929 --> 00:00:25,474
+So we're going to take a look at how we can implement structured
+
+10
+00:00:25,493 --> 00:00:28,057
+output using tools alone without having to
+
+11
+00:00:28,097 --> 00:00:31,242
+worry about any message prefilling or stop sequences. Now,
+
+12
+00:00:31,321 --> 00:00:33,865
+I anticipate one of your very first questions is going
+
+13
+00:00:33,905 --> 00:00:36,509
+to be, why did we learn about this style
+
+14
+00:00:36,630 --> 00:00:39,774
+of structured output when we could have just used tools all along?
+
+15
+00:00:39,755 --> 00:00:42,479
+Well, the answer is very simple. Using tools for structured
+
+16
+00:00:42,520 --> 00:00:45,585
+output is a lot more set up. There's a lot more complexity.
+
+17
+00:00:46,067 --> 00:00:48,671
+So having both these abilities of getting structured
+
+18
+00:00:48,692 --> 00:00:51,356
+data at your disposal is really valuable because
+
+19
+00:00:51,417 --> 00:00:54,182
+in some scenarios, you might want to just make use of this prompt
+
+20
+00:00:54,222 --> 00:00:56,747
+based structured output. In other scenarios, you might want
+
+21
+00:00:56,768 --> 00:00:59,273
+to make use of tools. All right, so let's take a look at how
+
+22
+00:00:59,292 --> 00:01:02,320
+we can make use of tools to generate structured data. Now,
+
+23
+00:01:02,341 --> 00:01:05,308
+as I just mentioned, this is an alternate method of extracting
+
+24
+00:01:05,370 --> 00:01:07,876
+structured data, primarily JSON, out of some
+
+25
+00:01:07,936 --> 00:01:10,724
+data source. This is more reliable than past techniques
+
+26
+00:01:10,743 --> 00:01:13,350
+we took a look at, but again, much more complex
+
+27
+00:01:13,391 --> 00:01:15,996
+to set up. The general idea here is that we are going
+
+28
+00:01:16,016 --> 00:01:18,522
+to write out a JSON schema spec for a tool
+
+29
+00:01:18,923 --> 00:01:21,468
+whose inputs are going to be the structure
+
+30
+00:01:21,567 --> 00:01:24,233
+of data that we are looking for. So back
+
+31
+00:01:24,293 --> 00:01:26,918
+over here a moment ago, when we looked at this prompt, we can imagine
+
+32
+00:01:26,938 --> 00:01:29,784
+that we were asking Claude to take a look at a financial statement
+
+33
+00:01:30,165 --> 00:01:32,850
+and extract a balance that was an integer and
+
+34
+00:01:32,870 --> 00:01:35,816
+a list of key insights that was going to be a list of strings.
+
+35
+00:01:36,808 --> 00:01:39,694
+So if we wanted to approach this using tool-based
+
+36
+00:01:39,713 --> 00:01:42,218
+structured outputs, we would write out a JSON schema
+
+37
+00:01:42,237 --> 00:01:45,042
+spec where the inputs would be a balance that's
+
+38
+00:01:45,061 --> 00:01:47,587
+going to be an integer and key insights that's going
+
+39
+00:01:47,606 --> 00:01:50,510
+to be a list of strings. Then
+
+40
+00:01:50,531 --> 00:01:53,256
+we're going to feed this JSON schema spec into
+
+41
+00:01:53,316 --> 00:01:55,840
+Claude along with the financial data that we might want to
+
+42
+00:01:55,859 --> 00:01:58,483
+get some information out of. Now, at this point, let me show
+
+43
+00:01:58,504 --> 00:02:01,048
+you a diagram of the flow because it's a lot easier
+
+44
+00:02:01,067 --> 00:02:03,987
+to understand in diagram format. Okay,
+
+45
+00:02:04,007 --> 00:02:06,873
+so just as before, we are going to write out a reasonable
+
+46
+00:02:07,013 --> 00:02:09,917
+prompt for Claude. So we might say, analyze a filing
+
+47
+00:02:10,097 --> 00:02:13,542
+financial statement and then call some provided tool. Along
+
+48
+00:02:13,581 --> 00:02:16,406
+with this prompt, with all the statement data inside of it, we'll
+
+49
+00:02:16,485 --> 00:02:19,069
+also provide that schema. So that's going
+
+50
+00:02:19,090 --> 00:02:21,653
+to go off to Claude. Claude is going to take a look at the prompt.
+
+51
+00:02:21,813 --> 00:02:24,437
+It's going to see the tool that is available to it and it's going to say,
+
+52
+00:02:24,937 --> 00:02:27,862
+ah, fantastic. I will call this financial analysis
+
+53
+00:02:27,962 --> 00:02:30,907
+tool and I'll make sure that I provide arguments that
+
+54
+00:02:30,967 --> 00:02:33,992
+match this structure right here. So
+
+55
+00:02:34,373 --> 00:02:37,079
+Claude is then going to respond back to us with a tool use block.
+
+56
+00:02:37,580 --> 00:02:40,284
+Inside that block, it's going to ask to call the financial analysis
+
+57
+00:02:40,344 --> 00:02:42,968
+tool. And the input to it is going to be the exact
+
+58
+00:02:43,090 --> 00:02:45,674
+input that we specified inside of this financial
+
+59
+00:02:45,753 --> 00:02:48,278
+analysis schema. So we will get back a balance
+
+60
+00:02:48,299 --> 00:02:50,823
+that's an integer and key insights that's a list
+
+61
+00:02:50,923 --> 00:02:53,627
+of strengths. Once we've got that data, we are all done.
+
+62
+00:02:53,888 --> 00:02:56,631
+So unlike usual tool calls where we would usually
+
+63
+00:02:56,691 --> 00:02:59,213
+respond with a tool-result block, we don't have
+
+64
+00:02:59,234 --> 00:03:02,258
+to do that here because our only goal was to get the extracted
+
+65
+00:03:02,397 --> 00:03:05,001
+JSON right here. That's it. So once we get the
+
+66
+00:03:05,040 --> 00:03:07,663
+assisted message in response, we kind of just
+
+67
+00:03:07,704 --> 00:03:10,307
+say to Claude, thanks to the JSON, we're done and we're
+
+68
+00:03:10,328 --> 00:03:12,890
+not going to make any more follow-up requests. The last thing
+
+69
+00:03:12,971 --> 00:03:15,554
+I want to mention is that a critical part of this technique is
+
+70
+00:03:15,574 --> 00:03:18,076
+to make sure that Claude calls the tool that we have provided
+
+71
+00:03:18,116 --> 00:03:20,740
+to it. To force Claude to call a specific tool,
+
+72
+00:03:20,879 --> 00:03:23,641
+we can provide a tool choice parameter when
+
+73
+00:03:23,681 --> 00:03:26,805
+we call the clientmessages.create function. Specifically,
+
+74
+00:03:26,965 --> 00:03:29,788
+we can provide a tool choice that is a dictionary with
+
+75
+00:03:29,848 --> 00:03:32,370
+a type of tool and the name of the tool
+
+76
+00:03:32,409 --> 00:03:34,932
+that we want to force Claude to call. So in
+
+77
+00:03:34,973 --> 00:03:37,474
+this case, if we provide a schema that has
+
+78
+00:03:37,495 --> 00:03:40,076
+a name of analyze financial statement, we would
+
+79
+00:03:40,116 --> 00:03:42,759
+put in analyze financial statement right there like so.
+
+80
+00:03:43,419 --> 00:03:46,043
+Now that we've got an idea of how all this works, let's go back
+
+81
+00:03:46,103 --> 00:03:48,824
+over to our notebook and get some hands-on experience.
+
+82
+00:03:48,805 --> 00:03:51,508
+Back over here, I'm inside of a new notebook called 002
+
+83
+00:03:51,868 --> 00:03:54,592
+Structured Data, and it should be attached to this lecture. It
+
+84
+00:03:54,633 --> 00:03:57,217
+has all the same code as the previous notebook we were working
+
+85
+00:03:57,276 --> 00:03:59,961
+on. The only difference is I added in this additional cell down
+
+86
+00:04:00,001 --> 00:04:02,544
+here at the bottom. This cell is going to ask Claude
+
+87
+00:04:02,664 --> 00:04:05,489
+to write a one paragraph scholarly article about computer
+
+88
+00:04:05,508 --> 00:04:08,252
+science and to include a title and author name.
+
+89
+00:04:08,794 --> 00:04:11,578
+I'm going to run this really quick and just take a look at the generated
+
+90
+00:04:11,717 --> 00:04:14,622
+article. This article has a title and
+
+91
+00:04:14,804 --> 00:04:17,309
+author name, and then some text to go along
+
+92
+00:04:17,348 --> 00:04:19,994
+with it. So I want to try to extract some JSON
+
+93
+00:04:20,014 --> 00:04:22,600
+data out of this text. In particular, I want to
+
+94
+00:04:22,720 --> 00:04:25,324
+extract the title as a string, the
+
+95
+00:04:25,505 --> 00:04:28,011
+author as a string, and then I want to extract a
+
+96
+00:04:28,151 --> 00:04:30,857
+list of strings that contain some key insights
+
+97
+00:04:31,036 --> 00:04:33,560
+out of the article. To do so, we are going to write out a
+
+98
+00:04:33,641 --> 00:04:36,165
+schema definition for a new tool. Our schema
+
+99
+00:04:36,245 --> 00:04:38,788
+is going to make it clear to Claude that in order to call that
+
+100
+00:04:38,848 --> 00:04:41,593
+tool, it must provide arguments of a title
+
+101
+00:04:41,653 --> 00:04:44,175
+that's a string, an author that's a string, and then a
+
+102
+00:04:44,295 --> 00:04:46,819
+list of key insights. There are going to be a list of strings as
+
+103
+00:04:46,879 --> 00:04:49,403
+well. And remember, the easiest way to put
+
+104
+00:04:49,444 --> 00:04:52,007
+together a new tool definition is to make use
+
+105
+00:04:52,108 --> 00:04:54,711
+of Claude itself. So I once again have opened
+
+106
+00:04:54,730 --> 00:04:57,274
+up my browser. I've got the documentation open
+
+107
+00:04:57,454 --> 00:05:00,779
+on tool use right here. I'm going to again just copy the page.
+
+108
+00:05:00,759 --> 00:05:03,406
+I'm going to ask Claude to write out a tool schema for a function
+
+109
+00:05:03,446 --> 00:05:06,153
+named Article Summary. And this function should
+
+110
+00:05:06,173 --> 00:05:08,678
+be called with a title, this is string, an author that is a
+
+111
+00:05:08,718 --> 00:05:11,312
+string, and a list of key insights. I'm
+
+112
+00:05:11,473 --> 00:05:14,319
+going to paste in the documentation and
+
+113
+00:05:14,399 --> 00:05:17,185
+run this. In response, I'll get back my article summary
+
+114
+00:05:17,324 --> 00:05:20,031
+tool definition. So I'm now going to copy this,
+
+115
+00:05:20,732 --> 00:05:23,298
+take it back over to my notebook. I'm going to go up to
+
+116
+00:05:23,338 --> 00:05:26,384
+the cell that has all of our other tools and schemas. I'm
+
+117
+00:05:26,403 --> 00:05:28,970
+going to paste it in here and I'm going to call
+
+118
+00:05:29,050 --> 00:05:32,016
+it article summary schema.
+
+119
+00:05:32,603 --> 00:05:35,286
+There we go. I'll make sure I run that cell as well. The
+
+120
+00:05:35,326 --> 00:05:38,370
+next thing I would like to do is update our chat function implementation.
+
+121
+00:05:38,911 --> 00:05:41,435
+So in the cell right above, helper functions, I'll
+
+122
+00:05:41,475 --> 00:05:44,279
+find the chat function. Remember that a key aspect
+
+123
+00:05:44,420 --> 00:05:47,084
+of this JSON extraction operation is ensuring that Claude
+
+124
+00:05:47,223 --> 00:05:49,988
+always calls your specific tool that you have made. So
+
+125
+00:05:50,009 --> 00:05:52,913
+we want to make sure that our chat function can take in a tool
+
+126
+00:05:52,952 --> 00:05:55,456
+choice argument, and that the tool choice will be passed
+
+127
+00:05:55,596 --> 00:05:58,321
+on through to our actual client messages
+
+128
+00:05:58,500 --> 00:06:01,127
+create function call. So back over here,
+
+129
+00:06:01,449 --> 00:06:04,235
+I'm going to add in yet another argument of tool
+
+130
+00:06:04,375 --> 00:06:07,442
+choice. And again, I'll default it to be none. We're
+
+131
+00:06:07,461 --> 00:06:10,488
+then going to set it up in the same way that we set up tools right here. So
+
+132
+00:06:10,709 --> 00:06:13,896
+if a tool choice is provided, then
+
+133
+00:06:13,956 --> 00:06:16,523
+params.tool_choice is
+
+134
+00:06:16,562 --> 00:06:19,067
+going to be tool_choice. I'll make sure I
+
+135
+00:06:19,127 --> 00:06:21,711
+run this cell as well. And I think we have everything
+
+136
+00:06:21,732 --> 00:06:24,235
+we need to do a little test here. At the very bottom of my
+
+137
+00:06:24,276 --> 00:06:27,480
+notebook, I'm going to add in a new cell. So
+
+138
+00:06:27,521 --> 00:06:30,526
+down here, I'll add in messages. I'll
+
+139
+00:06:30,665 --> 00:06:33,711
+add a user message.
+
+140
+00:06:33,690 --> 00:06:36,254
+And I want to add in the text that we just got back from the
+
+141
+00:06:36,293 --> 00:06:39,038
+previous cell's response right here. So I'm going to add
+
+142
+00:06:39,057 --> 00:06:41,920
+in some text
+
+143
+00:06:42,120 --> 00:06:44,884
+from message, response. So
+
+144
+00:06:44,904 --> 00:06:47,447
+that's going to take all the text out of this response and
+
+145
+00:06:47,548 --> 00:06:50,151
+add in as a plain user message. I'm
+
+146
+00:06:50,291 --> 00:06:53,254
+going to call chat with a list of messages. Then
+
+147
+00:06:53,295 --> 00:06:56,038
+we need to provide our list of tools, which is going to be just
+
+148
+00:06:56,098 --> 00:06:58,601
+the article summary.
+
+149
+00:06:58,581 --> 00:07:01,305
+schema. And then finally, we want to force
+
+150
+00:07:01,365 --> 00:07:03,889
+Claude to call that particular tool. So we'll put
+
+151
+00:07:03,949 --> 00:07:07,473
+in a tool choice, which
+
+152
+00:07:07,492 --> 00:07:10,016
+will be a dictionary with a type of
+
+153
+00:07:10,115 --> 00:07:13,180
+tool and a name of article
+
+154
+00:07:13,620 --> 00:07:16,223
+_summary. And then I'm going to save
+
+155
+00:07:16,264 --> 00:07:18,786
+this file just to reformat the code. There we go. That looks
+
+156
+00:07:18,807 --> 00:07:21,478
+a little bit better. All right, let's now
+
+157
+00:07:21,499 --> 00:07:24,062
+run this and see what we get back. Inside of the
+
+158
+00:07:24,101 --> 00:07:26,966
+response message, we have a tool use block that
+
+159
+00:07:27,026 --> 00:07:29,569
+has a inputs as usual. And the inputs here
+
+160
+00:07:29,629 --> 00:07:32,132
+is going to be a dictionary with all the data that we asked for.
+
+161
+00:07:32,612 --> 00:07:35,375
+So there is a title, there is an author, and
+
+162
+00:07:35,415 --> 00:07:38,100
+then key insights, which is going to be a list of
+
+163
+00:07:38,139 --> 00:07:40,723
+different strings. So if we wanted to just access
+
+164
+00:07:40,742 --> 00:07:43,406
+that data alone, we could assign the results
+
+165
+00:07:43,526 --> 00:07:47,151
+of calling chat to response and then print out response.
+
+166
+00:07:47,130 --> 00:07:50,165
+content[0].input like so. So let me
+
+167
+00:07:50,586 --> 00:07:53,139
+run this again and now we've got our structured data.

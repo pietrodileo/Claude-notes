@@ -1,0 +1,59 @@
+{
+  "section": "Connecting with MCP clients",
+  "title": "Prompts in the client",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296692",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1751999840%2F011_-_Prompts_in_the_Client_11.1751999840520.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1751999841%2F011_-_Prompts_in_the_Client_17.1751999841663.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296692#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_97X42Z8O_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>The final step in building our MCP client is implementing prompt functionality. This allows us to list all available prompts from the server and retrieve specific prompts with variables filled in.</p>\n<h2>Implementing List Prompts</h2>\n<p>The <code>list_prompts</code> method is straightforward. It calls the session's list prompts function and returns the prompts:</p>\n<pre><code>async def list_prompts(self) -&gt; list[types.Prompt]:\n    result = await self.session().list_prompts()\n    return result.prompts</code></pre>\n<h2>Getting Individual Prompts</h2>\n<p>The <code>get_prompt</code> method is more interesting because it handles variable interpolation. When you request a prompt, you provide arguments that get passed to the prompt function as keyword arguments:</p>\n<pre><code>async def get_prompt(self, prompt_name, args: dict[str, str]):\n    result = await self.session().get_prompt(prompt_name, args)\n    return result.messages</code></pre>\n<p>For example, if your server has a <code>format_document</code> prompt that expects a <code>doc_id</code> parameter, the arguments dictionary would contain <code>{\"doc_id\": \"plan.md\"}</code>. This value gets interpolated into the prompt template.</p>\n<h2>Testing Prompts in Action</h2>\n<p>Once implemented, you can test prompts through the CLI. When you type a slash (<code>/</code>), available prompts appear as commands. Selecting a prompt like \"format\" will prompt you to choose from available documents.</p>\n<p><img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1751999840%2F011_-_Prompts_in_the_Client_11.1751999840520.png\"/></p>\n<p>After selecting a document, the system sends the complete prompt to Claude. The AI receives both the formatting instructions and the document ID, then uses available tools to fetch and process the content.</p>\n<h2>How Prompts Work</h2>\n<p><img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1751999841%2F011_-_Prompts_in_the_Client_17.1751999841663.png\"/></p>\n<p>Prompts define a set of user and assistant messages that clients can use. They should be high-quality, well-tested, and relevant to your MCP server's purpose. The workflow is:</p>\n<ul>\n<li>Write and evaluate a prompt relevant to your server's functionality</li>\n<li>Define the prompt in your MCP server using the <code>@mcp.prompt</code> decorator</li>\n<li>Clients can request the prompt at any time</li>\n<li>Arguments provided by the client become keyword arguments in your prompt function</li>\n<li>The function returns formatted messages ready for the AI model</li>\n</ul>\n<p>This system creates reusable, parameterized prompts that maintain consistency while allowing customization through variables. It's particularly useful for complex workflows where you want to ensure the AI receives properly structured instructions every time.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_97X42Z8O_Akyo8gQO_div",
+    "botr_97X42Z8O_Akyo8gQO_div_jwpsrv",
+    "botr_97X42Z8O_Akyo8gQO_div_gapro",
+    "botr_97X42Z8O_Akyo8gQO_div_related"
+  ],
+  "duration": 181.9666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/6WCCLvcb.srt",
+    "https://cdn.jwplayer.com/tracks/9yBS5zGE.srt",
+    "https://cdn.jwplayer.com/tracks/rKPw81ci.srt",
+    "https://cdn.jwplayer.com/tracks/36OuXJ96.srt",
+    "https://cdn.jwplayer.com/tracks/saHTgMh9.srt",
+    "https://cdn.jwplayer.com/tracks/5btNXubm.srt",
+    "https://cdn.jwplayer.com/tracks/4Ak9xJrg.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/6WCCLvcb.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

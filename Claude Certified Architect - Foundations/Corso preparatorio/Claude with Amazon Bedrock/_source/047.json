@@ -1,0 +1,69 @@
+{
+  "section": "Retrieval Augmented Generation",
+  "title": "Implementing the RAG flow",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276781",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559528%2F09_-_005_-_Implementing_the_Rag_Flow_10.1748559528329.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276781#"
+    },
+    {
+      "text": "003_vectordb_completed.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745958923/003_vectordb_completed.ipynb"
+    },
+    {
+      "text": "003_vectordb.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745958923/003_vectordb.ipynb"
+    },
+    {
+      "text": "report.md\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745958923/report.md"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_w4lDODfl_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>This walkthrough demonstrates the complete RAG (Retrieval-Augmented Generation) implementation using a practical example. We'll build a vector database from scratch and execute all five steps of the RAG workflow using a sample report document.</p>\n<h2>Setting Up the Vector Database</h2>\n<p>The implementation uses a custom <code>VectorIndex</code> class that handles storing embeddings and performing similarity searches. This class provides the core functionality we need for our vector database operations.</p>\n<h2>The Five-Step RAG Implementation</h2>\n<h3>Step 1: Chunk the Text by Section</h3>\n<p>First, we load and chunk our source document using the same section-based chunking approach from earlier:</p>\n<pre><code>with open(\"./report.md\", \"r\") as f:\n    text = f.read()\n\nchunks = chunk_by_section(text)</code></pre>\n<p>This breaks our report into logical sections that can be processed independently.</p>\n<h3>Step 2: Generate Embeddings for Each Chunk</h3>\n<p>Next, we create embeddings for every chunk using a list comprehension:</p>\n<pre><code>embeddings = [generate_embedding(chunk) for chunk in chunks]</code></pre>\n<p>This step involves multiple API calls, so it takes some time to complete. Each chunk gets converted into a numerical vector representation.</p>\n<h3>Step 3: Store Embeddings in the Vector Database</h3>\n<p>Now we create our vector store and populate it with both embeddings and their associated text:</p>\n<pre><code>store = VectorIndex()\n\nfor embedding, chunk in zip(embeddings, chunks):\n    store.add_vector(embedding, {\"content\": chunk})</code></pre>\n<p>The key insight here is that we store both the embedding and the original text. Just getting back a list of numbers isn't useful - we need the actual text content that corresponds to those embeddings. This metadata allows us to retrieve meaningful results later.</p>\n<h3>Step 4: Generate User Query Embedding</h3>\n<p>When a user asks a question, we convert it to the same embedding format:</p>\n<pre><code>user_embedding = generate_embedding(\"What did the software engineering dept do last year?\")</code></pre>\n<p>This creates a vector representation of the user's question that can be compared against our stored embeddings.</p>\n<h3>Step 5: Search and Retrieve Relevant Chunks</h3>\n<p>Finally, we search our vector store to find the most similar content:</p>\n<pre><code>results = store.search(user_embedding, 2)\n\nfor doc, distance in results:\n    print(distance, \"\\n\", doc[\"content\"][0:200], \"\\n\")</code></pre>\n<p>This returns the two most relevant chunks along with their cosine distance scores. Lower distances indicate higher similarity.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559528%2F09_-_005_-_Implementing_the_Rag_Flow_10.1748559528329.png\"/>\n<h2>Understanding the Results</h2>\n<p>The search returns results ranked by relevance. In our example, the software engineering section had the lowest distance (0.71), making it the most relevant match. The methodology section came second with a distance of 0.72.</p>\n<p>The distance metric helps you understand how confident the system is about the relevance of each result. Closer distances mean better matches to the user's query.</p>\n<h2>Why Store Text with Embeddings</h2>\n<p>A crucial design decision is storing the original text alongside each embedding. Without this, you'd only get back arrays of numbers, which aren't useful for generating responses. By including the source text, you can immediately use the retrieved chunks to provide context for your language model.</p>\n<p>This completes the core RAG workflow, though there are additional optimizations and improvements that can enhance performance in real-world scenarios.</p>\n</div>\n</div>\n<div>\n<h4 class=\"sj-text-downloads\"><span>Downloads</span></h4>\n<ul class=\"no-bullet\">\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745958923/003_vectordb_completed.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>003_vectordb_completed.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745958923/003_vectordb.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>003_vectordb.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745958923/report.md\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>report.md</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n</ul>\n</div>\n",
+  "videoIds": [
+    "botr_w4lDODfl_Akyo8gQO_div",
+    "botr_w4lDODfl_Akyo8gQO_div_jwpsrv",
+    "botr_w4lDODfl_Akyo8gQO_div_gapro",
+    "botr_w4lDODfl_Akyo8gQO_div_related"
+  ],
+  "duration": 339.1333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Hindi",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/Bs7FIerv.srt",
+    "https://cdn.jwplayer.com/tracks/VOgeFcTy.srt",
+    "https://cdn.jwplayer.com/tracks/4U2IQ2bn.srt",
+    "https://cdn.jwplayer.com/tracks/3uc01oHD.srt",
+    "https://cdn.jwplayer.com/tracks/zQkbPR0m.srt",
+    "https://cdn.jwplayer.com/tracks/uSJ4WLtW.srt",
+    "https://cdn.jwplayer.com/tracks/wTA2x4eL.srt",
+    "https://cdn.jwplayer.com/tracks/v4fSvPNq.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/VOgeFcTy.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

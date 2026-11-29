@@ -1,0 +1,45 @@
+{
+  "section": "Accessing Claude with the API",
+  "title": "Structured data exercise",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287729",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 439px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [],
+  "links": [],
+  "videos": [
+    {
+      "id": "botr_Jn5Cyd1Q_Akyo8gQO_div"
+    }
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/gqp9HZwX.srt",
+    "https://cdn.jwplayer.com/tracks/l7fzScxj.srt",
+    "https://cdn.jwplayer.com/tracks/lahyBYeF.srt",
+    "https://cdn.jwplayer.com/tracks/ao4CWZa0.srt",
+    "https://cdn.jwplayer.com/tracks/gyK9U2Cc.srt",
+    "https://cdn.jwplayer.com/tracks/rC1bNmdW.srt",
+    "https://cdn.jwplayer.com/tracks/x5sI7FCV.srt"
+  ],
+  "duration": 297.3666,
+  "videoIds": [
+    "botr_Jn5Cyd1Q_Akyo8gQO_div",
+    "botr_Jn5Cyd1Q_Akyo8gQO_div_jwpsrv",
+    "botr_Jn5Cyd1Q_Akyo8gQO_div_gapro",
+    "botr_Jn5Cyd1Q_Akyo8gQO_div_related"
+  ],
+  "summaryHtml": "",
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/l7fzScxj.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

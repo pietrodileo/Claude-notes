@@ -1,0 +1,47 @@
+{
+  "section": "Tool use",
+  "title": "Handling tool use responses",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276764",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558036%2F08_-_004_-_Handling_Tool_Use_Responses_02.1748558036403.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558037%2F08_-_004_-_Handling_Tool_Use_Responses_07.1748558036875.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558037%2F08_-_004_-_Handling_Tool_Use_Responses_09.1748558037308.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558038%2F08_-_004_-_Handling_Tool_Use_Responses_11.1748558037792.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276764#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_SmAEl9b8_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>When Claude decides to use a tool, it returns a special response structure that requires careful handling. Understanding this response format and implementing proper conversation management is crucial for building robust tool-enabled applications.</p>\n<h2>Tool Choice Configuration</h2>\n<p>Before diving into responses, it's worth understanding how to control when Claude uses tools. The <code>toolChoice</code> parameter gives you three options:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558036%2F08_-_004_-_Handling_Tool_Use_Responses_02.1748558036403.png\"/>\n<ul>\n<li><strong>auto</strong> - Claude decides whether to use a tool (default behavior)</li>\n<li><strong>any</strong> - Claude must use a tool but can choose which one</li>\n<li><strong>specific tool</strong> - Force Claude to use a particular tool by name</li>\n</ul>\n<p>The third option is especially useful for testing when you want to ensure Claude calls a specific function.</p>\n<h2>Multi-Part Message Structure</h2>\n<p>When Claude wants to use a tool, it returns an assistant message with multiple content parts instead of just text:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558037%2F08_-_004_-_Handling_Tool_Use_Responses_07.1748558036875.png\"/>\n<p>The response contains two parts:</p>\n<ul>\n<li><strong>Text Part</strong> - Human-readable explanation like \"I can help you find out the current time. Let me find that information for you\"</li>\n<li><strong>ToolUse Part</strong> - Structured data telling you which tool to run and with what arguments</li>\n</ul>\n<h2>Understanding the ToolUse Part</h2>\n<p>The ToolUse part contains three key pieces of information:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558037%2F08_-_004_-_Handling_Tool_Use_Responses_09.1748558037308.png\"/>\n<ul>\n<li><strong>toolUseId</strong> - A unique identifier you'll need when sending back the tool result</li>\n<li><strong>name</strong> - The exact tool name from your JSON schema that Claude wants to call</li>\n<li><strong>input</strong> - A dictionary of arguments Claude wants to pass to your tool function</li>\n</ul>\n<h2>Conversation Flow with Tools</h2>\n<p>Tool usage follows a specific conversation pattern that requires maintaining complete message history:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558038%2F08_-_004_-_Handling_Tool_Use_Responses_11.1748558037792.png\"/>\n<p>When you receive a tool use request, you need to:</p>\n<ol>\n<li>Extract the tool information from the ToolUse part</li>\n<li>Run your actual tool function</li>\n<li>Send back a ToolResult message along with the complete conversation history</li>\n<li>Include the original user message and the assistant's tool use message in your next request</li>\n</ol>\n<h2>Updating Helper Functions</h2>\n<p>To handle multi-part messages properly, you'll need to update your message handling functions. Here's how to make your functions flexible enough to handle both simple text and complex multi-part content:</p>\n<pre><code>def add_user_message(messages, content):\n    if isinstance(content, str):\n        user_message = {\"role\": \"user\", \"content\": [{\"text\": content}]}\n    else:\n        user_message = {\"role\": \"user\", \"content\": content}\n    messages.append(user_message)\n\ndef add_assistant_message(messages, content):\n    if isinstance(content, str):\n        assistant_message = {\"role\": \"assistant\", \"content\": [{\"text\": content}]}\n    else:\n        assistant_message = {\"role\": \"assistant\", \"content\": content}\n    messages.append(assistant_message)</code></pre>\n<p>You'll also want to update your chat function to return both the text and the full parts list:</p>\n<pre><code>def chat(messages, system=None, temperature=1.0, stop_sequences=[], tools=None):\n    # ... existing setup code ...\n    \n    response = client.converse(**params)\n    \n    text = response[\"output\"][\"message\"][\"content\"][0][\"text\"]\n    parts = response[\"output\"][\"message\"][\"content\"]\n    \n    return text, parts</code></pre>\n<h2>Checking the Stop Reason</h2>\n<p>Always check the <code>stopReason</code> field in Claude's response. When it equals <code>\"tool_use\"</code>, you know Claude wants to call a tool rather than just providing a text response. This is your signal to extract the tool information and execute the requested function.</p>\n<p>With these patterns in place, you're ready to handle Claude's tool use requests and maintain proper conversation flow throughout multi-turn tool interactions.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_SmAEl9b8_Akyo8gQO_div",
+    "botr_SmAEl9b8_Akyo8gQO_div_jwpsrv",
+    "botr_SmAEl9b8_Akyo8gQO_div_gapro",
+    "botr_SmAEl9b8_Akyo8gQO_div_related"
+  ],
+  "duration": 705.2333,
+  "captionLabels": [],
+  "captionUrls": []
+}

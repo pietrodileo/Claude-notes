@@ -1,0 +1,57 @@
+{
+  "section": "Tool use",
+  "title": "Multi-Turn conversations with tools",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276759",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 439px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558081%2F08_-_007_-_Multi-Turn_Conversations_with_Tools_03.1748558081264.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276759#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_zDYRYhXo_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Building multi-turn conversations with tool use requires handling different response types from Claude. When Claude responds, it might need to use a tool, or it might provide a direct answer. Your code needs to handle both scenarios gracefully.</p>\n<h2>The Problem with Simple Tool Integration</h2>\n<p>If you just add tool results to every conversation, you'll run into issues. When Claude answers a simple question like \"What is 1+1?\", it doesn't need any tools. But if your code always tries to process tool results, you'll end up adding empty messages to your conversation history.</p>\n<p>The solution is to check the <code>stop_reason</code> that comes back with every Claude response. This tells you why Claude stopped generating - whether it finished naturally or because it wants to use a tool.</p>\n<h2>Stop Reasons</h2>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558081%2F08_-_007_-_Multi-Turn_Conversations_with_Tools_03.1748558081264.png\"/>\n<p>Claude can stop for several reasons:</p>\n<ul>\n<li><code>\"tool_use\"</code> - The model wants to call a tool</li>\n<li><code>\"end_turn\"</code> - Model finished generating its response</li>\n<li><code>\"max_tokens\"</code> - Hit the output limit</li>\n<li><code>\"stop_sequence\"</code> - Encountered a stop sequence you provided</li>\n</ul>\n<h2>Improving the Chat Function</h2>\n<p>First, update your chat function to return more information. Instead of just returning text and parts separately, return a dictionary with everything you need:</p>\n<pre><code>def chat(messages, tools=None, system=None, **kwargs):\n    # ... existing code ...\n    \n    return {\n        \"parts\": parts,\n        \"stop_reason\": response[\"stopReason\"],\n        \"text\": \"\\n\".join([p[\"text\"] for p in parts if \"text\" in p])\n    }\n</code></pre>\n<p>This approach extracts all text content from the response parts, which is more robust than assuming the first part is always text.</p>\n<h2>Building a Conversation Loop</h2>\n<p>Create a function that handles the full conversation flow:</p>\n<pre><code>def run_conversation(messages):\n    while True:\n        result = chat(messages, tools=[get_current_datetime_schema])\n        \n        add_assistant_message(messages, result[\"parts\"])\n        print(result[\"text\"])\n        \n        if result[\"stop_reason\"] != \"tool_use\":\n            break\n            \n        tool_result_parts = run_tools(result[\"parts\"])\n        add_user_message(messages, tool_result_parts)\n    \n    return messages\n</code></pre>\n<p>This loop continues until Claude stops for a reason other than tool use. Each iteration:</p>\n<ol>\n<li>Sends the current messages to Claude</li>\n<li>Adds Claude's response to the message history</li>\n<li>Checks if Claude wants to use a tool</li>\n<li>If so, runs the tools and adds results back to the conversation</li>\n<li>If not, exits the loop</li>\n</ol>\n<h2>Testing the Implementation</h2>\n<p>This approach handles both tool-requiring and simple questions:</p>\n<pre><code># Tool-requiring question\nmessages = []\nadd_user_message(messages, \"What time is it?\")\nrun_conversation(messages)\n\n# Simple question  \nmessages = []\nadd_user_message(messages, \"What is 1+1?\")\nrun_conversation(messages)\n</code></pre>\n<p>For time questions, Claude will use the datetime tool. For math questions, it responds directly without any tool calls. The conversation loop adapts automatically based on Claude's stop reason.</p>\n<p>This pattern scales well when you add more tools - the same loop handles any combination of tool use and direct responses, making your conversational AI more robust and natural.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_zDYRYhXo_Akyo8gQO_div",
+    "botr_zDYRYhXo_Akyo8gQO_div_jwpsrv",
+    "botr_zDYRYhXo_Akyo8gQO_div_gapro",
+    "botr_zDYRYhXo_Akyo8gQO_div_related"
+  ],
+  "duration": 395.1666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Hindi",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/xxFDp0cU.srt",
+    "https://cdn.jwplayer.com/tracks/IfA3QaNU.srt",
+    "https://cdn.jwplayer.com/tracks/8vUEwfO9.srt",
+    "https://cdn.jwplayer.com/tracks/O3NDVnON.srt",
+    "https://cdn.jwplayer.com/tracks/DC2wFsgy.srt",
+    "https://cdn.jwplayer.com/tracks/HEQefSW5.srt",
+    "https://cdn.jwplayer.com/tracks/lpIntBTH.srt",
+    "https://cdn.jwplayer.com/tracks/zfYbvEqF.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/xxFDp0cU.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

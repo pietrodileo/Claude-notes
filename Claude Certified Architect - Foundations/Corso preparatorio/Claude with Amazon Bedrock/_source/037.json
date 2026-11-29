@@ -1,0 +1,73 @@
+{
+  "section": "Tool use",
+  "title": "Adding multiple tools",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276761",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748549872%2F08_-_008_-_Adding_Multiple_Tools_00.1748549872529.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748549873%2F08_-_008_-_Adding_Multiple_Tools_03.1748549873144.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748549873%2F08_-_008_-_Adding_Multiple_Tools_08.1748549873719.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748549874%2F08_-_008_-_Adding_Multiple_Tools_12.1748549874200.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748549874%2F08_-_008_-_Adding_Multiple_Tools_15.1748549874582.jpg"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276761#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_AVYtdSho_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Now that we have one tool working, it's time to add the remaining two tools to complete our project: <code>add_duration_to_datetime</code> and <code>set_reminder</code>. The good news is that once you have the foundation in place, adding new tools is straightforward.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748549872%2F08_-_008_-_Adding_Multiple_Tools_00.1748549872529.jpg\"/>\n<h2>Pre-built Functions and Schemas</h2>\n<p>To save time, the implementations for both additional functions are already provided, along with their JSON schema specifications. You can find these in the earlier code cells:</p>\n<ul>\n<li><strong>add_duration_to_datetime</strong> - Handles date arithmetic for various time units</li>\n<li><strong>set_reminder</strong> - Creates reminders (currently just prints output, but could be extended to integrate with actual reminder systems)</li>\n</ul>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748549873%2F08_-_008_-_Adding_Multiple_Tools_03.1748549873144.jpg\"/>\n<p>Each function comes with a corresponding JSON schema that defines the expected parameters and their types.</p>\n<h2>Adding Tools to the Conversation</h2>\n<p>The first step is to include the new tool schemas in your conversation function. In the <code>run_conversation</code> function, add the additional schemas to the tools array:</p>\n<pre><code>tools=[\n    get_current_datetime_schema,\n    add_duration_to_datetime_schema,\n    set_reminder_schema\n]</code></pre>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748549873%2F08_-_008_-_Adding_Multiple_Tools_08.1748549873719.jpg\"/>\n<h2>Wiring Up the Tool Functions</h2>\n<p>Next, you need to update the <code>run_tool</code> function to handle the new tool names. Add two additional conditional branches:</p>\n<pre><code>def run_tool(tool_name, tool_input):\n    if tool_name == \"get_current_datetime\":\n        return get_current_datetime(**tool_input)\n    elif tool_name == \"set_reminder\":\n        return set_reminder(**tool_input)\n    elif tool_name == \"add_duration_to_datetime\":\n        return add_duration_to_datetime(**tool_input)\n    else:\n        raise Exception(f\"Unknown tool name: {tool_name}\")</code></pre>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748549874%2F08_-_008_-_Adding_Multiple_Tools_12.1748549874200.jpg\"/>\n<h2>Testing the Complete System</h2>\n<p>With all tools connected, you can now test complex workflows that require multiple tool calls. For example, asking Claude to \"Set a reminder to go to the doctor. The appointment is in 100 days\" will trigger a sequence of operations:</p>\n<ol>\n<li>Get today's date using <code>get_current_datetime</code></li>\n<li>Add 100 days to that date using <code>add_duration_to_datetime</code></li>\n<li>Create the reminder using <code>set_reminder</code></li>\n</ol>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748549874%2F08_-_008_-_Adding_Multiple_Tools_15.1748549874582.jpg\"/>\n<p>Claude automatically breaks down the request into logical steps and explains its plan before executing each tool call. The output shows the complete workflow, including the calculated future date and confirmation of the reminder being set.</p>\n<h2>Key Takeaway</h2>\n<p>Once you have the foundational tool use infrastructure in place, adding new tools requires just two simple steps: including the schema in your tools array and adding a case to handle the tool name in your routing function. The initial setup might feel complex, but scaling to multiple tools becomes very manageable.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_AVYtdSho_Akyo8gQO_div",
+    "botr_AVYtdSho_Akyo8gQO_div_jwpsrv",
+    "botr_AVYtdSho_Akyo8gQO_div_gapro",
+    "botr_AVYtdSho_Akyo8gQO_div_related"
+  ],
+  "duration": 216.9,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Hindi",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/Jk8Aw1L3.srt",
+    "https://cdn.jwplayer.com/tracks/JckYwq1M.srt",
+    "https://cdn.jwplayer.com/tracks/3sIok0UU.srt",
+    "https://cdn.jwplayer.com/tracks/31LEM0Ab.srt",
+    "https://cdn.jwplayer.com/tracks/nQNUKov4.srt",
+    "https://cdn.jwplayer.com/tracks/MrwEvUMe.srt",
+    "https://cdn.jwplayer.com/tracks/5bbFy4iE.srt",
+    "https://cdn.jwplayer.com/tracks/HCEj1AP0.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/Jk8Aw1L3.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

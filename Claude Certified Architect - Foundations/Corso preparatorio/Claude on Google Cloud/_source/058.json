@@ -1,0 +1,54 @@
+{
+  "section": "Features of Claude",
+  "title": "PDF support",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289198",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289198#"
+    },
+    {
+      "text": "earth.pdf\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748559956/earth.pdf"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_RK2lcLSI_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-downloads\"><span>Downloads</span></h4>\n<ul class=\"no-bullet\">\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748559956/earth.pdf\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>earth.pdf</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n</ul>\n</div>\n",
+  "videoIds": [
+    "botr_RK2lcLSI_Akyo8gQO_div",
+    "botr_RK2lcLSI_Akyo8gQO_div_jwpsrv",
+    "botr_RK2lcLSI_Akyo8gQO_div_gapro",
+    "botr_RK2lcLSI_Akyo8gQO_div_related"
+  ],
+  "duration": 89.5333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/8vbTKk7o.srt",
+    "https://cdn.jwplayer.com/tracks/09sjqvSY.srt",
+    "https://cdn.jwplayer.com/tracks/dcZMyDFp.srt",
+    "https://cdn.jwplayer.com/tracks/4XimwtSh.srt",
+    "https://cdn.jwplayer.com/tracks/CbTqUeRw.srt",
+    "https://cdn.jwplayer.com/tracks/w8L5jxhD.srt",
+    "https://cdn.jwplayer.com/tracks/5H5d2MQ1.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/09sjqvSY.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

@@ -1,0 +1,802 @@
+1
+00:00:00,000 --> 00:00:03,200
+I want to think back to our original chat interface example
+
+2
+00:00:03,200 --> 00:00:04,680
+just one more time.
+
+3
+00:00:04,680 --> 00:00:06,280
+So remember, we've got a chat interface
+
+4
+00:00:06,280 --> 00:00:08,800
+running on a website or maybe a mobile app.
+
+5
+00:00:08,800 --> 00:00:10,700
+A user is gonna submit a question,
+
+6
+00:00:10,700 --> 00:00:12,900
+or they're then going to take that text in our server,
+
+7
+00:00:12,900 --> 00:00:15,520
+put it inside of a user message, send it off to bedrock,
+
+8
+00:00:15,520 --> 00:00:17,640
+that's gonna give us back an assistant message,
+
+9
+00:00:17,640 --> 00:00:19,400
+we'll extract some text from that,
+
+10
+00:00:19,400 --> 00:00:21,500
+and then potentially send it down to the browser
+
+11
+00:00:21,500 --> 00:00:24,960
+where the actual generated text can be displayed to the user.
+
+12
+00:00:24,960 --> 00:00:26,480
+Now, this would all work,
+
+13
+00:00:26,480 --> 00:00:29,080
+but there's one big downside to it.
+
+14
+00:00:29,080 --> 00:00:32,920
+And that is that the time between sending that initial request
+
+15
+00:00:32,920 --> 00:00:35,400
+with the user message and get a response
+
+16
+00:00:35,400 --> 00:00:37,840
+can sometimes take a really long time,
+
+17
+00:00:37,840 --> 00:00:39,600
+depending upon the length of the response
+
+18
+00:00:39,600 --> 00:00:41,120
+that is being generated.
+
+19
+00:00:41,120 --> 00:00:43,420
+So it can take anywhere from maybe three seconds,
+
+20
+00:00:43,420 --> 00:00:46,400
+but it could also take maybe 30 seconds.
+
+21
+00:00:46,400 --> 00:00:49,200
+Most users' expectations are that whenever they enter
+
+22
+00:00:49,200 --> 00:00:50,880
+in some kind of initial message,
+
+23
+00:00:50,880 --> 00:00:53,280
+like how do I host a Postgres database,
+
+24
+00:00:53,280 --> 00:00:55,560
+they want to immediately start seeing some content
+
+25
+00:00:55,560 --> 00:00:57,960
+being generated on screen right away.
+
+26
+00:00:57,960 --> 00:01:00,240
+But they don't want to wait 30 seconds.
+
+27
+00:01:00,240 --> 00:01:02,720
+So to implement this kind of immediate feedback,
+
+28
+00:01:02,720 --> 00:01:05,600
+we can use a function that's kind of like converse,
+
+29
+00:01:05,600 --> 00:01:07,440
+it just works a little bit differently.
+
+30
+00:01:07,440 --> 00:01:10,200
+And that is the converse stream function.
+
+31
+00:01:10,200 --> 00:01:13,600
+Converse stream allows us to stream back a response.
+
+32
+00:01:13,600 --> 00:01:15,480
+It streams back some generated text
+
+33
+00:01:15,480 --> 00:01:17,680
+as it is being produced by our model.
+
+34
+00:01:17,680 --> 00:01:20,240
+Let me show you a couple diagrams
+
+35
+00:01:20,240 --> 00:01:22,600
+to make sure it's really clear how this thing works.
+
+36
+00:01:22,600 --> 00:01:24,120
+So once again, we're gonna have a user
+
+37
+00:01:24,120 --> 00:01:27,080
+submitting an initial question to our server.
+
+38
+00:01:27,080 --> 00:01:29,360
+We're then going to send a request off to bedrock,
+
+39
+00:01:29,360 --> 00:01:32,000
+this time using the converse stream function.
+
+40
+00:01:32,000 --> 00:01:33,320
+Then the response we get back
+
+41
+00:01:33,320 --> 00:01:35,920
+is gonna be a little bit different in nature.
+
+42
+00:01:35,920 --> 00:01:37,920
+Right away, we're going to immediately get back
+
+43
+00:01:37,920 --> 00:01:39,360
+an initial response.
+
+44
+00:01:39,360 --> 00:01:41,120
+There's not gonna be any generated text
+
+45
+00:01:41,120 --> 00:01:42,680
+inside this initial response.
+
+46
+00:01:42,680 --> 00:01:44,400
+It's really just gonna be a message from bedrock
+
+47
+00:01:44,400 --> 00:01:47,080
+that says, "Hey, we received your request,
+
+48
+00:01:47,080 --> 00:01:49,360
+"we are now generating some text."
+
+49
+00:01:49,360 --> 00:01:52,480
+We're then going to start to receive a stream of events.
+
+50
+00:01:52,480 --> 00:01:53,600
+We're gonna go into more detail
+
+51
+00:01:53,600 --> 00:01:55,360
+around exactly what these events are.
+
+52
+00:01:55,360 --> 00:01:57,040
+But for right now, just understand
+
+53
+00:01:57,040 --> 00:02:00,040
+that they contain pieces of the generated response
+
+54
+00:02:00,040 --> 00:02:03,280
+that we want to send back eventually to our user.
+
+55
+00:02:03,280 --> 00:02:05,320
+We're going to get a number of different events.
+
+56
+00:02:05,320 --> 00:02:07,160
+The number that we get depends upon
+
+57
+00:02:07,160 --> 00:02:09,160
+how much text we are generating.
+
+58
+00:02:09,160 --> 00:02:11,320
+Each event is gonna contain just a little bit
+
+59
+00:02:11,320 --> 00:02:14,160
+of the overall message that is being generated.
+
+60
+00:02:14,160 --> 00:02:17,240
+So maybe this first event has the text, "You can,"
+
+61
+00:02:17,240 --> 00:02:19,200
+and then the next one, "Host A,"
+
+62
+00:02:19,200 --> 00:02:21,120
+and then the next one, "Postgres."
+
+63
+00:02:21,120 --> 00:02:22,840
+In theory, we would probably have some
+
+64
+00:02:22,840 --> 00:02:26,320
+additional events after that to really flush the message out.
+
+65
+00:02:26,320 --> 00:02:30,680
+As we receive each event, we would take this generated text,
+
+66
+00:02:30,680 --> 00:02:32,520
+send it down to the browser,
+
+67
+00:02:32,520 --> 00:02:34,680
+and then hopefully our browser or mobile app
+
+68
+00:02:34,680 --> 00:02:38,160
+would display that part of the generated message on the screen.
+
+69
+00:02:38,160 --> 00:02:40,320
+And then we would repeat this process
+
+70
+00:02:40,320 --> 00:02:42,200
+for each additional event.
+
+71
+00:02:42,200 --> 00:02:45,200
+So we'd take the text, send it down to the browser,
+
+72
+00:02:45,200 --> 00:02:47,080
+and show that on the screen.
+
+73
+00:02:47,080 --> 00:02:49,720
+And eventually, we would stream in each chunk,
+
+74
+00:02:49,720 --> 00:02:52,400
+and so the user can start to read the response
+
+75
+00:02:52,400 --> 00:02:54,040
+right away as soon as possible.
+
+76
+00:02:54,040 --> 00:02:57,040
+Now, I wanna spend a lot of time
+
+77
+00:02:57,040 --> 00:02:59,600
+discussing the exact nature of these events,
+
+78
+00:02:59,600 --> 00:03:01,880
+because that's really the kind of challenging part
+
+79
+00:03:01,880 --> 00:03:04,560
+of understanding how a converse stream works.
+
+80
+00:03:04,560 --> 00:03:06,480
+But first, let's write out a little bit of code
+
+81
+00:03:06,480 --> 00:03:08,720
+just to get our hands on Converse Stream
+
+82
+00:03:08,720 --> 00:03:10,440
+and really understand it.
+
+83
+00:03:10,440 --> 00:03:12,640
+So back inside of a notebook,
+
+84
+00:03:12,640 --> 00:03:14,920
+I've once again got an initial set of messages
+
+85
+00:03:14,920 --> 00:03:16,600
+right here that starts off empty.
+
+86
+00:03:16,600 --> 00:03:18,640
+I've added in one message that just says,
+
+87
+00:03:18,640 --> 00:03:22,400
+write a one sentence description of a fake database.
+
+88
+00:03:22,400 --> 00:03:24,400
+Now I'm going to get a response
+
+89
+00:03:24,400 --> 00:03:27,960
+by calling clientConverseStream.
+
+90
+00:03:27,960 --> 00:03:30,440
+I'm gonna pass in my list of messages.
+
+91
+00:03:30,440 --> 00:03:33,200
+And of course, I still need to pass in my model ID.
+
+92
+00:03:33,200 --> 00:03:35,600
+And remember, our model ID keyword
+
+93
+00:03:35,600 --> 00:03:37,600
+is actually model capital ID,
+
+94
+00:03:37,600 --> 00:03:39,280
+but our model ID that we specified earlier
+
+95
+00:03:39,280 --> 00:03:41,440
+is model_id.
+
+96
+00:03:41,440 --> 00:03:45,240
+I'm then going to print out just the response for right now.
+
+97
+00:03:45,240 --> 00:03:46,320
+And when I run this cell,
+
+98
+00:03:46,320 --> 00:03:48,360
+you'll notice that it only takes about a second
+
+99
+00:03:48,360 --> 00:03:50,760
+for me to get the initial response back.
+
+100
+00:03:50,760 --> 00:03:52,440
+So again, this is the initial response
+
+101
+00:03:52,440 --> 00:03:53,280
+we saw in the diagram.
+
+102
+00:03:53,280 --> 00:03:55,400
+It's this thing or right here.
+
+103
+00:03:55,400 --> 00:03:56,880
+Inside of this initial response,
+
+104
+00:03:56,880 --> 00:03:59,800
+there's not actually any generated text.
+
+105
+00:03:59,800 --> 00:04:03,520
+Instead, we get this new key added inside of it of stream.
+
+106
+00:04:03,520 --> 00:04:06,920
+Stream is an event stream object.
+
+107
+00:04:06,920 --> 00:04:10,680
+Essentially, it's a generator that we can iterate over.
+
+108
+00:04:10,680 --> 00:04:12,760
+And each value that gets emitted
+
+109
+00:04:12,760 --> 00:04:14,560
+or yielded by that generator
+
+110
+00:04:14,560 --> 00:04:17,520
+is going to be one of these different event objects.
+
+111
+00:04:17,520 --> 00:04:19,320
+So let's update our code here a little bit.
+
+112
+00:04:19,320 --> 00:04:23,400
+I'm gonna change it to for event in response.
+
+113
+00:04:23,400 --> 00:04:24,800
+And remember that thing is specifically
+
+114
+00:04:24,800 --> 00:04:28,080
+at the stream key inside the response object.
+
+115
+00:04:28,080 --> 00:04:31,640
+I'm then going to print out that event.
+
+116
+00:04:31,640 --> 00:04:33,320
+I'll then run this again.
+
+117
+00:04:33,320 --> 00:04:35,600
+Let's see what we end up getting.
+
+118
+00:04:35,600 --> 00:04:37,640
+So now we start to get a stream
+
+119
+00:04:37,640 --> 00:04:39,560
+of different events being printed out.
+
+120
+00:04:39,560 --> 00:04:41,560
+And even though it's a little bit hard to see,
+
+121
+00:04:41,560 --> 00:04:43,680
+you might notice that when you run the cell,
+
+122
+00:04:43,680 --> 00:04:46,360
+you first see the first print or two,
+
+123
+00:04:46,360 --> 00:04:48,320
+like the first event print.
+
+124
+00:04:48,320 --> 00:04:50,560
+And then you start to see the other start to trickle in
+
+125
+00:04:50,560 --> 00:04:52,760
+with a little delay in between each one.
+
+126
+00:04:52,760 --> 00:04:55,200
+So let me show you a diagram that's gonna help you
+
+127
+00:04:55,200 --> 00:04:57,760
+understand what these event things are all about.
+
+128
+00:04:57,760 --> 00:05:01,320
+So again, whenever we make our request off to bedrock,
+
+129
+00:05:01,320 --> 00:05:04,000
+we're gonna get back a series of these different events.
+
+130
+00:05:04,000 --> 00:05:05,720
+There are several different kinds of events
+
+131
+00:05:05,720 --> 00:05:07,480
+that are going to be yielded by that generator.
+
+132
+00:05:07,480 --> 00:05:09,200
+And we can see these all being printed out
+
+133
+00:05:09,200 --> 00:05:10,880
+when we run that cell.
+
+134
+00:05:10,880 --> 00:05:14,000
+So we might see an event of type message start.
+
+135
+00:05:14,000 --> 00:05:16,960
+We then might see an event of type content block start
+
+136
+00:05:16,960 --> 00:05:19,360
+and then content block delta and so on.
+
+137
+00:05:19,360 --> 00:05:22,240
+If I go back over to Jupiter, I'll see those right here.
+
+138
+00:05:22,240 --> 00:05:23,800
+So here's message start.
+
+139
+00:05:23,800 --> 00:05:25,800
+I've then got some content block deltas.
+
+140
+00:05:25,800 --> 00:05:28,360
+And if I scroll down, I eventually get a message stop
+
+141
+00:05:28,360 --> 00:05:29,920
+and a metadata event.
+
+142
+00:05:29,920 --> 00:05:32,200
+Now, each of these different events
+
+143
+00:05:32,200 --> 00:05:35,320
+has a different meaning in the context of our response.
+
+144
+00:05:35,320 --> 00:05:37,560
+For right now, the only event that we're really
+
+145
+00:05:37,560 --> 00:05:41,120
+gonna be focused on is the content block delta.
+
+146
+00:05:41,120 --> 00:05:44,200
+Each content block delta event contains a little piece
+
+147
+00:05:44,200 --> 00:05:46,600
+of text that was generated by our model.
+
+148
+00:05:46,600 --> 00:05:48,640
+And this is the actual text that we eventually want
+
+149
+00:05:48,640 --> 00:05:52,280
+to probably show to a user or make use of in some way.
+
+150
+00:05:52,280 --> 00:05:54,480
+So if I again, look at my log right here,
+
+151
+00:05:54,480 --> 00:05:57,000
+I'll see that each of these content block deltas
+
+152
+00:05:57,000 --> 00:06:00,840
+have nested inside them a delta and then a text.
+
+153
+00:06:00,840 --> 00:06:03,680
+And then that is the actual text I care about.
+
+154
+00:06:03,680 --> 00:06:06,720
+So for me, I would end up with a generated message here
+
+155
+00:06:06,720 --> 00:06:10,320
+of the Xenonlin Q7 database is a revolutionary
+
+156
+00:06:10,320 --> 00:06:13,600
+yet entirely blah, blah, you see, so on and so on.
+
+157
+00:06:13,600 --> 00:06:15,200
+You are always gonna see these different events
+
+158
+00:06:15,200 --> 00:06:16,920
+listed out in the same order.
+
+159
+00:06:16,920 --> 00:06:18,080
+So we're always gonna end up seeing
+
+160
+00:06:18,080 --> 00:06:19,880
+a message start event first.
+
+161
+00:06:19,880 --> 00:06:23,640
+We'll then see some number of content block delta events,
+
+162
+00:06:23,640 --> 00:06:28,080
+then a content block stop, message stop and metadata.
+
+163
+00:06:28,080 --> 00:06:29,120
+Now, as we start to take a look
+
+164
+00:06:29,120 --> 00:06:31,440
+at some more advanced features of our model,
+
+165
+00:06:31,440 --> 00:06:34,560
+we might eventually see multiple content block start
+
+166
+00:06:34,560 --> 00:06:35,680
+and stops.
+
+167
+00:06:35,680 --> 00:06:38,280
+But for right now, when we're only generating text,
+
+168
+00:06:38,280 --> 00:06:40,000
+we're only going to get back a single set
+
+169
+00:06:40,000 --> 00:06:43,840
+of content block deltas and a single content block stop.
+
+170
+00:06:43,840 --> 00:06:47,160
+We're not even going to actually see a content block start,
+
+171
+00:06:47,160 --> 00:06:48,640
+even though that is an event.
+
+172
+00:06:48,640 --> 00:06:50,840
+So that is an event, but we're not actually gonna see it
+
+173
+00:06:50,840 --> 00:06:52,720
+if we're only generating text.
+
+174
+00:06:52,720 --> 00:06:54,040
+It's only gonna be relevant once we start
+
+175
+00:06:54,040 --> 00:06:55,640
+to go into tool use, which we're gonna cover
+
+176
+00:06:55,640 --> 00:06:57,160
+a little bit later on.
+
+177
+00:06:57,160 --> 00:06:59,400
+So again, for right now, the only event
+
+178
+00:06:59,400 --> 00:07:01,680
+that we really care about when we only care about text
+
+179
+00:07:01,680 --> 00:07:04,040
+is content block delta.
+
+180
+00:07:04,040 --> 00:07:06,400
+So with that in mind, let's update our for loop
+
+181
+00:07:06,400 --> 00:07:07,960
+back inside of our code.
+
+182
+00:07:07,960 --> 00:07:10,160
+I want to collect all the different content block
+
+183
+00:07:10,160 --> 00:07:11,360
+delta events.
+
+184
+00:07:11,360 --> 00:07:12,240
+Whenever we get one of these,
+
+185
+00:07:12,240 --> 00:07:15,400
+I want to try to print out the text inside of that event.
+
+186
+00:07:15,400 --> 00:07:17,040
+So here's how we would do it.
+
+187
+00:07:17,040 --> 00:07:19,960
+I'm going to update the contents of the for loop
+
+188
+00:07:19,960 --> 00:07:24,960
+and I'll say if content block delta in event.
+
+189
+00:07:24,960 --> 00:07:29,360
+So I'm just checking for the presence of that string
+
+190
+00:07:29,360 --> 00:07:31,840
+inside of this event dictionary.
+
+191
+00:07:31,840 --> 00:07:36,120
+Then I want to get the chunk text, which I'll call chunk
+
+192
+00:07:36,120 --> 00:07:39,840
+and that's going to be event at content block delta,
+
+193
+00:07:39,840 --> 00:07:43,400
+delta text.
+
+194
+00:07:43,400 --> 00:07:45,800
+And then I'll print out just that chunk.
+
+195
+00:07:45,800 --> 00:07:49,040
+Whenever we print out a chunk using the print function
+
+196
+00:07:49,040 --> 00:07:51,760
+of Python, it's gonna automatically append a new line
+
+197
+00:07:51,760 --> 00:07:53,280
+to the end of the print statement.
+
+198
+00:07:53,280 --> 00:07:55,040
+So it ends up being a little bit challenging
+
+199
+00:07:55,040 --> 00:07:56,520
+to read like this.
+
+200
+00:07:56,520 --> 00:07:59,840
+So I might recommend adding in the end keyword
+
+201
+00

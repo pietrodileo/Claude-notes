@@ -1,0 +1,71 @@
+{
+  "section": "Agents and workflows",
+  "title": "Parallelization workflows",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287804",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748543069%2F11_-_002_-_Parallelization_Workflows_02.1748543069350.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748543069%2F11_-_002_-_Parallelization_Workflows_06.1748543069782.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748543070%2F11_-_002_-_Parallelization_Workflows_09.1748543070332.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748543070%2F11_-_002_-_Parallelization_Workflows_11.1748543070706.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748543071%2F11_-_002_-_Parallelization_Workflows_15.1748543071284.jpg"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287804#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_vGiRBtXS_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>When building AI applications, you'll often encounter tasks that seem simple on the surface but become complex when you try to implement them effectively. Let's explore a powerful pattern called parallelization workflows that can help you break down complex tasks into manageable, focused pieces.</p>\n<h2>The Problem with Complex Single Prompts</h2>\n<p>Imagine you're building a material designer application where users upload images of parts and receive recommendations for the best material to use. Your first instinct might be to send the image to Claude with a simple prompt asking it to choose between metal, polymer, ceramic, composite, elastomer, or wood.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748543069%2F11_-_002_-_Parallelization_Workflows_02.1748543069350.jpg\"/>\n<p>While this approach might work, you're asking Claude to do a lot of heavy lifting in a single request. Without specific criteria for each material type, the results won't be as reliable as they could be.</p>\n<p>You might think to improve this by adding detailed criteria for each material into one massive prompt. But this creates a new problem - Claude has to juggle all these different considerations simultaneously, which can lead to confusion and suboptimal results.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748543069%2F11_-_002_-_Parallelization_Workflows_06.1748543069782.jpg\"/>\n<h2>A Better Approach: Parallelization</h2>\n<p>Instead of cramming everything into one request, you can split the task into multiple parallel requests. Each request focuses on evaluating the part for a single material type with specialized criteria.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748543070%2F11_-_002_-_Parallelization_Workflows_09.1748543070332.jpg\"/>\n<p>Here's how it works:</p>\n<ul>\n<li>Send the same image to Claude multiple times simultaneously</li>\n<li>Each request includes specialized criteria for one material (metal criteria, polymer criteria, ceramic criteria, etc.)</li>\n<li>Claude evaluates the part's suitability for each material independently</li>\n<li>Collect all the analysis results and feed them into a final aggregation step</li>\n</ul>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748543070%2F11_-_002_-_Parallelization_Workflows_11.1748543070706.jpg\"/>\n<p>The final step sends all the individual analysis results back to Claude with a request to compare them and make a final material recommendation.</p>\n<h2>How Parallelization Workflows Work</h2>\n<p>The parallelization pattern follows a simple structure:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748543071%2F11_-_002_-_Parallelization_Workflows_15.1748543071284.jpg\"/>\n<ul>\n<li><strong>Split a single task into multiple sub-tasks</strong> - Break down the complex decision into focused, specialized evaluations</li>\n<li><strong>Run the sub-tasks in parallel</strong> - Execute all evaluations simultaneously for faster processing</li>\n<li><strong>Aggregate the results together</strong> - Combine the specialized analyses into a final decision</li>\n<li><strong>The parallelized sub-tasks don't need to be identical</strong> - Each can have a specialized prompt, set of tools, or evaluation criteria</li>\n</ul>\n<h2>Benefits of This Approach</h2>\n<p>Parallelization workflows offer several key advantages:</p>\n<p><strong>Focused attention:</strong> Claude can concentrate on one specific aspect at a time rather than trying to balance multiple competing considerations simultaneously. This leads to more thorough and accurate analysis for each material type.</p>\n<p><strong>Easier optimization:</strong> You can improve and test the prompts for each material evaluation independently. If your metal analysis isn't working well, you can refine just that prompt without affecting the others.</p>\n<p><strong>Better scalability:</strong> Adding new materials to evaluate is straightforward - just add another parallel request. You don't need to rewrite existing prompts or worry about how the new criteria might interfere with existing ones.</p>\n<p><strong>Improved reliability:</strong> By breaking down the complex task, you reduce the cognitive load on the AI model and get more consistent, reliable results.</p>\n<h2>When to Use Parallelization</h2>\n<p>This pattern works well when you have a complex decision that can be broken down into independent evaluations. Look for situations where you're asking an AI to consider multiple criteria, compare several options, or make decisions that involve different domains of expertise.</p>\n<p>The key is identifying tasks that can be meaningfully separated - each parallel sub-task should be able to operate independently and contribute a distinct piece of analysis to the final decision.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_vGiRBtXS_Akyo8gQO_div",
+    "botr_vGiRBtXS_Akyo8gQO_div_jwpsrv",
+    "botr_vGiRBtXS_Akyo8gQO_div_gapro",
+    "botr_vGiRBtXS_Akyo8gQO_div_related"
+  ],
+  "duration": 224.0333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/SrIKRlyZ.srt",
+    "https://cdn.jwplayer.com/tracks/VU49RDwI.srt",
+    "https://cdn.jwplayer.com/tracks/yYsaBbY3.srt",
+    "https://cdn.jwplayer.com/tracks/5uu8wLHC.srt",
+    "https://cdn.jwplayer.com/tracks/5EddBAQ9.srt",
+    "https://cdn.jwplayer.com/tracks/czikpKJl.srt",
+    "https://cdn.jwplayer.com/tracks/6F9EsdY1.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/SrIKRlyZ.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

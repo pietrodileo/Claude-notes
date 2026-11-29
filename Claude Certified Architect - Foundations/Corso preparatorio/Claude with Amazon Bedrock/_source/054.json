@@ -1,0 +1,89 @@
+{
+  "section": "Features of Claude",
+  "title": "Image support",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276789",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559593%2F10_-_002_-_Image_Support_01.1748559593554.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559594%2F10_-_002_-_Image_Support_03.1748559594058.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559594%2F10_-_002_-_Image_Support_04.1748559594501.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559595%2F10_-_002_-_Image_Support_05.1748559595686.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559596%2F10_-_002_-_Image_Support_07.1748559596109.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559596%2F10_-_002_-_Image_Support_08.1748559596731.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276789#"
+    },
+    {
+      "text": "002_images.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745959328/002_images.ipynb"
+    },
+    {
+      "text": "002_images_completed.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745959328/002_images_completed.ipynb"
+    },
+    {
+      "text": "images.zip\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745959377/images.zip"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_66W6CgTm_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Claude's vision capabilities allow you to include images in your messages and ask Claude to analyze, compare, count objects, or perform virtually any visual task you can imagine. This opens up powerful possibilities for applications ranging from document analysis to automated assessments.</p>\n<h2>Image Handling Basics</h2>\n<p>When working with images in Claude, you need to understand a few key limitations:</p>\n<ul>\n<li>Up to 20 images across all messages in a single request</li>\n<li>Max size of 3.75MB</li>\n<li>Max height/width of 8000px</li>\n<li>Each image counts as a certain number of tokens: <code>tokens = (width px × height px) / 750</code></li>\n</ul>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559593%2F10_-_002_-_Image_Support_01.1748559593554.png\"/>\n<p>To include an image, you add it as another type of message part. For each image you want to send, you include one image part in your user message. The structure looks like this:</p>\n<pre><code>with open(\"image.png\", \"rb\") as f:\n    image_bytes = f.read()\n\nadd_user_message(messages, [\n    {\n        \"image\": {\n            \"format\": \"png\",\n            \"source\": {\"bytes\": image_bytes}\n        }\n    },\n    {\"text\": \"What do you see in this image?\"}\n])</code></pre>\n<h2>Multiple Images</h2>\n<p>You can send multiple images in a single message by adding multiple image parts. Claude can then analyze relationships between images, compare them, or answer questions that require understanding multiple visual inputs.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559594%2F10_-_002_-_Image_Support_03.1748559594058.png\"/>\n<h2>Prompting Techniques</h2>\n<p>The most important thing to understand about Claude's vision capabilities is that all the same prompting engineering techniques apply to images. You can dramatically increase Claude's vision accuracy by providing guidelines, analysis steps, or using one-shot/multi-shot examples.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559594%2F10_-_002_-_Image_Support_04.1748559594501.png\"/>\n<p>For example, instead of simply asking \"How many marbles are in this image?\", you can provide a structured approach:</p>\n<pre><code>Analyze this image of marbles and determine the exact count using this methodology:\n1. Begin by identifying each unique marble one at a time. Assign each a number as you identify it.\n2. Verify your result by counting with a different method. Start from the bottom-left corner and work row by row, from left to right.\nWhat is the exact, verified number of marbles in this image?</code></pre>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559595%2F10_-_002_-_Image_Support_05.1748559595686.png\"/>\n<p>Another effective technique is one-shot prompting, where you provide an example image with the correct analysis before asking Claude to analyze your target image:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559596%2F10_-_002_-_Image_Support_07.1748559596109.png\"/>\n<h2>Real-World Example: Fire Risk Assessments</h2>\n<p>A practical application of Claude's vision capabilities is automated fire risk assessment for insurance companies. Instead of sending inspectors to each property, companies can use high-resolution satellite imagery and ask Claude to evaluate fire risks.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559596%2F10_-_002_-_Image_Support_08.1748559596731.png\"/>\n<p>The system can analyze several key factors:</p>\n<ul>\n<li>Dense, close-packed trees near the residence</li>\n<li>Difficult access routes for emergency vehicles</li>\n<li>Branches overhanging the residence</li>\n<li>Overall tree density and spacing</li>\n</ul>\n<p>Here's how you might structure such an analysis:</p>\n<pre><code>with open('./images/prop7.png', 'rb') as f:\n    image_bytes = f.read()\n\nmessages = []\n\nadd_user_message(messages, [\n    {\"image\": {\"format\": \"png\", \"source\": {\"bytes\": image_bytes}}},\n    {\"text\": prompt}\n])\n\nresponse = chat(messages)</code></pre>\n<p>The key to success with this type of complex visual analysis is providing detailed, structured prompts that guide Claude through specific analysis steps rather than asking for a simple assessment.</p>\n<p>Remember: when working with images, don't fall into the trap of using simple prompts. Apply the same prompt engineering techniques you've learned for text-based interactions to dramatically improve Claude's visual analysis accuracy.</p>\n</div>\n</div>\n<div>\n<h4 class=\"sj-text-downloads\"><span>Downloads</span></h4>\n<ul class=\"no-bullet\">\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745959328/002_images.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>002_images.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745959328/002_images_completed.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>002_images_completed.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745959377/images.zip\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>images.zip</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n</ul>\n</div>\n",
+  "videoIds": [
+    "botr_66W6CgTm_Akyo8gQO_div",
+    "botr_66W6CgTm_Akyo8gQO_div_jwpsrv",
+    "botr_66W6CgTm_Akyo8gQO_div_gapro",
+    "botr_66W6CgTm_Akyo8gQO_div_related"
+  ],
+  "duration": 645.6,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Hindi",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/9m8PIYrv.srt",
+    "https://cdn.jwplayer.com/tracks/nmr5xupq.srt",
+    "https://cdn.jwplayer.com/tracks/dALaOEFK.srt",
+    "https://cdn.jwplayer.com/tracks/gsGzKXHY.srt",
+    "https://cdn.jwplayer.com/tracks/C4LsUiP6.srt",
+    "https://cdn.jwplayer.com/tracks/oJjCX3q2.srt",
+    "https://cdn.jwplayer.com/tracks/YNqhs4h1.srt",
+    "https://cdn.jwplayer.com/tracks/UEOqLx0u.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/9m8PIYrv.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

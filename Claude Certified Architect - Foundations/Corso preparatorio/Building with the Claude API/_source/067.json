@@ -1,0 +1,59 @@
+{
+  "section": "Model Context Protocol",
+  "title": "Accessing resources",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287783",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542773%2F09_-_008_-_Accessing_Resources_00.1748542772895.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542774%2F09_-_008_-_Accessing_Resources_09.1748542773725.jpg"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287783#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_fgaF4wQr_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Resources in MCP allow your server to expose data that can be directly included in prompts, rather than requiring tool calls to access information. This creates a more efficient way to provide context to AI models like Claude.</p>\n<h2>Understanding Resource Requests</h2>\n<p>When you've defined resources on your MCP server, your client needs a way to request and use them. The client acts as a bridge between your application and the MCP server, handling the communication and data parsing automatically.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542773%2F09_-_008_-_Accessing_Resources_00.1748542772895.jpg\"/>\n<p>The flow is straightforward: when a user wants to reference a document (like typing \"@report.pdf\"), your application uses the MCP client to fetch that resource from the server and include its contents directly in the prompt sent to Claude.</p>\n<h2>Implementing Resource Reading</h2>\n<p>The core functionality requires a <code>read_resource</code> function in your MCP client. This function takes a URI parameter identifying which resource to fetch:</p>\n<pre><code>async def read_resource(self, uri: str) -&gt; Any:\n    result = await self.session().read_resource(AnyUrl(uri))\n    resource = result.contents[0]</code></pre>\n<p>The response from the MCP server contains a <code>contents</code> list. You typically only need the first element, which contains the actual resource data along with metadata like the MIME type.</p>\n<h2>Handling Different Content Types</h2>\n<p>Resources can return different types of content, so your client needs to parse them appropriately. The MIME type tells you how to handle the data:</p>\n<pre><code>if isinstance(resource, types.TextResourceContents):\n    if resource.mimeType == \"application/json\":\n        return json.loads(resource.text)\n    \n    return resource.text</code></pre>\n<p>This approach ensures that JSON resources are properly parsed into Python objects, while plain text resources are returned as strings. The MIME type acts as your hint for determining the correct parsing strategy.</p>\n<h2>Required Imports</h2>\n<p>To make this work properly, you'll need these imports in your MCP client:</p>\n<pre><code>import json\nfrom pydantic import AnyUrl</code></pre>\n<p>The <code>json</code> module handles parsing JSON responses, while <code>AnyUrl</code> ensures proper type handling for the URI parameter.</p>\n<h2>Testing Resource Access</h2>\n<p>Once implemented, you can test the functionality through your CLI application. When you type something like \"What's in the @report.pdf document?\", the system should:</p>\n<ul>\n<li>Show available resources in an autocomplete list</li>\n<li>Allow you to select a resource</li>\n<li>Fetch the resource content automatically</li>\n<li>Include that content in the prompt to Claude</li>\n</ul>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542774%2F09_-_008_-_Accessing_Resources_09.1748542773725.jpg\"/>\n<p>The key advantage is that Claude receives the document content directly in the prompt, eliminating the need for tool calls to access the information. This makes interactions faster and more efficient.</p>\n<h2>Integration with Your Application</h2>\n<p>Remember that the MCP client code you write gets used by other parts of your application. The <code>read_resource</code> function becomes a building block that other components can call to fetch document contents, list available resources, or integrate resource data into prompts.</p>\n<p>This separation of concerns keeps your code clean: the MCP client handles communication with the server, while your application logic focuses on how to use that data effectively.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_fgaF4wQr_Akyo8gQO_div",
+    "botr_fgaF4wQr_Akyo8gQO_div_jwpsrv",
+    "botr_fgaF4wQr_Akyo8gQO_div_gapro",
+    "botr_fgaF4wQr_Akyo8gQO_div_related"
+  ],
+  "duration": 278.4666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/Qj0bvojJ.srt",
+    "https://cdn.jwplayer.com/tracks/V1B8xn5O.srt",
+    "https://cdn.jwplayer.com/tracks/TiVgaBkU.srt",
+    "https://cdn.jwplayer.com/tracks/Q04T9gcw.srt",
+    "https://cdn.jwplayer.com/tracks/2HQZ0SsK.srt",
+    "https://cdn.jwplayer.com/tracks/GQTuNu7Y.srt",
+    "https://cdn.jwplayer.com/tracks/vV9oObgl.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/Qj0bvojJ.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

@@ -1,0 +1,46 @@
+{
+  "section": "Introduction",
+  "title": "Welcome to the course",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289145",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 439px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [],
+  "links": [],
+  "videos": [
+    {
+      "id": "botr_yKpOmQb9_Akyo8gQO_div",
+      "label": "Video Player - 01 - 001 - Welcome to the Course.mp4"
+    }
+  ],
+  "summaryHtml": "",
+  "videoIds": [
+    "botr_yKpOmQb9_Akyo8gQO_div",
+    "botr_yKpOmQb9_Akyo8gQO_div_jwpsrv",
+    "botr_yKpOmQb9_Akyo8gQO_div_gapro",
+    "botr_yKpOmQb9_Akyo8gQO_div_related"
+  ],
+  "duration": 128.2666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/2jndzZmu.srt",
+    "https://cdn.jwplayer.com/tracks/nNg6NLia.srt",
+    "https://cdn.jwplayer.com/tracks/ezPgBzo1.srt",
+    "https://cdn.jwplayer.com/tracks/W7hUMzXj.srt",
+    "https://cdn.jwplayer.com/tracks/OwGGUnmH.srt",
+    "https://cdn.jwplayer.com/tracks/YOQTM81F.srt",
+    "https://cdn.jwplayer.com/tracks/FseTlpeD.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/ezPgBzo1.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

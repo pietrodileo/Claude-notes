@@ -1,0 +1,535 @@
+1
+00:00:00,000 --> 00:00:03,340
+ stop sequences, and Assistant message prefilling can be combined
+
+2
+00:00:03,340 --> 00:00:05,280
+ together in a really powerful way,
+
+3
+00:00:05,280 --> 00:00:07,530
+ something that you're probably going to end up doing rather
+
+4
+00:00:07,530 --> 00:00:09,120
+ frequently anytime you need to generate
+
+5
+00:00:09,120 --> 00:00:12,070
+ some kind of structured data. So to help you understand how these
+
+6
+00:00:12,070 --> 00:00:13,120
+ things work together,
+
+7
+00:00:13,120 --> 00:00:16,210
+ let me walk you through a really quick example. Let's imagine that
+
+8
+00:00:16,210 --> 00:00:17,600
+ we are building a web app
+
+9
+00:00:17,600 --> 00:00:20,960
+ like the one you see on the screen. This is a web app that's going to
+
+10
+00:00:20,960 --> 00:00:22,240
+ generate event bridge
+
+11
+00:00:22,240 --> 00:00:25,440
+ rules based upon some user input. If you're not familiar with them,
+
+12
+00:00:25,440 --> 00:00:26,720
+ event bridge rules are used
+
+13
+00:00:26,720 --> 00:00:30,230
+ in AWS, they're essentially little JSON snippets. So user is going to
+
+14
+00:00:30,230 --> 00:00:31,840
+ enter in some prompt like this
+
+15
+00:00:31,840 --> 00:00:35,500
+ and then click on generate. And chances are the user is going to want
+
+16
+00:00:35,500 --> 00:00:37,360
+ to see some generated rule
+
+17
+00:00:37,360 --> 00:00:40,940
+ just appear that they can very easily select right away or click on
+
+18
+00:00:40,940 --> 00:00:42,400
+ this little copy button
+
+19
+00:00:42,400 --> 00:00:46,150
+ and go use somewhere else. The point there is that part of the
+
+20
+00:00:46,150 --> 00:00:47,920
+ critical user experience here is
+
+21
+00:00:47,920 --> 00:00:51,420
+ that we want to show just the JSON for the generated rule and nothing
+
+22
+00:00:51,420 --> 00:00:53,680
+ else. So if we instead displayed
+
+23
+00:00:53,680 --> 00:00:56,570
+ a response that looks like this, it would definitely not be as
+
+24
+00:00:56,570 --> 00:00:57,840
+ helpful for our users.
+
+25
+00:00:57,840 --> 00:01:01,200
+ We're still generating the rule, but now it also has this header up
+
+26
+00:01:01,200 --> 00:01:02,480
+ top and this commentary
+
+27
+00:01:02,480 --> 00:01:06,090
+ footer down at the bottom. So now a user can't really use this copy
+
+28
+00:01:06,090 --> 00:01:07,360
+ all button. They would have
+
+29
+00:01:07,360 --> 00:01:11,140
+ to go in and manually select that JSON right there. So this is an
+
+30
+00:01:11,140 --> 00:01:12,960
+ example where we really don't want
+
+31
+00:01:12,960 --> 00:01:17,060
+ Claude to be that helpful and explain its work. We want just some very
+
+32
+00:01:17,060 --> 00:01:18,800
+ particular data and nothing
+
+33
+00:01:18,800 --> 00:01:22,910
+ else. Now to be clear, this is not a problem that is just limited to
+
+34
+00:01:22,910 --> 00:01:24,640
+ generating JSON. It turns out
+
+35
+00:01:24,640 --> 00:01:27,550
+ that anytime you are using Claude to generate any kind of structured
+
+36
+00:01:27,550 --> 00:01:29,280
+ data. So it could be JSON
+
+37
+00:01:29,280 --> 00:01:33,880
+ or it could be Python or even just a bulleted list of text items.
+
+38
+00:01:33,880 --> 00:01:35,520
+ Claude is very often going to try
+
+39
+00:01:35,520 --> 00:01:39,100
+ to insert a header or a footer or some additional kind of commentary.
+
+40
+00:01:39,100 --> 00:01:40,720
+ And in many of these scenarios,
+
+41
+00:01:40,720 --> 00:01:43,870
+ you don't want that additional commentary. You just want the raw
+
+42
+00:01:43,870 --> 00:01:45,440
+ content that you asked Claude to
+
+43
+00:01:45,440 --> 00:01:49,590
+ create. So to help keep Claude on track here and only give us the raw
+
+44
+00:01:49,590 --> 00:01:51,120
+ content that we're asking for
+
+45
+00:01:51,120 --> 00:01:54,510
+ and no additional header or footer or commentary or anything like
+
+46
+00:01:54,510 --> 00:01:56,960
+ that, we can use our stop sequence
+
+47
+00:01:56,960 --> 00:02:00,530
+ in combination with a pre-filled assistant message. Let me show you
+
+48
+00:02:00,530 --> 00:02:02,880
+ how. I'm going to go back over to
+
+49
+00:02:02,880 --> 00:02:07,040
+ my notebook. I'm going to continue on by making a new cell down here.
+
+50
+00:02:07,040 --> 00:02:09,040
+ I'm going to again make a
+
+51
+00:02:09,040 --> 00:02:14,550
+ list of messages. I'll add in a user message and I'll say something
+
+52
+00:02:14,550 --> 00:02:17,760
+ like generate a very short
+
+53
+00:02:17,760 --> 00:02:23,400
+ event bridge rule as JSON. I'll then pass that off like so. And then
+
+54
+00:02:23,400 --> 00:02:25,200
+ let's just see what we get
+
+55
+00:02:25,200 --> 00:02:28,450
+ with this kind of initial take. So right away, we can see that we do
+
+56
+00:02:28,450 --> 00:02:30,480
+ get back some JSON, but it has
+
+57
+00:02:30,480 --> 00:02:33,660
+ unfortunately that little back tick back tick back tick back tick
+
+58
+00:02:33,660 --> 00:02:35,520
+ JSON right there and then a matching
+
+59
+00:02:35,520 --> 00:02:39,390
+ closing one over there. And just to make sure it's super clear, these
+
+60
+00:02:39,390 --> 00:02:40,800
+ back ticks are in place to
+
+61
+00:02:40,800 --> 00:02:44,140
+ format this all as markdown. So it gets formatted very nicely if you
+
+62
+00:02:44,140 --> 00:02:45,680
+ were to render it as markdown
+
+63
+00:02:45,680 --> 00:02:48,650
+ text. But in our case, we don't want any of those additional
+
+64
+00:02:48,650 --> 00:02:50,560
+ characters. We want just the raw
+
+65
+00:02:50,560 --> 00:02:54,690
+ JSON by itself. So to do so, we can do two things. We're going to use
+
+66
+00:02:54,690 --> 00:02:56,400
+ both an assistant message and
+
+67
+00:02:56,400 --> 00:02:59,050
+ a stop sequence. For right now, we're just going to write out the
+
+68
+00:02:59,050 --> 00:03:00,160
+ code to do so. And then I'll show
+
+69
+00:03:00,160 --> 00:03:03,750
+ you a diagram that explains how it all works. First, I'm going to pre
+
+70
+00:03:03,750 --> 00:03:05,280
+-fill an assistant message.
+
+71
+00:03:05,280 --> 00:03:10,960
+ So let's say add assistant message. And my pre-filled message will be
+
+72
+00:03:10,960 --> 00:03:12,640
+ back tick back tick back tick
+
+73
+00:03:12,640 --> 00:03:19,610
+ JSON. And then on my chat call, I'll add in stop sequences. And
+
+74
+00:03:19,610 --> 00:03:22,960
+ anytime we see a back tick back tick
+
+75
+00:03:22,960 --> 00:03:26,530
+ back tick, I want to immediately stop generation. So let's now run
+
+76
+00:03:26,530 --> 00:03:28,240
+ the cell and see what we get back.
+
+77
+00:03:28,240 --> 00:03:32,910
+ Okay, so now we get just the JSON by itself. You will notice that
+
+78
+00:03:32,910 --> 00:03:33,920
+ there are some new line
+
+79
+00:03:33,920 --> 00:03:37,550
+ characters in here, but that's totally fine. We can very easily
+
+80
+00:03:37,550 --> 00:03:39,120
+ remove those extra new lines
+
+81
+00:03:39,120 --> 00:03:43,290
+ by just parsing the response as JSON, or by doing a strip call. So I
+
+82
+00:03:43,290 --> 00:03:46,000
+ could say text is chat,
+
+83
+00:03:46,000 --> 00:03:50,380
+ I'll print out text. And then on the next cell down, I might import
+
+84
+00:03:50,380 --> 00:03:54,640
+ JSON. And do a JSON loads
+
+85
+00:03:54,640 --> 00:04:01,330
+ with text and strip on text as well. And if I run that, yes, we
+
+86
+00:04:01,330 --> 00:04:02,720
+ definitely get back some
+
+87
+00:04:02,720 --> 00:04:05,810
+ very well formatted JSON here that we can access in any way that we
+
+88
+00:04:05,810 --> 00:04:08,080
+ expect. All right, so what
+
+89
+00:04:08,080 --> 00:04:11,090
+ exactly is going on with the assistant message and the stop sequence?
+
+90
+00:04:11,090 --> 00:04:12,080
+ Well, let me show you a
+
+91
+00:04:12,080 --> 00:04:15,780
+ diagram just to break it all down and make sure it is super clear. So
+
+92
+00:04:15,780 --> 00:04:17,120
+ once again, we are doing
+
+93
+00:04:17,120 --> 00:04:20,740
+ our user message, we're providing a pre-filled assistant and a stop
+
+94
+00:04:20,740 --> 00:04:22,640
+ sequence. So when you send
+
+95
+00:04:22,640 --> 00:04:25,350
+ this all into bedrock, Claude is going to take a look at all the
+
+96
+00:04:25,350 --> 00:04:27,200
+ different parts of this request.
+
+97
+00:04:27,200 --> 00:04:29,870
+ It's going to initially take a look at that user message content and
+
+98
+00:04:29,870 --> 00:04:31,200
+ say, all right, it's very clear
+
+99
+00:04:31,200 --> 00:04:34,820
+ that I need to write a full rule. And I should probably also describe
+
+100
+00:04:34,820 --> 00:04:36,400
+ it. So maybe put on a header
+
+101
+00:04:36,400 --> 00:04:39,560
+ and a footer. Because that's kind of what Claude naturally wants to
+
+102
+00:04:39,560 --> 00:04:40,880
+ do. It wants to explain the
+
+103
+00:04:40,880 --> 00:04:44,080
+ work that is doing. But then it's going to encounter that assistant
+
+104
+00:04:44,080 --> 00:04:45,680
+ message. And just as we learned in
+
+105
+00:04:45,680 --> 00:04:49,060
+ the last video, Claude is going to assume that it already wrote that
+
+106
+00:04:49,060 --> 00:04:50,480
+ out in its response. So it's
+
+107
+00:04:50,480 --> 00:04:54,260
+ going to say, Oh, I've already started the JSON part. So now all I
+
+108
+00:04:54,260 --> 00:04:56,000
+ have to do is write out the actual
+
+109
+00:04:56,000 --> 00:05:01,110
+ JSON. It's then going to write out all of this JSON in the response.
+
+110
+00:05:01,110 --> 00:05:02,880
+ And then as it gets to the
+
+111
+00:05:02,880 --> 00:05:06,730
+ very end, it's going to naturally want to close off that markdown
+
+112
+00:05:06,730 --> 00:05:08,240
+ code block that it thought it
+
+113
+00:05:08,240 --> 00:05:11,780
+ created earlier. So Claude is going to want to put in a closing, back
+
+114
+00:05:11,780 --> 00:05:13,600
+ tick, back tick, back tick.
+
+115
+00:05:13,600 --> 00:05:16,130
+ As soon as it does so, however, it's going to encounter the stop
+
+116
+00:05:16,130 --> 00:05:17,600
+ sequence, which stops the
+
+117
+00:05:17,600 --> 00:05:20,830
+ generation entirely and immediately sends us back the response. So
+
+118
+00:05:20,830 --> 00:05:22,400
+ you can really imagine that what's
+
+119
+00:05:22,400 --> 00:05:26,660
+ really going on here is we're kind of saying start with this and with
+
+120
+00:05:26,660 --> 00:05:28,080
+ that and just give us
+
+121
+00:05:28,080 --> 00:05:31,130
+ everything in between. And that results in us just getting back the
+
+122
+00:05:31,130 --> 00:05:32,560
+ part we really care about,
+
+123
+00:05:32,560 --> 00:05:36,180
+ just the JSON by itself. And like I mentioned, this is a really
+
+124
+00:05:36,180 --> 00:05:37,440
+ powerful technique that we're
+
+125
+00:05:37,440 --> 00:05:40,660
+ going to use very often anytime we want to generate some kind of
+
+126
+00:05:40,660 --> 00:05:42,480
+ structured data and get just that
+
+127
+00:05:42,480 --> 00:05:45,950
+ data with nothing else besides it. And remember, this technique can
+
+128
+00:05:45,950 --> 00:05:47,520
+ be used for any kind of structured
+
+129
+00:05:47,520 --> 00:05:51,320
+ data. It is not limited just being used on JSON. So anytime we have
+
+130
+00:05:51,320 --> 00:05:52,560
+ any kind of very specific
+
+131
+00:05:52,560 --> 00:05:55,280
+ content we want to generate and get just that content with no
+
+132
+00:05:55,280 --> 00:05:56,720
+ additional commentary on it,
+
+133
+00:05:56,720 --> 00:05:59,890
+ we're going to take a look at using assistant message pre-filling
+
+134
+00:05:59,890 --> 00:06:01,600
+ along with stop sequences.

@@ -1,0 +1,47 @@
+{
+  "section": "Working with the API",
+  "title": "System prompt exercise",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276717",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [],
+  "links": [],
+  "videos": [
+    {
+      "id": "botr_02clfR48_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "",
+  "videoIds": [
+    "botr_02clfR48_Akyo8gQO_div",
+    "botr_02clfR48_Akyo8gQO_div_jwpsrv",
+    "botr_02clfR48_Akyo8gQO_div_gapro",
+    "botr_02clfR48_Akyo8gQO_div_related"
+  ],
+  "duration": 167.1333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Hindi",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/LzzHmA5i.srt",
+    "https://cdn.jwplayer.com/tracks/QYKFQVOY.srt",
+    "https://cdn.jwplayer.com/tracks/dHKuD2YL.srt",
+    "https://cdn.jwplayer.com/tracks/PVZ6TLNc.srt",
+    "https://cdn.jwplayer.com/tracks/kRLbkuDA.srt",
+    "https://cdn.jwplayer.com/tracks/cgouGJm8.srt",
+    "https://cdn.jwplayer.com/tracks/ymoGEcSf.srt",
+    "https://cdn.jwplayer.com/tracks/HiyiuMSt.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/LzzHmA5i.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

@@ -1,0 +1,59 @@
+{
+  "section": "Accessing Claude with the API",
+  "title": "Making a request",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289155",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 439px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619440%2F03_-_003_-_Making_a_Request_08.1748619440458.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619441%2F03_-_003_-_Making_a_Request_12.1748619440992.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289155#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_92A3ZyLC_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Now it's time to get hands-on with the Anthropic Python SDK and make your first request to Claude through Vertex AI. We'll walk through three essential steps: installing the SDK, creating a client, and making your first API call.</p>\n<h2>Installing the Anthropic Python SDK</h2>\n<p>First, you'll need to install the Anthropic SDK with Vertex AI support. In your Jupyter notebook, run this magic command:</p>\n<pre><code>%pip install \"anthropic[vertex]\"</code></pre>\n<p>The <code>[vertex]</code> part ensures you get the specific components needed to connect to Google Cloud's Vertex AI platform.</p>\n<h2>Creating an API Client</h2>\n<p>Next, import and create a client instance specifically designed for Vertex AI:</p>\n<pre><code>from anthropic import AnthropicVertex\n\nclient = AnthropicVertex(region=\"global\", project_id=\"your-project-id\")\nmodel = \"claude-sonnet-4@20250514\"</code></pre>\n<p>You'll need to replace <code>\"your-project-id\"</code> with your actual Google Cloud project ID, which you can find in the Google Cloud Console's project selector. Setting the model as a variable saves you from typing it repeatedly throughout your notebooks.</p>\n<h2>Understanding the Create Function</h2>\n<p>The core of making requests to Claude is the <code>create</code> function, which requires three key parameters:</p>\n<p><img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619440%2F03_-_003_-_Making_a_Request_08.1748619440458.png\"/></p>\n<ul>\n<li><strong>model</strong> - The name of the Claude model you want to use</li>\n<li><strong>max_tokens</strong> - A safety limit on response length (Claude won't try to hit this target, it just won't exceed it)</li>\n<li><strong>messages</strong> - The conversation history you're sending to Claude</li>\n</ul>\n<p>Think of <code>max_tokens</code> as a budget rather than a goal. If you set it to 1000, Claude will write whatever response it thinks is appropriate, but stop if it would exceed 1000 tokens.</p>\n<h2>Understanding Messages</h2>\n<p>Messages represent the back-and-forth conversation between you and Claude, just like in a chat application:</p>\n<p><img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619441%2F03_-_003_-_Making_a_Request_12.1748619440992.png\"/></p>\n<p>There are two types of messages:</p>\n<ul>\n<li><strong>User messages</strong> - Content written by humans that you want to feed into Claude</li>\n<li><strong>Assistant messages</strong> - Content that Claude has generated and sent back to you</li>\n</ul>\n<h2>Making Your First Request</h2>\n<p>Here's how to structure a basic request:</p>\n<pre><code>message = client.messages.create(\n    model=model,\n    max_tokens=1000,\n    messages=[\n        {\n            \"role\": \"user\",\n            \"content\": \"What is quantum computing? Answer in one sentence\"\n        }\n    ]\n)</code></pre>\n<p>Each message is a dictionary with a <code>role</code> (either \"user\" or \"assistant\") and <code>content</code> (the actual text).</p>\n<h2>Extracting the Response</h2>\n<p>When you run the request, you'll get back a complex response object with lots of metadata. To get just the text that Claude generated, use:</p>\n<pre><code>message.content[0].text</code></pre>\n<p>This gives you clean, readable output instead of the full response object with all its technical details. You'll use this pattern frequently when working with Claude's responses.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_92A3ZyLC_Akyo8gQO_div",
+    "botr_92A3ZyLC_Akyo8gQO_div_jwpsrv",
+    "botr_92A3ZyLC_Akyo8gQO_div_gapro",
+    "botr_92A3ZyLC_Akyo8gQO_div_related"
+  ],
+  "duration": 328.8333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/KgbayThp.srt",
+    "https://cdn.jwplayer.com/tracks/xKDAKT5i.srt",
+    "https://cdn.jwplayer.com/tracks/Sb03vBXl.srt",
+    "https://cdn.jwplayer.com/tracks/kRNJGFdT.srt",
+    "https://cdn.jwplayer.com/tracks/huuZ7jJn.srt",
+    "https://cdn.jwplayer.com/tracks/6VgJbfWO.srt",
+    "https://cdn.jwplayer.com/tracks/Rtfas5jH.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/huuZ7jJn.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

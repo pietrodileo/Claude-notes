@@ -1,0 +1,667 @@
+1
+00:00:00,000 --> 00:00:03,360
+ Earlier on inside this module, we discussed making a web-based chat
+
+2
+00:00:03,360 --> 00:00:04,120
+ interface.
+
+3
+00:00:04,120 --> 00:00:06,880
+ Now, I want to revisit that example with a little twist.
+
+4
+00:00:06,880 --> 00:00:10,040
+ I want to imagine how we could take that example and turn it into a
+
+5
+00:00:10,040 --> 00:00:13,200
+ kind of AWS support specialist chatbot.
+
+6
+00:00:13,200 --> 00:00:17,020
+ So maybe a user would ask a question like, "How do I host a Postgres
+
+7
+00:00:17,020 --> 00:00:17,840
+ database?"
+
+8
+00:00:17,840 --> 00:00:20,940
+ Then our answer that we get back should probably satisfy some
+
+9
+00:00:20,940 --> 00:00:21,920
+ requirements.
+
+10
+00:00:21,920 --> 00:00:25,580
+ So for example, our response we get back and show to the user should
+
+11
+00:00:25,580 --> 00:00:28,000
+ probably directly answer the user's question
+
+12
+00:00:28,000 --> 00:00:31,440
+ and list out some different ways of hosting Postgres on AWS.
+
+13
+00:00:31,440 --> 00:00:34,490
+ It might even want to guide the user through some of those different
+
+14
+00:00:34,490 --> 00:00:35,280
+ initial steps.
+
+15
+00:00:35,280 --> 00:00:38,600
+ And then finally, it might also want to mention some related AWS
+
+16
+00:00:38,600 --> 00:00:41,520
+ services that the user might be interested in.
+
+17
+00:00:41,520 --> 00:00:45,120
+ Now, just as much as we want our response to include some content,
+
+18
+00:00:45,120 --> 00:00:48,120
+ there's also some kinds of content that our response definitely
+
+19
+00:00:48,120 --> 00:00:49,240
+ should not include.
+
+20
+00:00:49,240 --> 00:00:52,570
+ So for example, we would not want to see any kind of answer that
+
+21
+00:00:52,570 --> 00:00:56,360
+ mentions how to host Postgres with a competitor solution.
+
+22
+00:00:56,360 --> 00:00:59,730
+ We would also not really want to see any kind of answers related to
+
+23
+00:00:59,730 --> 00:01:00,360
+ questions
+
+24
+00:01:00,360 --> 00:01:02,600
+ that are not about cloud services in some way.
+
+25
+00:01:02,600 --> 00:01:05,120
+ So if a user asks, "How do I fix my car?"
+
+26
+00:01:05,120 --> 00:01:08,980
+ We would probably want our chatbot to very politely refuse to answer
+
+27
+00:01:08,980 --> 00:01:10,120
+ that question.
+
+28
+00:01:10,120 --> 00:01:12,780
+ Now, we're going to take a look at two different possible ways of
+
+29
+00:01:12,780 --> 00:01:14,760
+ implementing a chatbot like this.
+
+30
+00:01:14,760 --> 00:01:18,130
+ So a user can ask a question and then get back some answers that
+
+31
+00:01:18,130 --> 00:01:20,400
+ follow some specific requirements.
+
+32
+00:01:20,400 --> 00:01:24,500
+ Option number one, which is maybe not the best option, but we'll take
+
+33
+00:01:24,500 --> 00:01:25,480
+ a look at it anyways,
+
+34
+00:01:25,480 --> 00:01:28,830
+ we could write out a user message that lists all these different
+
+35
+00:01:28,830 --> 00:01:29,840
+ requirements.
+
+36
+00:01:29,840 --> 00:01:32,080
+ So inside of a user message, we could say,
+
+37
+00:01:32,080 --> 00:01:35,040
+ "Make sure that you mention how to host things on AWS."
+
+38
+00:01:35,040 --> 00:01:39,000
+ And we could also say, "Do not mention how to host services outside
+
+39
+00:01:39,000 --> 00:01:39,760
+ of AWS."
+
+40
+00:01:39,760 --> 00:01:43,580
+ And also don't answer questions that are not related to AWS in any
+
+41
+00:01:43,580 --> 00:01:44,080
+ way.
+
+42
+00:01:44,080 --> 00:01:47,200
+ Now, using option number one would just be really tedious,
+
+43
+00:01:47,200 --> 00:01:50,610
+ because we would have to think up of a very comprehensive list of do's
+
+44
+00:01:50,610 --> 00:01:51,400
+ and don'ts
+
+45
+00:01:51,400 --> 00:01:55,450
+ that would address every possible different question a user might
+
+46
+00:01:55,450 --> 00:01:56,360
+ ever ask us.
+
+47
+00:01:56,360 --> 00:01:58,400
+ So maybe this isn't the best solution here.
+
+48
+00:01:58,400 --> 00:02:00,520
+ Maybe there's a better way we could handle this.
+
+49
+00:02:00,520 --> 00:02:02,920
+ With that in mind, let me show you option number two,
+
+50
+00:02:02,920 --> 00:02:05,600
+ which is going to be a better way of solving this problem.
+
+51
+00:02:05,600 --> 00:02:09,380
+ In option number two, we're going to provide a system prompt to that
+
+52
+00:02:09,380 --> 00:02:10,960
+ converse function call.
+
+53
+00:02:10,960 --> 00:02:14,720
+ A system prompt is going to provide Claude some guidance on exactly how
+
+54
+00:02:14,720 --> 00:02:15,560
+ to respond.
+
+55
+00:02:15,560 --> 00:02:18,400
+ And it does so by assigning a role to Claude.
+
+56
+00:02:18,400 --> 00:02:21,710
+ By role, I mean to say that we're going to essentially tell Claude to
+
+57
+00:02:21,710 --> 00:02:22,080
+ pretend
+
+58
+00:02:22,080 --> 00:02:25,200
+ as though it has an actual real life job.
+
+59
+00:02:25,200 --> 00:02:27,480
+ So in this case, our system prompt might say,
+
+60
+00:02:27,480 --> 00:02:30,720
+ "You are an AWS cloud support specialist."
+
+61
+00:02:30,720 --> 00:02:34,100
+ This is going to force Claude to pretend as though it is a real life
+
+62
+00:02:34,100 --> 00:02:35,600
+ cloud support specialist.
+
+63
+00:02:35,600 --> 00:02:39,030
+ And it's going to attempt to respond in the same way that a real life
+
+64
+00:02:39,030 --> 00:02:41,040
+ support specialist would respond.
+
+65
+00:02:41,040 --> 00:02:45,420
+ So presumably, a real life specialist would never try to answer with
+
+66
+00:02:45,420 --> 00:02:46,480
+ competitor solutions
+
+67
+00:02:46,480 --> 00:02:49,990
+ and would probably refuse very politely to answer questions that are
+
+68
+00:02:49,990 --> 00:02:52,000
+ not related to cloud services.
+
+69
+00:02:52,000 --> 00:02:55,440
+ By just assigning this system prompt, Claude is going to try to do the
+
+70
+00:02:55,440 --> 00:02:56,160
+ same thing.
+
+71
+00:02:56,160 --> 00:02:59,670
+ It's going to try to respond in the same way that a real life support
+
+72
+00:02:59,670 --> 00:03:01,480
+ specialist would respond.
+
+73
+00:03:01,480 --> 00:03:04,480
+ Now, the best way to get a hold of system prompts is to write out
+
+74
+00:03:04,480 --> 00:03:05,160
+ some code.
+
+75
+00:03:05,160 --> 00:03:07,970
+ So let's go back over to our Jupiter notebooks and get a little bit
+
+76
+00:03:07,970 --> 00:03:10,120
+ of experience with system prompts.
+
+77
+00:03:10,120 --> 00:03:13,490
+ So back over here, I have made a new notebook, but it has pretty much
+
+78
+00:03:13,490 --> 00:03:15,160
+ the same code we had previously.
+
+79
+00:03:15,160 --> 00:03:18,920
+ So I'm still making a client, a model ID, and then defining those
+
+80
+00:03:18,920 --> 00:03:20,520
+ three helper functions.
+
+81
+00:03:20,520 --> 00:03:23,800
+ I've also put together another cell here where I'm just asking a very
+
+82
+00:03:23,800 --> 00:03:24,720
+ simple question,
+
+83
+00:03:24,720 --> 00:03:26,880
+ how do I host a Postgres database?
+
+84
+00:03:26,880 --> 00:03:29,920
+ Now, at this point in time, I do not have any system message hooked
+
+85
+00:03:29,920 --> 00:03:30,960
+ up whatsoever.
+
+86
+00:03:30,960 --> 00:03:34,370
+ So if I run this, I'll expect to see a response come back that's kind
+
+87
+00:03:34,370 --> 00:03:36,960
+ of like a general purpose Claude answer.
+
+88
+00:03:36,960 --> 00:03:40,320
+ It's going to respond as Claude normally would by giving a really well
+
+89
+00:03:40,320 --> 00:03:41,560
+ rounded answer.
+
+90
+00:03:41,560 --> 00:03:44,630
+ And it's not going to fulfill some of our big requirements for our
+
+91
+00:03:44,630 --> 00:03:45,280
+ chatbot.
+
+92
+00:03:45,280 --> 00:03:48,010
+ Namely, if I take a look at the response here, it's probably going to
+
+93
+00:03:48,010 --> 00:03:49,720
+ end up mentioning some competitors,
+
+94
+00:03:49,720 --> 00:03:52,080
+ which is not really what we want.
+
+95
+00:03:52,080 --> 00:03:55,520
+ So one way that we could fix this up is by adding in that system
+
+96
+00:03:55,520 --> 00:03:56,280
+ message.
+
+97
+00:03:56,280 --> 00:03:59,720
+ For right now, I'm just going to hard code a system message in.
+
+98
+00:03:59,720 --> 00:04:02,500
+ And I'll show you how to make this chat function a little bit more
+
+99
+00:04:02,500 --> 00:04:03,640
+ reusable after that.
+
+100
+00:04:03,640 --> 00:04:08,600
+ So first, inside the chat function, I'm going to add a system prompt
+
+101
+00:04:08,600 --> 00:04:09,360
+ right here.
+
+102
+00:04:09,360 --> 00:04:12,260
+ And I'm going to copy, paste, and a system prompt just to save a
+
+103
+00:04:12,260 --> 00:04:13,240
+ little bit of time.
+
+104
+00:04:13,240 --> 00:04:16,160
+ It's just the same thing you saw on that diagram a moment ago.
+
+105
+00:04:16,160 --> 00:04:19,680
+ So it just says you are a cloud support specialist, and you just have
+
+106
+00:04:19,680 --> 00:04:22,520
+ to answer questions related to cloud hosting.
+
+107
+00:04:22,520 --> 00:04:26,780
+ Then to pass this into the converse call, we're going to add in a
+
+108
+00:04:26,780 --> 00:04:28,520
+ system keyword right here.
+
+109
+00:04:28,520 --> 00:04:32,800
+ It's going to be a list with a dictionary that has text of that
+
+110
+00:04:32,800 --> 00:04:36,200
+ system prompt, like so.
+
+111
+00:04:36,200 --> 00:04:40,040
+ So now I'm going to rerun that cell to redefine the chat function.
+
+112
+00:04:40,040 --> 00:04:43,140
+ And then I'll try to rerun my conversation right here and we'll see
+
+113
+00:04:43,140 --> 00:04:45,480
+ how the response gets updated.
+
+114
+00:04:45,480 --> 00:04:49,260
+ Hopefully, it's going to respond with some AWS particular Postgres
+
+115
+00:04:49,260 --> 00:04:52,080
+ solutions and not mention any competitors.
+
+116
+00:04:52,080 --> 00:04:55,200
+ And so that ends up being exactly what we see here.
+
+117
+00:04:55,200 --> 00:04:58,230
+ We're going to see the different managed solutions, some self-managed
+
+118
+00:04:58,230 --> 00:05:00,280
+ options, and then some initial setup.
+
+119
+00:05:00,280 --> 00:05:03,260
+ And then, notably, it's not going to mention anything about any
+
+120
+00:05:03,260 --> 00:05:05,120
+ competitors or anything like that.
+
+121
+00:05:05,120 --> 00:05:08,740
+ Likewise, we can also try updating our query to something that is not
+
+122
+00:05:08,740 --> 00:05:11,240
+ at all about cloud hosting.
+
+123
+00:05:11,240 --> 00:05:13,960
+ Now, this doesn't always work, but it usually does.
+
+124
+00:05:13,960 --> 00:05:20,480
+ So I'm going to try to ask something like give me a bread recipe.
+
+125
+00:05:20,480 --> 00:05:23,680
+ And we'll see what kind of response we get now.
+
+126
+00:05:23,680 --> 00:05:27,270
+ So naturally, without the system prompt, we'd expect to get back an
+
+127
+00:05:27,270 --> 00:05:28,160
+ actual recipe.
+
+128
+00:05:28,160 --> 00:05:31,760
+ But with a system prompt, we get that very polite refusal.
+
+129
+00:05:31,760 --> 00:05:35,380
+ Says, OK, I understand what you're going for, but I'm really all
+
+130
+00:05:35,380 --> 00:05:37,000
+ about AWS cloud support.
+
+131
+00:05:37,000 --> 00:05:39,280
+ So if you have any questions about that, I can help.
+
+132
+00:05:39,280 --> 00:05:43,520
+ But otherwise, maybe I can't really answer your question about bread.
+
+133
+00:05:43,520 --> 00:05:45,640
+ Let's go back up to that chat function.
+
+134
+00:05:45,640 --> 00:05:48,780
+ As I mentioned, I would like to refactor this thing and make it a
+
+135
+00:05:48,780 --> 00:05:51,080
+ little bit easier to pass in the system prompt
+
+136
+00:05:51,080 --> 00:05:54,680
+ rather than always having it be hard coded as it currently is.
+
+137
+00:05:54,680 --> 00:05:58,440
+ Just so you know, if we pass in this system keyword right here, we
+
+138
+00:05:58,440 --> 00:06:00,480
+ are required to put in a system prompt
+
+139
+00:06:00,480 --> 00:06:02,960
+ that has at least one character inside of it.
+
+140
+00:06:02,960 --> 00:06:07,280
+ So if we try to put in an empty string, like so, and then I run this
+
+141
+00:06:07,280 --> 00:06:08,600
+ cell and the next one down,
+
+142
+00:06:08,600 --> 00:06:10,600
+ I'll end up getting a big error message.
+
+143
+00:06:10,600 --> 00:06:14,180
+ It's going to tell me that I provided a system prompt of length zero
+
+144
+00:06:14,180 --> 00:06:17,320
+ and must have at least one character inside of it.
+
+145
+00:06:17,320 --> 00:06:20,060
+ So to refactor this thing and just make it a little bit easier for us
+
+146
+00:06:20,060 --> 00:06:22,080
+ to specify that system prompt,
+
+147
+00:06:22,080 --> 00:06:26,600
+ I'm going to copy paste a little bit of code in here just to save us
+
+148
+00:06:26,600 --> 00:06:27,400
+ some time.
+
+149
+00:06:27,400 --> 00:06:30,160
+ I'm going to replace the chat function like so.
+
+150
+00:06:30,160 --> 00:06:33,520
+ So now I'm going to expect to receive a system prompt by default.
+
+151
+00:06:33,520 --> 00:06:34,680
+ It will be none.
+
+152
+00:06:34,680 --> 00:06:37,360
+ I then make my params object ahead of time.
+
+153
+00:06:37,360 --> 00:06:40,740
+ And then if a system prompt is passed in, I'm going to add that in to
+
+154
+00:06:40,740 --> 00:06:41,760
+ the system keyword,
+
+155
+00:06:41,760 --> 00:06:45,720
+ and I'll pass all those params into the converse function.
+
+156
+00:06:45,720 --> 00:06:48,960
+ So now as a quick demonstration of how we can use this updated chat
+
+157
+00:06:48,960 --> 00:06:49,600
+ function,
+
+158
+00:06:49,600 --> 00:06:51,560
+ I'm going to rerun that cell.
+
+159
+00:06:51,560 --> 00:06:53,640
+ I'm going to go down here.
+
+160
+00:06:53,640 --> 00:07:01,240
+ And now when I called chat, I can pass in a system of you are a AWS
+
+161
+00:07:01,240 --> 00:07:05,320
+ support specialist.
+
+162
+00:07:05,320 --> 00:07:07,400
+ And of course, we could really flesh that out.
+
+163
+00:07:07,400 --> 00:07:09,790
+ But for right now, let's try it with that and make sure we still get
+
+164
+00:07:09,790 --> 00:07:11,480
+ some appropriate output here.
+
+165
+00:07:11,480 --> 00:07:15,800
+ Namely, should not really give any good output for still the give me
+
+166
+00:07:15,800 --> 00:07:16,920
+ a bread recipe.
+
+167
+00:07:16,920 --> 00:07:21,400
+ And it looks like, yep, we definitely get back some good output.

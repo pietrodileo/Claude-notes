@@ -1,0 +1,423 @@
+1
+00:00:00,000 --> 00:00:03,600
+ We have defined two separate resources inside of our mcp server.
+
+2
+00:00:03,600 --> 00:00:07,520
+ So now our client needs the ability to request these resources.
+
+3
+00:00:07,520 --> 00:00:11,840
+ To do so, we're going to add in a single function inside of our mcp
+
+4
+00:00:11,840 --> 00:00:12,720
+ client.
+
+5
+00:00:12,720 --> 00:00:15,920
+ And remember, this mcp client is going to have some functionality
+
+6
+00:00:15,920 --> 00:00:16,800
+ that we're putting together
+
+7
+00:00:16,800 --> 00:00:19,040
+ that is going to be used by the rest of our application.
+
+8
+00:00:19,040 --> 00:00:21,120
+ And I've already put together that code already.
+
+9
+00:00:21,120 --> 00:00:24,940
+ So somewhere else inside this project, something is going to try to
+
+10
+00:00:24,940 --> 00:00:25,760
+ make use of this
+
+11
+00:00:25,760 --> 00:00:28,000
+ function that we're about to add into the mcp client.
+
+12
+00:00:28,720 --> 00:00:32,400
+ To get started, I'm going to open up the mcp client file again.
+
+13
+00:00:32,400 --> 00:00:37,200
+ I'm going to scroll down and find read resource right here.
+
+14
+00:00:37,200 --> 00:00:41,850
+ So our goal inside of here is to read a particular resource by making
+
+15
+00:00:41,850 --> 00:00:42,400
+ a request
+
+16
+00:00:42,400 --> 00:00:45,840
+ off to our mcp server, and then parse the contents that come back,
+
+17
+00:00:45,840 --> 00:00:49,410
+ depending upon its mine type, and then just return whatever data we
+
+18
+00:00:49,410 --> 00:00:49,760
+ get.
+
+19
+00:00:49,760 --> 00:00:53,040
+ So you'll notice that a argument to it is the URI.
+
+20
+00:00:53,040 --> 00:00:55,930
+ This is going to be the URI of the resource that we want to fetch
+
+21
+00:00:55,930 --> 00:00:56,560
+ from the server.
+
+22
+00:00:57,360 --> 00:01:01,040
+ In order to make request, just to get all of our types nicely,
+
+23
+00:01:01,040 --> 00:01:04,400
+ we're going to add two imports at the very top of the file.
+
+24
+00:01:04,400 --> 00:01:09,440
+ I'm going to add in an import for the JSON module and from pydantic,
+
+25
+00:01:09,440 --> 00:01:11,440
+ I will import AnyUrl.
+
+26
+00:01:11,440 --> 00:01:18,480
+ Then I'll go back down to our read resource function.
+
+27
+00:01:18,480 --> 00:01:21,680
+ I'm going to clear out the comment in the return statement.
+
+28
+00:01:21,680 --> 00:01:26,640
+ Then I'll get a result from calling await self session, I want to
+
+29
+00:01:26,640 --> 00:01:27,840
+ read resource.
+
+30
+00:01:27,840 --> 00:01:30,720
+ And then again, this is really just to get the types to work out.
+
+31
+00:01:30,720 --> 00:01:34,000
+ We're going to put in a AnyUrl with the input URI.
+
+32
+00:01:34,000 --> 00:01:38,560
+ Then I'm going to take from that result,
+
+33
+00:01:38,560 --> 00:01:44,960
+ response or to excuse me, result contents at zero.
+
+34
+00:01:44,960 --> 00:01:47,920
+ And I want to make this clear right here why we were adding this in.
+
+35
+00:01:47,920 --> 00:01:50,080
+ So just a moment ago inside of our inspector,
+
+36
+00:01:50,080 --> 00:01:51,680
+ we saw the response we get back.
+
+37
+00:01:51,680 --> 00:01:54,080
+ So this is essentially that result variable.
+
+38
+00:01:54,080 --> 00:01:58,080
+ Result has a contents list and there's going to be a list of elements
+
+39
+00:01:58,080 --> 00:01:58,640
+ inside there.
+
+40
+00:01:58,640 --> 00:02:01,200
+ We really only care about the very first one.
+
+41
+00:02:01,200 --> 00:02:03,200
+ So I want to get the first dictionary.
+
+42
+00:02:03,200 --> 00:02:06,240
+ I want to access the type property and the mine type.
+
+43
+00:02:06,240 --> 00:02:08,880
+ I want specifically the mine type because it's going to help me
+
+44
+00:02:08,880 --> 00:02:09,360
+ understand
+
+45
+00:02:09,360 --> 00:02:11,040
+ what kind of data we got back.
+
+46
+00:02:11,040 --> 00:02:15,130
+ If it is JSON, then I want to make sure I parse the text as JSON and
+
+47
+00:02:15,130 --> 00:02:16,240
+ return that result.
+
+48
+00:02:16,240 --> 00:02:17,680
+ So let me show you how we're going to do that.
+
+49
+00:02:18,400 --> 00:02:26,160
+ I'm going to add in a if is instance of resource types, text,
+
+50
+00:02:26,160 --> 00:02:29,040
+ resource contents.
+
+51
+00:02:29,040 --> 00:02:36,510
+ And inside there, if resource, mine type is equal to application JSON
+
+52
+00:02:36,510 --> 00:02:36,880
+.
+
+53
+00:02:36,880 --> 00:02:39,120
+ So this is our hint in use.
+
+54
+00:02:39,120 --> 00:02:41,760
+ If the server told us that it's giving us back some JSON,
+
+55
+00:02:41,760 --> 00:02:45,680
+ we need to make sure that we parse the text content as JSON.
+
+56
+00:02:45,680 --> 00:02:49,840
+ So I will return in that case a JSON loads of resource dot text.
+
+57
+00:02:49,840 --> 00:02:53,300
+ And then otherwise, if we don't fall into that if statement and
+
+58
+00:02:53,300 --> 00:02:54,160
+ return early,
+
+59
+00:02:54,160 --> 00:02:57,440
+ I want to just return resource dot text.
+
+60
+00:02:57,440 --> 00:03:01,040
+ So in this scenario would be returning the text as just plain text.
+
+61
+00:03:01,040 --> 00:03:02,560
+ We're not parsing anything.
+
+62
+00:03:02,560 --> 00:03:05,870
+ So this would really be the case in which we get back the contents of
+
+63
+00:03:05,870 --> 00:03:06,720
+ a single document.
+
+64
+00:03:06,720 --> 00:03:08,720
+ All right.
+
+65
+00:03:08,720 --> 00:03:10,160
+ So that should really be it.
+
+66
+00:03:10,160 --> 00:03:12,400
+ We've got our read resource put together.
+
+67
+00:03:12,960 --> 00:03:15,840
+ Now, again, I want to remind you, I know I've said this several times
+
+68
+00:03:15,840 --> 00:03:15,840
+,
+
+69
+00:03:15,840 --> 00:03:18,240
+ but I just want to remind you because I think it might be a little
+
+70
+00:03:18,240 --> 00:03:18,800
+ bit unclear.
+
+71
+00:03:18,800 --> 00:03:22,310
+ The code that we're writing inside of the MCP client is being used
+
+72
+00:03:22,310 --> 00:03:23,760
+ from several other places
+
+73
+00:03:23,760 --> 00:03:25,280
+ inside of this code base.
+
+74
+00:03:25,280 --> 00:03:28,160
+ So somewhere else in this code base, we're going to be calling that
+
+75
+00:03:28,160 --> 00:03:28,960
+ function that we just
+
+76
+00:03:28,960 --> 00:03:32,480
+ put together to get the list of document names and then eventually
+
+77
+00:03:32,480 --> 00:03:34,160
+ get the contents of a document
+
+78
+00:03:34,160 --> 00:03:35,520
+ to put into a prompt.
+
+79
+00:03:35,520 --> 00:03:39,200
+ So at this point, everything should essentially work because the rest
+
+80
+00:03:39,200 --> 00:03:39,600
+ of the work
+
+81
+00:03:39,600 --> 00:03:40,800
+ has already been done for us.
+
+82
+00:03:41,680 --> 00:03:44,000
+ So with that in mind, let's go back over to our terminal and we're
+
+83
+00:03:44,000 --> 00:03:44,560
+ going to test out
+
+84
+00:03:44,560 --> 00:03:48,080
+ our CLI application again and see if this mention feature works.
+
+85
+00:03:48,080 --> 00:03:49,680
+ Okay.
+
+86
+00:03:49,680 --> 00:03:53,920
+ So back over here, I'll do a uv run main dot pi.
+
+87
+00:03:53,920 --> 00:03:58,080
+ And now I should be able to say something like what's in the at.
+
+88
+00:03:58,080 --> 00:03:58,800
+ And there we go.
+
+89
+00:03:58,800 --> 00:04:01,610
+ I see my list of resources and I can use the arrow key to scroll
+
+90
+00:04:01,610 --> 00:04:02,080
+ through.
+
+91
+00:04:02,080 --> 00:04:06,990
+ Once I am at a resource I like, I'll just hit space and we'll insert
+
+92
+00:04:06,990 --> 00:04:08,080
+ that resource.
+
+93
+00:04:08,080 --> 00:04:13,120
+ So what's in the report dot PDF document and now I can tell you that
+
+94
+00:04:13,120 --> 00:04:14,240
+ everything is working
+
+95
+00:04:14,240 --> 00:04:15,280
+ as expected here.
+
+96
+00:04:15,280 --> 00:04:18,180
+ In other words, the contents of this document is being sent off to
+
+97
+00:04:18,180 --> 00:04:19,520
+ Claude inside of prompt.
+
+98
+00:04:19,520 --> 00:04:23,060
+ So if I submit this, I should see an immediate response and it's
+
+99
+00:04:23,060 --> 00:04:24,480
+ going to tell me what is inside
+
+100
+00:04:24,480 --> 00:04:25,840
+ of report PDF.
+
+101
+00:04:25,840 --> 00:04:29,020
+ So this time around, Claude did not have to use a tool to read the
+
+102
+00:04:29,020 --> 00:04:30,320
+ contents of the document.
+
+103
+00:04:30,320 --> 00:04:31,520
+ All right.
+
+104
+00:04:31,520 --> 00:04:32,880
+ So that is resources.
+
+105
+00:04:32,880 --> 00:04:37,080
+ Again, we make use of resources to expose some amount of information
+
+106
+00:04:37,080 --> 00:04:38,880
+ from our MCP server.

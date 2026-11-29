@@ -1,0 +1,55 @@
+{
+  "section": "Assessment and wrap Up",
+  "title": "MCP review",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296691",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 439px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1749849326%2F09_-_011_-_MCP_Review_00.1749849326738.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296691#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_uVeYx90Y_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Now that we've built our MCP server, let's review the three core server primitives and understand when to use each one. The key insight is that each primitive is controlled by a different part of your application stack.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1749849326%2F09_-_011_-_MCP_Review_00.1749849326738.png\"/>\n<h2>Tools: Model-Controlled</h2>\n<p>Tools are controlled entirely by Claude. The AI model decides when to call these functions, and the results are used directly by Claude to accomplish tasks.</p>\n<p>Tools are perfect for giving Claude additional capabilities it can use autonomously. When you ask Claude to \"calculate the square root of 3 using JavaScript,\" it's Claude that decides to use a JavaScript execution tool to run the calculation.</p>\n<h2>Resources: App-Controlled</h2>\n<p>Resources are controlled by your application code. Your app decides when to fetch resource data and how to use it - typically for UI elements or to add context to conversations.</p>\n<p>In our project, we used resources in two ways:</p>\n<ul>\n<li>Fetching data to populate autocomplete options in the UI</li>\n<li>Retrieving content to augment prompts with additional context</li>\n</ul>\n<p>Think of the \"Add from Google Drive\" feature in Claude's interface - the application code determines which documents to show and handles injecting their content into the chat context.</p>\n<h2>Prompts: User-Controlled</h2>\n<p>Prompts are triggered by user actions. Users decide when to run these predefined workflows through UI interactions like button clicks, menu selections, or slash commands.</p>\n<p>Prompts are ideal for implementing workflows that users can trigger on demand. In Claude's interface, those workflow buttons below the chat input are examples of prompts - predefined, optimized workflows that users can start with a single click.</p>\n<h2>Choosing the Right Primitive</h2>\n<p>Here's a quick decision guide:</p>\n<ul>\n<li><strong>Need to give Claude new capabilities?</strong> Use tools</li>\n<li><strong>Need to get data into your app for UI or context?</strong> Use resources</li>\n<li><strong>Want to create predefined workflows for users?</strong> Use prompts</li>\n</ul>\n<p>You can see all three primitives in action in Claude's official interface. The workflow buttons demonstrate prompts, the Google Drive integration shows resources in action, and when Claude executes code or performs calculations, it's using tools behind the scenes.</p>\n<p>These are high-level guidelines to help you choose the right primitive for your specific use case. Each serves a different part of your application stack - tools serve the model, resources serve your app, and prompts serve your users.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_uVeYx90Y_Akyo8gQO_div",
+    "botr_uVeYx90Y_Akyo8gQO_div_jwpsrv",
+    "botr_uVeYx90Y_Akyo8gQO_div_gapro",
+    "botr_uVeYx90Y_Akyo8gQO_div_related"
+  ],
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/bxkuJl5N.srt",
+    "https://cdn.jwplayer.com/tracks/5Vkm23lC.srt",
+    "https://cdn.jwplayer.com/tracks/5vimJ8uu.srt",
+    "https://cdn.jwplayer.com/tracks/TgtLzRGy.srt",
+    "https://cdn.jwplayer.com/tracks/OwpBdUhe.srt",
+    "https://cdn.jwplayer.com/tracks/QiUeVcWl.srt",
+    "https://cdn.jwplayer.com/tracks/eLmB8vfx.srt"
+  ],
+  "duration": 252.6333,
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/bxkuJl5N.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

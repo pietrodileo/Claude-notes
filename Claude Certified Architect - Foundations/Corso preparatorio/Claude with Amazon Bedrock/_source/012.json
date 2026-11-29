@@ -1,0 +1,61 @@
+{
+  "section": "Working with the API",
+  "title": "Structured data",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276724",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 439px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557719%2F05_-_010_-_Structured_Data_02.1748557719466.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557720%2F05_-_010_-_Structured_Data_15.1748557720007.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276724#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_UxEmB0By_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>When you need Claude to generate structured data like JSON, Python code, or bulleted lists, you'll often run into a common problem: Claude wants to be helpful and add explanatory text, headers, or markdown formatting around your content. This extra commentary breaks the user experience when you just need the raw data.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557719%2F05_-_010_-_Structured_Data_02.1748557719466.png\"/>\n<p>Consider building a web app that generates AWS EventBridge rules. Users enter a description, click generate, and expect to see clean JSON they can immediately copy and use. If Claude returns the JSON wrapped in markdown code blocks with explanatory text, users can't simply copy the entire response - they have to manually select just the JSON portion.</p>\n<h2>The Problem with Default Responses</h2>\n<p>By default, Claude tends to format structured output like this:</p>\n<pre><code># EventBridge Rule\n```json\n{\n  \"source\": [\"aws.ec2\"],\n  \"detail-type\": [\"EC2 Instance State-change Notification\"],\n  \"detail\": {\"state\": [\"running\"]}\n}\n```\nThis rule captures EC2 instance state changes when instances start running or stop.</code></pre>\n<p>While this is great for documentation, it's problematic when you need just the JSON for programmatic use.</p>\n<h2>The Solution: Assistant Message Prefilling + Stop Sequences</h2>\n<p>You can combine assistant message prefilling with stop sequences to get exactly the content you want. Here's how it works:</p>\n<pre><code>messages = []\nadd_user_message(messages, \"Generate a very short event bridge rule as json\")\nadd_assistant_message(messages, \"```json\")\n\ntext = chat(messages, stop_sequences=[\"```\"])</code></pre>\n<p>This technique works by:</p>\n<ul>\n<li>Prefilling the assistant message with the opening markdown delimiter</li>\n<li>Setting a stop sequence to halt generation when Claude tries to close the code block</li>\n<li>Capturing only the content between these delimiters</li>\n</ul>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557720%2F05_-_010_-_Structured_Data_15.1748557720007.png\"/>\n<h2>How It Works Behind the Scenes</h2>\n<p>When Claude receives your request, it sees the prefilled assistant message and assumes it already started writing the JSON code block. Instead of adding its own header and opening delimiter, Claude jumps straight to generating the actual JSON content.</p>\n<p>When Claude finishes the JSON and naturally wants to close the markdown code block with <code>```</code>, the stop sequence immediately halts generation and returns the response. You get just the JSON content with no extra formatting.</p>\n<h2>Processing the Results</h2>\n<p>The returned text might contain some newline characters, but you can easily clean this up:</p>\n<pre><code>import json\n\n# Parse as JSON to validate and format\nparsed_data = json.loads(text.strip())\n\n# Or just strip whitespace for other data types\nclean_text = text.strip()</code></pre>\n<h2>Beyond JSON</h2>\n<p>This technique isn't limited to JSON generation. You can use it for any structured data where you want just the content without Claude's natural tendency to add explanatory text:</p>\n<ul>\n<li>Python code snippets</li>\n<li>Bulleted lists</li>\n<li>CSV data</li>\n<li>Configuration files</li>\n<li>Any format where clean, copyable output matters</li>\n</ul>\n<p>The key is identifying what delimiters Claude would naturally use around your content type, then prefilling the opening delimiter and stopping at the closing one. This gives you precise control over the output format while leveraging Claude's natural formatting instincts.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_UxEmB0By_Akyo8gQO_div",
+    "botr_UxEmB0By_Akyo8gQO_div_jwpsrv",
+    "botr_UxEmB0By_Akyo8gQO_div_gapro",
+    "botr_UxEmB0By_Akyo8gQO_div_related"
+  ],
+  "duration": 361.8333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Hindi",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/IXQIUdtP.srt",
+    "https://cdn.jwplayer.com/tracks/gdsyXy5w.srt",
+    "https://cdn.jwplayer.com/tracks/8dY5wcnp.srt",
+    "https://cdn.jwplayer.com/tracks/DLA1gv5f.srt",
+    "https://cdn.jwplayer.com/tracks/UO4iucz1.srt",
+    "https://cdn.jwplayer.com/tracks/XXOndJUW.srt",
+    "https://cdn.jwplayer.com/tracks/UGlxYGqL.srt",
+    "https://cdn.jwplayer.com/tracks/b28KTrGu.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/IXQIUdtP.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

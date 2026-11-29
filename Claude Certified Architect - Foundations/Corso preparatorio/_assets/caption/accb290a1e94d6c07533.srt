@@ -1,0 +1,203 @@
+1
+00:00:00,000 --> 00:00:02,990
+ Now that we understand how to access Claude, we're going to shift our
+
+2
+00:00:02,990 --> 00:00:03,680
+ focus a little bit
+
+3
+00:00:03,680 --> 00:00:08,160
+ and look at two new topics, prompt engineering and prompt evaluation.
+
+4
+00:00:08,160 --> 00:00:10,710
+ These two topics are all about making sure that we are writing
+
+5
+00:00:10,710 --> 00:00:11,680
+ prompts that will get
+
+6
+00:00:11,680 --> 00:00:14,600
+ us the best possible output from Claude.
+
+7
+00:00:14,600 --> 00:00:17,230
+ Prompt engineering is a series of techniques that will use any time
+
+8
+00:00:17,230 --> 00:00:18,120
+ that we want to write
+
+9
+00:00:18,120 --> 00:00:19,880
+ or edit a prompt.
+
+10
+00:00:19,880 --> 00:00:23,260
+ These techniques will aid Claude in understanding what we're asking
+
+11
+00:00:23,260 --> 00:00:24,200
+ of it and how we want it
+
+12
+00:00:24,200 --> 00:00:25,760
+ to respond.
+
+13
+00:00:25,760 --> 00:00:29,180
+ Prompt evaluation, on the other hand, is where we do some automated
+
+14
+00:00:29,180 --> 00:00:30,320
+ testing of a prompt,
+
+15
+00:00:30,320 --> 00:00:34,340
+ with a goal of getting some kind of objective metric that tells us if
+
+16
+00:00:34,340 --> 00:00:35,840
+ our prompt is effective
+
+17
+00:00:35,840 --> 00:00:37,360
+ or not.
+
+18
+00:00:37,360 --> 00:00:40,080
+ In this section, we're going to be mostly focused on prompt
+
+19
+00:00:40,080 --> 00:00:40,840
+ evaluation.
+
+20
+00:00:40,840 --> 00:00:43,740
+ After we understand how to measure the effectiveness of a prompt, we
+
+21
+00:00:43,740 --> 00:00:44,720
+'ll then take a look at some
+
+22
+00:00:44,720 --> 00:00:47,640
+ prompt engineering techniques, so let's get to it.
+
+23
+00:00:47,640 --> 00:00:50,240
+ The first thing I want to do is help you understand where prompt
+
+24
+00:00:50,240 --> 00:00:51,720
+ evaluation fits in to the prompt
+
+25
+00:00:51,720 --> 00:00:53,800
+ writing process in general.
+
+26
+00:00:53,800 --> 00:00:56,500
+ After you first write a prompt, you generally have three different
+
+27
+00:00:56,500 --> 00:00:57,320
+ paths ahead of you, three
+
+28
+00:00:57,320 --> 00:00:59,080
+ different ways you can go from there.
+
+29
+00:00:59,080 --> 00:01:01,880
+ With option number one, you might take that prompt you put together,
+
+30
+00:01:01,880 --> 00:01:02,680
+ maybe test it once
+
+31
+00:01:02,680 --> 00:01:05,960
+ or twice and decide it is good enough to use in production.
+
+32
+00:01:05,960 --> 00:01:08,840
+ With option number two, you might test the prompt a couple of times
+
+33
+00:01:08,840 --> 00:01:09,840
+ with your own custom
+
+34
+00:01:09,840 --> 00:01:13,730
+ inputs and maybe tweak it a little bit to handle a corner case or two
+
+35
+00:01:13,730 --> 00:01:14,840
+ that you notice.
+
+36
+00:01:14,840 --> 00:01:17,830
+ Now right away, I want you to understand that options number one and
+
+37
+00:01:17,830 --> 00:01:18,720
+ number two are kind
+
+38
+00:01:18,720 --> 00:01:23,000
+ of traps that all engineers fall into, myself included.
+
+39
+00:01:23,000 --> 00:01:24,440
+ It happens to everybody.
+
+40
+00:01:24,440 --> 00:01:27,320
+ We all start writing out prompts that are going to eventually be used
+
+41
+00:01:27,320 --> 00:01:28,480
+ in serious applications
+
+42
+00:01:28,480 --> 00:01:31,050
+ and we don't really test them enough to make sure that they are
+
+43
+00:01:31,050 --> 00:01:32,200
+ working as expected.
+
+44
+00:01:32,200 --> 00:01:35,280
+ So whenever you write a prompt, I highly recommend going with option
+
+45
+00:01:35,280 --> 00:01:36,120
+ number three.
+
+46
+00:01:36,120 --> 00:01:38,970
+ Run your prompt through an evaluation pipeline to get an objective
+
+47
+00:01:38,970 --> 00:01:40,280
+ score that will tell you
+
+48
+00:01:40,280 --> 00:01:42,720
+ how well your prompt is performing.
+
+49
+00:01:42,720 --> 00:01:45,500
+ You can then try to iterate on your prompt a little bit and make sure
+
+50
+00:01:45,500 --> 00:01:46,440
+ that it's performing
+
+51
+00:01:46,440 --> 00:01:48,040
+ as well as it possibly can.

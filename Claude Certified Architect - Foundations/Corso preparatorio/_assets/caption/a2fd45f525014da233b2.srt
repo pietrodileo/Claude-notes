@@ -1,0 +1,383 @@
+1
+00:00:00,000 --> 00:00:03,360
+ We have now taken a look at two agent type tools authored by Anthropic.
+
+2
+00:00:03,360 --> 00:00:03,560
+ 
+
+3
+00:00:03,560 --> 00:00:06,860
+ So let's now spend some time to reflect on how they work and use that
+
+4
+00:00:06,860 --> 00:00:07,120
+ knowledge
+
+5
+00:00:07,120 --> 00:00:09,040
+ to better understand what agents are all about.
+
+6
+00:00:09,040 --> 00:00:11,040
+ First, I want to review Claude code.
+
+7
+00:00:11,040 --> 00:00:14,560
+ I went back to our small project and gave Claude an additional task.
+
+8
+00:00:14,560 --> 00:00:17,680
+ I asked it to write out some tasks for a particular corner case.
+
+9
+00:00:17,680 --> 00:00:20,960
+ Claude then used a series of tools to fulfill the request.
+
+10
+00:00:20,960 --> 00:00:23,600
+ And I've shown the entire log for this operation on the screen.
+
+11
+00:00:23,600 --> 00:00:27,600
+ Now, out of all these different tool calls, two were used to read
+
+12
+00:00:27,600 --> 00:00:28,000
+ existing
+
+13
+00:00:28,000 --> 00:00:31,120
+ files inside the project, one was used to write to a file, and one
+
+14
+00:00:31,120 --> 00:00:32,680
+ was used to run a test.
+
+15
+00:00:32,680 --> 00:00:35,870
+ Now, I'd like to think critically about each of these different tool
+
+16
+00:00:35,870 --> 00:00:36,200
+ calls
+
+17
+00:00:36,200 --> 00:00:37,560
+ and what they were meant to achieve.
+
+18
+00:00:37,560 --> 00:00:40,800
+ In other words, why did Claude decide to use each?
+
+19
+00:00:40,800 --> 00:00:44,950
+ Well, three out of the four tool calls were really intended to gather
+
+20
+00:00:44,950 --> 00:00:45,480
+ information
+
+21
+00:00:45,480 --> 00:00:46,320
+ about the environment.
+
+22
+00:00:46,320 --> 00:00:50,090
+ By environment here, I really mean the code base that Claude was
+
+23
+00:00:50,090 --> 00:00:50,760
+ operating on.
+
+24
+00:00:50,760 --> 00:00:54,620
+ The one remaining call was intended to modify the environment in some
+
+25
+00:00:54,620 --> 00:00:54,920
+ way.
+
+26
+00:00:54,920 --> 00:00:57,760
+ We can see a similar pattern with computer use.
+
+27
+00:00:58,160 --> 00:01:01,360
+ When I asked Claude to test out that mentioner component, Claude
+
+28
+00:01:01,360 --> 00:01:03,440
+ made a variety of different tool calls.
+
+29
+00:01:03,440 --> 00:01:06,890
+ Just so you know, the computer use tools automatically return
+
+30
+00:01:06,890 --> 00:01:07,880
+ screenshots.
+
+31
+00:01:07,880 --> 00:01:11,710
+ So if Claude attempts to type or move the mouse, it'll immediately
+
+32
+00:01:11,710 --> 00:01:12,000
+ get
+
+33
+00:01:12,000 --> 00:01:13,800
+ some visual feedback of the environment.
+
+34
+00:01:13,800 --> 00:01:18,090
+ So as we examine the tool use of Claude code and computer use, we
+
+35
+00:01:18,090 --> 00:01:18,760
+ start to
+
+36
+00:01:18,760 --> 00:01:20,000
+ notice a pattern really quickly.
+
+37
+00:01:20,000 --> 00:01:23,860
+ Both of them are using tools and these tools are largely focused on
+
+38
+00:01:23,860 --> 00:01:24,160
+ just
+
+39
+00:01:24,160 --> 00:01:27,040
+ delivering or getting information into Claude.
+
+40
+00:01:27,560 --> 00:01:30,840
+ Let's summarize some of this tool use inside of a table and use it to
+
+41
+00:01:30,840 --> 00:01:31,040
+ better
+
+42
+00:01:31,040 --> 00:01:34,240
+ understand what agents are all about and what really goes into making
+
+43
+00:01:34,240 --> 00:01:34,400
+ a
+
+44
+00:01:34,400 --> 00:01:35,520
+ successful agent.
+
+45
+00:01:35,520 --> 00:01:39,440
+ So in both Claude code and computer use, we're going to see that they
+
+46
+00:01:39,440 --> 00:01:39,800
+ share
+
+47
+00:01:39,800 --> 00:01:43,230
+ a wide variety of different qualities in how they work, how they run
+
+48
+00:01:43,230 --> 00:01:43,720
+ and how
+
+49
+00:01:43,720 --> 00:01:45,320
+ they are getting information into Claude.
+
+50
+00:01:45,320 --> 00:01:49,680
+ Both these make use of tools extensively and they both run tools
+
+51
+00:01:49,680 --> 00:01:50,120
+ inside of a
+
+52
+00:01:50,120 --> 00:01:53,530
+ loop until some goal is achieved or until some unrecoverable error
+
+53
+00:01:53,530 --> 00:01:54,160
+ occurs.
+
+54
+00:01:54,680 --> 00:01:58,020
+ They both rely upon tool calls as their primary source of information
+
+55
+00:01:58,020 --> 00:01:58,280
+ about
+
+56
+00:01:58,280 --> 00:02:02,230
+ the environment, as opposed to relying upon some kind of rag process
+
+57
+00:02:02,230 --> 00:02:02,360
+ or
+
+58
+00:02:02,360 --> 00:02:05,720
+ relying upon a developer to write out a super detail prompt or
+
+59
+00:02:05,720 --> 00:02:06,400
+ relying upon a
+
+60
+00:02:06,400 --> 00:02:08,440
+ user to write out extensive instructions.
+
+61
+00:02:08,440 --> 00:02:13,030
+ They're both given a very small, very focused set of tools where each
+
+62
+00:02:13,030 --> 00:02:13,240
+ tool
+
+63
+00:02:13,240 --> 00:02:14,880
+ has a very clear purpose.
+
+64
+00:02:14,880 --> 00:02:18,640
+ Finally, they are both intended to work on high value problems, where
+
+65
+00:02:18,640 --> 00:02:20,440
+ failure doesn't cost much money.
+
+66
+00:02:20,440 --> 00:02:24,190
+ In other words, Claude is writing code, which is traditionally a very
+
+67
+00:02:24,190 --> 00:02:24,400
+ high
+
+68
+00:02:24,400 --> 00:02:25,160
+ value task.
+
+69
+00:02:25,160 --> 00:02:27,920
+ It takes a tremendous amount of knowledge and experience to write
+
+70
+00:02:27,920 --> 00:02:28,680
+ effective code.
+
+71
+00:02:28,680 --> 00:02:32,280
+ At the same time, if Claude makes a mistake in the code it generates,
+
+72
+00:02:32,280 --> 00:02:36,560
+ there's not necessarily an immediate, inherent economic or safety
+
+73
+00:02:36,560 --> 00:02:37,040
+ impact.
+
+74
+00:02:37,040 --> 00:02:41,990
+ Compare this to Claude, say, building a complex design for a bridge
+
+75
+00:02:41,990 --> 00:02:42,480
+ where an
+
+76
+00:02:42,480 --> 00:02:45,200
+ error could have a very large safety impact.
+
+77
+00:02:45,200 --> 00:02:48,910
+ In summary, when we consider building an agent, there are a few
+
+78
+00:02:48,910 --> 00:02:49,520
+ concepts we
+
+79
+00:02:49,520 --> 00:02:50,360
+ need to keep in mind.
+
+80
+00:02:50,360 --> 00:02:54,150
+ First, an agent is a language model that has access to a set of tools
+
+81
+00:02:54,150 --> 00:02:54,360
+ and is
+
+82
+00:02:54,360 --> 00:02:57,440
+ being executed repeatedly until a goal has been achieved.
+
+83
+00:02:57,440 --> 00:02:59,560
+ Second, context is king.
+
+84
+00:02:59,560 --> 00:03:02,640
+ Claude doesn't have any knowledge of the outside world at all, and it
+
+85
+00:03:02,640 --> 00:03:05,780
+ relies entirely upon being given a set of tools to inspect the
+
+86
+00:03:05,780 --> 00:03:06,720
+ environment.
+
+87
+00:03:06,720 --> 00:03:10,460
+ Third, we really want to think about using agents only when we have a
+
+88
+00:03:10,460 --> 00:03:10,680
+ high
+
+89
+00:03:10,680 --> 00:03:14,730
+ value task, where an error or failure won't have a large economic or
+
+90
+00:03:14,730 --> 00:03:15,040
+ safety
+
+91
+00:03:15,040 --> 00:03:15,480
+ impact.
+
+92
+00:03:15,480 --> 00:03:19,180
+ And finally, the best way to make sure you are building an effective
+
+93
+00:03:19,180 --> 00:03:19,960
+ agent is
+
+94
+00:03:20,000 --> 00:03:24,040
+ EVALS, creating some evaluation criteria and evaluating your agent
+
+95
+00:03:24,040 --> 00:03:24,880
+ against it is
+
+96
+00:03:24,880 --> 00:03:27,680
+ the only way to ensure that you are making an effective agent.

@@ -1,0 +1,61 @@
+{
+  "section": "Model Context Protocol",
+  "title": "MCP review",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276794",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559732%2F11_-_011_-_MCP_Review_00.1748559732788.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559734%2F11_-_011_-_MCP_Review_17.1748559733993.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276794#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_iVMjH27y_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Now that we've built our MCP server, let's recap the three core server primitives and understand when to use each one. The key insight is that each primitive is controlled by a different part of your application stack.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559732%2F11_-_011_-_MCP_Review_00.1748559732788.png\"/>\n<h2>Tools: Model-Controlled</h2>\n<p>Tools are controlled entirely by Claude. The AI model decides when to call these functions, and the results are used directly by Claude to accomplish tasks.</p>\n<p>Use tools when you want to give Claude additional capabilities. For example, if you ask Claude to calculate the square root of 3 using JavaScript, Claude will automatically decide to use a JavaScript execution tool to provide the answer.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559734%2F11_-_011_-_MCP_Review_17.1748559733993.png\"/>\n<p>The decision to use the tool was 100% model-controlled - Claude recognized it needed to execute code and chose the appropriate tool without any prompting from the application or user.</p>\n<h2>Resources: App-Controlled</h2>\n<p>Resources are controlled by your application code. Your app decides when to fetch resource data and how to use it, typically for UI purposes or to add context to conversations.</p>\n<p>Use resources when you need to get data into your app. Common examples include:</p>\n<ul>\n<li>Populating autocomplete options in your UI</li>\n<li>Fetching documents to display in a file picker</li>\n<li>Adding context to messages before sending them to Claude</li>\n</ul>\n<p>In Claude's web interface, the \"Add from Google Drive\" feature demonstrates this perfectly. The application fetches a list of available documents and displays them in the UI, then injects the selected document's content into the chat context.</p>\n<h2>Prompts: User-Controlled</h2>\n<p>Prompts are controlled by users. They decide when to trigger these predefined workflows through direct actions like clicking buttons, selecting menu options, or using slash commands.</p>\n<p>Use prompts when you want to implement predefined workflows that users can easily access. In Claude's interface, you'll see workflow buttons below the chat input that let users quickly start common tasks like writing, learning, or coding.</p>\n<h2>Choosing the Right Primitive</h2>\n<p>When building your MCP server, think about who needs to control each piece of functionality:</p>\n<ul>\n<li><strong>Need to extend Claude's capabilities?</strong> Use tools</li>\n<li><strong>Need to get data into your app's UI?</strong> Use resources</li>\n<li><strong>Need to offer users predefined workflows?</strong> Use prompts</li>\n</ul>\n<p>These are high-level guidelines to help you choose the right primitive based on your specific use case. Each serves a different part of the application stack - tools serve the model, resources serve the app, and prompts serve the users.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_iVMjH27y_Akyo8gQO_div",
+    "botr_iVMjH27y_Akyo8gQO_div_jwpsrv",
+    "botr_iVMjH27y_Akyo8gQO_div_gapro",
+    "botr_iVMjH27y_Akyo8gQO_div_related"
+  ],
+  "duration": 252.6333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Hindi",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/k2cHNRmT.srt",
+    "https://cdn.jwplayer.com/tracks/RGzPljjw.srt",
+    "https://cdn.jwplayer.com/tracks/xwFMV3jZ.srt",
+    "https://cdn.jwplayer.com/tracks/wBmM3B0Z.srt",
+    "https://cdn.jwplayer.com/tracks/8AZPr0G7.srt",
+    "https://cdn.jwplayer.com/tracks/1E6S0uYY.srt",
+    "https://cdn.jwplayer.com/tracks/UWvnnnsL.srt",
+    "https://cdn.jwplayer.com/tracks/fUmp4IKn.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/k2cHNRmT.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

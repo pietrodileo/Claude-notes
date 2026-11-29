@@ -1,0 +1,81 @@
+{
+  "section": "Working with the API",
+  "title": "System prompts",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276726",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557628%2F05_-_005_-_System_Prompts_00.1748557628015.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557629%2F05_-_005_-_System_Prompts_05.1748557629207.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557629%2F05_-_005_-_System_Prompts_07.1748557629765.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557631%2F05_-_005_-_System_Prompts_11.1748557630855.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557631%2F05_-_005_-_System_Prompts_15.1748557631341.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276726#"
+    },
+    {
+      "text": "002_System_Messages.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745960159/002_System_Messages.ipynb"
+    },
+    {
+      "text": "002_System_Messages_complete.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745960159/002_System_Messages_complete.ipynb"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_rpqLvhcX_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>When building AI chatbots for specific use cases, you need a way to control how the AI responds. System prompts are the key to transforming a general-purpose AI into a specialized assistant that follows specific guidelines and stays on topic.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557628%2F05_-_005_-_System_Prompts_00.1748557628015.png\"/>\n<h2>The Problem with User-Level Instructions</h2>\n<p>You might think the solution is to include all your requirements in the user message itself. For example, telling the AI in each conversation to \"mention AWS services\" and \"don't mention competitors.\" This approach has serious limitations:</p>\n<ul>\n<li>You'd need to anticipate every possible question and edge case</li>\n<li>The instruction list becomes unwieldy and repetitive</li>\n<li>Users see all the internal instructions, making conversations cluttered</li>\n<li>Requirements change based on the specific question being asked</li>\n</ul>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557629%2F05_-_005_-_System_Prompts_05.1748557629207.png\"/>\n<h2>System Prompts: A Better Approach</h2>\n<p>System prompts solve this problem by giving Claude a role to play. Instead of listing specific do's and don'ts, you tell Claude to act like a particular type of professional. The AI then responds as that person would naturally respond.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557629%2F05_-_005_-_System_Prompts_07.1748557629765.png\"/>\n<p>System prompts provide several key benefits:</p>\n<ul>\n<li>Claude gets guidance on how to respond consistently</li>\n<li>The AI adopts the mindset and constraints of the specified role</li>\n<li>Responses stay focused and on-brand automatically</li>\n<li>You don't need to anticipate every possible scenario</li>\n</ul>\n<h2>Implementing System Prompts</h2>\n<p>To add a system prompt to your Claude conversation, you pass it as a parameter to the <code>converse</code> function:</p>\n<pre><code>system_prompt = \"\"\"\nYou are an AWS cloud support specialist. Your job is to answer user queries related \nto cloud hosting services on AWS.\n\"\"\"\n\nresponse = client.converse(\n    modelId=model_id, \n    messages=messages, \n    system=[{\"text\": system_prompt}]\n)</code></pre>\n<p>The system prompt gets passed as a list containing a dictionary with a \"text\" key. This tells Claude what role to adopt before it sees any user messages.</p>\n<h2>Building a Flexible Chat Function</h2>\n<p>Here's a reusable chat function that handles system prompts elegantly:</p>\n<pre><code>def chat(messages, system=None):\n    params = {\"modelId\": model_id, \"messages\": messages}\n    \n    if system:\n        params[\"system\"] = [{\"text\": system}]\n    \n    response = client.converse(**params)\n    \n    return response[\"output\"][\"message\"][\"content\"][0][\"text\"]</code></pre>\n<p>This approach lets you optionally include a system prompt. When no system prompt is provided, Claude responds as its default self. When you include one, Claude adopts that specific role.</p>\n<h2>System Prompts in Action</h2>\n<p>The difference is immediately apparent when you test the same question with and without a system prompt. Ask \"How do I host a Postgres database?\" without a system prompt, and you'll get a comprehensive answer covering multiple cloud providers and self-hosting options.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557631%2F05_-_005_-_System_Prompts_11.1748557630855.png\"/>\n<p>With an AWS support specialist system prompt, the response focuses exclusively on AWS solutions like RDS, Aurora, and EC2-based deployments. No competitors mentioned, and the answer includes AWS-specific setup steps.</p>\n<p>Even more impressive is how system prompts handle off-topic questions. Ask for a bread recipe with the AWS specialist prompt active, and Claude politely declines while staying in character:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557631%2F05_-_005_-_System_Prompts_15.1748557631341.png\"/>\n<h2>Important Technical Details</h2>\n<p>When working with system prompts, keep these requirements in mind:</p>\n<ul>\n<li>System prompts cannot be empty strings - they must contain at least one character</li>\n<li>The system parameter expects a list of dictionaries with \"text\" keys</li>\n<li>System prompts are processed before any user messages in the conversation</li>\n<li>You can update the system prompt between conversations, but not mid-conversation</li>\n</ul>\n<p>System prompts give you powerful control over AI behavior without complex rule systems. By assigning Claude a specific professional role, you get consistent, appropriate responses that naturally follow the constraints and expertise of that role.</p>\n</div>\n</div>\n<div>\n<h4 class=\"sj-text-downloads\"><span>Downloads</span></h4>\n<ul class=\"no-bullet\">\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745960159/002_System_Messages.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>002_System_Messages.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745960159/002_System_Messages_complete.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>002_System_Messages_complete.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n</ul>\n</div>\n",
+  "videoIds": [
+    "botr_rpqLvhcX_Akyo8gQO_div",
+    "botr_rpqLvhcX_Akyo8gQO_div_jwpsrv",
+    "botr_rpqLvhcX_Akyo8gQO_div_gapro",
+    "botr_rpqLvhcX_Akyo8gQO_div_related"
+  ],
+  "duration": 440.9666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Hindi",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/oSScmKR3.srt",
+    "https://cdn.jwplayer.com/tracks/5EELSzqe.srt",
+    "https://cdn.jwplayer.com/tracks/ojhAlN9c.srt",
+    "https://cdn.jwplayer.com/tracks/ucarEJh3.srt",
+    "https://cdn.jwplayer.com/tracks/vhGRbayu.srt",
+    "https://cdn.jwplayer.com/tracks/t2R2yEV2.srt",
+    "https://cdn.jwplayer.com/tracks/meKa4KBL.srt",
+    "https://cdn.jwplayer.com/tracks/Jlc7Yh9X.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/oSScmKR3.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

@@ -1,0 +1,73 @@
+{
+  "section": "Retrieval Augmented Generation",
+  "title": "Text embeddings",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276777",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559464%2F09_-_003_-_Text_Embeddings_02.1748559464021.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559465%2F09_-_003_-_Text_Embeddings_05.1748559464827.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559465%2F09_-_003_-_Text_Embeddings_07.1748559465427.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276777#"
+    },
+    {
+      "text": "002_embeddings.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745958812/002_embeddings.ipynb"
+    },
+    {
+      "text": "report.md\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745958824/report.md"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_mFoJOntA_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>After breaking a document into chunks, the next step in a RAG pipeline is finding which chunks are most relevant to a user's question. This is fundamentally a search problem - you need to look through all your text chunks and identify the ones that relate to what the user is asking about.</p>\n<h2>Finding Relevant Chunks</h2>\n<p>The challenge is determining which chunks are \"related\" to a user's question. This isn't as simple as keyword matching - you need to understand the meaning and context of both the question and the chunks.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559464%2F09_-_003_-_Text_Embeddings_02.1748559464021.png\"/>\n<p>The most common solution is semantic search, which uses text embeddings to understand what each piece of text is actually about, rather than just looking for exact word matches.</p>\n<h2>What Are Text Embeddings?</h2>\n<p>A text embedding is a numerical representation of the meaning contained in some text. Think of it as converting words and sentences into a format that computers can work with mathematically.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559465%2F09_-_003_-_Text_Embeddings_05.1748559464827.png\"/>\n<p>Here's how it works:</p>\n<ul>\n<li>You feed text into an embedding model</li>\n<li>The model outputs a long list of numbers (typically 1024 numbers)</li>\n<li>Each number represents a \"score\" for some quality of the input text</li>\n<li>The numbers range from -1 to +1</li>\n</ul>\n<h2>Understanding the Numbers</h2>\n<p>Each number in an embedding is like a score for some aspect of the text. While we don't know exactly what each position represents, it's helpful to think of them as measuring different qualities.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559465%2F09_-_003_-_Text_Embeddings_07.1748559465427.png\"/>\n<p>For example, one number might score \"how happy the text is\" while another might measure \"how much the text talks about oceans.\" The key point is that we don't actually know what each number represents - the embedding model learns these patterns during training, and they're not human-interpretable.</p>\n<h2>Generating Embeddings with Code</h2>\n<p>Creating embeddings is straightforward. Here's the basic process:</p>\n<pre><code>def generate_embedding(\n    text,\n    embedding_model_id=\"amazon.titan-embed-text-v2:0\",\n    dimensions=1024,\n    normalize=True,\n):\n    request_body = {\n        \"inputText\": text,\n        \"dimensions\": dimensions,\n        \"normalize\": normalize,\n    }\n    \n    request_json = json.dumps(request_body)\n    response = client.invoke_model(\n        modelId=embedding_model_id,\n        body=request_json,\n        accept=\"application/json\",\n        contentType=\"application/json\",\n    )\n    \n    response_body = json.loads(response.get(\"body\").read())\n    return response_body[\"embedding\"]</code></pre>\n<p>When you run this function on a text chunk, you get back a list of 1024 numbers that represent the semantic meaning of that text.</p>\n<p>Note that you might need to request access to the Titan embedding model in the AWS Bedrock console. If version 2 isn't available, version 1 works just as well for learning purposes.</p>\n<h2>Why Embeddings Matter for RAG</h2>\n<p>The power of embeddings becomes clear when you realize that similar texts will have similar embedding values. This means you can mathematically compare a user's question to your document chunks and find the most semantically similar ones - even if they don't share the exact same words.</p>\n<p>This numerical representation is what makes semantic search possible and much more effective than simple keyword matching for finding relevant context in RAG systems.</p>\n</div>\n</div>\n<div>\n<h4 class=\"sj-text-downloads\"><span>Downloads</span></h4>\n<ul class=\"no-bullet\">\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745958812/002_embeddings.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>002_embeddings.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745958824/report.md\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>report.md</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n</ul>\n</div>\n",
+  "videoIds": [
+    "botr_mFoJOntA_Akyo8gQO_div",
+    "botr_mFoJOntA_Akyo8gQO_div_jwpsrv",
+    "botr_mFoJOntA_Akyo8gQO_div_gapro",
+    "botr_mFoJOntA_Akyo8gQO_div_related"
+  ],
+  "duration": 293.8666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Hindi",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/AREVQipR.srt",
+    "https://cdn.jwplayer.com/tracks/XBpGvYeo.srt",
+    "https://cdn.jwplayer.com/tracks/XnyXKDKb.srt",
+    "https://cdn.jwplayer.com/tracks/t3TQLEWW.srt",
+    "https://cdn.jwplayer.com/tracks/rPz7U4fI.srt",
+    "https://cdn.jwplayer.com/tracks/K1ARtcz3.srt",
+    "https://cdn.jwplayer.com/tracks/VeF1F9Be.srt",
+    "https://cdn.jwplayer.com/tracks/OtGW7kal.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/AREVQipR.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

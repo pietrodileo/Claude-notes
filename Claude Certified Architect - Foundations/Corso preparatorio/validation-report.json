@@ -1,0 +1,14 @@
+{
+  "lesson_pages": 285,
+  "local_links_checked": 2469,
+  "code_blocks_checked": 392,
+  "code_blocks_preserved": 392,
+  "videos": 244,
+  "english_transcripts": 241,
+  "issues": [
+    {
+      "file": "Claude Code in Action/05-quiz/010-course-quiz.md",
+      "issue": "no content beyond reference"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "section": "Retrieval Augmented Generation",
+  "title": "Contextual retrieval",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289187",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620944%2F07_-_009_-_Contextual_Retrieval_00.1748620943971.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620945%2F07_-_009_-_Contextual_Retrieval_04.1748620945450.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620947%2F07_-_009_-_Contextual_Retrieval_05.1748620946965.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620947%2F07_-_009_-_Contextual_Retrieval_07.1748620947609.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289187#"
+    },
+    {
+      "text": "007_contextual.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748559861/007_contextual.ipynb"
+    },
+    {
+      "text": "report.md\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748559861/report.md"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_adP7TUFQ_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Contextual retrieval is a technique that improves RAG pipeline accuracy by solving a fundamental problem: when you split a document into chunks, each chunk loses its connection to the broader document context.</p>\n<h2>The Problem with Standard Chunking</h2>\n<p>When you take a source document and break it into chunks for your vector database, each individual piece no longer knows where it came from or how it relates to the rest of the document. This can hurt retrieval accuracy because the chunks lack important contextual information.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620944%2F07_-_009_-_Contextual_Retrieval_00.1748620943971.png\"/>\n<h2>How Contextual Retrieval Works</h2>\n<p>Contextual retrieval adds a preprocessing step before inserting chunks into your retriever database. Here's the process:</p>\n<ul>\n<li>Take each individual chunk and the original source document</li>\n<li>Send both to Claude with a specific prompt asking it to add context</li>\n<li>Claude generates a short snippet that \"situates\" the chunk within the larger document</li>\n<li>Combine this context with the original chunk to create a \"contextualized chunk\"</li>\n<li>Use the contextualized chunk in your vector and BM25 indexes</li>\n</ul>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620945%2F07_-_009_-_Contextual_Retrieval_04.1748620945450.png\"/>\n<p>For example, if you have a section about software engineering that mentions a 2023 incident, Claude might generate context like: \"This section is from a larger report about a cross-discipline group. It includes mention of INC-2023-04-011, which is also mentioned in the Cybersecurity Analysis section.\"</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620947%2F07_-_009_-_Contextual_Retrieval_05.1748620946965.png\"/>\n<h2>Handling Large Documents</h2>\n<p>A common problem is when your source document is too large to fit into Claude's context window. You can still use contextual retrieval by providing a reduced set of context:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620947%2F07_-_009_-_Contextual_Retrieval_07.1748620947609.png\"/>\n<p>Instead of including the entire document, provide:</p>\n<ul>\n<li>A few chunks from the start of the document (often containing summaries or abstracts)</li>\n<li>Chunks immediately before the chunk you're contextualizing</li>\n</ul>\n<p>This approach gives Claude enough information to understand the document structure and immediate context without overwhelming the prompt.</p>\n<h2>Implementation Example</h2>\n<p>Here's a basic function for adding context to chunks:</p>\n<pre><code>def add_context(text_chunk, source_text):\n    prompt = \"\"\"\nWrite a short and succinct snippet of text to situate this chunk within the\noverall source document for the purposes of improving search retrieval of the chunk.\n\nHere is the original source document:\n&lt;document&gt;\n{source_text}\n&lt;/document&gt;\n\nHere is the chunk we want to situate within the whole document:\n&lt;chunk&gt;\n{text_chunk}\n&lt;/chunk&gt;\n\nAnswer only with the succinct context and nothing else.\n\"\"\"\n    \n    messages = []\n    add_user_message(messages, prompt)\n    result = chat(messages)\n    \n    return result[\"text\"] + \"\\n\" + text_chunk</code></pre>\n<p>For large documents, you can implement a strategy that selects relevant context chunks:</p>\n<pre><code># Add context to each chunk, then add to the retriever\nnum_start_chunks = 2\nnum_prev_chunks = 2\n\nfor i, chunk in enumerate(chunks):\n    context_parts = []\n    \n    # Initial set of chunks from the start of the doc\n    context_parts.extend(chunks[: min(num_start_chunks, len(chunks))])\n    \n    # Additional chunks ahead of the current chunk we're contextualizing\n    start_idx = max(0, i - num_prev_chunks)\n    context_parts.extend(chunks[start_idx:i])\n    \n    context = \"\\n\".join(context_parts)\n    \n    contextualized_chunk = add_context(chunk, context)\n    retriever.add_document({\"content\": contextualized_chunk})</code></pre>\n<h2>When to Use Contextual Retrieval</h2>\n<p>This technique is most valuable when:</p>\n<ul>\n<li>Your documents have complex internal relationships between sections</li>\n<li>Chunks reference concepts defined elsewhere in the document</li>\n<li>Understanding the document structure is important for accurate retrieval</li>\n<li>You're working with technical documents, reports, or academic papers</li>\n</ul>\n<p>While contextual retrieval adds processing time and cost (since you're making additional API calls), it can significantly improve retrieval accuracy for complex documents where context matters.</p>\n</div>\n</div>\n<div>\n<h4 class=\"sj-text-downloads\"><span>Downloads</span></h4>\n<ul class=\"no-bullet\">\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748559861/007_contextual.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>007_contextual.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748559861/report.md\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>report.md</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n</ul>\n</div>\n",
+  "videoIds": [
+    "botr_adP7TUFQ_Akyo8gQO_div",
+    "botr_adP7TUFQ_Akyo8gQO_div_jwpsrv",
+    "botr_adP7TUFQ_Akyo8gQO_div_gapro",
+    "botr_adP7TUFQ_Akyo8gQO_div_related"
+  ],
+  "duration": 387.7333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/EaHnXCrR.srt",
+    "https://cdn.jwplayer.com/tracks/oLPUaeWi.srt",
+    "https://cdn.jwplayer.com/tracks/Me6FaauN.srt",
+    "https://cdn.jwplayer.com/tracks/FVXt4lKW.srt",
+    "https://cdn.jwplayer.com/tracks/uyuTXhrj.srt",
+    "https://cdn.jwplayer.com/tracks/OOXCebEF.srt",
+    "https://cdn.jwplayer.com/tracks/vQWL9PPV.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/EaHnXCrR.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

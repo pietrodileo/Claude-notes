@@ -1,0 +1,47 @@
+{
+  "section": "Prompt evaluations",
+  "title": "Exercise on prompt evals",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276734",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [],
+  "links": [],
+  "videos": [
+    {
+      "id": "botr_fNlJq9oL_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "",
+  "videoIds": [
+    "botr_fNlJq9oL_Akyo8gQO_div",
+    "botr_fNlJq9oL_Akyo8gQO_div_jwpsrv",
+    "botr_fNlJq9oL_Akyo8gQO_div_gapro",
+    "botr_fNlJq9oL_Akyo8gQO_div_related"
+  ],
+  "duration": 284.3666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Hindi",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/K2Dkv0rp.srt",
+    "https://cdn.jwplayer.com/tracks/4LwJ34Yd.srt",
+    "https://cdn.jwplayer.com/tracks/z2HUiimn.srt",
+    "https://cdn.jwplayer.com/tracks/DAaTlBzO.srt",
+    "https://cdn.jwplayer.com/tracks/qzReUDNQ.srt",
+    "https://cdn.jwplayer.com/tracks/q0wE5Nbx.srt",
+    "https://cdn.jwplayer.com/tracks/jzn5aTa4.srt",
+    "https://cdn.jwplayer.com/tracks/VOL7HkMF.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/4LwJ34Yd.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

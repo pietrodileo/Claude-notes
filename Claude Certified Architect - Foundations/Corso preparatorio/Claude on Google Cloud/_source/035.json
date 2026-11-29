@@ -1,0 +1,63 @@
+{
+  "section": "Tool use with Claude",
+  "title": "Tool schemas",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289174",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619697%2F06_-_004_-_Tool_Schemas_01.1748619697769.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619698%2F06_-_004_-_Tool_Schemas_02.1748619698251.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619699%2F06_-_004_-_Tool_Schemas_13.1748619699594.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289174#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_qHq08AUA_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>After writing your tool function, the next step is creating a JSON schema that tells Claude what arguments your function expects and how to use it. This schema acts as documentation that Claude reads to understand when and how to call your tools.</p>\n<h2>Understanding JSON Schema</h2>\n<p>JSON Schema isn't specific to AI or tool calling - it's a widely-used data validation specification that's been around for years. The AI community adopted it because it's a convenient way to describe function parameters and validate data.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619697%2F06_-_004_-_Tool_Schemas_01.1748619697769.png\"/>\n<p>The complete tool specification has three main parts:</p>\n<ul>\n<li><strong>name</strong> - The function name (like \"get_weather\")</li>\n<li><strong>description</strong> - What the tool does and when to use it</li>\n<li><strong>input_schema</strong> - The actual JSON schema describing the arguments</li>\n</ul>\n<h2>Writing Effective Descriptions</h2>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619698%2F06_-_004_-_Tool_Schemas_02.1748619698251.png\"/>\n<p>The description field is crucial for helping Claude understand your tool. Follow these best practices:</p>\n<ul>\n<li>Explain what the tool does, when to use it, and what it returns</li>\n<li>Aim for 3-4 sentences</li>\n<li>Provide detailed descriptions for each argument as well</li>\n</ul>\n<p>The input_schema section describes your function's parameters using standard JSON Schema format, including type information and detailed descriptions for each argument.</p>\n<h2>The Easy Way: Let Claude Write Your Schema</h2>\n<p>Instead of writing JSON schemas from scratch, you can use Claude itself to generate them. Here's the process:</p>\n<ol>\n<li>Copy your tool function</li>\n<li>Go to Claude and ask it to write a JSON schema for tool calling</li>\n<li>Include the Anthropic documentation on tool use as context</li>\n<li>Let Claude generate a properly formatted schema following best practices</li>\n</ol>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619699%2F06_-_004_-_Tool_Schemas_13.1748619699594.png\"/>\n<p>The prompt should be something like: \"Write a valid JSON schema spec for the purposes of tool calling for this function. Follow the best practices listed in the attached documentation.\"</p>\n<h2>Implementing the Schema in Code</h2>\n<p>Once Claude generates your schema, copy it into your code file. Use a consistent naming pattern like <code>function_name_schema</code> to keep things organized:</p>\n<pre><code>get_current_datetime_schema = {\n    \"name\": \"get_current_datetime\",\n    \"description\": \"Returns the current date and time formatted according to the specified format\",\n    \"input_schema\": {\n        \"type\": \"object\",\n        \"properties\": {\n            \"date_format\": {\n                \"type\": \"string\",\n                \"description\": \"A string specifying the format of the returned datetime. Uses Python's strftime format codes.\",\n                \"default\": \"%Y-%m-%d %H:%M:%S\"\n            }\n        },\n        \"required\": []\n    }\n}</code></pre>\n<h2>Adding Type Safety</h2>\n<p>For better type checking, import and use the <code>ToolParam</code> type from the Anthropic library:</p>\n<pre><code>from anthropic.types import ToolParam\n\nget_current_datetime_schema = ToolParam({\n    # your schema dictionary here\n})</code></pre>\n<p>This isn't strictly necessary for functionality, but it prevents type errors when you use the schema later in your code.</p>\n<p>The combination of a well-written tool function and a detailed JSON schema gives Claude everything it needs to understand and properly use your tools in conversations.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_qHq08AUA_Akyo8gQO_div",
+    "botr_qHq08AUA_Akyo8gQO_div_jwpsrv",
+    "botr_qHq08AUA_Akyo8gQO_div_gapro",
+    "botr_qHq08AUA_Akyo8gQO_div_related"
+  ],
+  "duration": 279.3666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/Q0q3WcKM.srt",
+    "https://cdn.jwplayer.com/tracks/gD4ERMN6.srt",
+    "https://cdn.jwplayer.com/tracks/mnZGuSs6.srt",
+    "https://cdn.jwplayer.com/tracks/oqXd6Ed6.srt",
+    "https://cdn.jwplayer.com/tracks/9QSjQeBd.srt",
+    "https://cdn.jwplayer.com/tracks/kmyIAdjq.srt",
+    "https://cdn.jwplayer.com/tracks/3aoHDiKo.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/gD4ERMN6.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

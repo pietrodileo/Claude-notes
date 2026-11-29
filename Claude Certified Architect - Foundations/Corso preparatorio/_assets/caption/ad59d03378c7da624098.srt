@@ -1,0 +1,479 @@
+1
+00:00:00,000 --> 00:00:02,760
+ Once we have created our tool function, we're going to move on to the
+
+2
+00:00:02,760 --> 00:00:03,840
+ next step, which is to
+
+3
+00:00:03,840 --> 00:00:08,550
+ write a JSON schema. This JSON schema is going to be used to describe
+
+4
+00:00:08,550 --> 00:00:10,480
+ our tool function, or more
+
+5
+00:00:10,480 --> 00:00:14,440
+ specifically, the arguments that the function expects to receive. Now
+
+6
+00:00:14,440 --> 00:00:16,880
+, the JSON schema is going
+
+7
+00:00:16,880 --> 00:00:20,100
+ to eventually be sent in our request off to Claude, and it's going to
+
+8
+00:00:20,100 --> 00:00:21,120
+ help Claude understand
+
+9
+00:00:21,120 --> 00:00:24,920
+ how to make use of the function we just wrote. Now, I know that when
+
+10
+00:00:24,920 --> 00:00:25,840
+ you look at all this
+
+11
+00:00:25,840 --> 00:00:29,040
+ configuration on the right hand side, it looks really intimidating.
+
+12
+00:00:29,040 --> 00:00:29,920
+ And this probably is one of
+
+13
+00:00:29,920 --> 00:00:33,280
+ the most challenging aspects in general of tool use, because this
+
+14
+00:00:33,280 --> 00:00:35,040
+ just looks like a huge blob of
+
+15
+00:00:35,040 --> 00:00:37,970
+ configuration that you have to write out. So let me give you a couple
+
+16
+00:00:37,970 --> 00:00:39,040
+ of notes here to help you
+
+17
+00:00:39,040 --> 00:00:42,070
+ understand what this is really doing for us. The first thing to
+
+18
+00:00:42,070 --> 00:00:43,920
+ understand is that JSON schema is
+
+19
+00:00:43,920 --> 00:00:47,490
+ not just specific to tool use or LLMs. In other words, this was not
+
+20
+00:00:47,490 --> 00:00:48,880
+ something that was just invented
+
+21
+00:00:48,880 --> 00:00:52,650
+ yesterday, just to facilitate tool use. JSON schema has been around
+
+22
+00:00:52,650 --> 00:00:54,320
+ for a very long time. It is a
+
+23
+00:00:54,320 --> 00:00:57,860
+ general purpose technique for data validation. There are two main
+
+24
+00:00:57,860 --> 00:00:59,600
+ areas to this big configuration
+
+25
+00:00:59,600 --> 00:01:02,980
+ object that I want to draw your attention to. At the top, there's the
+
+26
+00:01:02,980 --> 00:01:04,480
+ name and the description.
+
+27
+00:01:04,480 --> 00:01:06,940
+ We're going to come back to those in just a moment. For right now, I
+
+28
+00:01:06,940 --> 00:01:08,640
+ think the more confusing part
+
+29
+00:01:08,640 --> 00:01:12,400
+ is this JSON object right here. So I want to focus on this thing for
+
+30
+00:01:12,400 --> 00:01:13,680
+ just a little bit and make
+
+31
+00:01:13,680 --> 00:01:16,980
+ sure it's super clear how you put this thing together. The easiest
+
+32
+00:01:16,980 --> 00:01:18,480
+ way to understand this is to go
+
+33
+00:01:18,480 --> 00:01:21,720
+ through a example with a rather complex function. So let's imagine
+
+34
+00:01:21,720 --> 00:01:23,120
+ that we need to make one of these
+
+35
+00:01:23,120 --> 00:01:27,530
+ JSON schema specs for a function like this, process data. Now process
+
+36
+00:01:27,530 --> 00:01:28,960
+ data takes in four different
+
+37
+00:01:28,960 --> 00:01:32,680
+ arguments, ID is profile, primary ID and value. And based upon the
+
+38
+00:01:32,680 --> 00:01:34,240
+ example call, each one is going
+
+39
+00:01:34,240 --> 00:01:38,410
+ to take in a different type of data. So to turn this into a JSON
+
+40
+00:01:38,410 --> 00:01:40,640
+ schema that we can use back inside
+
+41
+00:01:40,640 --> 00:01:44,100
+ this larger structure, so basically whatever we want to put right
+
+42
+00:01:44,100 --> 00:01:45,600
+ here, here's exactly what we're
+
+43
+00:01:45,600 --> 00:01:48,160
+ going to do. I'm going to show you the simplest way of doing this.
+
+44
+00:01:48,160 --> 00:01:50,560
+ Step one, we're going to take
+
+45
+00:01:50,560 --> 00:01:53,820
+ our function and specifically the arguments. And we're going to write
+
+46
+00:01:53,820 --> 00:01:55,200
+ out a dictionary of all the
+
+47
+00:01:55,200 --> 00:01:58,880
+ keyword arguments with sample data for each one. So in this case,
+
+48
+00:01:58,880 --> 00:02:00,640
+ process data is going to take an
+
+49
+00:02:00,640 --> 00:02:04,420
+ ID's profile, primary ID and value. So I want to make a dictionary
+
+50
+00:02:04,420 --> 00:02:06,560
+ with exactly those keys. And I
+
+51
+00:02:06,560 --> 00:02:10,380
+ will provide some expected sample data for each of those different
+
+52
+00:02:10,380 --> 00:02:12,400
+ arguments. So IDs would presumably
+
+53
+00:02:12,400 --> 00:02:17,080
+ be listed numbers. I have a dictionary here, a string and a number.
+
+54
+00:02:17,080 --> 00:02:18,560
+ In step two, we're going to
+
+55
+00:02:18,560 --> 00:02:22,070
+ take that dictionary and convert it to JSON. Now I know it already
+
+56
+00:02:22,070 --> 00:02:23,680
+ looks like JSON, but there's one
+
+57
+00:02:23,680 --> 00:02:27,950
+ very important distinction. This is a capital T true, which is used
+
+58
+00:02:27,950 --> 00:02:29,440
+ in Python and JSON, it would
+
+59
+00:02:29,440 --> 00:02:33,830
+ be a lowercase T. So that's really the only conversion step you have
+
+60
+00:02:33,830 --> 00:02:35,360
+ to do, but it is important for
+
+61
+00:02:35,360 --> 00:02:39,660
+ the next step. So in step three, go off to Google, I'm not kidding
+
+62
+00:02:39,660 --> 00:02:41,680
+ here, go off to Google and search
+
+63
+00:02:41,680 --> 00:02:46,490
+ for JSON to JSON schema converter. There's a ton of different tools
+
+64
+00:02:46,490 --> 00:02:48,160
+ out there like this.
+
+65
+00:02:48,160 --> 00:02:52,130
+ These different tools allow you to paste in some JSON data. And based
+
+66
+00:02:52,130 --> 00:02:53,600
+ upon the values in that data,
+
+67
+00:02:53,600 --> 00:02:56,720
+ it will automatically generate a schema for you. So I'm going to
+
+68
+00:02:56,720 --> 00:02:58,880
+ paste in that dictionary that we
+
+69
+00:02:58,880 --> 00:03:02,620
+ just created and turned into JSON. Then I'm going to convert this
+
+70
+00:03:02,620 --> 00:03:05,200
+ thing. And now I've got exactly
+
+71
+00:03:05,200 --> 00:03:08,910
+ what I need to put into my tool schema. So this is the exact object I
+
+72
+00:03:08,910 --> 00:03:10,400
+ would want to use right here
+
+73
+00:03:10,400 --> 00:03:14,480
+ with one exception, we do not need that dollar sign schema statement.
+
+74
+00:03:14,480 --> 00:03:15,600
+ So I would delete that right
+
+75
+00:03:15,600 --> 00:03:20,180
+ there. Finally, step four, we're going to take that output, and we're
+
+76
+00:03:20,180 --> 00:03:21,760
+ going to add a description
+
+77
+00:03:21,760 --> 00:03:24,880
+ to each property. So inside of this properties object right here, I
+
+78
+00:03:24,880 --> 00:03:26,640
+'ve got a property of ID,
+
+79
+00:03:26,640 --> 00:03:29,530
+ primary ID, and the other two that I'm just not listing on this
+
+80
+00:03:29,530 --> 00:03:30,720
+ particular diagram.
+
+81
+00:03:30,720 --> 00:03:34,230
+ For each of these, I'm going to add in a description to describe
+
+82
+00:03:34,230 --> 00:03:35,920
+ exactly what this property or this
+
+83
+00:03:35,920 --> 00:03:40,130
+ argument into the function is supposed to do. So for example, if we
+
+84
+00:03:40,130 --> 00:03:41,840
+ go back to the example of the
+
+85
+00:03:41,840 --> 00:03:45,290
+ get weather spec that I had over here, you'll notice that the JSON
+
+86
+00:03:45,290 --> 00:03:47,360
+ schema, which is that section
+
+87
+00:03:47,360 --> 00:03:51,740
+ right there, the function get weather is expected to receive a
+
+88
+00:03:51,740 --> 00:03:54,000
+ location argument. It has to be a
+
+89
+00:03:54,000 --> 00:03:57,850
+ string. And then we provide a very descriptive or very detailed
+
+90
+00:03:57,850 --> 00:03:59,680
+ description of exactly what this
+
+91
+00:03:59,680 --> 00:04:03,120
+ argument does, and exactly how it fits into the overall tool use.
+
+92
+00:04:03,120 --> 00:04:04,880
+ When you are writing out these
+
+93
+00:04:04,880 --> 00:04:08,650
+ individual property descriptions, and the overall description for the
+
+94
+00:04:08,650 --> 00:04:10,240
+ tool itself, there's a couple
+
+95
+00:04:10,240 --> 00:04:13,690
+ of best practices that you really should follow. First, in the
+
+96
+00:04:13,690 --> 00:04:15,600
+ overall tool description at the very
+
+97
+00:04:15,600 --> 00:04:19,140
+ top, be sure to explain exactly what the tool does, when Claude
+
+98
+00:04:19,140 --> 00:04:21,120
+ should use it, and what kind of data
+
+99
+00:04:21,120 --> 00:04:24,640
+ it returns. We want our tool descriptions to be three to four
+
+100
+00:04:24,640 --> 00:04:26,880
+ sentences long, ideally. If you can't
+
+101
+00:04:26,880 --> 00:04:30,080
+ think of enough text to write out, remember, you can always just take
+
+102
+00:04:30,080 --> 00:04:31,440
+ your function. So for example,
+
+103
+00:04:31,440 --> 00:04:34,940
+ this right here, copy paste it directly into Claude, and ask it to
+
+104
+00:04:34,940 --> 00:04:36,560
+ write out a description for each
+
+105
+00:04:36,560 --> 00:04:39,990
+ the arguments to the function for you. Now, if you want to, go ahead
+
+106
+00:04:39,990 --> 00:04:41,200
+ and try to write out your own
+
+107
+00:04:41,200 --> 00:04:44,970
+ JSON schema for the get current date time function. If you don't want
+
+108
+00:04:44,970 --> 00:04:46,560
+ to put this together, that's
+
+109
+00:04:46,560 --> 00:04:49,740
+ totally fine. I've already written out a schema for you in the cell
+
+110
+00:04:49,740 --> 00:04:51,280
+ right above. So if you expand
+
+111
+00:04:51,280 --> 00:04:54,740
+ that one and scroll down a little bit, you will see that there is a
+
+112
+00:04:54,740 --> 00:04:56,480
+ get current date time schema.
+
+113
+00:04:56,480 --> 00:04:59,420
+ And if you want to take a look at it to get a better idea of how I
+
+114
+00:04:59,420 --> 00:05:00,720
+ structure this thing and the
+
+115
+00:05:00,720 --> 00:05:05,010
+ description of the overall tool, and some of the different arguments.
+
+116
+00:05:05,010 --> 00:05:06,880
+ All right, so that is our
+
+117
+00:05:06,880 --> 00:05:10,870
+ second step. We wrote out a JSON schema. So now the next thing we
+
+118
+00:05:10,870 --> 00:05:12,560
+ need to do is call Claude and
+
+119
+00:05:12,560 --> 00:05:15,990
+ include the schema with it. So Claude understands that this tool is
+
+120
+00:05:15,990 --> 00:05:17,120
+ available for use.

@@ -1,0 +1,335 @@
+1
+00:00:00,000 --> 00:00:02,850
+ Now that we have seen a demonstration of computer use, let's get a
+
+2
+00:00:02,850 --> 00:00:04,000
+ better understanding of how
+
+3
+00:00:04,000 --> 00:00:07,080
+ computer use actually works behind the scenes. To help you understand
+
+4
+00:00:07,080 --> 00:00:08,000
+ computer use, we're going
+
+5
+00:00:08,000 --> 00:00:11,800
+ to first get a quick reminder on how tool use works with Claude. So
+
+6
+00:00:11,800 --> 00:00:13,120
+ whenever we want to use a tool,
+
+7
+00:00:13,120 --> 00:00:17,120
+ we will make a request off to Claude including a user message and some
+
+8
+00:00:17,120 --> 00:00:18,960
+ tool schema. This tool schema
+
+9
+00:00:18,960 --> 00:00:22,190
+ describes some additional functionality that we want to expose to Cl
+
+10
+00:00:22,190 --> 00:00:23,360
+aude. So in this example,
+
+11
+00:00:23,360 --> 00:00:26,830
+ I might send across a tool schema of something like get weather that
+
+12
+00:00:26,830 --> 00:00:28,160
+ would presumably allow Claude
+
+13
+00:00:28,160 --> 00:00:30,800
+ to affect some weather in a particular location like maybe San
+
+14
+00:00:30,800 --> 00:00:33,200
+ Francisco. Claude is going to take a
+
+15
+00:00:33,200 --> 00:00:36,100
+ look at the user's message and realize that it can't really answer
+
+16
+00:00:36,100 --> 00:00:37,120
+ the question by itself,
+
+17
+00:00:37,120 --> 00:00:40,740
+ so it's going to decide to use that get weather tool. To use the tool
+
+18
+00:00:40,740 --> 00:00:42,320
+, Claude will respond with a
+
+19
+00:00:42,320 --> 00:00:46,460
+ tool use part. So this will have a tool use ID, a name, and some
+
+20
+00:00:46,460 --> 00:00:48,160
+ input that it wants to feed
+
+21
+00:00:48,160 --> 00:00:51,120
+ into the tool. In this case, it would probably be a location of San
+
+22
+00:00:51,120 --> 00:00:53,680
+ Francisco. Then our server
+
+23
+00:00:53,680 --> 00:00:56,750
+ is going to have some amount of code written by you and me that will
+
+24
+00:00:56,750 --> 00:00:58,080
+ receive that location and
+
+25
+00:00:58,080 --> 00:01:01,280
+ then return the current weather at that spot. We're then going to
+
+26
+00:01:01,280 --> 00:01:02,960
+ take that result and send it back
+
+27
+00:01:02,960 --> 00:01:07,300
+ to Claude inside of a tool result part. So we can summarize this entire
+
+28
+00:01:07,300 --> 00:01:08,880
+ process in a diagram like
+
+29
+00:01:08,880 --> 00:01:12,150
+ this. We initially send Claude some kind of question and a list of
+
+30
+00:01:12,150 --> 00:01:14,400
+ tools. Claude decides to use a tool.
+
+31
+00:01:14,400 --> 00:01:17,760
+ We run some code or do something on Claude's behalf and then send the
+
+32
+00:01:17,760 --> 00:01:19,040
+ result back to Claude.
+
+33
+00:01:19,040 --> 00:01:22,540
+ It turns out that computer use follows the exact same flow because
+
+34
+00:01:22,540 --> 00:01:23,600
+ computer use itself
+
+35
+00:01:23,600 --> 00:01:27,110
+ is actually implemented with this exact same tool system. So here's
+
+36
+00:01:27,110 --> 00:01:28,640
+ how computer use actually
+
+37
+00:01:28,640 --> 00:01:32,110
+ works. We send a request off to Claude that includes a very special
+
+38
+00:01:32,110 --> 00:01:33,920
+ tool schema. The schema we send is
+
+39
+00:01:33,920 --> 00:01:36,780
+ very small. It's exactly what you see on the left hand side and it
+
+40
+00:01:36,780 --> 00:01:38,080
+ doesn't match the typical
+
+41
+00:01:38,080 --> 00:01:41,610
+ structure of a tool schema. Behind the scenes, this schema will be
+
+42
+00:01:41,610 --> 00:01:43,360
+ expanded into a much, much larger
+
+43
+00:01:43,360 --> 00:01:46,280
+ structure like the one you see on the right. And this larger
+
+44
+00:01:46,280 --> 00:01:48,240
+ structure is what actually gets fed
+
+45
+00:01:48,240 --> 00:01:52,490
+ into Claude. This large schema tells Claude that it can call an action
+
+46
+00:01:52,490 --> 00:01:54,000
+ function. And that the action
+
+47
+00:01:54,000 --> 00:01:58,140
+ function takes arguments like mouse move, left click, screenshot, and
+
+48
+00:01:58,140 --> 00:01:59,840
+ more. Claude might then decide
+
+49
+00:01:59,840 --> 00:02:03,940
+ to make use of that tool in some way. So it will send a tool use part
+
+50
+00:02:03,940 --> 00:02:05,520
+ back to us. Remember what we
+
+51
+00:02:05,520 --> 00:02:08,900
+ saw a moment ago with the get weather function. Whenever Claude decides
+
+52
+00:02:08,900 --> 00:02:10,240
+ to use a tool, it is up to
+
+53
+00:02:10,240 --> 00:02:13,640
+ us, the developers, to actually fulfill Claude's tool use request in
+
+54
+00:02:13,640 --> 00:02:15,840
+ some way. So to simulate a
+
+55
+00:02:15,840 --> 00:02:19,280
+ computing environment for Claude, we can set up a Docker container
+
+56
+00:02:19,280 --> 00:02:20,800
+ running some program that can
+
+57
+00:02:20,800 --> 00:02:24,790
+ programmatically execute key presses and mouse movements. Once we
+
+58
+00:02:24,790 --> 00:02:26,480
+ execute the requested key press
+
+59
+00:02:26,480 --> 00:02:29,660
+ or mouse movement, we then send a response back to Claude. So to
+
+60
+00:02:29,660 --> 00:02:31,440
+ summarize, this is exactly what's
+
+61
+00:02:31,440 --> 00:02:34,740
+ going on behind the scenes with computer use. Claude isn't actually
+
+62
+00:02:34,740 --> 00:02:36,800
+ directly manipulating a computer.
+
+63
+00:02:36,800 --> 00:02:41,040
+ Instead, computer use is implemented using the tool system, and it is
+
+64
+00:02:41,040 --> 00:02:42,080
+ up to us to provide the
+
+65
+00:02:42,080 --> 00:02:45,130
+ actual computing environment. The last thing I'd like to do is tell
+
+66
+00:02:45,130 --> 00:02:46,160
+ you how you can get started
+
+67
+00:02:46,160 --> 00:02:49,370
+ with computer use on your own. Luckily, you do not have to create
+
+68
+00:02:49,370 --> 00:02:50,880
+ that Docker container from
+
+69
+00:02:50,880 --> 00:02:54,430
+ scratch on your own. Anthropic has already implemented a reference
+
+70
+00:02:54,430 --> 00:02:56,400
+ implementation. This is a Docker
+
+71
+00:02:56,400 --> 00:03:00,000
+ container that already contains code to receive tool request from Cl
+
+72
+00:03:00,000 --> 00:03:01,280
+aude and execute programmatic
+
+73
+00:03:01,280 --> 00:03:04,640
+ mouse movements and key presses inside of the container. I've
+
+74
+00:03:04,640 --> 00:03:06,000
+ provided a link to the reference
+
+75
+00:03:06,000 --> 00:03:09,710
+ implementation on the left hand side. Setting up this implementation
+
+76
+00:03:09,710 --> 00:03:11,280
+ is really easy. All you need to
+
+77
+00:03:11,280 --> 00:03:14,230
+ do is get a Docker implementation. You might already have one
+
+78
+00:03:14,230 --> 00:03:16,800
+ installed. You then also need a local AWS
+
+79
+00:03:16,800 --> 00:03:20,230
+ profile. And once you have both of those, you'll execute a simple
+
+80
+00:03:20,230 --> 00:03:21,680
+ Docker command. And that's going
+
+81
+00:03:21,680 --> 00:03:24,910
+ to give you access to the same interface I showed you just a moment
+
+82
+00:03:24,910 --> 00:03:26,240
+ ago. You can then chat directly
+
+83
+00:03:26,240 --> 00:03:29,130
+ with Claude on the left hand side of the screen and test out Claude's
+
+84
+00:03:29,130 --> 00:03:30,720
+ computer use functionality.

@@ -1,0 +1,63 @@
+{
+  "section": "Prompt engineering techniques",
+  "title": "Being specific",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289165",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619654%2F05_-_003_-_Being_Specific_00.1748619653960.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619654%2F05_-_003_-_Being_Specific_05.1748619654657.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619655%2F05_-_003_-_Being_Specific_18.1748619655213.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289165#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_PWLna2tJ_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>When working with Claude, one of the most effective ways to improve your results is to be specific about what you want. Instead of leaving everything up to the model's interpretation, you can provide clear guidelines or steps that direct Claude toward the kind of output you're looking for.</p>\n<p>Think about it this way: if you ask Claude to \"write a short story about a character who discovers a hidden talent,\" Claude could go in countless directions. The story might be 200 words or 2,000 words. It might have one character or five. It might focus on comedy or drama. Without guidance, you're rolling the dice on what you'll get.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619654%2F05_-_003_-_Being_Specific_00.1748619653960.png\"/>\n<h2>Two Types of Guidelines</h2>\n<p>There are two main approaches to being specific in your prompts, and you'll often see them used together in professional applications.</p>\n<h3>Quality Guidelines</h3>\n<p>The first type focuses on listing qualities that your output should have. These guidelines control attributes like:</p>\n<ul>\n<li>Length constraints (keep under 1,000 words)</li>\n<li>Structural requirements (include a clear action that reveals the character's talent)</li>\n<li>Content specifications (include at least one supporting character)</li>\n</ul>\n<h3>Process Steps</h3>\n<p>The second type provides specific steps for the model to follow. This approach makes Claude think through different options and considerations before generating the final response. For example:</p>\n<ol>\n<li>Brainstorm 3 talents that would create dramatic tension</li>\n<li>Pick the most interesting talent</li>\n<li>Outline a pivotal scene that reveals the talent</li>\n<li>Brainstorm 3 supporting character types that could increase the impact of this discovery</li>\n</ol>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619654%2F05_-_003_-_Being_Specific_05.1748619654657.png\"/>\n<h2>Real-World Results</h2>\n<p>The impact of being specific can be dramatic. In testing a meal planning prompt, adding guidelines improved the evaluation score from 3.92 to 7.86 - more than doubling the quality of the output. Here's what that looked like in practice:</p>\n<pre><code>Generate a one-day meal plan for an athlete that meets their dietary restrictions.\n\n- Height: {prompt_inputs[\"height\"]}\n- Weight: {prompt_inputs[\"weight\"]}\n- Goal: {prompt_inputs[\"goal\"]}\n- Dietary restrictions: {prompt_inputs[\"restrictions\"]}\n\nGuidelines:\n1. Include accurate daily calorie amount\n2. Show protein, fat, and carb amounts\n3. Specify when to eat each meal\n4. Use only foods that fit restrictions\n5. List all portion sizes in grams\n6. Keep budget-friendly if mentioned</code></pre>\n<h2>When to Use Each Approach</h2>\n<p>Quality guidelines work well for almost any prompt you write. They're your baseline for ensuring consistent, useful output.</p>\n<p>Process steps are particularly valuable when you're dealing with:</p>\n<ul>\n<li>Troubleshooting complex problems</li>\n<li>Decision making scenarios</li>\n<li>Critical thinking tasks</li>\n<li>Situations where you want Claude to consider multiple perspectives</li>\n</ul>\n<p>For example, if you're asking Claude to analyze why a sales team's performance dropped 30% last quarter, you might want to force it to consider market conditions, individual performance, organizational changes, and customer feedback - areas it might not naturally explore without specific direction.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619655%2F05_-_003_-_Being_Specific_18.1748619655213.png\"/>\n<p>The key is recognizing that Claude, like any tool, works better when you give it clear instructions about both what you want and how to get there. Being specific isn't about micromanaging the AI - it's about setting up the conditions for success.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_PWLna2tJ_Akyo8gQO_div",
+    "botr_PWLna2tJ_Akyo8gQO_div_jwpsrv",
+    "botr_PWLna2tJ_Akyo8gQO_div_gapro",
+    "botr_PWLna2tJ_Akyo8gQO_div_related"
+  ],
+  "duration": 314.4666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/H2MzO6NX.srt",
+    "https://cdn.jwplayer.com/tracks/sB5wPHDG.srt",
+    "https://cdn.jwplayer.com/tracks/kyvGyZEf.srt",
+    "https://cdn.jwplayer.com/tracks/iJ0jmYFe.srt",
+    "https://cdn.jwplayer.com/tracks/92bka02K.srt",
+    "https://cdn.jwplayer.com/tracks/H5mdbmiS.srt",
+    "https://cdn.jwplayer.com/tracks/CaDvAxd0.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/H2MzO6NX.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

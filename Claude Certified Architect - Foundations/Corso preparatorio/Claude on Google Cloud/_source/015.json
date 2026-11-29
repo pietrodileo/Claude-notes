@@ -1,0 +1,45 @@
+{
+  "section": "Accessing Claude with the API",
+  "title": "Structured data exercise",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289152",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 439px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [],
+  "links": [],
+  "videos": [
+    {
+      "id": "botr_KlhmeXCY_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "",
+  "videoIds": [
+    "botr_KlhmeXCY_Akyo8gQO_div",
+    "botr_KlhmeXCY_Akyo8gQO_div_jwpsrv",
+    "botr_KlhmeXCY_Akyo8gQO_div_gapro",
+    "botr_KlhmeXCY_Akyo8gQO_div_related"
+  ],
+  "duration": 297.3666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/M1fkwZcY.srt",
+    "https://cdn.jwplayer.com/tracks/UBJwAaQs.srt",
+    "https://cdn.jwplayer.com/tracks/QsuGMhDZ.srt",
+    "https://cdn.jwplayer.com/tracks/TXdV27x0.srt",
+    "https://cdn.jwplayer.com/tracks/PARCb6Ch.srt",
+    "https://cdn.jwplayer.com/tracks/irtqLYBh.srt",
+    "https://cdn.jwplayer.com/tracks/8raLolX4.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/M1fkwZcY.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

@@ -1,0 +1,795 @@
+1
+00:00:00,000 --> 00:00:02,600
+ Last major focus we're gonna have inside of our MCP server
+
+2
+00:00:02,600 --> 00:00:04,320
+ is going to be on prompts.
+
+3
+00:00:04,320 --> 00:00:06,520
+ Once again, just like we did with resources,
+
+4
+00:00:06,520 --> 00:00:09,280
+ we're going to implement a small feature inside of our project
+
+5
+00:00:09,280 --> 00:00:10,520
+ and we're going to use this feature
+
+6
+00:00:10,520 --> 00:00:12,480
+ to understand what prompts are all about,
+
+7
+00:00:12,480 --> 00:00:14,800
+ just like we did with resources a moment ago.
+
+8
+00:00:14,800 --> 00:00:15,920
+ Let me tell you about the feature
+
+9
+00:00:15,920 --> 00:00:17,840
+ we're gonna add into our program.
+
+10
+00:00:17,840 --> 00:00:21,280
+ We're going to add in support for slash commands.
+
+11
+00:00:21,280 --> 00:00:24,560
+ So for example, I want to have a format command.
+
+12
+00:00:24,560 --> 00:00:25,880
+ I've got some screenshots over here
+
+13
+00:00:25,880 --> 00:00:27,280
+ of how it's going to work.
+
+14
+00:00:27,280 --> 00:00:28,880
+ Whenever a user types in a slash,
+
+15
+00:00:28,880 --> 00:00:30,640
+ we're going to list out some number of commands
+
+16
+00:00:30,640 --> 00:00:32,840
+ that are supported by our application.
+
+17
+00:00:32,840 --> 00:00:34,560
+ For right now, we're gonna have just one command
+
+18
+00:00:34,560 --> 00:00:35,760
+ called format.
+
+19
+00:00:35,760 --> 00:00:37,280
+ So if I type in just slash,
+
+20
+00:00:37,280 --> 00:00:39,480
+ I should see a little autocomplete right here
+
+21
+00:00:39,480 --> 00:00:42,400
+ and the only autocomplete option should be format.
+
+22
+00:00:42,400 --> 00:00:44,280
+ If I then select format,
+
+23
+00:00:44,280 --> 00:00:47,440
+ I should be prompted to add in some document ID after it.
+
+24
+00:00:47,440 --> 00:00:49,200
+ So one of our different document names
+
+25
+00:00:49,200 --> 00:00:52,000
+ like report.pdf or whatever else.
+
+26
+00:00:52,000 --> 00:00:54,400
+ Then whenever user runs this command,
+
+27
+00:00:54,400 --> 00:00:58,120
+ the goal is to get Claude to reformat this document
+
+28
+00:00:58,120 --> 00:01:00,120
+ using a markdown syntax.
+
+29
+00:01:00,120 --> 00:01:02,840
+ So in other words, take the plain string that we have
+
+30
+00:01:02,840 --> 00:01:04,880
+ without any special formatting tied to it
+
+31
+00:01:04,880 --> 00:01:07,080
+ inside of each of our documents right now.
+
+32
+00:01:07,080 --> 00:01:09,880
+ Remember inside of our MCP server,
+
+33
+00:01:09,880 --> 00:01:12,720
+ our current document content is just plain text.
+
+34
+00:01:12,720 --> 00:01:14,280
+ We want to feed this into Claude
+
+35
+00:01:14,280 --> 00:01:16,400
+ and somehow get Claude to rewrite it
+
+36
+00:01:16,400 --> 00:01:18,320
+ using markdown syntax.
+
+37
+00:01:18,320 --> 00:01:20,400
+ So I would expect to see some output like this,
+
+38
+00:01:20,400 --> 00:01:23,120
+ something that says I'll help you reformat the document.
+
+39
+00:01:23,120 --> 00:01:24,800
+ Claude is then going to use a tool
+
+40
+00:01:24,800 --> 00:01:26,360
+ to read the contents of the document
+
+41
+00:01:26,360 --> 00:01:28,280
+ and then finally inside the final response,
+
+42
+00:01:28,280 --> 00:01:30,400
+ I want to see the content of that document
+
+43
+00:01:30,400 --> 00:01:33,240
+ rewritten down here in markdown syntax.
+
+44
+00:01:33,240 --> 00:01:34,720
+ Now, there is something interesting
+
+45
+00:01:34,720 --> 00:01:36,800
+ about this feature that I want to point out.
+
+46
+00:01:36,800 --> 00:01:38,280
+ The real core of this feature,
+
+47
+00:01:38,280 --> 00:01:39,680
+ like the real goal here,
+
+48
+00:01:39,680 --> 00:01:42,840
+ is to allow a user to reformat a document
+
+49
+00:01:42,840 --> 00:01:44,840
+ into markdown syntax.
+
+50
+00:01:44,840 --> 00:01:46,000
+ And that is an operation
+
+51
+00:01:46,000 --> 00:01:48,520
+ that actually doesn't require you and I,
+
+52
+00:01:48,520 --> 00:01:51,680
+ the developers, to write out any code to implement.
+
+53
+00:01:51,680 --> 00:01:52,600
+ What do I mean by that?
+
+54
+00:01:52,600 --> 00:01:55,640
+ Well, a user can already launch our CLI
+
+55
+00:01:55,640 --> 00:01:57,840
+ and say something like reformat
+
+56
+00:01:57,840 --> 00:02:02,840
+ the report.media file in markdown syntax.
+
+57
+00:02:02,840 --> 00:02:06,760
+ A user can already do this, no issue whatsoever.
+
+58
+00:02:06,760 --> 00:02:08,960
+ And Claude is going to do a reasonable job of it.
+
+59
+00:02:08,960 --> 00:02:10,920
+ It's going to take the contents of our document
+
+60
+00:02:10,920 --> 00:02:12,840
+ and reformat it into markdown.
+
+61
+00:02:12,840 --> 00:02:13,640
+ As you can see right here,
+
+62
+00:02:13,640 --> 00:02:15,520
+ it worked entirely perfectly.
+
+63
+00:02:15,520 --> 00:02:17,800
+ So what are we really doing with this feature?
+
+64
+00:02:17,800 --> 00:02:19,120
+ Well, the thought process here
+
+65
+00:02:19,120 --> 00:02:21,240
+ is that if we just left this up to users
+
+66
+00:02:21,240 --> 00:02:23,360
+ and allowed them to manually type in something
+
+67
+00:02:23,360 --> 00:02:25,280
+ like convert this to markdown,
+
+68
+00:02:25,280 --> 00:02:27,480
+ they might get a okay result,
+
+69
+00:02:27,480 --> 00:02:29,360
+ but they might get much better result
+
+70
+00:02:29,360 --> 00:02:31,320
+ if they had a really strong prompt
+
+71
+00:02:31,320 --> 00:02:33,960
+ that is custom tailored for this particular scenario
+
+72
+00:02:33,960 --> 00:02:36,240
+ of converting a document into markdown.
+
+73
+00:02:36,240 --> 00:02:38,080
+ So a user might be a lot happier
+
+74
+00:02:38,080 --> 00:02:41,720
+ if you and I sat down as the MCP server authors
+
+75
+00:02:41,720 --> 00:02:44,000
+ and wrote out and tested and emailed
+
+76
+00:02:44,000 --> 00:02:45,160
+ and went through the entire process
+
+77
+00:02:45,160 --> 00:02:48,520
+ of developing a really thorough, fantastic prompt,
+
+78
+00:02:48,520 --> 00:02:50,600
+ like the one you see on the right hand side.
+
+79
+00:02:50,600 --> 00:02:52,120
+ So again, just repeat.
+
+80
+00:02:52,120 --> 00:02:55,280
+ Yes, a user can execute this entire workflow on their own,
+
+81
+00:02:55,280 --> 00:02:57,920
+ but if they use this fancy prompt over here, instead,
+
+82
+00:02:57,920 --> 00:03:00,400
+ well, I think they would be all the better.
+
+83
+00:03:00,400 --> 00:03:02,720
+ This is the real goal of the prompts feature
+
+84
+00:03:02,720 --> 00:03:04,520
+ inside of MCP servers.
+
+85
+00:03:04,520 --> 00:03:06,600
+ The thought here is that ahead of time,
+
+86
+00:03:06,600 --> 00:03:09,280
+ we can define a set of prompts inside of our server
+
+87
+00:03:09,280 --> 00:03:11,680
+ that are custom tailored to whatever our server
+
+88
+00:03:11,680 --> 00:03:13,400
+ is really specialized to do.
+
+89
+00:03:13,400 --> 00:03:16,640
+ In our case, our server is all about managing documents,
+
+90
+00:03:16,640 --> 00:03:19,160
+ reading documents, editing documents, and so on.
+
+91
+00:03:19,160 --> 00:03:21,680
+ So we might decide to add in a set of prompts
+
+92
+00:03:21,680 --> 00:03:25,000
+ that are very high quality, that have been evaled and tested,
+
+93
+00:03:25,000 --> 00:03:26,760
+ and we know that they work in a wide variety
+
+94
+00:03:26,760 --> 00:03:27,960
+ of different scenarios.
+
+95
+00:03:27,960 --> 00:03:30,480
+ We can then expose these prompts for use
+
+96
+00:03:30,480 --> 00:03:32,440
+ inside of any client application,
+
+97
+00:03:32,440 --> 00:03:35,360
+ like the CLI app that we are putting together right now.
+
+98
+00:03:35,360 --> 00:03:36,360
+ Now, one thing I want to point out here
+
+99
+00:03:36,360 --> 00:03:38,400
+ is that we could develop this prompt
+
+100
+00:03:38,400 --> 00:03:41,480
+ and just put it directly into our CLI code base.
+
+101
+00:03:41,480 --> 00:03:42,400
+ That is totally possible.
+
+102
+00:03:42,400 --> 00:03:43,880
+ We could do that, obviously.
+
+103
+00:03:43,880 --> 00:03:46,920
+ But again, the thought here is that your MCP server
+
+104
+00:03:46,920 --> 00:03:49,480
+ that might specialize in some particular task
+
+105
+00:03:49,480 --> 00:03:51,160
+ might expose some number of prompts
+
+106
+00:03:51,160 --> 00:03:52,800
+ so that people can just come and use
+
+107
+00:03:52,800 --> 00:03:56,000
+ without having to worry about developing them ahead of time.
+
+108
+00:03:56,000 --> 00:03:58,120
+ To define a prompt inside of our MCP server,
+
+109
+00:03:58,120 --> 00:03:59,560
+ we're going to write out a little bit of syntax,
+
+110
+00:03:59,560 --> 00:04:01,600
+ very similar to the tools and resources
+
+111
+00:04:01,600 --> 00:04:02,840
+ we have already put together.
+
+112
+00:04:02,840 --> 00:04:04,600
+ We will use the prompt decorator.
+
+113
+00:04:04,600 --> 00:04:06,400
+ We will add a name to the prompt,
+
+114
+00:04:06,400 --> 00:04:08,520
+ and optionally a description as well.
+
+115
+00:04:08,520 --> 00:04:11,240
+ Then, whenever the client asks for this prompt,
+
+116
+00:04:11,240 --> 00:04:12,880
+ we'll send back a list of messages.
+
+117
+00:04:12,880 --> 00:04:15,600
+ These are actual user and assistant messages.
+
+118
+00:04:15,600 --> 00:04:16,720
+ So we can take the messages
+
+119
+00:04:16,720 --> 00:04:19,320
+ and send them off to Claude directly.
+
+120
+00:04:19,320 --> 00:04:20,800
+ All right, so let's go over to our server,
+
+121
+00:04:20,800 --> 00:04:23,320
+ and we're going to try putting together our own prompt.
+
+122
+00:04:23,320 --> 00:04:24,520
+ And just like you see right here,
+
+123
+00:04:24,520 --> 00:04:26,680
+ it's going to be all about taking the contents of a document
+
+124
+00:04:26,680 --> 00:04:29,440
+ and somehow rewriting it in Markdown format.
+
+125
+00:04:29,440 --> 00:04:31,920
+ Okay, so back inside my editor,
+
+126
+00:04:31,920 --> 00:04:34,960
+ I'm going to find my MCP server file.
+
+127
+00:04:34,960 --> 00:04:36,920
+ I'm going to go down a little bit
+
+128
+00:04:36,920 --> 00:04:39,760
+ to the comment about rewriting a document
+
+129
+00:04:39,760 --> 00:04:41,240
+ in Markdown format.
+
+130
+00:04:41,240 --> 00:04:43,600
+ I'll delete that to do,
+
+131
+00:04:43,600 --> 00:04:46,480
+ and then I'll add in a MCP prompt,
+
+132
+00:04:46,480 --> 00:04:48,000
+ the name of format,
+
+133
+00:04:49,400 --> 00:04:51,720
+ and a description of rewrites
+
+134
+00:04:51,720 --> 00:04:56,440
+ the contents of the document in Markdown format.
+
+135
+00:04:56,440 --> 00:05:02,080
+ I'll then add in an actual implementation.
+
+136
+00:05:02,080 --> 00:05:04,400
+ So format document.
+
+137
+00:05:04,400 --> 00:05:07,360
+ I'm going to receive as an argument a doc ID,
+
+138
+00:05:07,360 --> 00:05:10,120
+ and then optionally we can add in a field description here
+
+139
+00:05:10,120 --> 00:05:13,360
+ as well, just like we did with our tool earlier on.
+
+140
+00:05:13,360 --> 00:05:15,640
+ So I can optionally add in a field
+
+141
+00:05:15,640 --> 00:05:20,640
+ with a description of ID of the document to format.
+
+142
+00:05:20,640 --> 00:05:24,200
+ And I'm also going to add in a type annotation of string,
+
+143
+00:05:24,200 --> 00:05:26,080
+ just to make sure that's really clear as well.
+
+144
+00:05:26,080 --> 00:05:26,960
+ From this function,
+
+145
+00:05:26,960 --> 00:05:31,160
+ we are going to return a list of messages.
+
+146
+00:05:31,160 --> 00:05:33,960
+ I'm going to make sure I add in an import
+
+147
+00:05:33,960 --> 00:05:36,600
+ for this base thing at the top right away.
+
+148
+00:05:36,600 --> 00:05:39,600
+ So right underneath the existing MCP server import,
+
+149
+00:05:39,600 --> 00:05:44,600
+ I will add in from MCP server fast MCP prompts import base.
+
+150
+00:05:46,640 --> 00:05:49,000
+ Then back down at the bottom.
+
+151
+00:05:49,000 --> 00:05:50,480
+ Inside of here, we're going to define
+
+152
+00:05:50,480 --> 00:05:53,840
+ our very well tested, very well-evalmed prompt.
+
+153
+00:05:53,840 --> 00:05:55,520
+ I wrote a prompt out ahead of time.
+
+154
+00:05:55,520 --> 00:05:57,960
+ I'm going to paste it in like so.
+
+155
+00:05:57,960 --> 00:05:59,520
+ So this prompt is just asking Claude
+
+156
+00:05:59,520 --> 00:06:01,920
+ to take in a document ID.
+
+157
+00:06:01,920 --> 00:06:03,800
+ Implicitly, we are kind of asking Claude
+
+158
+00:06:03,800 --> 00:06:05,600
+ to fetch the document ID's contents
+
+159
+00:06:05,600 --> 00:06:07,320
+ using the read document tool.
+
+160
+00:06:07,320 --> 00:06:08,760
+ And then after getting that document,
+
+161
+00:06:08,760 --> 00:06:10,920
+ just go ahead and rewrite it with Markdown syntax.
+
+162
+00:06:10,920 --> 00:06:12,880
+ And finally, after rewriting it,
+
+163
+00:06:12,880 --> 00:06:15,400
+ edit the document as well to save those updates
+
+164
+00:06:15,400 --> 00:06:16,560
+ inside of our server.
+
+165
+00:06:16,560 --> 00:06:20,880
+ Now, after defining this prompt,
+
+166
+00:06:20,880 --> 00:06:23,400
+ we're then going to return a list of messages.
+
+167
+00:06:23,400 --> 00:06:26,320
+ So down here, I'm going to return a list
+
+168
+00:06:26,320 --> 00:06:29,040
+ with base user message.
+
+169
+00:06:29,040 --> 00:06:31,000
+ And I'm going to feed in our prompt
+
+170
+00:06:31,000 --> 00:06:33,560
+ that we just wrote out to it like so.
+
+171
+00:06:33,560 --> 00:06:35,080
+ Now I'm going to save this file.
+
+172
+00:06:35,080 --> 00:06:38,320
+ And then let's go start up our MCP development inspector
+
+173
+00:06:38,320 --> 00:06:41,040
+ and test out this prompt from that interface.
+
+174
+00:06:41,040 --> 00:06:43,840
+ So at my terminal, I'll run that same command again
+
+175
+00:06:43,840 --> 00:06:46,920
+ and then navigate to that address inside of my browser.
+
+176
+00:06:46,920 --> 00:06:48,960
+ I'll make sure I connect to my server.
+
+177
+00:06:48,960 --> 00:06:51,160
+ I'll then find the prompts section.
+
+178
+00:06:51,160 --> 00:06:52,520
+ I'm going to list out all the different prompts
+
+179
+00:06:52,520 --> 00:06:53,600
+ that are available to us.
+
+180
+00:06:53,600 --> 00:06:57,240
+ And at this point in time, we have one prompt, just format.
+
+181
+00:06:57,240 --> 00:06:59,040
+ So I'll click on format and then I have to enter
+
+182
+00:06:59,040 --> 00:07:01,280
+ in a document ID right here.
+
+183
+00:07:01,280 --> 00:07:04,880
+ Let's, this time around, maybe we'll put in a document ID
+
+184
+00:07:04,880 --> 00:07:08,360
+ of how about Outlook.pdf.
+
+185
+00:07:09,320 --> 00:07:13,240
+ So I'll put that in and then get prompt.
+
+186
+00:07:13,240 --> 00:07:15,360
+ And then here is our list of messages.
+
+187
+00:07:15,360 --> 00:07:17,240
+ So these have been put together ahead of time.
+
+188
+00:07:17,240 --> 00:07:19,320
+ I've got one message part here.
+
+189
+00:07:19,320 --> 00:07:22,960
+ So a text part with our full prompt right there.
+
+190
+00:07:22,960 --> 00:07:26,480
+ We could see that the document ID was interpolated into it.
+
+191
+00:07:26,480 --> 00:07:27,760
+ So now that we have these messages,
+
+192
+00:07:27,760 --> 00:07:30,560
+ we can take them and send them off to bedrock.
+
+193
+00:07:30,560 --> 00:07:31,800
+ And hopefully we're going to get back
+
+194
+00:07:31,800 --> 00:07:33,960
+ some appropriate kind of response.
+
+195
+00:07:33,960 --> 00:07:37,080
+ So once again, the entire idea here behind these prompts
+
+196
+00:07:37,080 --> 00:07:39,400
+ we might implement inside of our MCP server
+
+197
+00:07:39,400 --> 00:07:40,840
+ is that the prompts we are defining
+
+198
+00:07:40,840 --> 00:07:43,280
+ are going to be well tested, well evaled,
+
+199
+00:07:43,280 --> 00:07:45,800
+ really specialized to one particular use case.

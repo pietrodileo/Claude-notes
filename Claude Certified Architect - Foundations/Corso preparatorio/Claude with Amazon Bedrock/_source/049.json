@@ -1,0 +1,109 @@
+{
+  "section": "Retrieval Augmented Generation",
+  "title": "A multi-search RAG pipeline",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276779",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 439px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559538%2F09_-_007_-_A_Multi-Search_RAG_Pipeline_00.1748559537903.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559538%2F09_-_007_-_A_Multi-Search_RAG_Pipeline_01.1748559538475.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559539%2F09_-_007_-_A_Multi-Search_RAG_Pipeline_02.1748559538996.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559539%2F09_-_007_-_A_Multi-Search_RAG_Pipeline_04.1748559539431.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559540%2F09_-_007_-_A_Multi-Search_RAG_Pipeline_05.1748559539898.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559540%2F09_-_007_-_A_Multi-Search_RAG_Pipeline_06.1748559540379.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559541%2F09_-_007_-_A_Multi-Search_RAG_Pipeline_07.1748559540941.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559541%2F09_-_007_-_A_Multi-Search_RAG_Pipeline_08.1748559541399.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559542%2F09_-_007_-_A_Multi-Search_RAG_Pipeline_11.1748559541923.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559542%2F09_-_007_-_A_Multi-Search_RAG_Pipeline_16.1748559542347.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559543%2F09_-_007_-_A_Multi-Search_RAG_Pipeline_18.1748559542925.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276779#"
+    },
+    {
+      "text": "005_hybrid_completed.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745959129/005_hybrid_completed.ipynb"
+    },
+    {
+      "text": "005_hybrid.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745959129/005_hybrid.ipynb"
+    },
+    {
+      "text": "report.md\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745959129/report.md"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_YEOigr13_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>When you have both semantic search (vector embeddings) and lexical search (BM25) working independently, the next step is combining them into a unified search pipeline. This hybrid approach leverages the strengths of both methods to deliver more accurate results.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559538%2F09_-_007_-_A_Multi-Search_RAG_Pipeline_00.1748559537903.png\"/>\n<h2>Building a Unified Interface</h2>\n<p>Both search implementations share nearly identical APIs - they both have <code>add_document()</code> and <code>search()</code> methods. This consistency makes it straightforward to wrap them in a single <code>Retriever</code> class that coordinates between the two approaches.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559538%2F09_-_007_-_A_Multi-Search_RAG_Pipeline_01.1748559538475.png\"/>\n<p>The Retriever acts as a coordinator that:</p>\n<ul>\n<li>Receives a user's question</li>\n<li>Forwards it to both the VectorIndex and BM25Index</li>\n<li>Collects results from both systems</li>\n<li>Merges the results using a ranking algorithm</li>\n</ul>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559539%2F09_-_007_-_A_Multi-Search_RAG_Pipeline_02.1748559538996.png\"/>\n<h2>Reciprocal Rank Fusion</h2>\n<p>The challenge lies in merging results from different search methods. Each system returns results with different scoring mechanisms, so you can't simply combine scores directly. Instead, we use a technique called Reciprocal Rank Fusion (RRF).</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559539%2F09_-_007_-_A_Multi-Search_RAG_Pipeline_04.1748559539431.png\"/>\n<p>Here's how RRF works with a practical example. Suppose your VectorIndex returns results ranked as: Section 2, Section 7, Section 6. Meanwhile, your BM25Index returns: Section 6, Section 2, Section 7.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559540%2F09_-_007_-_A_Multi-Search_RAG_Pipeline_05.1748559539898.png\"/>\n<p>To merge these results, you create a combined table showing each text chunk's rank from both systems:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559540%2F09_-_007_-_A_Multi-Search_RAG_Pipeline_06.1748559540379.png\"/>\n<p>The RRF formula calculates a score for each document:</p>\n<pre><code>RRF_score(d) = Σ(1 / (k + rank_i(d)))</code></pre>\n<p>Where <code>k</code> is a constant (typically 60, though 1 works well for clearer results) and <code>rank_i(d)</code> is the rank of document <code>d</code> in the i-th ranking system.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559541%2F09_-_007_-_A_Multi-Search_RAG_Pipeline_07.1748559540941.png\"/>\n<p>For each text chunk, you calculate:</p>\n<ul>\n<li>Section 2: 1.0/(1+1) + 1.0/(1+2) = 0.833</li>\n<li>Section 7: 1.0/(1+2) + 1.0/(1+3) = 0.583</li>\n<li>Section 6: 1.0/(1+3) + 1.0/(1+1) = 0.75</li>\n</ul>\n<p>After sorting by score, the final ranking becomes: Section 2 (first), Section 6 (second), Section 7 (third).</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559541%2F09_-_007_-_A_Multi-Search_RAG_Pipeline_08.1748559541399.png\"/>\n<h2>Implementation</h2>\n<p>The Retriever class implementation is straightforward:</p>\n<pre><code>class Retriever:\n    def __init__(self, *indexes):\n        self._indexes = list(indexes)\n    \n    def add_document(self, document):\n        for index in self._indexes:\n            index.add_document(document)\n    \n    def search(self, query_text, k=1, k_rrf=60):\n        # Get results from all indexes\n        all_results = []\n        for idx, results in enumerate(all_results):\n            for rank, (doc, _) in enumerate(results):\n                # Track document ranks across systems\n                # Apply RRF formula\n                # Return merged, sorted results</code></pre>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559542%2F09_-_007_-_A_Multi-Search_RAG_Pipeline_11.1748559541923.png\"/>\n<p>The key insight is that the RRF algorithm creates a unified ranking by considering how well each document performs across all search systems, rather than relying on any single scoring method.</p>\n<h2>Testing the Hybrid Approach</h2>\n<p>When testing with a query like \"what happened with INC-2023-Q4-011?\", the hybrid approach delivers significantly better results than either method alone. Instead of getting unexpected results from pure vector search, you now get the most relevant cybersecurity incident report first, followed by related software engineering content.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559542%2F09_-_007_-_A_Multi-Search_RAG_Pipeline_16.1748559542347.png\"/>\n<h2>Extensibility</h2>\n<p>The beauty of this design is its modularity. Since each search index implements the same interface (<code>add_document()</code> and <code>search()</code>), you can easily add new search methodologies to the system. Whether it's a different embedding model, a specialized domain search, or any other retrieval technique, as long as it follows the established API, it integrates seamlessly into the hybrid pipeline.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559543%2F09_-_007_-_A_Multi-Search_RAG_Pipeline_18.1748559542925.png\"/>\n<p>This hybrid search approach represents a significant improvement in retrieval accuracy by combining the semantic understanding of vector search with the precise keyword matching of lexical search, all unified through the mathematically sound RRF ranking algorithm.</p>\n</div>\n</div>\n<div>\n<h4 class=\"sj-text-downloads\"><span>Downloads</span></h4>\n<ul class=\"no-bullet\">\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745959129/005_hybrid_completed.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>005_hybrid_completed.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745959129/005_hybrid.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>005_hybrid.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745959129/report.md\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>report.md</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n</ul>\n</div>\n",
+  "videoIds": [
+    "botr_YEOigr13_Akyo8gQO_div",
+    "botr_YEOigr13_Akyo8gQO_div_jwpsrv",
+    "botr_YEOigr13_Akyo8gQO_div_gapro",
+    "botr_YEOigr13_Akyo8gQO_div_related"
+  ],
+  "duration": 405.5333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Hindi",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/kZB2Ksvx.srt",
+    "https://cdn.jwplayer.com/tracks/YWQsS2Bt.srt",
+    "https://cdn.jwplayer.com/tracks/P2kVI8UC.srt",
+    "https://cdn.jwplayer.com/tracks/IV3fYfsM.srt",
+    "https://cdn.jwplayer.com/tracks/A7sAcqvM.srt",
+    "https://cdn.jwplayer.com/tracks/hMs046jh.srt",
+    "https://cdn.jwplayer.com/tracks/29wuvkOY.srt",
+    "https://cdn.jwplayer.com/tracks/OYvUY0gC.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/YWQsS2Bt.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

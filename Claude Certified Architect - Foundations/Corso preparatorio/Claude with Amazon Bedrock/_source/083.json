@@ -1,0 +1,49 @@
+{
+  "section": "Wrap up",
+  "title": "Course wrap up",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276827",
+  "html": "\n<div>\n<sjwc-lesson-content-item class=\"sjwc-course-flexible-content\">\n<sjwc-video aspect-ratio=\"1.7777777777777777\" error-copy=\"Uh oh! Something went wrong, please try again.\" fullscreen-lesson=\"false\" player-complete-callback=\"lessonPlayerCompleteCallback\" player-id=\"Akyo8gQO\" processing-copy=\"This video is still being processed. Please check back later and refresh the page.\" type=\"VIDEO_JWPLAYER\" video-id=\"UBLheAc2\"><div class=\"course-fixed-content-video course-fixed-content-video-flexible-lesson sjwc-video\"><div class=\"video-max\" style=\"width: 100%;\"><sjwc-jwplayer aspect-ratio=\"1.7777777777777777\" error-copy=\"Uh oh! Something went wrong, please try again.\" player-complete-callback=\"lessonPlayerCompleteCallback\" player-id=\"Akyo8gQO\" processing-copy=\"This video is still being processed. Please check back later and refresh the page.\" video-id=\"UBLheAc2\"><div></div></sjwc-jwplayer></div></div>\n</sjwc-video></sjwc-lesson-content-item>\n</div>\n",
+  "iframes": [],
+  "images": [],
+  "links": [],
+  "videos": [
+    {
+      "id": "UBLheAc2"
+    },
+    {
+      "id": "botr_UBLheAc2_Akyo8gQO_3b962d6f-832e-46cc-ac98-e779a69fbb70_div"
+    }
+  ],
+  "summaryHtml": "",
+  "videoIds": [
+    "botr_UBLheAc2_Akyo8gQO_236b693a-57d5-4dcc-9634-570d46cafb2d_div",
+    "botr_UBLheAc2_Akyo8gQO_236b693a-57d5-4dcc-9634-570d46cafb2d_div_jwpsrv",
+    "botr_UBLheAc2_Akyo8gQO_236b693a-57d5-4dcc-9634-570d46cafb2d_div_gapro"
+  ],
+  "duration": 169.3,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Hindi",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://content.jwplatform.com/tracks/SRUWmaNG.srt",
+    "https://content.jwplatform.com/tracks/OjLJ3EPy.srt",
+    "https://content.jwplatform.com/tracks/jC7axXvI.srt",
+    "https://content.jwplatform.com/tracks/11rbOftY.srt",
+    "https://content.jwplatform.com/tracks/4HtYpwRj.srt",
+    "https://content.jwplatform.com/tracks/0ktge5js.srt",
+    "https://content.jwplatform.com/tracks/W4qHOAC9.srt",
+    "https://content.jwplatform.com/tracks/B3dzdTtL.srt"
+  ],
+  "englishCaptionUrl": "https://content.jwplatform.com/tracks/SRUWmaNG.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

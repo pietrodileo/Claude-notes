@@ -1,0 +1,255 @@
+1
+00:00:00,000 --> 00:00:03,120
+ Our last major task is to implement some functionality inside of our
+
+2
+00:00:03,120 --> 00:00:06,640
+ MCP client and allow us to list out all the different prompts that
+
+3
+00:00:06,640 --> 00:00:10,210
+ are defined inside the MCP server and also get a particular prompt
+
+4
+00:00:10,210 --> 00:00:12,900
+ with some variables interpolated into it.
+
+5
+00:00:12,900 --> 00:00:15,240
+ So let's first implement list prompts.
+
+6
+00:00:15,240 --> 00:00:21,160
+ I will delete the comment and replace it with a result is await self
+
+7
+00:00:21,160 --> 00:00:26,750
+ session list prompts and then I will return result.props and that's
+
+8
+00:00:26,750 --> 00:00:27,560
+ pretty much it.
+
+9
+00:00:28,460 --> 00:00:31,460
+ And then get prompt. Now, to be clear, when we get an individual
+
+10
+00:00:31,460 --> 00:00:34,620
+ prompt, we're going to be given some number of arguments. These
+
+11
+00:00:34,620 --> 00:00:38,440
+ arguments will eventually show up inside of our prompt function.
+
+12
+00:00:38,440 --> 00:00:42,170
+ So for example, inside a format document right here, we expect to
+
+13
+00:00:42,170 --> 00:00:43,480
+ receive a document ID.
+
+14
+00:00:43,480 --> 00:00:48,140
+ Inside of this our dictionary, the expectation is that there will be
+
+15
+00:00:48,140 --> 00:00:51,590
+ a document ID key and that will be passed in to the appropriate
+
+16
+00:00:51,590 --> 00:00:54,920
+ function over here and then we will get that value interpolated into
+
+17
+00:00:54,920 --> 00:00:55,920
+ the prompt itself.
+
+18
+00:00:56,320 --> 00:01:02,070
+ So inside of the get prompt function, I will get a result from self
+
+19
+00:01:02,070 --> 00:01:04,360
+ session, get prompt.
+
+20
+00:01:04,360 --> 00:01:06,160
+ I'm going to pass in the prompt name.
+
+21
+00:01:06,160 --> 00:01:08,880
+ That's the name of the prompt I want to retrieve and then I'll pass
+
+22
+00:01:08,880 --> 00:01:13,060
+ in the arguments and then I will return result.messages.
+
+23
+00:01:13,060 --> 00:01:15,080
+ So those are the messages coming back.
+
+24
+00:01:15,080 --> 00:01:18,080
+ They form some kind of conversation that we want to feed directly
+
+25
+00:01:18,080 --> 00:01:18,840
+ into Claude.
+
+26
+00:01:18,840 --> 00:01:20,260
+ And that's it.
+
+27
+00:01:20,260 --> 00:01:22,040
+ That's all we have to do for our client.
+
+28
+00:01:22,040 --> 00:01:25,280
+ So now we can test this out inside of the CLI itself.
+
+29
+00:01:25,900 --> 00:01:28,340
+ I'll flip back over, run the project again.
+
+30
+00:01:28,340 --> 00:01:33,930
+ And now if I put in a slash right here, I'll see that I can access
+
+31
+00:01:33,930 --> 00:01:35,060
+ this format command.
+
+32
+00:01:35,060 --> 00:01:38,430
+ Now format is really just the name of the prompt that we're going to
+
+33
+00:01:38,430 --> 00:01:39,060
+ invoke.
+
+34
+00:01:39,060 --> 00:01:42,450
+ So if I select that and then hit space, I'll then be asked to select
+
+35
+00:01:42,450 --> 00:01:44,380
+ one of the different documents.
+
+36
+00:01:44,380 --> 00:01:49,810
+ You'll go with plan.MD, I'll hit enter and then we're taking that
+
+37
+00:01:49,810 --> 00:01:53,290
+ entire prompt, really just that single user message and feeding it
+
+38
+00:01:53,290 --> 00:01:54,540
+ directly into Claude.
+
+39
+00:01:54,980 --> 00:01:59,000
+ So Claude now has the instructions to go and reformat a document into
+
+40
+00:01:59,000 --> 00:02:00,100
+ Markdown syntax.
+
+41
+00:02:00,100 --> 00:02:03,170
+ And it has also been given the ID of the document that we want to
+
+42
+00:02:03,170 --> 00:02:03,940
+ reformat.
+
+43
+00:02:03,940 --> 00:02:06,950
+ So the first thing it needs to do here is go and fetch that document
+
+44
+00:02:06,950 --> 00:02:07,580
+'s contents.
+
+45
+00:02:07,580 --> 00:02:10,340
+ And it will do so by using the get document tool.
+
+46
+00:02:10,340 --> 00:02:13,690
+ And then finally, Claude is going to respond with the Markdown
+
+47
+00:02:13,690 --> 00:02:14,940
+ version of this document.
+
+48
+00:02:14,940 --> 00:02:19,220
+ So here is the document with a bunch of Markdown syntax inside of it.
+
+49
+00:02:19,220 --> 00:02:23,060
+ All right, since it looked like this worked as fine, let's do a quick
+
+50
+00:02:23,060 --> 00:02:24,940
+ recap on prompts and make sure we understand
+
+51
+00:02:24,940 --> 00:02:25,780
+ what they are all about.
+
+52
+00:02:25,780 --> 00:02:30,490
+ We begin by writing out and evaluating a prompt that has some relevancy
+
+53
+00:02:30,490 --> 00:02:32,660
+ to our MCP server's purpose.
+
+54
+00:02:32,660 --> 00:02:34,940
+ In our case, we were making a document server.
+
+55
+00:02:34,940 --> 00:02:38,720
+ So having some functionality or something about rewriting a document
+
+56
+00:02:38,720 --> 00:02:41,140
+ in a different style, I think it kind of makes sense.
+
+57
+00:02:41,140 --> 00:02:44,660
+ Once we have put our prompt together, we'll define a Sonnet inside
+
+58
+00:02:44,660 --> 00:02:48,540
+ the MCP server and then our client can ask for that prompt at any
+
+59
+00:02:48,540 --> 00:02:49,380
+ point in time.
+
+60
+00:02:49,900 --> 00:02:53,050
+ When we ask for the prompt, we will put in some number of arguments
+
+61
+00:02:53,050 --> 00:02:56,810
+ that will be provided to this prompting function right here as
+
+62
+00:02:56,810 --> 00:02:57,860
+ keyword arguments.
+
+63
+00:02:57,860 --> 00:03:00,590
+ And then our function can make use of those keyword arguments inside
+
+64
+00:03:00,590 --> 00:03:01,580
+ the prompt itself.

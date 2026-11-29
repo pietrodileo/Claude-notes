@@ -1,0 +1,69 @@
+{
+  "section": "Agents",
+  "title": "Computer Use",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276807",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 439px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559833%2F12_-_007_-_Computer_Use_00.1748559833124.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559833%2F12_-_007_-_Computer_Use_04.1748559833651.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559834%2F12_-_007_-_Computer_Use_16.1748559834042.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559834%2F12_-_007_-_Computer_Use_18.1748559834522.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276807#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_0p3vnJsZ_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Computer use is a powerful feature that lets Claude interact directly with desktop environments, essentially giving it the ability to control a computer like a human would. This opens up entirely new possibilities for automation, testing, and complex workflows that go beyond simple text generation.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559833%2F12_-_007_-_Computer_Use_00.1748559833124.png\"/>\n<h2>What Computer Use Can Do</h2>\n<p>Instead of just describing what to do or generating code, Claude can actually perform tasks by:</p>\n<ul>\n<li>Taking screenshots to see what's on screen</li>\n<li>Clicking buttons and links</li>\n<li>Typing text into forms and applications</li>\n<li>Navigating between different applications and browser tabs</li>\n<li>Following multi-step processes that require visual feedback</li>\n</ul>\n<p>This makes it particularly valuable for tasks like quality assurance testing, where you need to interact with a user interface and verify that everything works as expected.</p>\n<h2>Real-World Example: Automated QA Testing</h2>\n<p>Here's a practical scenario that shows the power of computer use. Imagine you've built a React component with an autocomplete feature - users can type <code>@</code> to mention files or resources. The component seems to work fine at first glance, but you want to thoroughly test it for edge cases.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559833%2F12_-_007_-_Computer_Use_04.1748559833651.png\"/>\n<p>Rather than manually testing every scenario yourself, you can set up Claude with computer use to handle the QA process. You provide Claude with specific test cases to run:</p>\n<ol>\n<li>Verify that typing \"Did you read @\" displays autocomplete options</li>\n<li>Test that pressing Enter properly adds a mention to the text area</li>\n<li>Check that pressing backspace after adding mentions shows the autocomplete list in the correct position</li>\n</ol>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559834%2F12_-_007_-_Computer_Use_16.1748559834042.png\"/>\n<p>Claude will systematically work through each test case, taking screenshots, interacting with the interface, and documenting what happens. In this example, Claude discovered that while the first two tests passed, the third one failed - the autocomplete dropdown was appearing in the wrong location when users pressed backspace.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559834%2F12_-_007_-_Computer_Use_18.1748559834522.png\"/>\n<h2>How the Testing Process Works</h2>\n<p>When you give Claude a testing task, it follows a structured approach:</p>\n<ul>\n<li>Opens a browser and navigates to your application</li>\n<li>Executes each test case step by step</li>\n<li>Takes screenshots to verify visual behavior</li>\n<li>Refreshes the page between tests to ensure clean state</li>\n<li>Documents results with specific details about what passed or failed</li>\n<li>Provides a summary report with actionable findings</li>\n</ul>\n<p>The key advantage is that Claude can catch issues you might miss during manual testing, and it can run the same tests consistently every time you make changes to your code.</p>\n<h2>Setting Up Computer Use</h2>\n<p>Computer use runs in an isolated environment for security. The typical setup involves:</p>\n<ul>\n<li>A Docker container running a desktop environment</li>\n<li>A browser instance that Claude can control</li>\n<li>A chat interface where you give Claude instructions</li>\n<li>Complete isolation from your main system</li>\n</ul>\n<p>This isolation is crucial because it means Claude can interact with applications and websites without any risk to your personal data or system security.</p>\n<h2>Best Practices for Computer Use</h2>\n<p>When working with computer use, keep these guidelines in mind:</p>\n<ul>\n<li>Be specific about what you want Claude to test or accomplish</li>\n<li>Provide clear success criteria for each task</li>\n<li>Break complex workflows into smaller, manageable steps</li>\n<li>Always run computer use in isolated environments</li>\n<li>Review Claude's findings and verify important results manually</li>\n</ul>\n<p>Computer use represents a significant step forward in AI capabilities, moving from generating text about tasks to actually performing them. Whether you're doing QA testing, automating repetitive workflows, or exploring complex applications, it can save substantial time while providing consistent, documented results.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_0p3vnJsZ_Akyo8gQO_div",
+    "botr_0p3vnJsZ_Akyo8gQO_div_jwpsrv",
+    "botr_0p3vnJsZ_Akyo8gQO_div_gapro",
+    "botr_0p3vnJsZ_Akyo8gQO_div_related"
+  ],
+  "duration": 185.9,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Hindi",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/yTMbxRvR.srt",
+    "https://cdn.jwplayer.com/tracks/55bfHIp1.srt",
+    "https://cdn.jwplayer.com/tracks/Tn2cjJMY.srt",
+    "https://cdn.jwplayer.com/tracks/k3tiehaO.srt",
+    "https://cdn.jwplayer.com/tracks/8LmEJdUO.srt",
+    "https://cdn.jwplayer.com/tracks/8ePRA3nb.srt",
+    "https://cdn.jwplayer.com/tracks/DGELzJpI.srt",
+    "https://cdn.jwplayer.com/tracks/RSlJfsZl.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/yTMbxRvR.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

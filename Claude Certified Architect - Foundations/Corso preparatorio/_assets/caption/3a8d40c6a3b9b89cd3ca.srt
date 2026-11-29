@@ -1,0 +1,775 @@
+1
+00:00:00,000 --> 00:00:02,880
+ Now that we've got a handle on prompt evaluation, we're going to move
+
+2
+00:00:02,880 --> 00:00:03,840
+ on to the world of prompt
+
+3
+00:00:03,840 --> 00:00:06,610
+ engineering. Remember, prompt engineering is all about taking a
+
+4
+00:00:06,610 --> 00:00:07,920
+ prompt we've written and
+
+5
+00:00:07,920 --> 00:00:11,010
+ improving it in some way to get more reliable outputs and higher
+
+6
+00:00:11,010 --> 00:00:13,360
+ quality outputs. To understand
+
+7
+00:00:13,360 --> 00:00:15,910
+ prompt engineering, we're going to go through a series of videos in
+
+8
+00:00:15,910 --> 00:00:17,040
+ this module. And I want to
+
+9
+00:00:17,040 --> 00:00:20,100
+ very quickly help you understand how the module is set up. In this
+
+10
+00:00:20,100 --> 00:00:21,440
+ video and the next, we're going
+
+11
+00:00:21,440 --> 00:00:24,820
+ to write out an initial prompt. And then in the coming videos, we're
+
+12
+00:00:24,820 --> 00:00:26,320
+ going to try to improve it
+
+13
+00:00:26,320 --> 00:00:30,340
+ step by step by implementing new prompt engineering techniques on
+
+14
+00:00:30,340 --> 00:00:32,640
+ that original prompt. So in short,
+
+15
+00:00:32,640 --> 00:00:35,580
+ in this video, we're going to set a goal. So something we want our
+
+16
+00:00:35,580 --> 00:00:36,640
+ prompt to do, we're then
+
+17
+00:00:36,640 --> 00:00:40,160
+ going to write an initial version of that prompt. So kind of like a
+
+18
+00:00:40,160 --> 00:00:41,520
+ really poor first attempt,
+
+19
+00:00:41,520 --> 00:00:45,120
+ we will then eval the prompt. And then we're going to see right away,
+
+20
+00:00:45,120 --> 00:00:46,640
+ we get a very poor
+
+21
+00:00:46,640 --> 00:00:49,770
+ evaluation score. And then as I mentioned in the coming videos, we're
+
+22
+00:00:49,770 --> 00:00:50,880
+ going to learn about and
+
+23
+00:00:50,880 --> 00:00:54,100
+ apply some different prompt engineering techniques. And as we apply
+
+24
+00:00:54,100 --> 00:00:55,600
+ each of these, we're going to
+
+25
+00:00:55,600 --> 00:00:58,540
+ run our evaluation again, and see that we are getting better
+
+26
+00:00:58,540 --> 00:01:00,160
+ performance with every single
+
+27
+00:01:00,160 --> 00:01:03,840
+ improvement we make. Now to run these emails, we're going to use that
+
+28
+00:01:03,840 --> 00:01:05,840
+ same kind of eval pipeline
+
+29
+00:01:05,840 --> 00:01:09,470
+ that we put together in the previous module. Just one little twist
+
+30
+00:01:09,470 --> 00:01:10,640
+ here, something you really
+
+31
+00:01:10,640 --> 00:01:14,490
+ need to be aware of if you want to follow along and code with me. I
+
+32
+00:01:14,490 --> 00:01:16,560
+ took our original eval pipeline
+
+33
+00:01:16,560 --> 00:01:19,660
+ we put together in the last module, and I made a couple of different
+
+34
+00:01:19,660 --> 00:01:21,200
+ improvements to it to make
+
+35
+00:01:21,200 --> 00:01:24,420
+ sure that it can work with just about any prompt, as opposed to the
+
+36
+00:01:24,420 --> 00:01:25,520
+ very specific prompt we were
+
+37
+00:01:25,520 --> 00:01:29,910
+ working on previously. So to get this updated notebook that has this
+
+38
+00:01:29,910 --> 00:01:31,600
+ more flexible evaluation
+
+39
+00:01:31,600 --> 00:01:36,450
+ pipeline, make sure you download the accompanying notebook named 001
+
+40
+00:01:36,450 --> 00:01:38,000
+ underscore prompting.
+
+41
+00:01:38,000 --> 00:01:40,290
+ Before you open up that notebook, however, I want to very quickly
+
+42
+00:01:40,290 --> 00:01:41,600
+ tell you about the goal of our
+
+43
+00:01:41,600 --> 00:01:44,630
+ prompt. So this initial prompt that we're going to write and exactly
+
+44
+00:01:44,630 --> 00:01:45,760
+ what it is intended to do.
+
+45
+00:01:46,720 --> 00:01:49,360
+ All right, so we're going to make a prompt that's going to hopefully
+
+46
+00:01:49,360 --> 00:01:51,520
+ generate a one day meal plan
+
+47
+00:01:51,520 --> 00:01:55,470
+ for an athlete based upon their height, weight, some kind of physical
+
+48
+00:01:55,470 --> 00:01:57,040
+ goal that they might have,
+
+49
+00:01:57,040 --> 00:02:01,510
+ and any dietary restrictions they might have. So you can imagine that
+
+50
+00:02:01,510 --> 00:02:02,560
+ we are going to take in
+
+51
+00:02:02,560 --> 00:02:05,560
+ some kind of sample input that describes an athlete, maybe their
+
+52
+00:02:05,560 --> 00:02:06,800
+ height, weight, goal,
+
+53
+00:02:06,800 --> 00:02:11,010
+ and dietary restrictions. We're then going to interpolate all those
+
+54
+00:02:11,010 --> 00:02:12,400
+ inputs into our prompt,
+
+55
+00:02:12,400 --> 00:02:15,200
+ and then we're going to send that off to our model, and hopefully we
+
+56
+00:02:15,200 --> 00:02:16,800
+'ll get back some kind of output,
+
+57
+00:02:16,800 --> 00:02:19,290
+ like what you see on the right hand side. This is what we're really
+
+58
+00:02:19,290 --> 00:02:20,880
+ going for. This is our ideal
+
+59
+00:02:20,880 --> 00:02:23,920
+ output. In the first version of our prompt, we're going to get some
+
+60
+00:02:23,920 --> 00:02:25,680
+ output that looks nothing like
+
+61
+00:02:25,680 --> 00:02:28,200
+ what you see here on the right hand side, but through a variety of
+
+62
+00:02:28,200 --> 00:02:28,960
+ different prompt
+
+63
+00:02:28,960 --> 00:02:31,360
+ engineering techniques, we're going to eventually refine the prompt
+
+64
+00:02:31,360 --> 00:02:32,480
+ and eventually hopefully get
+
+65
+00:02:32,480 --> 00:02:36,500
+ something that looks almost exactly like this. All right, so now that
+
+66
+00:02:36,500 --> 00:02:38,240
+ we understand our goal,
+
+67
+00:02:38,240 --> 00:02:42,130
+ let's open up that new notebook. So remember 001 prompting, I can
+
+68
+00:02:42,130 --> 00:02:43,520
+ give you a very quick tour of
+
+69
+00:02:43,520 --> 00:02:46,110
+ it because there are a couple of things have changed compared to the
+
+70
+00:02:46,110 --> 00:02:46,960
+ last module, and just
+
+71
+00:02:46,960 --> 00:02:50,150
+ make sure everything inside there is super clear. We'll then use the
+
+72
+00:02:50,150 --> 00:02:51,840
+ notebook to generate our initial
+
+73
+00:02:51,840 --> 00:02:56,080
+ data set. All right, so I've opened up that notebook. Right away, you
+
+74
+00:02:56,080 --> 00:02:57,600
+'ll notice there are a couple of
+
+75
+00:02:57,600 --> 00:03:00,890
+ collapsed cells at the top. So this is a lot of different setup code.
+
+76
+00:03:00,890 --> 00:03:02,240
+ Just make sure you execute
+
+77
+00:03:02,240 --> 00:03:05,970
+ those cells at least one time. So I can do so right away. Next up,
+
+78
+00:03:05,970 --> 00:03:08,000
+ you'll see that I'm creating
+
+79
+00:03:08,000 --> 00:03:11,860
+ an instance of something called a prompt evaluator. Prompt evaluator
+
+80
+00:03:11,860 --> 00:03:13,760
+ is a class I created that wraps
+
+81
+00:03:13,760 --> 00:03:17,140
+ up all the data set generation, all the model grading, just about
+
+82
+00:03:17,140 --> 00:03:18,880
+ everything is wrapped up inside
+
+83
+00:03:18,880 --> 00:03:23,990
+ of this class. The class takes one argument, max concurrent tasks. So
+
+84
+00:03:23,990 --> 00:03:26,080
+ this class supports concurrency,
+
+85
+00:03:26,080 --> 00:03:29,840
+ we can make multiple API calls at the same time. The upside to this
+
+86
+00:03:29,840 --> 00:03:31,600
+ is that it's going to dramatically
+
+87
+00:03:31,600 --> 00:03:35,620
+ speed up our eval process and the data set generation process as well
+
+88
+00:03:35,620 --> 00:03:37,680
+. But I do need you to be aware
+
+89
+00:03:37,680 --> 00:03:41,400
+ that depending upon your service quota, you may or may not very
+
+90
+00:03:41,400 --> 00:03:43,360
+ quickly start to run into some
+
+91
+00:03:43,360 --> 00:03:46,950
+ rate limit errors. So if you see any rate limit errors at all, as you
+
+92
+00:03:46,950 --> 00:03:48,160
+ go through this module,
+
+93
+00:03:48,160 --> 00:03:51,190
+ I would highly encourage you to change this value right here all the
+
+94
+00:03:51,190 --> 00:03:52,640
+ way down to the default of
+
+95
+00:03:52,640 --> 00:03:57,220
+ one, which means no concurrency at all. For me personally, I have
+
+96
+00:03:57,220 --> 00:03:59,040
+ super high rate limits. So I'm
+
+97
+00:03:59,040 --> 00:04:02,370
+ going to dial this all the way up to a concurrency of 50. Chances are
+
+98
+00:04:02,370 --> 00:04:03,520
+ you are not going to be able
+
+99
+00:04:03,520 --> 00:04:07,540
+ to use 50. So don't try 50. I would really recommend maybe starting
+
+100
+00:04:07,540 --> 00:04:08,800
+ off at three. And then if you
+
+101
+00:04:08,800 --> 00:04:12,810
+ see any rate limit errors, start to go down to two or one. Again, I'm
+
+102
+00:04:12,810 --> 00:04:14,480
+ going to use 50 just so you
+
+103
+00:04:14,480 --> 00:04:17,100
+ can see some immediate feedback on my screen as I run all these
+
+104
+00:04:17,100 --> 00:04:20,320
+ different steps. I'm going to make
+
+105
+00:04:20,320 --> 00:04:24,270
+ sure I run that cell. And then let's get started on generating our
+
+106
+00:04:24,270 --> 00:04:26,160
+ actual data set. So to generate
+
+107
+00:04:26,160 --> 00:04:29,560
+ the data set, I've added this new generate data set method for us. To
+
+108
+00:04:29,560 --> 00:04:30,560
+ use this method,
+
+109
+00:04:30,560 --> 00:04:33,900
+ we're going to describe the overall purpose of our prompt. So kind of
+
+110
+00:04:33,900 --> 00:04:35,120
+ what our prompt is supposed
+
+111
+00:04:35,120 --> 00:04:40,110
+ to do. For you and I, we're trying to work on a prompt that is going
+
+112
+00:04:40,110 --> 00:04:42,000
+ to write a compact, concise,
+
+113
+00:04:42,000 --> 00:04:49,670
+ one day meal plan for a single athlete. And then inside of this
+
+114
+00:04:49,670 --> 00:04:51,680
+ prompt input spec, we're going to
+
+115
+00:04:51,680 --> 00:04:54,900
+ have a dictionary that's going to list out all the different inputs
+
+116
+00:04:54,900 --> 00:04:56,400
+ that our prompt requires.
+
+117
+00:04:56,400 --> 00:04:59,920
+ As we saw just a moment ago, our prompt is going to require a height,
+
+118
+00:04:59,920 --> 00:05:01,520
+ a weight, a goal, and some
+
+119
+00:05:01,520 --> 00:05:05,250
+ dietary restrictions. So these are some extra properties that are
+
+120
+00:05:05,250 --> 00:05:06,640
+ being generated as a part of
+
+121
+00:05:06,640 --> 00:05:09,780
+ the data set. And eventually, we're going to take them test case by
+
+122
+00:05:09,780 --> 00:05:11,280
+ test case and interpolate them
+
+123
+00:05:11,280 --> 00:05:13,880
+ into our prompt. So I'm going to fill out all four of these different
+
+124
+00:05:13,880 --> 00:05:16,720
+ properties. My height is going
+
+125
+00:05:16,720 --> 00:05:21,620
+ to be the height in cm. And just be clear, I'll put in athletes
+
+126
+00:05:21,620 --> 00:05:25,280
+ height. And I'm going to duplicate
+
+127
+00:05:25,280 --> 00:05:27,350
+ that because it's going to be just about the same, we're going to do
+
+128
+00:05:27,350 --> 00:05:29,360
+ our weight in kilograms.
+
+129
+00:05:29,360 --> 00:05:37,760
+ My goal is going to be the goal of the athlete. And my restrictions
+
+130
+00:05:37,760 --> 00:05:40,240
+ will be a dietary
+
+131
+00:05:40,240 --> 00:05:44,000
+ restrictions of the athlete.
+
+132
+00:05:44,000 --> 00:05:49,830
+ And the last input for you to be aware of is number of test cases to
+
+133
+00:05:49,830 --> 00:05:51,760
+ generate. I would really
+
+134
+00:05:51,760 --> 00:05:54,380
+ recommend that you just leave this at three, because it's going to
+
+135
+00:05:54,380 --> 00:05:55,360
+ allow you to get through
+
+136
+00:05:55,360 --> 00:05:58,890
+ this module way faster, because the emails are going to run much more
+
+137
+00:05:58,890 --> 00:06:00,720
+ quickly. Just remember,
+
+138
+00:06:00,720 --> 00:06:04,050
+ as I mentioned, many times whenever we do an eval in reality, we want
+
+139
+00:06:04,050 --> 00:06:05,520
+ to have a really solid,
+
+140
+00:06:05,520 --> 00:06:09,110
+ really large number of test cases. So I'm going to dial mine
+
+141
+00:06:09,110 --> 00:06:11,600
+ personally way up. I do not recommend
+
+142
+00:06:11,600 --> 00:06:15,190
+ you do this. I recommend you leave it at like two or three, just to
+
+143
+00:06:15,190 --> 00:06:16,800
+ make sure all your emails run
+
+144
+00:06:16,800 --> 00:06:21,250
+ very quickly. But again, I'm going to dial mine all the way up to 50.
+
+145
+00:06:21,250 --> 00:06:22,480
+ Once I put this all together,
+
+146
+00:06:22,480 --> 00:06:25,210
+ I'm going to run the cell, and that's going to generate my data set.
+
+147
+00:06:25,210 --> 00:06:27,360
+ Once I have generated
+
+148
+00:06:27,360 --> 00:06:30,750
+ my data set, I can open up the data set dot JSON file, which should
+
+149
+00:06:30,750 --> 00:06:32,640
+ be created in the same directory.
+
+150
+00:06:32,640 --> 00:06:35,130
+ And we're going to see all these different individual data sets have
+
+151
+00:06:35,130 --> 00:06:36,080
+ been generated. So
+
+152
+00:06:36,080 --> 00:06:38,730
+ they have a pretty similar structure to what we were doing on our
+
+153
+00:06:38,730 --> 00:06:39,920
+ previous module, when we were
+
+154
+00:06:39,920 --> 00:06:43,050
+ talking about prompt emails, I'm going to go back over to my notebook
+
+155
+00:06:43,050 --> 00:06:44,800
+, and then scroll down a little
+
+156
+00:06:44,800 --> 00:06:48,430
+ bit to the run prompt function. This is where we are going to write
+
+157
+00:06:48,430 --> 00:06:49,680
+ out our prompt, and then
+
+158
+00:06:49,680 --> 00:06:53,230
+ eventually improve it over time. This function gets called one time
+
+159
+00:06:53,230 --> 00:06:54,480
+ for every test case that
+
+160
+00:06:54,480 --> 00:06:57,590
+ you generated. Whenever this function is called, it's going to
+
+161
+00:06:57,590 --> 00:06:59,120
+ receive your test cases prompt
+
+162
+00:06:59,120 --> 00:07:03,520
+ inputs as its only argument. So in other words, prompt inputs right
+
+163
+00:07:03,520 --> 00:07:04,640
+ there is going to be that
+
+164
+00:07:04,640 --> 00:07:07,770
+ dictionary. And then that function is going to be called again, and
+
+165
+00:07:07,770 --> 00:07:09,040
+ it will be that dictionary,
+
+166
+00:07:09,040 --> 00:07:12,510
+ and then again, and it will be that dictionary and so on. So we're
+
+167
+00:07:12,510 --> 00:07:14,480
+ going to take this dictionary,
+
+168
+00:07:14,480 --> 00:07:17,210
+ and we're going to interpolate those inputs into this prompt that we
+
+169
+00:07:17,210 --> 00:07:18,320
+'re going to write out right
+
+170
+00:07:18,320 --> 00:07:22,380
+ here. Let's immediately write out a first version of our prompt. And
+
+171
+00:07:22,380 --> 00:07:24,080
+ it's going to be very simple,
+
+172
+00:07:24,080 --> 00:07:27,760
+ very naive. We're going to get a very bad eval score, but it will at
+
+173
+00:07:27,760 --> 00:07:29,120
+ least get us started.
+
+174
+00:07:29,120 --> 00:07:32,200
+ So I'm going to write in my initial starting prompt here. And I'm
+
+175
+00:07:32,200 --> 00:07:33,520
+ going to use a very bad
+
+176
+00:07:33,520 --> 00:07:37,660
+ prompt. I'll say, what should this person eat? And then I'm going to
+
+177
+00:07:37,660 --> 00:07:39,040
+ list out their height,
+
+178
+00:07:40,720 --> 00:07:49,760
+ their weight, their goal, and dietary restrictions. And then for each
+
+179
+00:07:49,760 --> 00:07:50,880
+ of these, I'm going to interpolate
+
+180
+00:07:50,880 --> 00:07:55,150
+ in a value from prompt inputs. So the first one will be the height.
+
+181
+00:07:55,150 --> 00:07:56,640
+ And I'm going to copy paste that
+
+182
+00:07:56,640 --> 00:08:01,470
+ just to save a little bit of time and update the keys on each one. So
+
+183
+00:08:01,470 --> 00:08:02,240
+ make sure you have first
+
+184
+00:08:02,240 --> 00:08:07,500
+ height. And then we want the weight, and then our goal. And then
+
+185
+00:08:07,500 --> 00:08:08,560
+ restrictions.
+
+186
+00:08:08,560 --> 00:08:13,870
+ All right, once we have our starter prompt in here, I'm going to run
+
+187
+00:08:13,870 --> 00:08:14,720
+ that cell.
+
+188
+00:08:14,720 --> 00:08:19,170
+ And then let's do our eval. So we can run our eval down here at the
+
+189
+00:08:19,170 --> 00:08:20,640
+ very bottom. Now,
+
+190
+00:08:20,640 --> 00:08:23,290
+ before we run our eval, I want to know that this function that's
+
+191
+00:08:23,290 --> 00:08:24,320
+ going to actually kick off the
+
+192
+00:08:24,320 --> 00:08:27,740
+ evaluation process, it takes in one additional keyword argument that
+
+193
+00:08:27,740 --> 00:08:28,960
+ I'm not showing here.
+
+194
+00:08:28,960 --> 00:08:33,240
+ It's called extra criteria. It's going to be a string.

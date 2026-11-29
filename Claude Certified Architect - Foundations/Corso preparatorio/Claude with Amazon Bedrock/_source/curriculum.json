@@ -1,0 +1,500 @@
+[
+  {
+    "section": "Course introduction",
+    "title": "Introduction to the course",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/241929"
+  },
+  {
+    "section": "Course introduction",
+    "title": "Overview of Claude Models",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/303332"
+  },
+  {
+    "section": "Working with the API",
+    "title": "Accessing the API",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276716"
+  },
+  {
+    "section": "Working with the API",
+    "title": "Making a request",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276719"
+  },
+  {
+    "section": "Working with the API",
+    "title": "Multi-Turn conversations",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276722"
+  },
+  {
+    "section": "Working with the API",
+    "title": "Chat bot exercise",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276725"
+  },
+  {
+    "section": "Working with the API",
+    "title": "System prompts",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276726"
+  },
+  {
+    "section": "Working with the API",
+    "title": "System prompt exercise",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276717"
+  },
+  {
+    "section": "Working with the API",
+    "title": "Temperature",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276720"
+  },
+  {
+    "section": "Working with the API",
+    "title": "Streaming",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276721"
+  },
+  {
+    "section": "Working with the API",
+    "title": "Controlling model output",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276723"
+  },
+  {
+    "section": "Working with the API",
+    "title": "Structured data",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276724"
+  },
+  {
+    "section": "Working with the API",
+    "title": "Structured data exercise",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276718"
+  },
+  {
+    "section": "Working with the API",
+    "title": "Quiz on working with the API",
+    "type": "fa fa-check-square-o",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/289293"
+  },
+  {
+    "section": "Prompt evaluations",
+    "title": "Prompt evaluation",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276731"
+  },
+  {
+    "section": "Prompt evaluations",
+    "title": "A typical eval workflow",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276732"
+  },
+  {
+    "section": "Prompt evaluations",
+    "title": "Generating test datasets",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276733"
+  },
+  {
+    "section": "Prompt evaluations",
+    "title": "Running the eval",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276736"
+  },
+  {
+    "section": "Prompt evaluations",
+    "title": "Model based grading",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276738"
+  },
+  {
+    "section": "Prompt evaluations",
+    "title": "Code based grading",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276735"
+  },
+  {
+    "section": "Prompt evaluations",
+    "title": "Exercise on prompt evals",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276734"
+  },
+  {
+    "section": "Prompt evaluations",
+    "title": "Quiz on prompt evaluations",
+    "type": "fa fa-check-square-o",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/289297"
+  },
+  {
+    "section": "Prompt engineering",
+    "title": "Prompt engineering",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276749"
+  },
+  {
+    "section": "Prompt engineering",
+    "title": "Being clear and direct",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276743"
+  },
+  {
+    "section": "Prompt engineering",
+    "title": "Being specific",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276745"
+  },
+  {
+    "section": "Prompt engineering",
+    "title": "Structure with XML tags",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276744"
+  },
+  {
+    "section": "Prompt engineering",
+    "title": "Providing examples",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276747"
+  },
+  {
+    "section": "Prompt engineering",
+    "title": "Exercise on prompting",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276746"
+  },
+  {
+    "section": "Prompt engineering",
+    "title": "Quiz on prompt engineering",
+    "type": "fa fa-check-square-o",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/289298"
+  },
+  {
+    "section": "Tool use",
+    "title": "Introducing tool use",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276756"
+  },
+  {
+    "section": "Tool use",
+    "title": "Tool functions",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276757"
+  },
+  {
+    "section": "Tool use",
+    "title": "JSON Schema for tools",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276758"
+  },
+  {
+    "section": "Tool use",
+    "title": "Handling tool use responses",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276764"
+  },
+  {
+    "section": "Tool use",
+    "title": "Running tool functions",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276762"
+  },
+  {
+    "section": "Tool use",
+    "title": "Sending tool results",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276760"
+  },
+  {
+    "section": "Tool use",
+    "title": "Multi-Turn conversations with tools",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276759"
+  },
+  {
+    "section": "Tool use",
+    "title": "Adding multiple tools",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276761"
+  },
+  {
+    "section": "Tool use",
+    "title": "Batch tool use",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276766"
+  },
+  {
+    "section": "Tool use",
+    "title": "Structured data with tools",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276765"
+  },
+  {
+    "section": "Tool use",
+    "title": "Flexible tool extraction",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276763"
+  },
+  {
+    "section": "Tool use",
+    "title": "The text editor tool",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276767"
+  },
+  {
+    "section": "Tool use",
+    "title": "Quiz on tool use",
+    "type": "fa fa-check-square-o",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/289296"
+  },
+  {
+    "section": "Retrieval Augmented Generation",
+    "title": "Introducing Retrieval Augmented Generation",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276780"
+  },
+  {
+    "section": "Retrieval Augmented Generation",
+    "title": "Text chunking strategies",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276782"
+  },
+  {
+    "section": "Retrieval Augmented Generation",
+    "title": "Text embeddings",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276777"
+  },
+  {
+    "section": "Retrieval Augmented Generation",
+    "title": "The full RAG flow",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276774"
+  },
+  {
+    "section": "Retrieval Augmented Generation",
+    "title": "Implementing the RAG flow",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276781"
+  },
+  {
+    "section": "Retrieval Augmented Generation",
+    "title": "BM25 lexical search",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276776"
+  },
+  {
+    "section": "Retrieval Augmented Generation",
+    "title": "A multi-search RAG pipeline",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276779"
+  },
+  {
+    "section": "Retrieval Augmented Generation",
+    "title": "Reranking results",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276775"
+  },
+  {
+    "section": "Retrieval Augmented Generation",
+    "title": "Contextual retrieval",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276778"
+  },
+  {
+    "section": "Retrieval Augmented Generation",
+    "title": "Quiz on Retrieval Augmented Generation",
+    "type": "fa fa-check-square-o",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/289295"
+  },
+  {
+    "section": "Features of Claude",
+    "title": "Extended thinking",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276788"
+  },
+  {
+    "section": "Features of Claude",
+    "title": "Image support",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276789"
+  },
+  {
+    "section": "Features of Claude",
+    "title": "PDF support",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/308839"
+  },
+  {
+    "section": "Features of Claude",
+    "title": "Citations",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/308840"
+  },
+  {
+    "section": "Features of Claude",
+    "title": "Prompt caching",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276786"
+  },
+  {
+    "section": "Features of Claude",
+    "title": "Rules of prompt caching",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276785"
+  },
+  {
+    "section": "Features of Claude",
+    "title": "Prompt caching in action",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276787"
+  },
+  {
+    "section": "Features of Claude",
+    "title": "Quiz on features of Claude",
+    "type": "fa fa-check-square-o",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/289300"
+  },
+  {
+    "section": "Model Context Protocol",
+    "title": "Introducing MCP",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276798"
+  },
+  {
+    "section": "Model Context Protocol",
+    "title": "MCP clients",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276793"
+  },
+  {
+    "section": "Model Context Protocol",
+    "title": "Project setup",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276792"
+  },
+  {
+    "section": "Model Context Protocol",
+    "title": "Defining tools with MCP",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276800"
+  },
+  {
+    "section": "Model Context Protocol",
+    "title": "The server inspector",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276796"
+  },
+  {
+    "section": "Model Context Protocol",
+    "title": "Implementing a client",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276802"
+  },
+  {
+    "section": "Model Context Protocol",
+    "title": "Defining resources",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276799"
+  },
+  {
+    "section": "Model Context Protocol",
+    "title": "Accessing resources",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276797"
+  },
+  {
+    "section": "Model Context Protocol",
+    "title": "Defining prompts",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276801"
+  },
+  {
+    "section": "Model Context Protocol",
+    "title": "Prompts in the client",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276795"
+  },
+  {
+    "section": "Model Context Protocol",
+    "title": "MCP review",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276794"
+  },
+  {
+    "section": "Model Context Protocol",
+    "title": "Quiz on Model Context Protocol",
+    "type": "fa fa-check-square-o",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/289299"
+  },
+  {
+    "section": "Agents",
+    "title": "Agents overview",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276804"
+  },
+  {
+    "section": "Agents",
+    "title": "Claude Code setup",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276809"
+  },
+  {
+    "section": "Agents",
+    "title": "Claude Code in action",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276811"
+  },
+  {
+    "section": "Agents",
+    "title": "Enhancements with MCP servers",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276806"
+  },
+  {
+    "section": "Agents",
+    "title": "Parallelizing Claude Code",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276810"
+  },
+  {
+    "section": "Agents",
+    "title": "Automated debugging",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276812"
+  },
+  {
+    "section": "Agents",
+    "title": "Computer Use",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276807"
+  },
+  {
+    "section": "Agents",
+    "title": "How Computer Use works",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276805"
+  },
+  {
+    "section": "Agents",
+    "title": "Qualities of agents",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276808"
+  },
+  {
+    "section": "Final assessment",
+    "title": "Final assessment quiz",
+    "type": "fa fa-check-square-o",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/290881"
+  },
+  {
+    "section": "Wrap up",
+    "title": "Course wrap up",
+    "type": "icon-video",
+    "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276827"
+  }
+]

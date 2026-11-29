@@ -1,0 +1,63 @@
+{
+  "section": "Tool use with Claude",
+  "title": "Implementing multiple turns",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289182",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 439px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619959%2F06_-_008_-_Implementing_Multiple_Turns_05.1748619959308.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619960%2F06_-_008_-_Implementing_Multiple_Turns_10.1748619960197.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289182#"
+    },
+    {
+      "text": "001_tools_008.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748559644/001_tools_008.ipynb"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_AbsQTMPa_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Building a conversation system with tools requires implementing a loop that keeps calling Claude until it stops requesting tool usage. When Claude no longer asks for tools, that signals it has a final response ready for the user.</p>\n<h2>Detecting Tool Requests</h2>\n<p>The key to knowing whether Claude wants to use a tool lies in the <code>stop_reason</code> field of the response message. When Claude decides it needs to call a tool, this field gets set to <code>\"tool_use\"</code>. This gives us a clean way to check if we need to continue the conversation loop:</p>\n<pre><code>if response.stop_reason != \"tool_use\":\n    break  # Claude is done, no more tools needed</code></pre>\n<h2>The Conversation Loop</h2>\n<p>The main conversation function follows a simple pattern:</p>\n<pre><code>def run_conversation(messages):\n    while True:\n        response = chat(messages, tools=[get_current_datetime_schema])\n        add_assistant_message(messages, response)\n        print(text_from_message(response))\n        \n        if response.stop_reason != \"tool_use\":\n            break\n            \n        tool_results = run_tools(response)\n        add_user_message(messages, tool_results)\n    \n    return messages</code></pre>\n<p>This loop continues until Claude provides a final answer without requesting any tools.</p>\n<h2>Handling Multiple Tool Calls</h2>\n<p>Claude can request multiple tools in a single response. The message content contains a list of blocks, and we need to process each tool use block separately:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619959%2F06_-_008_-_Implementing_Multiple_Turns_05.1748619959308.png\"/>\n<p>The <code>run_tools</code> function handles this by filtering for tool use blocks and processing each one:</p>\n<pre><code>def run_tools(message):\n    tool_requests = [\n        block for block in message.content if block.type == \"tool_use\"\n    ]\n    tool_result_blocks = []\n    \n    for tool_request in tool_requests:\n        # Process each tool request...</code></pre>\n<h2>Tool Result Blocks</h2>\n<p>For each tool use block, we need to create a corresponding tool result block. These blocks have specific required fields:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619960%2F06_-_008_-_Implementing_Multiple_Turns_10.1748619960197.png\"/>\n<p>The tool result block must include the same ID as the original tool use block, but in the <code>tool_use_id</code> field:</p>\n<pre><code>tool_result_block = {\n    \"type\": \"tool_result\",\n    \"tool_use_id\": tool_request.id,\n    \"content\": json.dumps(tool_output),\n    \"is_error\": False\n}</code></pre>\n<h2>Error Handling</h2>\n<p>Robust tool execution requires handling potential errors. When a tool fails, we still need to return a tool result block, but with error information:</p>\n<pre><code>try:\n    tool_output = run_tool(tool_request.name, tool_request.input)\n    tool_result_block = {\n        \"type\": \"tool_result\",\n        \"tool_use_id\": tool_request.id,\n        \"content\": json.dumps(tool_output),\n        \"is_error\": False\n    }\nexcept Exception as e:\n    tool_result_block = {\n        \"type\": \"tool_result\", \n        \"tool_use_id\": tool_request.id,\n        \"content\": f\"Error: {e}\",\n        \"is_error\": True\n    }</code></pre>\n<h2>Scalable Tool Routing</h2>\n<p>To support multiple tools, create a separate routing function instead of hardcoding tool names:</p>\n<pre><code>def run_tool(tool_name, tool_input):\n    if tool_name == \"get_current_datetime\":\n        return get_current_datetime(**tool_input)\n    elif tool_name == \"other_tool\":\n        return other_tool_function(**tool_input)\n    # Add more tools as needed</code></pre>\n<p>This approach makes it easy to add new tools without modifying the core conversation logic.</p>\n<h2>Complete Workflow</h2>\n<p>The complete multi-turn conversation works like this:</p>\n<ul>\n<li>Send user message to Claude with available tools</li>\n<li>Claude responds with text and/or tool use blocks</li>\n<li>Execute any requested tools and create tool result blocks</li>\n<li>Send tool results back to Claude as a user message</li>\n<li>Repeat until Claude provides a final response without tool requests</li>\n</ul>\n<p>This creates a seamless experience where Claude can make multiple tool calls across several conversation turns to gather all the information needed before providing a comprehensive final answer to the user.</p>\n</div>\n</div>\n<div>\n<h4 class=\"sj-text-downloads\"><span>Downloads</span></h4>\n<ul class=\"no-bullet\">\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748559644/001_tools_008.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>001_tools_008.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n</ul>\n</div>\n",
+  "videoIds": [
+    "botr_AbsQTMPa_Akyo8gQO_div",
+    "botr_AbsQTMPa_Akyo8gQO_div_jwpsrv",
+    "botr_AbsQTMPa_Akyo8gQO_div_gapro",
+    "botr_AbsQTMPa_Akyo8gQO_div_related"
+  ],
+  "duration": 985.8666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/WCq7QXav.srt",
+    "https://cdn.jwplayer.com/tracks/ru7EATKD.srt",
+    "https://cdn.jwplayer.com/tracks/IrbZRhS3.srt",
+    "https://cdn.jwplayer.com/tracks/R8tHsiBN.srt",
+    "https://cdn.jwplayer.com/tracks/dJForJMi.srt",
+    "https://cdn.jwplayer.com/tracks/RzxCQvLW.srt",
+    "https://cdn.jwplayer.com/tracks/jIbmf78t.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/WCq7QXav.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

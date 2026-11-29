@@ -1,0 +1,347 @@
+1
+00:00:00,000 --> 00:00:03,340
+ The next feature that we are going to focus on is prompt caching.
+
+2
+00:00:03,340 --> 00:00:07,220
+ Prompt caching is used to speed up Claude's response and decrease the
+
+3
+00:00:07,220 --> 00:00:08,700
+ cost of text generation.
+
+4
+00:00:08,700 --> 00:00:11,000
+ To help you understand how prompt caching works,
+
+5
+00:00:11,000 --> 00:00:13,940
+ we're going to walk through what happens inside of Claude during a
+
+6
+00:00:13,940 --> 00:00:14,900
+ typical request
+
+7
+00:00:14,900 --> 00:00:18,000
+ that we make without any kind of prompt caching enabled at all.
+
+8
+00:00:18,000 --> 00:00:20,400
+ So again, this is just a normal request.
+
+9
+00:00:20,400 --> 00:00:23,150
+ Now, we've already spoken a little bit about normal requests in the
+
+10
+00:00:23,150 --> 00:00:23,800
+ entire flow,
+
+11
+00:00:23,800 --> 00:00:26,800
+ but don't worry, this time I'm going to add in a little bit of detail
+
+12
+00:00:26,800 --> 00:00:28,800
+ on what happens inside of Claude itself.
+
+13
+00:00:28,800 --> 00:00:32,600
+ As usual, everything begins with us sending a message off to Claude.
+
+14
+00:00:32,600 --> 00:00:36,540
+ And when Claude receives this message, before actually generating any
+
+15
+00:00:36,540 --> 00:00:37,600
+ output text at all,
+
+16
+00:00:37,600 --> 00:00:40,800
+ it does a tremendous amount of work on the input message.
+
+17
+00:00:40,800 --> 00:00:44,000
+ In other words, Claude is going to internally create a tremendous
+
+18
+00:00:44,000 --> 00:00:45,800
+ number of internal data structures
+
+19
+00:00:45,800 --> 00:00:50,200
+ and do a tremendous number of calculations solely on the input text.
+
+20
+00:00:50,200 --> 00:00:53,330
+ It will then eventually generate the output text using all that
+
+21
+00:00:53,330 --> 00:00:54,400
+ earlier work it did
+
+22
+00:00:54,400 --> 00:00:57,650
+ and then send a response back to us in the form of some assistant
+
+23
+00:00:57,650 --> 00:00:58,400
+ message.
+
+24
+00:00:58,400 --> 00:01:00,600
+ After the response is sent off to us,
+
+25
+00:01:00,600 --> 00:01:04,480
+ Claude is going to then take the output text and the result of all
+
+26
+00:01:04,480 --> 00:01:05,800
+ those earlier calculations
+
+27
+00:01:05,800 --> 00:01:09,620
+ that were done on the input message and just throw them all into the
+
+28
+00:01:09,620 --> 00:01:10,000
+ trash.
+
+29
+00:01:10,000 --> 00:01:13,200
+ Away it all goes, we see all that work kind of go up in smoke
+
+30
+00:01:13,200 --> 00:01:14,000
+ entirely.
+
+31
+00:01:14,000 --> 00:01:17,400
+ Once Claude has gone through all that cleanup, it declares to the world
+
+32
+00:01:17,400 --> 00:01:19,400
+ "I am ready to process the next request."
+
+33
+00:01:19,400 --> 00:01:22,700
+ Now, let's imagine for a moment that after making this initial
+
+34
+00:01:22,700 --> 00:01:23,200
+ request,
+
+35
+00:01:23,200 --> 00:01:25,400
+ we then make a follow-up request.
+
+36
+00:01:25,400 --> 00:01:28,260
+ And in this follow-up request, let's just imagine that we are
+
+37
+00:01:28,260 --> 00:01:29,400
+ continuing this conversation.
+
+38
+00:01:29,400 --> 00:01:32,400
+ So we're going to attach a list of messages.
+
+39
+00:01:32,400 --> 00:01:36,180
+ The first one will be the exact same message we had sent in a moment
+
+40
+00:01:36,180 --> 00:01:36,400
+ ago,
+
+41
+00:01:36,400 --> 00:01:38,400
+ and then the assistant message response we got back,
+
+42
+00:01:38,400 --> 00:01:41,780
+ and then some new user message that we're going to attach just to
+
+43
+00:01:41,780 --> 00:01:43,400
+ further the conversation along.
+
+44
+00:01:43,400 --> 00:01:46,400
+ So we're going to take all these messages and send them into Claude.
+
+45
+00:01:46,400 --> 00:01:49,680
+ And internally, Claude is probably going to be a little bit
+
+46
+00:01:49,680 --> 00:01:52,400
+ frustrated when it sees that first message
+
+47
+00:01:52,400 --> 00:01:55,400
+ because Claude is going to see that first message and think to itself.
+
+48
+00:01:55,400 --> 00:01:55,400
+ 
+
+49
+00:01:55,400 --> 00:01:57,400
+ Of course, this isn't quite what happens.
+
+50
+00:01:57,400 --> 00:02:00,400
+ We can imagine this is kind of what's going on behind the scenes.
+
+51
+00:02:00,400 --> 00:02:02,400
+ Claude is going to see that first message and say,
+
+52
+00:02:02,400 --> 00:02:06,760
+ "I just saw this message. I just did so much work to process it, and
+
+53
+00:02:06,760 --> 00:02:08,400
+ then I threw away all those calculations."
+
+54
+00:02:08,400 --> 00:02:10,400
+ And Claude is going to think to itself,
+
+55
+00:02:10,400 --> 00:02:14,800
+ "I really wish I could reuse all that work that I did just 10 seconds
+
+56
+00:02:14,800 --> 00:02:16,400
+ ago and threw away."
+
+57
+00:02:16,400 --> 00:02:19,400
+ If Claude had saved that work that it threw away just a moment ago,
+
+58
+00:02:19,400 --> 00:02:22,000
+ it would probably be able to send us back a response much more
+
+59
+00:02:22,000 --> 00:02:22,400
+ quickly
+
+60
+00:02:22,400 --> 00:02:25,400
+ because it doesn't have to repeat all that work.
+
+61
+00:02:25,400 --> 00:02:27,400
+ So now that we have seen this problem,
+
+62
+00:02:27,400 --> 00:02:30,400
+ let's think of some possible way to solve it.
+
+63
+00:02:30,400 --> 00:02:33,400
+ Well, here's one possible way that we could handle this problem.
+
+64
+00:02:33,400 --> 00:02:37,400
+ Maybe we could say that whenever we make an initial request off to
+
+65
+00:02:37,400 --> 00:02:37,400
+ Claude,
+
+66
+00:02:37,400 --> 00:02:41,400
+ and Claude goes through all that initial work on our user message
+
+67
+00:02:41,400 --> 00:02:42,400
+ that we are sending in,
+
+68
+00:02:42,400 --> 00:02:45,990
+ rather than taking the result of all that analysis and throwing into
+
+69
+00:02:45,990 --> 00:02:46,400
+ the trash,
+
+70
+00:02:46,400 --> 00:02:50,220
+ maybe we could instead cache all that work or put it into some
+
+71
+00:02:50,220 --> 00:02:51,400
+ temporary data store.
+
+72
+00:02:51,400 --> 00:02:55,860
+ Then if we ever make a follow-up request and we include the exact
+
+73
+00:02:55,860 --> 00:02:57,400
+ same input user message,
+
+74
+00:02:57,400 --> 00:03:00,400
+ Claude could go into its cache and say,
+
+75
+00:03:00,400 --> 00:03:04,400
+ "Hey, I just saw this exact same message a moment ago,
+
+76
+00:03:04,400 --> 00:03:07,740
+ and I saved the work of all the analysis around that particular
+
+77
+00:03:07,740 --> 00:03:08,400
+ message."
+
+78
+00:03:08,400 --> 00:03:10,400
+ So rather than reanalyze the message again,
+
+79
+00:03:10,400 --> 00:03:13,400
+ it could reuse all the work that it did previously.
+
+80
+00:03:13,400 --> 00:03:16,520
+ And hopefully this would dramatically speed up the process of
+
+81
+00:03:16,520 --> 00:03:17,400
+ generating some output text
+
+82
+00:03:17,400 --> 00:03:21,400
+ because again, we are reusing some work that we had already done.
+
+83
+00:03:21,400 --> 00:03:25,510
+ This idea of saving some work from a request to be used later on is
+
+84
+00:03:25,510 --> 00:03:27,400
+ exactly what prompt caching is all about.
+
+85
+00:03:27,400 --> 00:03:30,400
+ So let's come back in just a moment and we're going to walk through
+
+86
+00:03:30,400 --> 00:03:32,400
+ some of the implementation details of prompt caching
+
+87
+00:03:32,400 --> 00:03:35,400
+ and really understand how it is implemented by Anthropic.

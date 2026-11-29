@@ -1,0 +1,57 @@
+{
+  "section": "Tool use",
+  "title": "Flexible tool extraction",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276763",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558120%2F08_-_011_-_Flexible_Tool_Extraction_01.1748558120376.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276763#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_r3VkxeGY_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Writing detailed JSON schemas for structured data extraction can be a real pain point when working with AI tools. There's a clever workaround that lets you specify your desired data structure directly in your prompt instead of creating complex schemas.</p>\n<h2>The Flexible Schema Approach</h2>\n<p>Instead of writing a detailed schema for every data extraction task, you can create one generic tool called <code>to_json</code> that accepts any object structure. The key is setting the input schema to allow additional properties, then specifying your exact requirements in the prompt itself.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558120%2F08_-_011_-_Flexible_Tool_Extraction_01.1748558120376.png\"/>\n<p>This approach removes a major pain point - constantly writing and managing large JSON schemas. The results won't be quite as good as a dedicated schema, but you'll still get high-quality JSON output with much less setup work.</p>\n<h2>How It Works</h2>\n<p>The process is straightforward:</p>\n<ul>\n<li>Create a single flexible schema that accepts any object structure</li>\n<li>In your prompt, specify exactly what data structure you want</li>\n<li>Tell Claude to call the <code>to_json</code> tool with your specified structure</li>\n<li>Use <code>tool_choice</code> to force Claude to use your tool</li>\n</ul>\n<h2>Setting Up the Prompt</h2>\n<p>When writing your prompt, be very explicit about the structure you want. Here's an example of how to structure your request:</p>\n<pre><code>Analyze the article below and extract key data. Then call the to_json tool.\n\n&lt;article_text&gt;\n{result[\"text\"]}\n&lt;/article_text&gt;\n\nWhen you call to_json, pass in the following structure:\n{{\n    \"title\": str # title of the article,\n    \"author\": str # author of the article,\n    \"topics\": List[str] # List of topics mentioned in the article\n}}\n</code></pre>\n<h2>Making the API Call</h2>\n<p>The API call uses the flexible schema and forces tool usage:</p>\n<pre><code>flexible_result = chat(messages, tools=[to_json_schema], tool_choice=\"to_json\")\n</code></pre>\n<h2>Easy Structure Changes</h2>\n<p>The real advantage becomes clear when you need to modify your data structure. Instead of rewriting an entire schema, you simply update your prompt. Want to add a field for the number of topics? Just add one line:</p>\n<pre><code>\"num_topics\": int # Number of topics mentioned\n</code></pre>\n<p>That's it - no schema modifications needed.</p>\n<h2>When to Use Each Approach</h2>\n<p>The flexible schema approach works great for:</p>\n<ul>\n<li>Rapid prototyping and experimentation</li>\n<li>Simple data extraction tasks</li>\n<li>Situations where you frequently change data requirements</li>\n</ul>\n<p>Stick with dedicated schemas for:</p>\n<ul>\n<li>Critical production data extraction tasks</li>\n<li>Complex nested data structures</li>\n<li>When you need the highest possible accuracy</li>\n</ul>\n<p>The flexible approach gives you about 90% of the quality with 10% of the setup work, making it perfect for most use cases where you need structured data extraction without the schema management overhead.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_r3VkxeGY_Akyo8gQO_div",
+    "botr_r3VkxeGY_Akyo8gQO_div_jwpsrv",
+    "botr_r3VkxeGY_Akyo8gQO_div_gapro",
+    "botr_r3VkxeGY_Akyo8gQO_div_related"
+  ],
+  "duration": 280.9666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Hindi",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/UNRAvJmG.srt",
+    "https://cdn.jwplayer.com/tracks/99GiKfO5.srt",
+    "https://cdn.jwplayer.com/tracks/RVNo29NM.srt",
+    "https://cdn.jwplayer.com/tracks/24EyijxP.srt",
+    "https://cdn.jwplayer.com/tracks/TrAhjmmc.srt",
+    "https://cdn.jwplayer.com/tracks/w8hIIL21.srt",
+    "https://cdn.jwplayer.com/tracks/ZD1zajGl.srt",
+    "https://cdn.jwplayer.com/tracks/ee2uVsXB.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/UNRAvJmG.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

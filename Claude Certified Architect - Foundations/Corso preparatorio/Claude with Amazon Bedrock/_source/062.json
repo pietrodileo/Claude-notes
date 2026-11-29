@@ -1,0 +1,109 @@
+{
+  "section": "Model Context Protocol",
+  "title": "MCP clients",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276793",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559638%2F11_-_002_-_MCP_Clients_01.1748559638305.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559639%2F11_-_002_-_MCP_Clients_03.1748559639617.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559640%2F11_-_002_-_MCP_Clients_05.1748559640523.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559641%2F11_-_002_-_MCP_Clients_07.1748559640924.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559641%2F11_-_002_-_MCP_Clients_09.1748559641405.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559642%2F11_-_002_-_MCP_Clients_11.1748559641902.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559642%2F11_-_002_-_MCP_Clients_12.1748559642275.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559642%2F11_-_002_-_MCP_Clients_13.1748559642750.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559643%2F11_-_002_-_MCP_Clients_14.1748559643213.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559643%2F11_-_002_-_MCP_Clients_15.1748559643588.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559644%2F11_-_002_-_MCP_Clients_16.1748559643951.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559644%2F11_-_002_-_MCP_Clients_17.1748559644448.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559645%2F11_-_002_-_MCP_Clients_18.1748559644856.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559645%2F11_-_002_-_MCP_Clients_19.1748559645252.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276793#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_D86xpJvD_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>The MCP client serves as the communication bridge between your server and MCP servers. Think of it as your access point to all the tools that an MCP server provides. When you need to use external functionality, the client handles all the message passing and protocol details for you.</p>\n<h2>Transport Agnostic Communication</h2>\n<p>One of MCP's key strengths is being transport agnostic - a fancy way of saying the client and server can talk to each other using different communication methods. The most common setup runs both the MCP client and server on the same machine, where they communicate through standard input/output.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559638%2F11_-_002_-_MCP_Clients_01.1748559638305.png\"/>\n<p>But you're not limited to that approach. MCP clients and servers can also connect over:</p>\n<ul>\n<li>HTTP</li>\n<li>WebSockets</li>\n<li>Various other network protocols</li>\n</ul>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559639%2F11_-_002_-_MCP_Clients_03.1748559639617.png\"/>\n<h2>Message Types</h2>\n<p>Once connected, the client and server exchange specific message types defined in the MCP specification. The main ones you'll work with are:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559640%2F11_-_002_-_MCP_Clients_05.1748559640523.png\"/>\n<p><strong>ListToolsRequest/ListToolsResult:</strong> The client asks the server \"what tools do you provide?\" and gets back a complete list of available functionality.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559641%2F11_-_002_-_MCP_Clients_07.1748559640924.png\"/>\n<p><strong>CallToolRequest/CallToolResult:</strong> The client tells the server \"run this specific tool with these arguments\" and receives the execution results.</p>\n<h2>Complete Flow Example</h2>\n<p>Here's how all the pieces work together in a real scenario. Let's say a user asks \"What repositories do I have?\" - here's the complete communication flow:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559641%2F11_-_002_-_MCP_Clients_09.1748559641405.png\"/>\n<p>The process starts when a user submits their question to your server. But before your server can ask Claude for help, it needs to know what tools are available.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559642%2F11_-_002_-_MCP_Clients_11.1748559641902.png\"/>\n<p>Your server asks the MCP client for a list of tools. The client sends a <code>ListToolsRequest</code> to the MCP server and gets back a <code>ListToolsResult</code> with all available tools.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559642%2F11_-_002_-_MCP_Clients_12.1748559642275.png\"/>\n<p>Now your server has everything needed to make the initial request to Claude: the user's question plus the list of available tools.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559642%2F11_-_002_-_MCP_Clients_13.1748559642750.png\"/>\n<p>Claude analyzes the tools and decides it needs to call one to answer the question. It responds with a tool use request.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559643%2F11_-_002_-_MCP_Clients_14.1748559643213.png\"/>\n<p>Your server recognizes that Claude wants to run a tool, but your server doesn't execute tools directly anymore - that's the MCP server's job. So it asks the MCP client to run the tool with Claude's specified arguments.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559643%2F11_-_002_-_MCP_Clients_15.1748559643588.png\"/>\n<p>The MCP client sends a <code>CallToolRequest</code> to the MCP server, which then makes the actual request to GitHub to fetch the user's repositories.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559644%2F11_-_002_-_MCP_Clients_16.1748559643951.png\"/>\n<p>GitHub responds with the repository data, which the MCP server wraps in a <code>CallToolResult</code> and sends back to the MCP client.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559644%2F11_-_002_-_MCP_Clients_17.1748559644448.png\"/>\n<p>The MCP client passes the tool result back to your server, which then sends it to Claude as part of a follow-up message.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559645%2F11_-_002_-_MCP_Clients_18.1748559644856.png\"/>\n<p>Finally, Claude has all the information it needs and formulates a response like \"Your repositories are...\" which gets sent back through your server to the user.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559645%2F11_-_002_-_MCP_Clients_19.1748559645252.png\"/>\n<p>Yes, this flow involves many steps, but each component has a clear responsibility. The MCP client abstracts away the complexity of server communication, letting you focus on building your application logic while still having access to powerful external tools and services.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_D86xpJvD_Akyo8gQO_div",
+    "botr_D86xpJvD_Akyo8gQO_div_jwpsrv",
+    "botr_D86xpJvD_Akyo8gQO_div_gapro",
+    "botr_D86xpJvD_Akyo8gQO_div_related"
+  ],
+  "duration": 296.4,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Hindi",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/nDwiTVIC.srt",
+    "https://cdn.jwplayer.com/tracks/6apLkKnM.srt",
+    "https://cdn.jwplayer.com/tracks/LwvwjwUu.srt",
+    "https://cdn.jwplayer.com/tracks/3uF56d6r.srt",
+    "https://cdn.jwplayer.com/tracks/KCkq2uwo.srt",
+    "https://cdn.jwplayer.com/tracks/aHHrASTn.srt",
+    "https://cdn.jwplayer.com/tracks/QprODcAF.srt",
+    "https://cdn.jwplayer.com/tracks/4MbDfXV9.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/6apLkKnM.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

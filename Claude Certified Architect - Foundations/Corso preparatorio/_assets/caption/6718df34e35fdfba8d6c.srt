@@ -1,0 +1,187 @@
+1
+00:00:00,000 --> 00:00:04,000
+ With a starting grade of 2.32, we can definitely only go up.
+
+2
+00:00:04,000 --> 00:00:06,170
+ So with that in mind, let's take a look at our first prompt
+
+3
+00:00:06,170 --> 00:00:07,120
+ engineering technique that we're
+
+4
+00:00:07,120 --> 00:00:10,940
+ going to use to improve our prompt. All right, so we're going to be
+
+5
+00:00:10,940 --> 00:00:12,640
+ discussing the idea of being
+
+6
+00:00:12,640 --> 00:00:16,490
+ clear and direct. These two rules are really talking about the very
+
+7
+00:00:16,490 --> 00:00:18,160
+ first line of your prompt.
+
+8
+00:00:18,160 --> 00:00:21,190
+ The first line of your prompt tends to be the most important. In that
+
+9
+00:00:21,190 --> 00:00:21,680
+ first line,
+
+10
+00:00:21,680 --> 00:00:25,450
+ you want to use simple and direct language and tell Claude, with a
+
+11
+00:00:25,450 --> 00:00:26,640
+ kind of action verb,
+
+12
+00:00:27,200 --> 00:00:30,980
+ exactly what its task is. So for example, we might want to have a
+
+13
+00:00:30,980 --> 00:00:32,000
+ first line of a prompt be
+
+14
+00:00:32,000 --> 00:00:35,830
+ something like write three paragraphs about how solar panels work.
+
+15
+00:00:35,830 --> 00:00:36,960
+ That tells Claude that it's
+
+16
+00:00:36,960 --> 00:00:39,970
+ going to have a job and needs to write or generate or create
+
+17
+00:00:39,970 --> 00:00:41,920
+ something. It also clarifies a little
+
+18
+00:00:41,920 --> 00:00:44,910
+ bit of information about the expected output and exactly what that
+
+19
+00:00:44,910 --> 00:00:46,160
+ output should contain.
+
+20
+00:00:46,160 --> 00:00:50,920
+ So we're really setting an action and providing a task in that very
+
+21
+00:00:50,920 --> 00:00:51,600
+ first line.
+
+22
+00:00:52,480 --> 00:00:55,450
+ Another great example would be identify three countries that use ge-
+
+23
+00:00:55,450 --> 00:00:57,120
+ othermal energy and for each
+
+24
+00:00:57,120 --> 00:01:00,430
+ include generation stats. Again, we are telling Claude to do
+
+25
+00:01:00,430 --> 00:01:02,160
+ something or giving it an immediate
+
+26
+00:01:02,160 --> 00:01:06,140
+ task and a little bit of information about the expected output. Let's
+
+27
+00:01:06,140 --> 00:01:07,280
+ take this idea of being
+
+28
+00:01:07,280 --> 00:01:09,990
+ clear and direct in the very first line of our prompt and see if we
+
+29
+00:01:09,990 --> 00:01:11,200
+ can't use it to improve the
+
+30
+00:01:11,200 --> 00:01:14,490
+ outcomes of our prompt that we're currently working on. Using that
+
+31
+00:01:14,490 --> 00:01:15,760
+ rule that we just learned,
+
+32
+00:01:15,760 --> 00:01:20,990
+ I might update this line to say something like generate a one day
+
+33
+00:01:20,990 --> 00:01:22,560
+ meal plan for an athlete
+
+34
+00:01:22,560 --> 00:01:30,310
+ that meets their dietary restrictions. So again, I'm being direct by
+
+35
+00:01:30,310 --> 00:01:30,960
+ making use of
+
+36
+00:01:30,960 --> 00:01:34,470
+ a action verb at the very start and then in very simple language, I'm
+
+37
+00:01:34,470 --> 00:01:36,240
+ providing a direct task for
+
+38
+00:01:36,240 --> 00:01:40,780
+ Claude to fulfill. Now, let's rerun the cell to get our updated
+
+39
+00:01:40,780 --> 00:01:42,640
+ prompt and then rerun the eval
+
+40
+00:01:42,640 --> 00:01:46,060
+ itself and see if this does anything to improve our score. And I bet
+
+41
+00:01:46,060 --> 00:01:47,520
+ as you can guess, yeah, we're
+
+42
+00:01:47,520 --> 00:01:51,150
+ probably going to do a little bit better than we did previously. So I
+
+43
+00:01:51,150 --> 00:01:53,120
+ think before I had a 2.32.
+
+44
+00:01:53,120 --> 00:01:58,880
+ Now I'm up to a 3.92, definitely an improvement, but still not great.
+
+45
+00:01:58,880 --> 00:01:59,760
+ So let's move on to the next
+
+46
+00:01:59,760 --> 00:02:02,870
+ video and take a look at our next prompt engineering topic in order
+
+47
+00:02:02,870 --> 00:02:04,480
+ to improve our prompt a little bit

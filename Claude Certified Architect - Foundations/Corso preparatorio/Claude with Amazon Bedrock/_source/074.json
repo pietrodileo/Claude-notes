@@ -1,0 +1,47 @@
+{
+  "section": "Agents",
+  "title": "Claude Code setup",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276809",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [],
+  "links": [],
+  "videos": [
+    {
+      "id": "botr_NjqBjGTS_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "",
+  "videoIds": [
+    "botr_NjqBjGTS_Akyo8gQO_div",
+    "botr_NjqBjGTS_Akyo8gQO_div_jwpsrv",
+    "botr_NjqBjGTS_Akyo8gQO_div_gapro",
+    "botr_NjqBjGTS_Akyo8gQO_div_related"
+  ],
+  "duration": 109.8333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Hindi",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/g98YWoZ7.srt",
+    "https://cdn.jwplayer.com/tracks/zGxPebqd.srt",
+    "https://cdn.jwplayer.com/tracks/WGKK3WzM.srt",
+    "https://cdn.jwplayer.com/tracks/Dd88Gt5Z.srt",
+    "https://cdn.jwplayer.com/tracks/KfAoWHWz.srt",
+    "https://cdn.jwplayer.com/tracks/HqZloNVc.srt",
+    "https://cdn.jwplayer.com/tracks/i6dqmPIV.srt",
+    "https://cdn.jwplayer.com/tracks/RtQk63MT.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/g98YWoZ7.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

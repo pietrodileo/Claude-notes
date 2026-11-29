@@ -1,0 +1,787 @@
+1
+00:00:00,000 --> 00:00:02,400
+ As we saw earlier on inside this module,
+
+2
+00:00:02,400 --> 00:00:04,360
+ usually, you and I, as developers,
+
+3
+00:00:04,360 --> 00:00:07,080
+ author all the different tools that we want to pass off to Claude.
+
+4
+00:00:07,080 --> 00:00:10,800
+ But there is one tool that Claude has access to by default.
+
+5
+00:00:10,800 --> 00:00:12,960
+ This is called the text editor tool,
+
+6
+00:00:12,960 --> 00:00:15,000
+ and it is built directly into Claude.
+
+7
+00:00:15,000 --> 00:00:18,480
+ This tool gives Claude a wide variety of abilities
+
+8
+00:00:18,480 --> 00:00:22,140
+ related to just about everything you can do inside of a standard text
+
+9
+00:00:22,140 --> 00:00:22,720
+ editor.
+
+10
+00:00:22,720 --> 00:00:26,800
+ So for example, this tool gives Claude the ability to open up files
+
+11
+00:00:26,800 --> 00:00:27,040
+ or
+
+12
+00:00:27,040 --> 00:00:30,370
+ directories and read the contents. It can take a look at specific
+
+13
+00:00:30,370 --> 00:00:32,560
+ ranges of text inside of a file.
+
+14
+00:00:32,560 --> 00:00:36,230
+ It can add or replace text inside of a file. It can make new files.
+
+15
+00:00:36,230 --> 00:00:37,760
+ It can do undo.
+
+16
+00:00:37,760 --> 00:00:41,600
+ Essentially, everything you would do inside of a normal text editor.
+
+17
+00:00:41,600 --> 00:00:45,200
+ So this dramatically expands Claude's abilities and almost right out
+
+18
+00:00:45,200 --> 00:00:46,000
+ of the gate
+
+19
+00:00:46,000 --> 00:00:49,920
+ kind of gives Claude the ability to act as a software engineer.
+
+20
+00:00:49,920 --> 00:00:53,210
+ Now, understanding the text editor tool is just a little bit
+
+21
+00:00:53,210 --> 00:00:53,840
+ confusing.
+
+22
+00:00:53,840 --> 00:00:56,240
+ So I want to walk you through a couple of different diagrams and
+
+23
+00:00:56,240 --> 00:00:57,120
+ clarify
+
+24
+00:00:57,120 --> 00:01:00,640
+ what this tool does for you and what you and I have to do
+
+25
+00:01:00,640 --> 00:01:03,120
+ to actually make use of it inside of a project.
+
+26
+00:01:03,120 --> 00:01:06,720
+ So the first thing to understand here is that only the JSON schema
+
+27
+00:01:06,720 --> 00:01:07,120
+ part
+
+28
+00:01:07,120 --> 00:01:12,000
+ is actually built into Claude. And let me clarify what I mean by that.
+
+29
+00:01:12,000 --> 00:01:14,080
+ Remember that when we want to make use of tools,
+
+30
+00:01:14,080 --> 00:01:16,640
+ we really have to author two separate things.
+
+31
+00:01:16,640 --> 00:01:19,740
+ First, on the left-hand side, we have to write out that JSON schema
+
+32
+00:01:19,740 --> 00:01:20,240
+ spec.
+
+33
+00:01:20,240 --> 00:01:23,440
+ This gets provided off to Claude and tells Claude about some tool
+
+34
+00:01:23,440 --> 00:01:24,480
+ that it can make use of
+
+35
+00:01:24,480 --> 00:01:26,960
+ and all the different arguments that the tool requires.
+
+36
+00:01:26,960 --> 00:01:30,150
+ And then on the right-hand side, you and I had to write out a tool
+
+37
+00:01:30,150 --> 00:01:30,480
+ function
+
+38
+00:01:30,480 --> 00:01:33,760
+ implementation to pair up with that JSON schema.
+
+39
+00:01:33,760 --> 00:01:37,280
+ These were actual functions implemented inside of our codebase
+
+40
+00:01:37,280 --> 00:01:40,800
+ that would be called at some point in time when Claude wanted to use
+
+41
+00:01:40,800 --> 00:01:41,600
+ our tool.
+
+42
+00:01:41,600 --> 00:01:43,600
+ So we really had to write both sides here.
+
+43
+00:01:43,600 --> 00:01:46,530
+ We had to do both the JSON schema and the tool function
+
+44
+00:01:46,530 --> 00:01:47,440
+ implementation.
+
+45
+00:01:48,160 --> 00:01:51,360
+ So when we make use of the text editor tool,
+
+46
+00:01:51,360 --> 00:01:55,180
+ the only thing that is actually kind of provided for us or built into
+
+47
+00:01:55,180 --> 00:01:55,680
+ Claude
+
+48
+00:01:55,680 --> 00:02:00,050
+ is the JSON schema, that set of instructions that tells Claude how to
+
+49
+00:02:00,050 --> 00:02:01,040
+ make use of this tool.
+
+50
+00:02:01,040 --> 00:02:05,280
+ You and I have to provide an actual implementation
+
+51
+00:02:05,280 --> 00:02:08,880
+ to handle all of Claude's requests to use the text editor tool.
+
+52
+00:02:08,880 --> 00:02:12,090
+ That does not exist. It is something that you and I have to write out
+
+53
+00:02:12,090 --> 00:02:13,520
+ inside of our codebase.
+
+54
+00:02:13,520 --> 00:02:18,010
+ So in other words, whenever Claude decides to say, maybe create a new
+
+55
+00:02:18,010 --> 00:02:18,320
+ file,
+
+56
+00:02:18,320 --> 00:02:22,430
+ and it sends back a tool use part to us that says, I want to create a
+
+57
+00:02:22,430 --> 00:02:23,040
+ new file,
+
+58
+00:02:23,040 --> 00:02:26,670
+ we have to provide an actual function that will actually make a new
+
+59
+00:02:26,670 --> 00:02:28,720
+ file somewhere on our hard drive.
+
+60
+00:02:28,720 --> 00:02:32,240
+ So using the text editor tool is not free, so to speak.
+
+61
+00:02:32,240 --> 00:02:34,640
+ It requires a little bit of effort on our side,
+
+62
+00:02:34,640 --> 00:02:36,960
+ because we have to write out a couple of different functions.
+
+63
+00:02:36,960 --> 00:02:39,600
+ Now, let's go over to a Jupyter notebook,
+
+64
+00:02:39,600 --> 00:02:42,480
+ and we're going to demo the use of this tool and take a look at
+
+65
+00:02:42,480 --> 00:02:44,560
+ how we would write out some of these different functions.
+
+66
+00:02:44,560 --> 00:02:48,370
+ All right, so back inside of my editor, I have opened up a new
+
+67
+00:02:48,370 --> 00:02:48,800
+ notebook.
+
+68
+00:02:48,800 --> 00:02:51,840
+ This one is called 005 text editor tool.
+
+69
+00:02:51,840 --> 00:02:55,760
+ Inside of the first cell, I have some of our usual setup code.
+
+70
+00:02:55,760 --> 00:02:58,970
+ Now, to use the text editor tool, there is just a little bit of
+
+71
+00:02:58,970 --> 00:03:00,320
+ tricky setup here.
+
+72
+00:03:00,320 --> 00:03:02,960
+ Remember, we need to eventually provide the name of some different
+
+73
+00:03:02,960 --> 00:03:03,920
+ tools that we want to
+
+74
+00:03:03,920 --> 00:03:07,760
+ allow Claude to use. In order to use the text editor tool, we must
+
+75
+00:03:07,760 --> 00:03:09,600
+ provide very specific string
+
+76
+00:03:09,600 --> 00:03:12,880
+ IDs when we make our request off to AWS bedrock.
+
+77
+00:03:12,880 --> 00:03:16,640
+ So there are different tool names for this text editor,
+
+78
+00:03:16,640 --> 00:03:20,160
+ depending upon the exact model version you are using.
+
+79
+00:03:20,160 --> 00:03:24,500
+ So if you are using Claude 3 Sonnet, you want the text editor variable to
+
+80
+00:03:24,500 --> 00:03:25,600
+ be set to exactly
+
+81
+00:03:25,600 --> 00:03:28,720
+ that string right there. If you're using Claude 3 Haiku,
+
+82
+00:03:28,720 --> 00:03:31,780
+ then you're going to comment that line out and uncomment the other
+
+83
+00:03:31,780 --> 00:03:32,080
+ one.
+
+84
+00:03:32,080 --> 00:03:35,530
+ If you are using a newer version of Claude than the two that I am
+
+85
+00:03:35,530 --> 00:03:36,320
+ showing right here,
+
+86
+00:03:36,320 --> 00:03:38,720
+ that's totally fine. Hopefully, I will be able to update this
+
+87
+00:03:38,720 --> 00:03:39,520
+ notebook for you.
+
+88
+00:03:39,520 --> 00:03:43,520
+ Otherwise, you can do a quick search in the AWS bedrock documentation
+
+89
+00:03:43,520 --> 00:03:44,800
+ to find this new string
+
+90
+00:03:44,800 --> 00:03:48,640
+ that you should be using here. Now, for me, I'm using Claude 3 Sonnet,
+
+91
+00:03:48,640 --> 00:03:52,960
+ so I'm going to comment out that one and uncomment that one like so,
+
+92
+00:03:52,960 --> 00:03:54,000
+ and then I will run the cell.
+
+93
+00:03:54,000 --> 00:03:57,680
+ In the next cell down are some of the same helper functions we've
+
+94
+00:03:57,680 --> 00:03:58,400
+ been working with
+
+95
+00:03:58,400 --> 00:04:02,040
+ throughout this entire course. So stuff like add user message, add
+
+96
+00:04:02,040 --> 00:04:03,360
+ assistant message.
+
+97
+00:04:03,360 --> 00:04:06,850
+ I have modified the chat function just a little bit to accept in a
+
+98
+00:04:06,850 --> 00:04:08,560
+ new text editor keyword.
+
+99
+00:04:08,560 --> 00:04:11,370
+ So that's going to be the name or that idea of the text editor that
+
+100
+00:04:11,370 --> 00:04:12,320
+ we're just looking at a moment
+
+101
+00:04:12,320 --> 00:04:17,130
+ to go. If one is provided, then some extra configuration is included
+
+102
+00:04:17,130 --> 00:04:18,720
+ inside of a additional
+
+103
+00:04:18,720 --> 00:04:22,140
+ model request fields inside of the params that we're sending off to
+
+104
+00:04:22,140 --> 00:04:23,120
+ the converse method.
+
+105
+00:04:23,120 --> 00:04:29,920
+ In the next cell down, there is a class called text editor tool.
+
+106
+00:04:30,480 --> 00:04:33,020
+ This class includes all the different methods that are required to
+
+107
+00:04:33,020 --> 00:04:34,560
+ use the text editor tool.
+
+108
+00:04:34,560 --> 00:04:38,340
+ So in other words, this class provides this piece of the puzzle over
+
+109
+00:04:38,340 --> 00:04:39,360
+ here. So remember,
+
+110
+00:04:39,360 --> 00:04:42,490
+ I just told you usually we have to write out some code to handle all
+
+111
+00:04:42,490 --> 00:04:43,600
+ of Claude's requests
+
+112
+00:04:43,600 --> 00:04:46,960
+ to actually use the text editor tool. I wrote out that code for you
+
+113
+00:04:46,960 --> 00:04:48,320
+ inside of this notebook.
+
+114
+00:04:48,320 --> 00:04:52,270
+ So there are methods inside this class to do things like, if I scroll
+
+115
+00:04:52,270 --> 00:04:53,520
+ down a little bit,
+
+116
+00:04:53,520 --> 00:04:57,520
+ view the contents of a file or a directory. There are methods inside
+
+117
+00:04:57,520 --> 00:04:58,160
+ of here to
+
+118
+00:04:59,040 --> 00:05:03,760
+ replace a string inside of a file to create a file and so on. So
+
+119
+00:05:03,760 --> 00:05:04,720
+ everything has already been
+
+120
+00:05:04,720 --> 00:05:08,520
+ put together for you inside of this cell. Now, without further ado, I
+
+121
+00:05:08,520 --> 00:05:09,280
+ would like to give you
+
+122
+00:05:09,280 --> 00:05:12,890
+ a demonstration of how this tool works. So I'm going to open up my
+
+123
+00:05:12,890 --> 00:05:14,320
+ folder explorer on the left
+
+124
+00:05:14,320 --> 00:05:17,530
+ hand side. I'm going to find the directory that my current notebook
+
+125
+00:05:17,530 --> 00:05:18,800
+ is in. And then inside that
+
+126
+00:05:18,800 --> 00:05:23,090
+ same directory, I'm going to make a new file called main.py. And
+
+127
+00:05:23,090 --> 00:05:24,080
+ inside there, I'm going to
+
+128
+00:05:24,080 --> 00:05:28,160
+ write out a very simple function. I'll say def, hello, and inside
+
+129
+00:05:28,160 --> 00:05:30,480
+ there, print out, hi there.
+
+130
+00:05:30,480 --> 00:05:36,250
+ I'm then going to save that file. I'll go back over to my notebook.
+
+131
+00:05:36,250 --> 00:05:37,040
+ And in the final
+
+132
+00:05:37,040 --> 00:05:40,910
+ cell down here, I'm going to add in a starting user message. Inside
+
+133
+00:05:40,910 --> 00:05:42,400
+ of that, I'm going to add
+
+134
+00:05:42,400 --> 00:05:48,490
+ a prompt of write a one sentence description of the code in the dot
+
+135
+00:05:48,490 --> 00:05:51,520
+ slash main.py file.
+
+136
+00:05:52,400 --> 00:05:55,740
+ And I'm going to run the cell. And let's see what kind of response we
+
+137
+00:05:55,740 --> 00:05:56,800
+ now get out of Claude.
+
+138
+00:05:56,800 --> 00:06:00,910
+ In this response, it is very clear that it successfully opened up the
+
+139
+00:06:00,910 --> 00:06:02,240
+ contents of that file
+
+140
+00:06:02,240 --> 00:06:04,800
+ and read the code that was inside of there. Because it says very
+
+141
+00:06:04,800 --> 00:06:06,320
+ plainly, I opened up that file.
+
+142
+00:06:06,320 --> 00:06:08,970
+ And it looks like there is a function called hello, the prints are
+
+143
+00:06:08,970 --> 00:06:09,840
+ greeting high there.
+
+144
+00:06:09,840 --> 00:06:12,880
+ Now, to really understand what's going on behind the scenes, I would
+
+145
+00:06:12,880 --> 00:06:14,160
+ encourage you to read
+
+146
+00:06:14,160 --> 00:06:17,850
+ the message log down here. So the back and forth between Claude and
+
+147
+00:06:17,850 --> 00:06:18,800
+ our notebook.
+
+148
+00:06:18,800 --> 00:06:21,640
+ Let's take a look at a diagram to better understand what is really
+
+149
+00:06:21,640 --> 00:06:22,720
+ being exchanged here.
+
+150
+00:06:22,720 --> 00:06:26,630
+ So we send off that initial prompt, Claude asking it to write a one
+
+151
+00:06:26,630 --> 00:06:27,440
+ sentence description
+
+152
+00:06:27,440 --> 00:06:30,510
+ of the code inside that file. Claude is then going to immediately
+
+153
+00:06:30,510 --> 00:06:31,840
+ realize that it needs to
+
+154
+00:06:31,840 --> 00:06:35,000
+ read the contents of the file. Claude is then going to respond with
+
+155
+00:06:35,000 --> 00:06:36,560
+ an assistant message that has a
+
+156
+00:06:36,560 --> 00:06:40,300
+ tool use part with this kind of structure inside of it. So it will be
+
+157
+00:06:40,300 --> 00:06:42,000
+ a dictionary that has a command
+
+158
+00:06:42,000 --> 00:06:46,730
+ of view and a path of dot slash main dot pie. The code running inside
+
+159
+00:06:46,730 --> 00:06:48,320
+ of our notebook is going to
+
+160
+00:06:48,320 --> 00:06:51,350
+ automatically take that little structure right there and realize that
+
+161
+00:06:51,350 --> 00:06:52,800
+ Claude wants to view the
+
+162
+00:06:52,800 --> 00:06:56,360
+ contents of the main dot pie file. So the code inside of our notebook
+
+163
+00:06:56,360 --> 00:06:57,680
+ is going to use that class
+
+164
+00:06:57,680 --> 00:07:01,070
+ that I just showed you the text editor tool class and a specific
+
+165
+00:07:01,070 --> 00:07:02,880
+ method in there called the view
+
+166
+00:07:02,880 --> 00:07:07,260
+ method to open up that file and read its contents. Once it reads the
+
+167
+00:07:07,260 --> 00:07:08,800
+ contents, we're then going to
+
+168
+00:07:08,800 --> 00:07:12,780
+ send back a user message that includes a tool result part that looks
+
+169
+00:07:12,780 --> 00:07:14,240
+ like this. So it'll have some
+
+170
+00:07:14,240 --> 00:07:18,360
+ text that includes the exact text out of that file that could sent
+
+171
+00:07:18,360 --> 00:07:20,160
+ off to Claude. And now Claude
+
+172
+00:07:20,160 --> 00:07:24,080
+ has everything it needs in order to answer our original prompt, which
+
+173
+00:07:24,080 --> 00:07:25,520
+ was write a one sentence
+
+174
+00:07:25,520 --> 00:07:29,210
+ description of the code inside that file. So Claude will then send
+
+175
+00:07:29,210 --> 00:07:31,280
+ back some follow-up assistant
+
+176
+00:07:31,280 --> 00:07:34,580
+ message like this with a single text part inside of it. Now we can
+
+177
+00:07:34,580 --> 00:07:36,000
+ very easily verify this is what
+
+178
+00:07:36,000 --> 00:07:40,110
+ happens while taking a look at the message log. So right here, there
+
+179
+00:07:40,110 --> 00:07:41,520
+'s the immediate follow-up
+
+180
+00:07:41,520 --> 00:07:46,550
+ assistant message with the tool use asking for a command of view and
+
+181
+00:07:46,550 --> 00:07:48,320
+ a path of dot slash main dot
+
+182
+00:07:48,320 --> 00:07:52,310
+ pie. We then respond with the tool result part that contains the
+
+183
+00:07:52,310 --> 00:07:53,920
+ contents of that file. And then
+
+184
+00:07:53,920 --> 00:07:57,600
+ here's the final assistant message that says based upon this file,
+
+185
+00:07:57,600 --> 00:07:59,280
+ here's what the contents does.
+
+186
+00:08:01,120 --> 00:08:04,320
+ Now the thing that I really want to focus on here is this command
+
+187
+00:08:04,320 --> 00:08:06,320
+ structure. So what exactly is
+
+188
+00:08:06,320 --> 00:08:11,260
+ command? Well, as a part of implementing this function right here to
+
+189
+00:08:11,260 --> 00:08:12,640
+ implement everything that
+
+190
+00:08:12,640 --> 00:08:16,550
+ is required by the text editor tool, there are a series of different
+
+191
+00:08:16,550 --> 00:08:17,760
+ commands that we need to
+
+192
+00:08:17,760 --> 00:08:21,370
+ be able to respond to. So in total, there are five different commands
+
+193
+00:08:21,370 --> 00:08:23,040
+ that the text editor tool
+
+194
+00:08:23,040 --> 00:08:26,380
+ might send back to our application. So again, we need to write out
+
+195
+00:08:26,380 --> 00:08:27,520
+ code to handle each of these
+
+196
+00:08:27,520 --> 00:08:31,170
+ different cases. And you can very easily find the code that I wrote
+
+197
+00:08:31,170 --> 00:08:32,960
+ for that in an earlier cell here

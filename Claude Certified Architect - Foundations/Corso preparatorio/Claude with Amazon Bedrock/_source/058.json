@@ -1,0 +1,85 @@
+{
+  "section": "Features of Claude",
+  "title": "Rules of prompt caching",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276785",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559639%2F10_-_004_-_Rules_of_Prompt_Caching_00.1748559639413.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559640%2F10_-_004_-_Rules_of_Prompt_Caching_04.1748559639963.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559640%2F10_-_004_-_Rules_of_Prompt_Caching_05.1748559640558.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559641%2F10_-_004_-_Rules_of_Prompt_Caching_07.1748559641029.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559641%2F10_-_004_-_Rules_of_Prompt_Caching_10.1748559641407.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559642%2F10_-_004_-_Rules_of_Prompt_Caching_11.1748559641941.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559642%2F10_-_004_-_Rules_of_Prompt_Caching_13.1748559642531.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559643%2F10_-_004_-_Rules_of_Prompt_Caching_16.1748559643056.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276785#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_d5grqBoN_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Prompt caching in Claude works by storing the computational work done on messages so it can be reused in follow-up requests. This makes subsequent requests both cheaper and faster to execute, but only when you're repeatedly sending the same content.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559639%2F10_-_004_-_Rules_of_Prompt_Caching_00.1748559639413.png\"/>\n<p>The process follows a two-phase pattern: the initial request writes to the cache, and follow-up requests can read from it. The cache only lives for 5 minutes, so this feature is most useful when you're sending the same content repeatedly within a short timeframe.</p>\n<h2>Cache Points</h2>\n<p>Prompt caching isn't enabled automatically - you need to manually add cache point message parts to control what gets cached. Cache points tell Claude to cache all the work done for everything before that point in your message.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559640%2F10_-_004_-_Rules_of_Prompt_Caching_04.1748559639963.png\"/>\n<p>Here's how you add a cache point to a user message:</p>\n<pre><code>user_message = {\n  \"role\": \"user\",\n  \"content\": [\n    {\"text\": \"<long prompt=\"\">\"},\n    {\"cachePoint\": {\"type\": \"default\"}}\n  ]\n}</long></code></pre>\n<p>The key rule is that work done for everything before the cache point will be cached, but anything after the cache point won't be stored in the cache.</p>\n<h2>How Cache Points Work</h2>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559640%2F10_-_004_-_Rules_of_Prompt_Caching_05.1748559640558.png\"/>\n<p>When you make an initial request with a cache point, Claude processes all the content and stores the work done up to that cache point. On follow-up requests, if the content before the cache point is identical, Claude reads the previously processed work from cache instead of reprocessing it.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559641%2F10_-_004_-_Rules_of_Prompt_Caching_07.1748559641029.png\"/>\n<p>The cache will only be used if the content before the cache point is completely identical. Even small changes like adding \"Please\" to the beginning of your prompt will prevent cache usage, forcing Claude to process everything from scratch.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559641%2F10_-_004_-_Rules_of_Prompt_Caching_10.1748559641407.png\"/>\n<h2>Caching Across Messages</h2>\n<p>Cache points can span multiple messages and even include assistant messages. This means you can cache entire conversation histories up to a certain point.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559642%2F10_-_004_-_Rules_of_Prompt_Caching_11.1748559641941.png\"/>\n<p>For example, you might have a conversation with a user message, assistant response, and another user message, with a cache point at the end. All the processing work for that entire conversation thread gets cached and can be reused.</p>\n<h2>Minimum Content Length</h2>\n<p>Content must be at least 1024 tokens long to be cached. This is the sum of all messages and parts you're trying to cache before the cache point.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559642%2F10_-_004_-_Rules_of_Prompt_Caching_13.1748559642531.png\"/>\n<p>A simple \"Hi there!\" message won't meet the 1024 token minimum, so nothing gets cached. But if you repeat \"Hi there!\" 500 times, that would exceed 1024 tokens and qualify for caching.</p>\n<h2>Cache Point Locations</h2>\n<p>Cache points aren't restricted to user messages. You can add them to system prompts and tool definitions, which are actually the most common caching opportunities.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559643%2F10_-_004_-_Rules_of_Prompt_Caching_16.1748559643056.png\"/>\n<p>For tool definitions:</p>\n<pre><code>tools = [\n  {\"toolSpec\": add_duration_to_datetime_schema},\n  {\"toolSpec\": get_current_datetime_schema},\n  {\"cachePoint\": {\"type\": \"default\"}}\n]</code></pre>\n<p>For system prompts:</p>\n<pre><code>system = [\n  {\"text\": \"You are a senior software...\"},\n  {\"cachePoint\": {\"type\": \"default\"}}\n]</code></pre>\n<p>These are the most valuable caching opportunities because system prompts and tool lists rarely change between requests, making them perfect candidates for caching.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_d5grqBoN_Akyo8gQO_div",
+    "botr_d5grqBoN_Akyo8gQO_div_jwpsrv",
+    "botr_d5grqBoN_Akyo8gQO_div_gapro",
+    "botr_d5grqBoN_Akyo8gQO_div_related"
+  ],
+  "duration": 379.9666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Hindi",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/EDhyQOCO.srt",
+    "https://cdn.jwplayer.com/tracks/loqFQSEb.srt",
+    "https://cdn.jwplayer.com/tracks/kn0iKGyN.srt",
+    "https://cdn.jwplayer.com/tracks/9Cn4fleP.srt",
+    "https://cdn.jwplayer.com/tracks/hMlT0Dhq.srt",
+    "https://cdn.jwplayer.com/tracks/UElLfvPB.srt",
+    "https://cdn.jwplayer.com/tracks/eCp5Y94W.srt",
+    "https://cdn.jwplayer.com/tracks/qabAvi1q.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/EDhyQOCO.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

@@ -1,0 +1,45 @@
+{
+  "section": "Accessing Claude with the API",
+  "title": "System prompts exercise",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289157",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [],
+  "links": [],
+  "videos": [
+    {
+      "id": "botr_rC6Yndzd_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "",
+  "videoIds": [
+    "botr_rC6Yndzd_Akyo8gQO_div",
+    "botr_rC6Yndzd_Akyo8gQO_div_jwpsrv",
+    "botr_rC6Yndzd_Akyo8gQO_div_gapro",
+    "botr_rC6Yndzd_Akyo8gQO_div_related"
+  ],
+  "duration": 85.7333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/0OpTbhb3.srt",
+    "https://cdn.jwplayer.com/tracks/if5oH6Xe.srt",
+    "https://cdn.jwplayer.com/tracks/zCxYttuB.srt",
+    "https://cdn.jwplayer.com/tracks/mXm8fPYL.srt",
+    "https://cdn.jwplayer.com/tracks/SYPp28Gi.srt",
+    "https://cdn.jwplayer.com/tracks/Q9bAW9m3.srt",
+    "https://cdn.jwplayer.com/tracks/yEdPssmm.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/0OpTbhb3.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

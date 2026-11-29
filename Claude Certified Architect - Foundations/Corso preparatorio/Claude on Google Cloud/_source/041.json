@@ -1,0 +1,63 @@
+{
+  "section": "Tool use with Claude",
+  "title": "The batch tool",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289189",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620029%2F06_-_010_-_The_Batch_Tool_04.1748620029736.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620031%2F06_-_010_-_The_Batch_Tool_05.1748620030815.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620031%2F06_-_010_-_The_Batch_Tool_06.1748620031536.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289189#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_mO4qA8P2_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>When working with Claude's tool calling capabilities, you might notice that Claude can include multiple tool use blocks in a single assistant message. This allows Claude to run several tools in parallel rather than making separate requests for each one. However, getting Claude to actually do this consistently can be challenging in practice.</p>\n<h2>The Problem with Multiple Tool Calls</h2>\n<p>Let's say you ask Claude to set two reminders for the same date. Theoretically, Claude should be able to send back a single response containing two tool use blocks - one for each reminder. But in reality, Claude often sends separate responses instead.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620029%2F06_-_010_-_The_Batch_Tool_04.1748620029736.png\"/>\n<p>What typically happens is Claude makes the first tool call, waits for the result, then makes the second tool call in a follow-up message. This creates unnecessary back-and-forth communication when the operations could have been done simultaneously.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620031%2F06_-_010_-_The_Batch_Tool_05.1748620030815.png\"/>\n<h2>The Batch Tool Solution</h2>\n<p>The solution is to implement a \"batch tool\" - a special tool that accepts a list of other tool calls to execute simultaneously. This is essentially a workaround that tricks Claude into making multiple tool calls at once.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748620031%2F06_-_010_-_The_Batch_Tool_06.1748620031536.png\"/>\n<p>Here's how it works:</p>\n<ul>\n<li>You define a batch tool schema that tells Claude it can run multiple other tools in parallel</li>\n<li>Instead of calling tools directly, Claude calls the batch tool with a list of tool invocations</li>\n<li>Your code processes this list and executes each tool call</li>\n<li>You return the combined results back to Claude</li>\n</ul>\n<h2>Implementing the Batch Tool Schema</h2>\n<p>The batch tool schema defines how Claude should structure its requests when it wants to run multiple tools:</p>\n<pre><code>batch_tool_schema = {\n    \"name\": \"batch_tool\",\n    \"description\": \"Invoke multiple other tool calls simultaneously\",\n    \"input_schema\": {\n        \"type\": \"object\",\n        \"properties\": {\n            \"invocations\": {\n                \"type\": \"array\",\n                \"description\": \"The tool calls to invoke\",\n                \"items\": {\n                    \"type\": \"object\",\n                    \"properties\": {\n                        \"name\": {\n                            \"type\": \"string\",\n                            \"description\": \"The name of the tool to invoke\"\n                        },\n                        \"arguments\": {\n                            \"type\": \"object\",\n                            \"description\": \"The arguments to pass to the tool\"\n                        }\n                    }\n                }\n            }\n        }\n    }\n}</code></pre>\n<h2>Processing Batch Tool Calls</h2>\n<p>When Claude uses the batch tool, you need to process the list of invocations and execute each one. Here's the implementation:</p>\n<pre><code>def run_batch(invocations=[]):\n    batch_output = []\n    \n    for invocation in invocations:\n        name = invocation[\"name\"]\n        args = json.loads(invocation[\"arguments\"])\n        \n        tool_output = run_tool(name, args)\n        \n        batch_output.append({\n            \"tool_name\": name,\n            \"output\": tool_output\n        })\n    \n    return batch_output</code></pre>\n<p>You'll also need to update your main tool routing function to handle batch tool calls:</p>\n<pre><code>def run_tool(tool_name, tool_input):\n    if tool_name == \"get_current_datetime\":\n        return get_current_datetime(**tool_input)\n    elif tool_name == \"add_duration_to_datetime\":\n        return add_duration_to_datetime(**tool_input)\n    elif tool_name == \"set_reminder\":\n        return set_reminder(**tool_input)\n    elif tool_name == \"batch_tool\":\n        return run_batch(**tool_input)</code></pre>\n<h2>Results</h2>\n<p>With the batch tool implemented, Claude is much more likely to group related operations together. Instead of making separate requests for each reminder, Claude will use the batch tool to set both reminders simultaneously.</p>\n<p>The conversation flow becomes much cleaner - one request from the user, one response from Claude with the batch tool call, and one follow-up with all the results. This reduces latency and makes your application more efficient.</p>\n<p>While it might seem like a workaround (and it is), the batch tool pattern is an effective way to encourage Claude to think about operations that can be parallelized and execute them more efficiently.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_mO4qA8P2_Akyo8gQO_div",
+    "botr_mO4qA8P2_Akyo8gQO_div_jwpsrv",
+    "botr_mO4qA8P2_Akyo8gQO_div_gapro",
+    "botr_mO4qA8P2_Akyo8gQO_div_related"
+  ],
+  "duration": 506.6333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/fDxwKk4Z.srt",
+    "https://cdn.jwplayer.com/tracks/OgT0iM2o.srt",
+    "https://cdn.jwplayer.com/tracks/FgL02vBW.srt",
+    "https://cdn.jwplayer.com/tracks/XM4Mg9du.srt",
+    "https://cdn.jwplayer.com/tracks/aRXxtBKJ.srt",
+    "https://cdn.jwplayer.com/tracks/pUSIF4OY.srt",
+    "https://cdn.jwplayer.com/tracks/KAdDgg2o.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/OgT0iM2o.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

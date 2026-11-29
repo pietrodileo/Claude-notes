@@ -1,0 +1,57 @@
+{
+  "section": "Tool use",
+  "title": "Batch tool use",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276766",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558084%2F08_-_009_-_Batch_Tool_Use_00.1748558084170.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276766#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_YRx98Q7X_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Claude can natively run multiple tools at the same time, but some versions don't take advantage of this as much as you might wish. You can greatly increase the chances of Claude making multiple tool calls in a single message by implementing a batch tool.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558084%2F08_-_009_-_Batch_Tool_Use_00.1748558084170.png\"/>\n<p>When Claude sends back tool use parts in a message, there can be more than one tool request in a single response. For example, if you ask \"What is March 12th, 2025 + 50 days? Also, what is March 12th, 2025 + 100 days?\", Claude could theoretically send back two separate tool use parts - one for each calculation. These operations are completely parallelizable since they don't depend on each other.</p>\n<p>However, Claude doesn't always try to parallelize tool calls as much as you'd expect. Instead of making both calls simultaneously, it often makes them sequentially, which is less efficient.</p>\n<h2>How the Batch Tool Works</h2>\n<p>The batch tool is implemented just like any other tool - you need a tool specification and a function to handle when it gets called. The key idea is to create a tool that can invoke multiple other tools simultaneously.</p>\n<p>Here's the basic structure of the batch tool specification:</p>\n<pre><code>{\n  \"name\": \"batch_tool\",\n  \"description\": \"Invoke multiple other tool calls simultaneously\",\n  \"input_schema\": {\n    \"type\": \"object\",\n    \"properties\": {\n      \"invocations\": {\n        \"type\": \"array\",\n        \"description\": \"The tool calls to invoke\",\n        \"items\": {\n          \"type\": \"object\",\n          \"properties\": {\n            \"name\": {\n              \"type\": \"string\",\n              \"description\": \"The name of the tool to invoke\"\n            },\n            \"arguments\": {\n              \"type\": \"string\", \n              \"description\": \"The arguments to the tool, encoded as a JSON string\"\n            }\n          },\n          \"required\": [\"name\", \"arguments\"]\n        }\n      }\n    },\n    \"required\": [\"invocations\"]\n  }\n}</code></pre>\n<p>The tool takes a list of invocations, where each invocation contains the name of a tool to call and its arguments (encoded as a JSON string).</p>\n<h2>Implementation</h2>\n<p>The batch tool implementation involves two main functions:</p>\n<h3>The run_batch Function</h3>\n<pre><code>def run_batch(tool_input):\n    batch_output = []\n    for invocation in tool_input[\"invocations\"]:\n        tool_name = invocation[\"name\"]\n        args = json.loads(invocation[\"arguments\"])\n        \n        tool_output = run_tool(tool_name, args)\n        batch_output.append({\"tool_name\": tool_name, \"output\": tool_output})\n    \n    return batch_output</code></pre>\n<p>This function loops through each invocation, extracts the tool name and arguments, calls the appropriate tool using the existing <code>run_tool</code> function, and collects all the results.</p>\n<h3>Adding to run_tool</h3>\n<p>You also need to add a case to your main <code>run_tool</code> function:</p>\n<pre><code>elif tool_name == \"batch_tool\":\n    return run_batch(tool_input)</code></pre>\n<p>Note that unlike other tools, you pass <code>tool_input</code> directly without using the splat operator (<code>**</code>), since the batch tool needs to handle the raw input structure.</p>\n<h2>Results</h2>\n<p>When you implement the batch tool and run the same date calculation query, instead of seeing two separate tool calls in the message log, you'll see a single call to the batch tool. This single call contains both date calculations as sub-invocations, effectively parallelizing the operations.</p>\n<p>The batch tool is particularly useful when you have multiple independent operations that can be executed simultaneously. By \"tricking\" Claude into using this pattern, you can significantly improve the efficiency of your tool-calling workflows.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_YRx98Q7X_Akyo8gQO_div",
+    "botr_YRx98Q7X_Akyo8gQO_div_jwpsrv",
+    "botr_YRx98Q7X_Akyo8gQO_div_gapro",
+    "botr_YRx98Q7X_Akyo8gQO_div_related"
+  ],
+  "duration": 435.0666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Hindi",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/EalMYliR.srt",
+    "https://cdn.jwplayer.com/tracks/nP2uFPS8.srt",
+    "https://cdn.jwplayer.com/tracks/wtMzb9fJ.srt",
+    "https://cdn.jwplayer.com/tracks/vByAxmmb.srt",
+    "https://cdn.jwplayer.com/tracks/xsGfmO0c.srt",
+    "https://cdn.jwplayer.com/tracks/JG66n59u.srt",
+    "https://cdn.jwplayer.com/tracks/8IKIu6aV.srt",
+    "https://cdn.jwplayer.com/tracks/oRM4CQXs.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/nP2uFPS8.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

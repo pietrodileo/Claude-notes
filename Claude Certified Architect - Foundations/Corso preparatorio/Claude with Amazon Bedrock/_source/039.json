@@ -1,0 +1,73 @@
+{
+  "section": "Tool use",
+  "title": "Structured data with tools",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276765",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 439px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558131%2F08_-_010_-_Structured_Data_with_Tools_02.1748558130925.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558131%2F08_-_010_-_Structured_Data_with_Tools_05.1748558131586.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558132%2F08_-_010_-_Structured_Data_with_Tools_15.1748558132099.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276765#"
+    },
+    {
+      "text": "003_structured_data.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745958466/003_structured_data.ipynb"
+    },
+    {
+      "text": "004_structured_data_complete.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745958466/004_structured_data_complete.ipynb"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_zY3WeFZf_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Earlier in this course, we covered how to get structured output from Claude using message pre-fills and stop sequences. While that approach works well and is easy to set up, we can get more reliable output using tools. This method is more complex to implement, but it provides better consistency when extracting structured data like JSON.</p>\n<h2>Why Learn Both Approaches?</h2>\n<p>You might wonder why we didn't just start with tools if they're more reliable. The answer is simple: tools require significantly more setup and complexity. Having both techniques available gives you flexibility - sometimes you'll want the quick prompt-based approach, other times you'll need the reliability that tools provide.</p>\n<h2>How Tool-Based Structured Output Works</h2>\n<p>The core concept is straightforward: instead of asking Claude to format its response as JSON, you create a tool whose input parameters match the exact structure of data you want to extract. Claude then \"calls\" this tool with the extracted data as arguments.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558131%2F08_-_010_-_Structured_Data_with_Tools_02.1748558130925.png\"/>\n<p>Here's the process:</p>\n<ol>\n<li>Write a JSON schema that describes the structure of data you want</li>\n<li>Create a tool with that schema as its input specification</li>\n<li>Send your data and the tool schema to Claude</li>\n<li>Force Claude to use the tool with the <code>toolChoice</code> parameter</li>\n<li>Extract the structured data from the tool call arguments</li>\n</ol>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558131%2F08_-_010_-_Structured_Data_with_Tools_05.1748558131586.png\"/>\n<p>The flow looks like this: your server sends a prompt asking Claude to analyze data and call a specific tool. Claude responds with a tool use message containing the extracted JSON data. At that point, you simply take the data and end the conversation - no follow-up needed.</p>\n<h2>Controlling Tool Usage</h2>\n<p>When using tools for structured output, you want to guarantee that Claude uses your extraction tool. The <code>toolChoice</code> parameter gives you three options:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748558132%2F08_-_010_-_Structured_Data_with_Tools_15.1748558132099.png\"/>\n<ul>\n<li><code>{\"toolChoice\": {\"auto\": {}}}</code> - Model decides if it needs to use a tool (default)</li>\n<li><code>{\"toolChoice\": {\"any\": {}}}</code> - Model must use a tool, but can choose which one</li>\n<li><code>{\"toolChoice\": {\"tool\": {\"name\": \"tool-name\"}}}</code> - Model must use the specified tool</li>\n</ul>\n<p>For structured output, you'll almost always want the third option to ensure Claude uses your extraction tool.</p>\n<h2>Practical Example</h2>\n<p>Let's say you want to extract the title, author, and key topics from an article. First, you'd create a tool schema:</p>\n<pre><code>article_details_schema = {\n    \"toolSpec\": {\n        \"name\": \"article_details\",\n        \"description\": \"Extracts key information from an article\",\n        \"inputSchema\": {\n            \"json\": {\n                \"type\": \"object\",\n                \"properties\": {\n                    \"title\": {\n                        \"type\": \"string\",\n                        \"description\": \"The title of the article\"\n                    },\n                    \"author\": {\n                        \"type\": \"string\", \n                        \"description\": \"The author's name\"\n                    },\n                    \"topics\": {\n                        \"type\": \"array\",\n                        \"items\": {\"type\": \"string\"},\n                        \"description\": \"List of key topics mentioned\"\n                    }\n                },\n                \"required\": [\"title\", \"author\", \"topics\"]\n            }\n        }\n    }\n}</code></pre>\n<p>Then you'd call Claude with your data and force it to use the tool:</p>\n<pre><code>messages = []\nadd_user_message(messages, f\"\"\"\nAnalyze the article below and extract key data. Then call the article_details tool.\n\n&lt;article_text&gt;\n{article_text}\n&lt;/article_text&gt;\n\"\"\")\n\nresult = chat(messages, tools=[article_details_schema], tool_choice=\"article_details\")</code></pre>\n<p>Claude will respond with a tool use message containing the extracted data in the exact format you specified. The tool call arguments will contain your structured JSON data, ready to use in your application.</p>\n<h2>Key Benefits</h2>\n<ul>\n<li>More reliable than prompt-based extraction</li>\n<li>Guaranteed structure matching your schema</li>\n<li>No need for message pre-fills or stop sequences</li>\n<li>Built-in validation through the tool schema</li>\n</ul>\n<p>The main tradeoff is complexity - you need to write detailed schemas and handle tool responses. But when you need consistent, reliable structured output, tools are the way to go.</p>\n</div>\n</div>\n<div>\n<h4 class=\"sj-text-downloads\"><span>Downloads</span></h4>\n<ul class=\"no-bullet\">\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745958466/003_structured_data.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>003_structured_data.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745958466/004_structured_data_complete.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>004_structured_data_complete.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n</ul>\n</div>\n",
+  "videoIds": [
+    "botr_zY3WeFZf_Akyo8gQO_div",
+    "botr_zY3WeFZf_Akyo8gQO_div_jwpsrv",
+    "botr_zY3WeFZf_Akyo8gQO_div_gapro",
+    "botr_zY3WeFZf_Akyo8gQO_div_related"
+  ],
+  "duration": 553.3333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Hindi",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/Kg3TCWvz.srt",
+    "https://cdn.jwplayer.com/tracks/N5J21qsI.srt",
+    "https://cdn.jwplayer.com/tracks/ymO1z3My.srt",
+    "https://cdn.jwplayer.com/tracks/Q6OdbYXN.srt",
+    "https://cdn.jwplayer.com/tracks/ALS4bzAi.srt",
+    "https://cdn.jwplayer.com/tracks/6lAL7oXH.srt",
+    "https://cdn.jwplayer.com/tracks/xNZtu2Vo.srt",
+    "https://cdn.jwplayer.com/tracks/eTPmDgrs.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/Kg3TCWvz.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

@@ -1,0 +1,797 @@
+1
+00:00:00,000 --> 00:00:02,720
+ Now that our server is in a good place, we're going to shift gears a
+
+2
+00:00:02,720 --> 00:00:03,480
+ little bit and start
+
+3
+00:00:03,480 --> 00:00:05,880
+ working on our MCP client.
+
+4
+00:00:05,880 --> 00:00:09,350
+ The client can be found inside the MCP client, the .py file inside
+
+5
+00:00:09,350 --> 00:00:11,040
+ the root project directory.
+
+6
+00:00:11,040 --> 00:00:13,450
+ Now before we do anything inside this file, I just want to give you a
+
+7
+00:00:13,450 --> 00:00:14,320
+ very quick reminder
+
+8
+00:00:14,320 --> 00:00:15,320
+ here.
+
+9
+00:00:15,320 --> 00:00:16,840
+ Remember what I told you about earlier.
+
+10
+00:00:16,840 --> 00:00:19,870
+ Usually in a typical project, we are either making use of a client or
+
+11
+00:00:19,870 --> 00:00:20,880
+ we are implementing
+
+12
+00:00:20,880 --> 00:00:21,880
+ a server.
+
+13
+00:00:21,880 --> 00:00:24,440
+ It's just in this one particular project that we are working on that
+
+14
+00:00:24,440 --> 00:00:25,680
+ we are doing both.
+
+15
+00:00:25,680 --> 00:00:28,520
+ Again, just you can see both sides of the puzzle.
+
+16
+00:00:28,520 --> 00:00:32,450
+ The MCP client itself inside of this file is consisting of a single
+
+17
+00:00:32,450 --> 00:00:33,120
+ class.
+
+18
+00:00:33,120 --> 00:00:35,910
+ You'll notice there is a lot of code inside of here and it doesn't
+
+19
+00:00:35,910 --> 00:00:36,940
+ look quite as pretty
+
+20
+00:00:36,940 --> 00:00:39,160
+ as some of the code we just wrote out inside of the server.
+
+21
+00:00:39,160 --> 00:00:42,360
+ Let me tell you exactly what's going on inside this file and exactly
+
+22
+00:00:42,360 --> 00:00:44,120
+ why it is so large.
+
+23
+00:00:44,120 --> 00:00:45,120
+ Okay.
+
+24
+00:00:45,120 --> 00:00:49,140
+ So inside this file, we are making the MCP client class.
+
+25
+00:00:49,140 --> 00:00:52,520
+ This class is going to wrap up something called a client session.
+
+26
+00:00:52,520 --> 00:00:56,240
+ The client session is the actual connection to our MCP server.
+
+27
+00:00:56,240 --> 00:01:00,720
+ This client session is a part of the MCP Python SDK.
+
+28
+00:01:00,720 --> 00:01:03,790
+ So again, this session is what gives us this connection to the
+
+29
+00:01:03,790 --> 00:01:04,800
+ outside server.
+
+30
+00:01:04,800 --> 00:01:07,760
+ The session itself requires a little bit of resource cleanup.
+
+31
+00:01:07,760 --> 00:01:10,460
+ In other words, whenever we close down our program or decide that we
+
+32
+00:01:10,460 --> 00:01:11,120
+ don't need the
+
+33
+00:01:11,120 --> 00:01:14,010
+ server anymore, we have to go through a little bit of a cleanup
+
+34
+00:01:14,010 --> 00:01:14,640
+ process.
+
+35
+00:01:14,640 --> 00:01:17,920
+ And I have already written out a lot of that cleanup code inside of
+
+36
+00:01:17,920 --> 00:01:19,720
+ the MCP client class.
+
+37
+00:01:19,720 --> 00:01:22,480
+ So that's really why this class exists at all.
+
+38
+00:01:22,480 --> 00:01:24,680
+ Just to make that cleanup a little bit easier.
+
+39
+00:01:24,680 --> 00:01:27,960
+ You can see some of that cleanup code inside the connect function and
+
+40
+00:01:27,960 --> 00:01:28,760
+ down a little bit
+
+41
+00:01:28,760 --> 00:01:35,440
+ lower at the cleanup, async enter and async exit functions as well.
+
+42
+00:01:35,440 --> 00:01:39,070
+ So it's very common practice to not just make use of this client
+
+43
+00:01:39,070 --> 00:01:40,320
+ session directly.
+
+44
+00:01:40,320 --> 00:01:43,290
+ Instead, very common to a rapid up inside of a larger class that's
+
+45
+00:01:43,290 --> 00:01:44,160
+ going to manage some
+
+46
+00:01:44,160 --> 00:01:46,800
+ of this different resource stuff for you.
+
+47
+00:01:46,800 --> 00:01:50,480
+ The next thing I want to clarify is why this client exists at all.
+
+48
+00:01:50,480 --> 00:01:53,680
+ So in other words, what is the client really doing for us here?
+
+49
+00:01:53,680 --> 00:01:56,440
+ Well, remember this full that we looked at a little bit ago.
+
+50
+00:01:56,440 --> 00:01:59,770
+ So we had our code right here and at certain points in time, we
+
+51
+00:01:59,770 --> 00:02:01,320
+ needed, say, a list of
+
+52
+00:02:01,320 --> 00:02:02,920
+ tools to send off to Claude.
+
+53
+00:02:02,920 --> 00:02:06,540
+ And then later on after that, we also needed to run a tool that was
+
+54
+00:02:06,540 --> 00:02:08,680
+ requested by Claude.
+
+55
+00:02:08,680 --> 00:02:12,560
+ In order to reach out to our MCP server and get this list of tools or
+
+56
+00:02:12,560 --> 00:02:13,600
+ to run a tool,
+
+57
+00:02:13,600 --> 00:02:16,280
+ that's where we are making use of the MCP client.
+
+58
+00:02:16,280 --> 00:02:19,840
+ So we can imagine that this client is exposing some functionality
+
+59
+00:02:19,840 --> 00:02:20,960
+ that belongs to the server
+
+60
+00:02:20,960 --> 00:02:22,960
+ to the rest of our code base.
+
+61
+00:02:22,960 --> 00:02:25,850
+ So inside of our code base, inside this project, specifically inside
+
+62
+00:02:25,850 --> 00:02:27,240
+ of the core directory,
+
+63
+00:02:27,240 --> 00:02:30,700
+ there is a lot of code already inside there that I put together that
+
+64
+00:02:30,700 --> 00:02:31,600
+ is making use of
+
+65
+00:02:31,600 --> 00:02:32,760
+ this class.
+
+66
+00:02:32,760 --> 00:02:35,390
+ So there's some other code that's going to call some of the different
+
+67
+00:02:35,390 --> 00:02:36,160
+ functions you see
+
+68
+00:02:36,160 --> 00:02:39,360
+ inside of here, like list tools, call tool, list prompts, get prompt
+
+69
+00:02:39,360 --> 00:02:40,000
+ and so on.
+
+70
+00:02:40,000 --> 00:02:43,030
+ For right now in this video, we're going to focus on implementing two
+
+71
+00:02:43,030 --> 00:02:43,800
+ functions, list
+
+72
+00:02:43,800 --> 00:02:45,320
+ tools and call tool.
+
+73
+00:02:45,320 --> 00:02:47,970
+ So as you just saw in the diagram, we looked at a moment ago, these
+
+74
+00:02:47,970 --> 00:02:48,960
+ two functions are going
+
+75
+00:02:48,960 --> 00:02:51,770
+ to be used in different parts of our code base to get a list of tools
+
+76
+00:02:51,770 --> 00:02:52,520
+ to provide off
+
+77
+00:02:52,520 --> 00:02:56,700
+ to Claude, and eventually call a tool whenever Claude requests to
+
+78
+00:02:56,700 --> 00:02:57,520
+ call a tool.
+
+79
+00:02:57,520 --> 00:02:59,430
+ Implementing these two functions is going to be really simple and
+
+80
+00:02:59,430 --> 00:03:00,120
+ straightforward.
+
+81
+00:03:00,120 --> 00:03:01,840
+ So let me show you how we're going to do it.
+
+82
+00:03:01,840 --> 00:03:03,320
+ We'll first begin with list tools.
+
+83
+00:03:03,320 --> 00:03:09,750
+ I'm going to remove the to do inside there and replace it with result
+
+84
+00:03:09,750 --> 00:03:11,480
+ is await self dot
+
+85
+00:03:11,480 --> 00:03:12,480
+ session.
+
+86
+00:03:12,480 --> 00:03:16,520
+ I'm going to call that like a function list underscore tools.
+
+87
+00:03:16,520 --> 00:03:19,440
+ And then I will return result dot tools.
+
+88
+00:03:19,440 --> 00:03:20,560
+ And that's it.
+
+89
+00:03:20,560 --> 00:03:23,650
+ So this is going to get access to our session, which is our actual
+
+90
+00:03:23,650 --> 00:03:25,720
+ connection to the MCP server.
+
+91
+00:03:25,720 --> 00:03:28,290
+ It's going to call a built-in function to get a definition or a list
+
+92
+00:03:28,290 --> 00:03:29,240
+ of all the different
+
+93
+00:03:29,240 --> 00:03:32,180
+ tools that are implemented by that server, I'm going to get back
+
+94
+00:03:32,180 --> 00:03:33,160
+ result and then just
+
+95
+00:03:33,160 --> 00:03:35,840
+ return the tools and that's it.
+
+96
+00:03:35,840 --> 00:03:39,040
+ Then we can implement call tool right here in a very similar fashion.
+
+97
+00:03:39,040 --> 00:03:47,030
+ So this will be return await self dot session, call tool, tool name
+
+98
+00:03:47,030 --> 00:03:49,220
+ and tool input.
+
+99
+00:03:49,220 --> 00:03:52,510
+ Once again, getting access to the session, that is our connection to
+
+100
+00:03:52,510 --> 00:03:53,240
+ the server.
+
+101
+00:03:53,240 --> 00:03:55,900
+ And I'm going to attempt to call a very specific tool.
+
+102
+00:03:55,900 --> 00:03:58,510
+ The name, the tool will be passed in along with the input parameters
+
+103
+00:03:58,510 --> 00:03:59,320
+ or input arguments
+
+104
+00:03:59,320 --> 00:04:02,180
+ to it that were provided by Claude.
+
+105
+00:04:02,180 --> 00:04:04,290
+ Now at this point in time, I would like to test out these two
+
+106
+00:04:04,290 --> 00:04:05,840
+ functions really quickly.
+
+107
+00:04:05,840 --> 00:04:08,360
+ To do so, we're going to go down to the bottom of this file where I
+
+108
+00:04:08,360 --> 00:04:09,520
+ put together a very small
+
+109
+00:04:09,520 --> 00:04:11,420
+ testing harness for us.
+
+110
+00:04:11,420 --> 00:04:15,720
+ So down here, you'll notice I put together this testing block.
+
+111
+00:04:15,720 --> 00:04:19,620
+ So we can run this MCP client.py file directly.
+
+112
+00:04:19,620 --> 00:04:22,650
+ And if we do so, we're going to form a connection to our MCP server
+
+113
+00:04:22,650 --> 00:04:23,900
+ and then we can just run
+
+114
+00:04:23,900 --> 00:04:26,940
+ some commands against it and just see what we get back.
+
+115
+00:04:26,940 --> 00:04:29,340
+ Notice that in your version of the code, there's a comment in there
+
+116
+00:04:29,340 --> 00:04:30,740
+ about changing the command
+
+117
+00:04:30,740 --> 00:04:33,940
+ in ARGS right here in case you are not making use of UV.
+
+118
+00:04:33,940 --> 00:04:38,060
+ So if you're not using UV, make sure you take a look at that comment.
+
+119
+00:04:38,060 --> 00:04:41,620
+ Inside of this with block, I'm going to add in a little bit of
+
+120
+00:04:41,620 --> 00:04:42,740
+ testing code.
+
+121
+00:04:42,740 --> 00:04:48,360
+ So I'll say result is await underscore client list tools.
+
+122
+00:04:48,360 --> 00:04:52,480
+ And then I'm going to just print out the result that we get back.
+
+123
+00:04:52,480 --> 00:04:57,130
+ So this should start up a copy of our MCP server, then attempt to get
+
+124
+00:04:57,130 --> 00:04:58,440
+ a list of all the different
+
+125
+00:04:58,440 --> 00:05:02,560
+ tools that are defined by it and then just print out the result.
+
+126
+00:05:02,560 --> 00:05:07,490
+ To test this out, I will flip back over to my terminal and do a UV
+
+127
+00:05:07,490 --> 00:05:09,480
+ run MCP underscore
+
+128
+00:05:09,480 --> 00:05:11,400
+ client.py.
+
+129
+00:05:11,400 --> 00:05:14,830
+ And as usual, if you are not making use of UV, you'll just do a
+
+130
+00:05:14,830 --> 00:05:16,440
+ Python MCP client.py.
+
+131
+00:05:16,440 --> 00:05:19,080
+ Okay, so I'll run that.
+
+132
+00:05:19,080 --> 00:05:21,240
+ And there is our list of tool definitions.
+
+133
+00:05:21,240 --> 00:05:24,180
+ So I can see inside of here that I have the read it doc contents tool
+
+134
+00:05:24,180 --> 00:05:25,360
+, which we put together
+
+135
+00:05:25,360 --> 00:05:29,200
+ a little bit ago, and our edit document tool as well.
+
+136
+00:05:29,200 --> 00:05:33,520
+ Each one has a description and a input schema as well.
+
+137
+00:05:33,520 --> 00:05:37,060
+ So this is our tool definition, which will eventually be passed off
+
+138
+00:05:37,060 --> 00:05:37,800
+ to Claude.
+
+139
+00:05:37,800 --> 00:05:40,400
+ Now there's one very small gotcha here that you're probably going to
+
+140
+00:05:40,400 --> 00:05:41,120
+ run into when you
+
+141
+00:05:41,120 --> 00:05:43,280
+ start working on your own project.
+
+142
+00:05:43,280 --> 00:05:46,030
+ When you take a look at input schema, you might notice that the
+
+143
+00:05:46,030 --> 00:05:47,120
+ structure of it, if you've
+
+144
+00:05:47,120 --> 00:05:51,610
+ got a really careful eye, it doesn't really look exactly like what a
+
+145
+00:05:51,610 --> 00:05:53,120
+ bedrock Jason schema
+
+146
+00:05:53,120 --> 00:05:54,320
+ is expected to look like.
+
+147
+00:05:54,320 --> 00:05:57,000
+ In other words, the structure here is just a little bit different.
+
+148
+00:05:57,000 --> 00:05:58,480
+ So again, this is a gotcha.
+
+149
+00:05:58,480 --> 00:06:01,600
+ It's some little bit of a trap that you just need to be aware of.
+
+150
+00:06:01,600 --> 00:06:06,320
+ The MCP spec has its own definition of what a tool looks like.
+
+151
+00:06:06,320 --> 00:06:09,540
+ And that is slightly different than what bedrock considers a tool
+
+152
+00:06:09,540 --> 00:06:11,560
+ definition to look like.
+
+153
+00:06:11,560 --> 00:06:14,400
+ So somewhere inside of our code, we really have to take this tool
+
+154
+00:06:14,400 --> 00:06:15,560
+ definition right here
+
+155
+00:06:15,560 --> 00:06:19,960
+ and convert it into the exact structure that is expected by bedrock.
+
+156
+00:06:19,960 --> 00:06:22,840
+ I have already written out the code to do that for us.
+
+157
+00:06:22,840 --> 00:06:26,690
+ So back inside of our editor, if you open up the core directory and
+
+158
+00:06:26,690 --> 00:06:28,080
+ then bedrock.py inside
+
+159
+00:06:28,080 --> 00:06:31,200
+ of here, this is all of our code related to running bedrock and
+
+160
+00:06:31,200 --> 00:06:32,680
+ communicating with messages
+
+161
+00:06:32,680 --> 00:06:33,680
+ and so on.
+
+162
+00:06:33,680 --> 00:06:37,630
+ And if you scroll down towards the bottom, you will notice that there
+
+163
+00:06:37,630 --> 00:06:38,160
+ is a function
+
+164
+00:06:38,160 --> 00:06:41,120
+ side here called two bedrock tools.
+
+165
+00:06:41,120 --> 00:06:44,400
+ So this will take in that list of tools that we just saw printed out.
+
+166
+00:06:44,400 --> 00:06:47,570
+ And then for each tool, it's going to convert it into the structure
+
+167
+00:06:47,570 --> 00:06:48,560
+ that is expected by
+
+168
+00:06:48,560 --> 00:06:50,080
+ bedrock.
+
+169
+00:06:50,080 --> 00:06:52,280
+ Once again, this is just a little bit of a gotcha.
+
+170
+00:06:52,280 --> 00:06:54,360
+ Just something you need to be aware of.
+
+171
+00:06:54,360 --> 00:06:57,100
+ This conversion process is already being done automatically somewhere
+
+172
+00:06:57,100 --> 00:06:57,720
+ else in the code
+
+173
+00:06:57,720 --> 00:06:58,720
+ based for us.
+
+174
+00:06:58,720 --> 00:07:01,430
+ So we don't have to worry about calling to bedrock tools inside of
+
+175
+00:07:01,430 --> 00:07:02,280
+ the code that you and
+
+176
+00:07:02,280 --> 00:07:03,680
+ I are writing right now.
+
+177
+00:07:03,680 --> 00:07:06,080
+ I just want you to be aware that yes, we do have to go through this
+
+178
+00:07:06,080 --> 00:07:07,280
+ little bit of a translation
+
+179
+00:07:07,280 --> 00:07:08,280
+ step.
+
+180
+00:07:08,280 --> 00:07:11,120
+ Now, before we move on, there's one other thing I want to test.
+
+181
+00:07:11,120 --> 00:07:14,620
+ Remember, we just implemented the function that's going to allow us
+
+182
+00:07:14,620 --> 00:07:15,440
+ to list out some
+
+183
+00:07:15,440 --> 00:07:18,320
+ tools and pass them off to Claude and the function that's going to
+
+184
+00:07:18,320 --> 00:07:19,120
+ allow us to call
+
+185
+00:07:19,120 --> 00:07:22,180
+ a tool that is implemented by the MCP server and then pass the result
+
+186
+00:07:22,180 --> 00:07:23,000
+ off to Claude as
+
+187
+00:07:23,000 --> 00:07:24,000
+ well.
+
+188
+00:07:24,000 --> 00:07:27,540
+ I've already implemented the code that is going to call list tools
+
+189
+00:07:27,540 --> 00:07:28,520
+ and call tool for
+
+190
+00:07:28,520 --> 00:07:30,760
+ us somewhere else inside this project.
+
+191
+00:07:30,760 --> 00:07:33,280
+ So now that we have added in this functionality, now that we have
+
+192
+00:07:33,280 --> 00:07:34,200
+ defined these tools and the
+
+193
+00:07:34,200 --> 00:07:38,430
+ ability to call a particular tool, we can now run our CLI again and
+
+194
+00:07:38,430 --> 00:07:40,000
+ attempt to get Claude
+
+195
+00:07:40,000 --> 00:07:41,520
+ to make use of these tools.
+
+196
+00:07:41,520 --> 00:07:44,810
+ In other words, we can ask Claude to inspect the contents of some
+
+197
+00:07:44,810 --> 00:07:46,280
+ particular document and
+
+198
+00:07:46,280 --> 00:07:47,880
+ even edit a document.
+
+199
+00:07:47,880 --> 00:07:50,200
+ So let me show you how we do that.
+
+2

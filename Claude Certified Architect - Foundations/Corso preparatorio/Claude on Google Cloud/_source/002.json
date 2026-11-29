@@ -1,0 +1,45 @@
+{
+  "section": "Anthropic overview",
+  "title": "Overview of Claude models",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289146",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [],
+  "links": [],
+  "videos": [
+    {
+      "id": "botr_GF7rZk65_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "",
+  "videoIds": [
+    "botr_GF7rZk65_Akyo8gQO_div",
+    "botr_GF7rZk65_Akyo8gQO_div_jwpsrv",
+    "botr_GF7rZk65_Akyo8gQO_div_gapro",
+    "botr_GF7rZk65_Akyo8gQO_div_related"
+  ],
+  "duration": 236.1666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/a1iMeiOv.srt",
+    "https://cdn.jwplayer.com/tracks/TSZBOGOI.srt",
+    "https://cdn.jwplayer.com/tracks/MsHqfIPG.srt",
+    "https://cdn.jwplayer.com/tracks/Va94Km7i.srt",
+    "https://cdn.jwplayer.com/tracks/BtvbpLzQ.srt",
+    "https://cdn.jwplayer.com/tracks/ILDgJ7SE.srt",
+    "https://cdn.jwplayer.com/tracks/zyyERv8b.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/a1iMeiOv.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

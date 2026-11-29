@@ -1,0 +1,37 @@
+{
+  "section": "Accessing Claude with the API",
+  "title": "Getting an API key",
+  "type": "icon-text",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/296766",
+  "html": "\n<div>\n<sjwc-lesson-content-item class=\"course-text-content course-scrollable-content\">\n<p>In the next video we will be making a request to the Anthropic API. To do so, you will need a secret API key. This guide will walk you through the process of creating an API key.</p>\n<h3>Step One: Navigate to the Anthropic API Console</h3>\n<p>In your browser, navigate to <a href=\"https://console.anthropic.com/\">https://console.anthropic.com/</a> and log in to your Anthropic account. You'll then see a page like this:</p>\n<p><img alt=\"\" height=\"468\" src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1749846091%2FScreenshot+2025-06-13+at+2.20.45%E2%80%AFPM.1749846091092.png\" width=\"733\"/></p>\n<h3>Step Two: Click the 'Get API Keys' button</h3>\n<p>This button can be found towards the top right of the main dashboard page.</p>\n<p><img alt=\"\" height=\"468\" src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1749846107%2FScreenshot+2025-06-13+at+2.21.16%E2%80%AFPM.1749846106943.png\" width=\"732\"/></p>\n<h3>Step Three: Click the 'Create Key' button</h3>\n<p>At the top right of the page, find the 'Create Key' button and click it.</p>\n<p><img alt=\"\" height=\"288\" src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1749846149%2FScreenshot+2025-06-13+at+2.22.10%E2%80%AFPM.1749846149203.png\" width=\"752\"/></p>\n<h3>Step Four: Enter a workspace and name for your key</h3>\n<p>Create the key in workspace 'Default' and enter a name for your key. This name is used to help you identify the keys you generate. Let's use a name of 'Anthropic Course'.</p>\n<p><img alt=\"\" height=\"499\" src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1749846167%2FScreenshot+2025-06-13+at+2.22.14%E2%80%AFPM.1749846166954.png\" width=\"697\"/></p>\n<h3>Step Five: Copy the Key</h3>\n<p>Your API key will then be displayed in a pop up window. Copy this key and hold onto it - we will use it in the next video. This key will only be displayed once, so make sure you copy it!</p>\n<p>If you accidentally close the window, delete the old key and generate it again.</p>\n</sjwc-lesson-content-item>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1749846091%2FScreenshot+2025-06-13+at+2.20.45%E2%80%AFPM.1749846091092.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1749846107%2FScreenshot+2025-06-13+at+2.21.16%E2%80%AFPM.1749846106943.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1749846149%2FScreenshot+2025-06-13+at+2.22.10%E2%80%AFPM.1749846149203.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1749846167%2FScreenshot+2025-06-13+at+2.22.14%E2%80%AFPM.1749846166954.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "https://console.anthropic.com/",
+      "url": "https://console.anthropic.com/"
+    }
+  ],
+  "videos": [],
+  "summaryHtml": "",
+  "videoIds": [],
+  "captionLabels": [],
+  "captionUrls": []
+}

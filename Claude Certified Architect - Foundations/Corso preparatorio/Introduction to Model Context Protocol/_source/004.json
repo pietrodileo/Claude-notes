@@ -1,0 +1,58 @@
+{
+  "section": "Hands-on with MCP servers",
+  "title": "Project setup",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296694",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296694#"
+    },
+    {
+      "text": "cli_project.zip\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic/assets/1773092562/cli_project.zip"
+    },
+    {
+      "text": "cli_project_COMPLETE.zip\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic/assets/1773092584/cli_project_COMPLETE.zip"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_V0ugJQ2w_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-downloads\"><span>Downloads</span></h4>\n<ul class=\"no-bullet\">\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic/assets/1773092562/cli_project.zip\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>cli_project.zip</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic/assets/1773092584/cli_project_COMPLETE.zip\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>cli_project_COMPLETE.zip</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n</ul>\n</div>\n",
+  "videoIds": [
+    "botr_V0ugJQ2w_Akyo8gQO_div",
+    "botr_V0ugJQ2w_Akyo8gQO_div_jwpsrv",
+    "botr_V0ugJQ2w_Akyo8gQO_div_gapro",
+    "botr_V0ugJQ2w_Akyo8gQO_div_related"
+  ],
+  "duration": 189.1666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/BAebjted.srt",
+    "https://cdn.jwplayer.com/tracks/0CfrURPT.srt",
+    "https://cdn.jwplayer.com/tracks/AIcqyMLI.srt",
+    "https://cdn.jwplayer.com/tracks/m21e3gUJ.srt",
+    "https://cdn.jwplayer.com/tracks/B6ngzKJI.srt",
+    "https://cdn.jwplayer.com/tracks/NUk7HuJZ.srt",
+    "https://cdn.jwplayer.com/tracks/rAB3mYxn.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/BAebjted.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

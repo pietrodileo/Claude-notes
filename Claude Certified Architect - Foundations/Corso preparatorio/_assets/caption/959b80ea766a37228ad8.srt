@@ -1,0 +1,91 @@
+1
+00:00:00,790 --> 00:00:03,454
+Welcome to this course focused on getting started with Claude
+
+2
+00:00:03,573 --> 00:00:06,217
+on Amazon Bedrock. My name is Stephen Grider and
+
+3
+00:00:06,258 --> 00:00:08,922
+I'll be guiding you throughout this course. Let's first
+
+4
+00:00:08,981 --> 00:00:11,545
+begin by understanding exactly what we're going to cover
+
+5
+00:00:11,586 --> 00:00:14,150
+in the coming videos. We will first take a look
+
+6
+00:00:14,250 --> 00:00:16,833
+at some of the different models authored by Anthropic and
+
+7
+00:00:16,853 --> 00:00:19,737
+then quickly learn how to access those models through Amazon
+
+8
+00:00:19,797 --> 00:00:22,521
+Bedrock. We will then spend some time learning
+
+9
+00:00:22,562 --> 00:00:25,085
+how to write and evaluate prompts followed
+
+10
+00:00:25,126 --> 00:00:27,809
+by an in-depth look into tool use.
+
+11
+00:00:28,161 --> 00:00:30,748
+then it is on to retrieval augmented generation,
+
+12
+00:00:31,187 --> 00:00:34,075
+which we'll use to provide Claude with knowledge relevant
+
+13
+00:00:34,094 --> 00:00:36,719
+to the tasks that we give it. We will then
+
+14
+00:00:36,759 --> 00:00:39,485
+take a look at model context protocol by working on a small
+
+15
+00:00:39,627 --> 00:00:42,493
+app, and then wrap things up with a look at two
+
+16
+00:00:42,633 --> 00:00:45,518
+agentic apps authored by Anthropic called
+
+17
+00:00:45,639 --> 00:00:48,240
+Claude code and computer. There's
+
+18
+00:00:48,259 --> 00:00:50,884
+a lot of content for us to get through, so there are a couple
+
+19
+00:00:50,945 --> 00:00:53,488
+of requirements on your side. First, you need to
+
+20
+00:00:53,548 --> 00:00:56,134
+have some basic Python knowledge. Second, you
+
+21
+00:00:56,173 --> 00:00:58,959
+will, of course, need to have access to Amazon Bedrock.
+
+22
+00:00:59,740 --> 00:01:02,506
+So with all this out of the way, let's dive into our first
+
+23
+00:01:02,725 --> 00:01:04,750
+technical topic in the next video.

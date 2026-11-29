@@ -1,0 +1,45 @@
+{
+  "section": "Model Context Protocol",
+  "title": "MCP review",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287790",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [],
+  "links": [],
+  "videos": [
+    {
+      "id": "botr_y9xXQ4lc_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "",
+  "videoIds": [
+    "botr_y9xXQ4lc_Akyo8gQO_div",
+    "botr_y9xXQ4lc_Akyo8gQO_div_jwpsrv",
+    "botr_y9xXQ4lc_Akyo8gQO_div_gapro",
+    "botr_y9xXQ4lc_Akyo8gQO_div_related"
+  ],
+  "duration": 252.6333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/HsFubMgU.srt",
+    "https://cdn.jwplayer.com/tracks/II9MPW4S.srt",
+    "https://cdn.jwplayer.com/tracks/PklX8jjC.srt",
+    "https://cdn.jwplayer.com/tracks/OFfCwjMo.srt",
+    "https://cdn.jwplayer.com/tracks/tRfssvsv.srt",
+    "https://cdn.jwplayer.com/tracks/zd4cGTv8.srt",
+    "https://cdn.jwplayer.com/tracks/EVPmKEMm.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/HsFubMgU.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

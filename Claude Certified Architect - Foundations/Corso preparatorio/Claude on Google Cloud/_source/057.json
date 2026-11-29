@@ -1,0 +1,83 @@
+{
+  "section": "Features of Claude",
+  "title": "Image support",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289203",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621025%2F08_-_002_-_Image_Support_01.1748621025480.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621026%2F08_-_002_-_Image_Support_02.1748621026421.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621027%2F08_-_002_-_Image_Support_04.1748621027248.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621028%2F08_-_002_-_Image_Support_05.1748621027972.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621029%2F08_-_002_-_Image_Support_07.1748621028745.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621030%2F08_-_002_-_Image_Support_08.1748621030403.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289203#"
+    },
+    {
+      "text": "002_images.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748559936/002_images.ipynb"
+    },
+    {
+      "text": "images.zip\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748559936/images.zip"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_T3f0D1tR_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Claude's vision capabilities let you include images in your messages and ask Claude to analyze them in sophisticated ways. You can ask Claude to describe image contents, compare multiple images, count objects, or perform complex visual analysis tasks.</p>\n<h2>Image Handling Basics</h2>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621025%2F08_-_002_-_Image_Support_01.1748621025480.png\"/>\n<p>When working with images in Claude, you need to understand several key limitations:</p>\n<ul>\n<li>Up to 100 images across all messages in a single request</li>\n<li>Max size of 5MB per image</li>\n<li>When sending one image: max height/width of 8000px</li>\n<li>When sending multiple images: max height/width of 2000px</li>\n<li>Images can be included as base64 encoding or a URL to the image</li>\n<li>Each image counts as tokens based on dimensions: <code>tokens = (width px × height px) / 750</code></li>\n</ul>\n<p>To include an image, you add an image block to your user message alongside text blocks. Here's the structure:</p>\n<pre><code>with open(\"image.png\", \"rb\") as f:\n    image_bytes = base64.standard_b64encode(\n        f.read()\n    ).decode(\"utf-8\")\n\nadd_user_message(messages, [\n    # Image Block\n    {\n        \"type\": \"image\",\n        \"source\": {\n            \"type\": \"base64\",\n            \"media_type\": \"image/png\",\n            \"data\": image_bytes,\n        }\n    },\n    # Text Block\n    {\n        \"type\": \"text\",\n        \"text\": \"What do you see in this image?\"\n    }\n])</code></pre>\n<h2>Message Flow</h2>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621026%2F08_-_002_-_Image_Support_02.1748621026421.png\"/>\n<p>The conversation works just like text-only interactions. Your server sends a user message containing both image and text blocks to Claude, and Claude responds with a text message analyzing the image.</p>\n<h2>Prompting Techniques</h2>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621027%2F08_-_002_-_Image_Support_04.1748621027248.png\"/>\n<p>The most important thing to understand about Claude's vision capabilities is that good prompting techniques are absolutely critical. Simple prompts often produce poor results, even with clear images.</p>\n<p>For example, asking \"How many marbles are in this image?\" with an image containing 12 marbles might return an incorrect count of 13. You can dramatically improve accuracy by applying the same prompting engineering techniques you'd use for text:</p>\n<ul>\n<li>Providing detailed guidelines and analysis steps</li>\n<li>Using one-shot or multi-shot examples</li>\n<li>Breaking down complex tasks into smaller steps</li>\n</ul>\n<h3>Step-by-Step Analysis</h3>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621028%2F08_-_002_-_Image_Support_05.1748621027972.png\"/>\n<p>Instead of a simple question, provide Claude with a methodology:</p>\n<pre><code>Analyze this image of marbles and determine the exact count using this methodology:\n1. Begin by identifying each unique marble one at a time. Assign each a number as you identify it.\n2. Verify your result by counting with a different method. Start from the bottom-left corner and work row by row, from left to right.\n\nWhat is the exact, verified number of marbles in this image?</code></pre>\n<p>This structured approach helps Claude get the correct count of 12 marbles.</p>\n<h3>One-Shot Examples</h3>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621029%2F08_-_002_-_Image_Support_07.1748621028745.png\"/>\n<p>You can also use one-shot prompting by including multiple image-text pairs in a single message:</p>\n<pre><code>[Image of 11 marbles]\nThe image above has 11 marbles in it.\n\n[Image of 12 marbles]  \nHow many marbles are in this image?</code></pre>\n<p>Providing an example significantly improves Claude's accuracy on the target image.</p>\n<h2>Real-World Example: Fire Risk Assessment</h2>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621030%2F08_-_002_-_Image_Support_08.1748621030403.png\"/>\n<p>Here's a practical application: automating fire risk assessments for home insurance. Insurance companies often require homeowners to trim trees around their property to reduce wildfire risk. Instead of sending inspectors to each property, you can use satellite imagery with Claude.</p>\n<p>The system analyzes satellite images to identify:</p>\n<ul>\n<li>Dense, close-packed trees near the residence</li>\n<li>Difficult access routes for emergency services</li>\n<li>Branches overhanging the residence</li>\n</ul>\n<p>Rather than a simple prompt like \"provide a fire risk score,\" you create a detailed analysis framework:</p>\n<pre><code>Analyze the attached satellite image of a property with these specific steps:\n\n1. Residence identification: Locate the primary residence on the property by looking for:\n   - The largest roofed structure\n   - Typical residential features (driveway connection, regular geometry)\n   - Distinction from other structures (garages, sheds, pools)\n\n2. Tree overhang analysis: Examine all trees near the primary residence:\n   - Identify any trees whose canopy extends directly over any portion of the roof\n   - Estimate the percentage of roof covered by overhanging branches (0-25%, 25-50%, 50-75%, 75%+)\n   - Note particularly dense areas of overhang\n\n3. Fire risk assessment: For any overhanging trees, evaluate:\n   - Potential wildfire vulnerability (ember catch points, continuous fuel paths to structure)\n   - Proximity to chimneys, vents, or other roof openings if visible\n   - Areas where branches create a \"bridge\" between wildland vegetation and the structure\n\n4. Defensible space identification: Assess the property's overall vegetative structure:\n   - Identify if trees connect to form a continuous canopy over or near the home\n   - Note any obvious fuel ladders (vegetation that can carry fire from ground to tree to roof)\n\n5. Fire risk rating: Based on your analysis, assign a Fire Risk Rating from 1-4:\n   - Rating 1 (Low Risk): No tree branches overhanging the roof, good defensible space around\n   - Rating 2 (Moderate Risk): Minimal overhang (&lt;25% of roof), some separation between tree canopies\n   - Rating 3 (High Risk): Significant overhang (25-50% of roof), connected tree canopies, multiple points of vulnerability\n   - Rating 4 (Severe Risk): Extensive overhang (&gt;50% of roof), dense vegetation against structure\n\nFor each item above (1-5), write one sentence summarizing your findings, with your final response being the numerical rating.</code></pre>\n<p>This comprehensive prompt guides Claude through a systematic analysis, resulting in accurate and actionable fire risk assessments. When tested with a heavily tree-covered property, Claude correctly identified it as a \"3 (High Risk)\" due to significant tree overhang and connected canopies around the structure.</p>\n<p>The key takeaway is that Claude's vision capabilities are powerful, but they require the same careful prompt engineering you'd use for any complex task. Invest time in creating detailed, structured prompts rather than relying on simple questions.</p>\n</div>\n</div>\n<div>\n<h4 class=\"sj-text-downloads\"><span>Downloads</span></h4>\n<ul class=\"no-bullet\">\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748559936/002_images.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>002_images.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748559936/images.zip\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>images.zip</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n</ul>\n</div>\n",
+  "videoIds": [
+    "botr_T3f0D1tR_Akyo8gQO_div",
+    "botr_T3f0D1tR_Akyo8gQO_div_jwpsrv",
+    "botr_T3f0D1tR_Akyo8gQO_div_gapro",
+    "botr_T3f0D1tR_Akyo8gQO_div_related"
+  ],
+  "duration": 616.0333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/Pzyi119K.srt",
+    "https://cdn.jwplayer.com/tracks/bSK6fneF.srt",
+    "https://cdn.jwplayer.com/tracks/oIOqzvhV.srt",
+    "https://cdn.jwplayer.com/tracks/yq2Wm2Ez.srt",
+    "https://cdn.jwplayer.com/tracks/BH4qNP5o.srt",
+    "https://cdn.jwplayer.com/tracks/i6Kkm9yW.srt",
+    "https://cdn.jwplayer.com/tracks/tjPJPptG.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/Pzyi119K.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

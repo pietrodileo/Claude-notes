@@ -1,0 +1,63 @@
+{
+  "section": "Prompt engineering techniques",
+  "title": "Structure with XML tags",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287741",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623568%2F05_-_004_-_Structure_with_XML_Tags_00.1748623567902.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623569%2F05_-_004_-_Structure_with_XML_Tags_06.1748623569098.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623570%2F05_-_004_-_Structure_with_XML_Tags_10.1748623569882.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287741#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_9iyUFyZm_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>When you're building prompts that include a lot of content, Claude can sometimes struggle to understand which pieces of text belong together or what different sections are supposed to represent. XML tags provide a simple way to add structure and clarity to your prompts, especially when you're interpolating large amounts of data.</p>\n<h2>Why Structure Matters</h2>\n<p>Consider a prompt where you need to analyze 20 pages of sales records. Without clear boundaries, Claude might have trouble distinguishing between your instructions and the actual data you want analyzed.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623568%2F05_-_004_-_Structure_with_XML_Tags_00.1748623567902.png\"/>\n<p>The example above shows how unclear boundaries can make it difficult for Claude to parse your intent. By wrapping the sales records in XML tags like <code>&lt;sales_records&gt;</code> and <code>&lt;/sales_records&gt;</code>, you create clear delimiters that help Claude understand the structure of your prompt.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623569%2F05_-_004_-_Structure_with_XML_Tags_06.1748623569098.png\"/>\n<h2>Practical Example: Code and Documentation</h2>\n<p>Here's a more dramatic example of why XML tags matter. If you ask Claude to debug code using provided documentation, mixing everything together creates confusion:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623570%2F05_-_004_-_Structure_with_XML_Tags_10.1748623569882.png\"/>\n<p>The \"Not Great\" version makes it nearly impossible to tell what's code versus documentation. The \"Better\" version uses <code>&lt;my_code&gt;</code> and <code>&lt;docs&gt;</code> tags to create clear boundaries.</p>\n<h2>Custom Tag Names</h2>\n<p>You don't need to use official XML tags. Create descriptive names that make sense for your content:</p>\n<ul>\n<li><code>&lt;sales_records&gt;</code> is better than <code>&lt;data&gt;</code></li>\n<li><code>&lt;athlete_information&gt;</code> clearly identifies user details</li>\n<li><code>&lt;my_code&gt;</code> and <code>&lt;docs&gt;</code> separate different types of content</li>\n</ul>\n<p>The more specific and descriptive your tag names, the better Claude can understand the purpose of each section.</p>\n<h2>When to Use XML Tags</h2>\n<p>XML tags are most useful when:</p>\n<ul>\n<li>Including large amounts of context or data</li>\n<li>Mixing different types of content (code, documentation, data)</li>\n<li>You want to be extra clear about content boundaries</li>\n<li>Working with complex prompts that interpolate multiple variables</li>\n</ul>\n<p>Even for shorter content, XML tags can help serve as delimiters that make your prompt structure more obvious to Claude.</p>\n<h2>Real-World Application</h2>\n<p>In practice, you might structure a prompt like this:</p>\n<pre><code>&lt;athlete_information&gt;\n- Height: 6'2\"\n- Weight: 180 lbs\n- Goal: Build muscle\n- Dietary restrictions: Vegetarian\n&lt;/athlete_information&gt;\n\nGenerate a meal plan based on the athlete information above.\n</code></pre>\n<p>This makes it crystal clear that the height, weight, goal, and restrictions are all related athlete data that should be considered together when generating the meal plan.</p>\n<p>While you might not see dramatic improvements with simple prompts, XML tags become increasingly valuable as your prompts grow more complex and include larger amounts of varied content.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_9iyUFyZm_Akyo8gQO_div",
+    "botr_9iyUFyZm_Akyo8gQO_div_jwpsrv",
+    "botr_9iyUFyZm_Akyo8gQO_div_gapro",
+    "botr_9iyUFyZm_Akyo8gQO_div_related"
+  ],
+  "duration": 240.8333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/3HBKAigT.srt",
+    "https://cdn.jwplayer.com/tracks/l9Opm8GV.srt",
+    "https://cdn.jwplayer.com/tracks/UI5kMpmP.srt",
+    "https://cdn.jwplayer.com/tracks/AZExGyEw.srt",
+    "https://cdn.jwplayer.com/tracks/zehecThQ.srt",
+    "https://cdn.jwplayer.com/tracks/jZi4xWtu.srt",
+    "https://cdn.jwplayer.com/tracks/HWF2bQtF.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/3HBKAigT.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

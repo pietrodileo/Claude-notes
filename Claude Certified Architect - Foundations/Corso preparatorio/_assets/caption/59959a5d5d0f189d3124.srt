@@ -1,0 +1,375 @@
+1
+00:00:00,031 --> 00:00:02,774
+Claude Code is not just about helping you author
+
+2
+00:00:02,794 --> 00:00:05,479
+some code inside of your editor. It can also help you after
+
+3
+00:00:05,519 --> 00:00:08,042
+you have deployed your application in monitoring
+
+4
+00:00:08,083 --> 00:00:10,707
+for errors in helping you fix those errors as they arise.
+
+5
+00:00:11,247 --> 00:00:14,073
+So in this video, I'm going to walk you through a sample workflow where
+
+6
+00:00:14,112 --> 00:00:17,056
+we are going to take a look at a production application that is throwing
+
+7
+00:00:17,117 --> 00:00:19,961
+some errors, but only in a production environment. We're
+
+8
+00:00:19,981 --> 00:00:22,686
+going to see how we can make use of Claude Code to automatically find
+
+9
+00:00:22,826 --> 00:00:25,507
+and fix those errors. So first,
+
+10
+00:00:25,647 --> 00:00:28,652
+let me show you a little sample application I put together. This
+
+11
+00:00:28,733 --> 00:00:31,496
+is a very simple chatbot, and I'm currently running
+
+12
+00:00:31,516 --> 00:00:34,142
+it locally on my own computer. You can see the evidence
+
+13
+00:00:34,182 --> 00:00:37,125
+for that. I'm currently at localhost 3000. If
+
+14
+00:00:37,206 --> 00:00:39,930
+I ask any question here, let's say maybe what's one
+
+15
+00:00:39,970 --> 00:00:42,575
+plus one, no problem. I'll get back and answer
+
+16
+00:00:42,615 --> 00:00:45,179
+rather quickly. This chat application also has the
+
+17
+00:00:45,198 --> 00:00:47,764
+ability to make simple artifacts. So for example,
+
+18
+00:00:47,884 --> 00:00:50,607
+it can show a built-in spreadsheet. I'm going to ask
+
+19
+00:00:50,648 --> 00:00:53,981
+for a spreadsheet with some fake data. And
+
+20
+00:00:54,100 --> 00:00:56,844
+it appears that everything is working 100% as expected.
+
+21
+00:00:57,384 --> 00:00:59,887
+Now remember, this application is currently running in my local
+
+22
+00:00:59,948 --> 00:01:02,670
+development environment. But because everything is working just
+
+23
+00:01:02,771 --> 00:01:05,353
+fine as I'm testing it right now, I might decide to
+
+24
+00:01:05,573 --> 00:01:08,137
+go ahead and deploy it into production. So I've
+
+25
+00:01:08,156 --> 00:01:10,879
+already done that ahead of time. I've already taken this exact app
+
+26
+00:01:11,120 --> 00:01:13,822
+and deployed it off to AWS Amplify. So
+
+27
+00:01:13,862 --> 00:01:16,445
+this is a production version of the exact same
+
+28
+00:01:16,626 --> 00:01:19,188
+app it has hosted at Amplify right now. I'm
+
+29
+00:01:19,310 --> 00:01:22,174
+going to attribute the exact same test that I showed you a moment ago. I'm
+
+30
+00:01:22,194 --> 00:01:25,438
+going to first ask what is one plus one. Then
+
+31
+00:01:25,459 --> 00:01:28,003
+I will follow up with the exact same request that
+
+32
+00:01:28,024 --> 00:01:30,688
+I made a moment ago in the local application. So make
+
+33
+00:01:30,707 --> 00:01:33,272
+a spreadsheet with some fake data. And we're going to
+
+34
+00:01:33,311 --> 00:01:36,652
+see that the request goes through. But
+
+35
+00:01:36,811 --> 00:01:39,756
+unfortunately, the spreadsheet itself is completely empty.
+
+36
+00:01:39,855 --> 00:01:42,358
+There's actually no data that has been generated. So
+
+37
+00:01:42,459 --> 00:01:44,962
+it is now clear that something in this production environment
+
+38
+00:01:45,042 --> 00:01:47,545
+is not really working as expected. Everything
+
+39
+00:01:47,585 --> 00:01:50,308
+in development worked just fine. The exact same series
+
+40
+00:01:50,328 --> 00:01:53,251
+of operations completely fine in development, but specifically
+
+41
+00:01:53,272 --> 00:01:56,135
+in a production environment, I am running into this error. To
+
+42
+00:01:56,176 --> 00:01:58,879
+figure out what the issue is, I could take a look at my CloudWatch
+
+43
+00:01:58,978 --> 00:02:01,662
+logs. I already opened those up, and I've already hunted
+
+44
+00:02:01,683 --> 00:02:04,385
+through those logs and found the source of this error.
+
+45
+00:02:04,365 --> 00:02:07,069
+So I've got an error message here. It states the provided model
+
+46
+00:02:07,170 --> 00:02:09,832
+identifier is invalid. And then I've got a lot of debug
+
+47
+00:02:09,894 --> 00:02:12,477
+information included in here as well. So I
+
+48
+00:02:12,516 --> 00:02:15,061
+as an engineer could take this error message, which I
+
+49
+00:02:15,140 --> 00:02:17,804
+had to hunt down inside of my logs and do
+
+50
+00:02:17,843 --> 00:02:20,388
+a little bit of local debugging to try to figure out why
+
+51
+00:02:20,427 --> 00:02:23,472
+this is failing in production, but not locally.
+
+52
+00:02:23,451 --> 00:02:25,975
+Alternatively, I could delegate this entire
+
+53
+00:02:26,056 --> 00:02:29,341
+task off to Claude. Let me show you how. Inside
+
+54
+00:02:29,360 --> 00:02:32,004
+of my GitHub repository for this project, I created a GitHub
+
+55
+00:02:32,185 --> 00:02:35,049
+Action, which is going to run automatically every day, very
+
+56
+00:02:35,109 --> 00:02:37,752
+early in the morning. On the screen right now, I have the
+
+57
+00:02:37,793 --> 00:02:40,858
+results of a sample run from earlier today. I'll
+
+58
+00:02:40,897 --> 00:02:43,641
+show you some of these logs from the GitHub Action in just a moment.
+
+59
+00:02:43,762 --> 00:02:46,605
+But first, let me show you a diagram that's going to help you understand what
+
+60
+00:02:46,645 --> 00:02:49,498
+is going on inside this. OK, so
+
+61
+00:02:49,519 --> 00:02:52,506
+whenever this GitHub Action runs, it's going to check out my repository,
+
+62
+00:02:52,706 --> 00:02:55,293
+install some dependencies, and then install and set up
+
+63
+00:02:55,353 --> 00:02:58,099
+Claude Code. I then also install an AWS
+
+64
+00:02:58,180 --> 00:03:00,766
+CLI, which allows me to reach out and get some
+
+65
+00:03:00,806 --> 00:03:03,413
+logs from CloudWatch. I then pass off
+
+66
+00:03:03,473 --> 00:03:05,979
+some directions to Claude Code. I ask it to
+
+67
+00:03:06,020 --> 00:03:08,605
+reach out to CloudWatch and find all the errors that have occurred in
+
+68
+00:03:08,645 --> 00:03:11,432
+the last 24 hours. I also include some logic
+
+69
+00:03:11,473 --> 00:03:14,019
+in there to remove duplicate errors and reduce the total
+
+70
+00:03:14,139 --> 00:03:17,026
+number of errors down just to be manageable for Claude's
+
+71
+00:03:17,066 --> 00:03:19,752
+context window. Once Claude has a list of errors,
+
+72
+00:03:20,073 --> 00:03:23,360
+it then iterates over them and attempts to fix each one.
+
+73
+00:03:23,341 --> 00:03:26,085
+And then once Claude hopefully has successfully fixed
+
+74
+00:03:26,104 --> 00:03:28,627
+these errors, it will commit those changes and automatically
+
+75
+00:03:28,747 --> 00:03:31,951
+open a pull request where I can view its work. So
+
+76
+00:03:31,991 --> 00:03:34,876
+in this case, as we just saw, I'm getting an error in
+
+77
+00:03:34,955 --> 00:03:37,580
+our production environment. And I saw that error inside
+
+78
+00:03:37,599 --> 00:03:40,182
+the logs. If I now go over to my
+
+79
+00:03:40,383 --> 00:03:43,206
+list of pull requests right here, I'll say that Claude automatically
+
+80
+00:03:43,247 --> 00:03:46,070
+ran, it automatically found the issue, applied
+
+81
+00:03:46,131 --> 00:03:48,674
+a fix, and then created a pull request. So now
+
+82
+00:03:48,854 --> 00:03:51,457
+I could very easily review this pull request right here.
+
+83
+00:03:51,437 --> 00:03:53,963
+The entire issue is explained to me in plain detail, and
+
+84
+00:03:53,984 --> 00:03:56,669
+in this case, it was just a typo on my behalf. I
+
+85
+00:03:56,770 --> 00:03:59,275
+accidentally put in a invalid model ID that was
+
+86
+00:03:59,316 --> 00:04:02,141
+only used in a production environment. So Claude,
+
+87
+00:04:02,322 --> 00:04:04,867
+noticed that. It found the correct model ID and
+
+88
+00:04:04,927 --> 00:04:07,473
+put the correct one in, committed the changes. So
+
+89
+00:04:07,514 --> 00:04:10,259
+now I can very easily review the changes and merge the pull
+
+90
+00:04:10,280 --> 00:04:12,866
+request. This is just one sample workflow
+
+91
+00:04:12,885 --> 00:04:15,491
+that you might use to automatically monitor and fix your apps
+
+92
+00:04:15,592 --> 00:04:18,158
+in a production environment. Remember, Claude Code is
+
+93
+00:04:18,199 --> 00:04:20,845
+very flexible and you can create your own custom workflows
+
+94
+00:04:21,125 --> 00:04:23,992
+just like this one to aid your own debugging efforts.

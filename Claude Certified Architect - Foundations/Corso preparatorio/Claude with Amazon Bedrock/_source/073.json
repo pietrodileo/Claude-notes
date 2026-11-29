@@ -1,0 +1,47 @@
+{
+  "section": "Agents",
+  "title": "Agents overview",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276804",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 439px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [],
+  "links": [],
+  "videos": [
+    {
+      "id": "botr_btmjanJx_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "",
+  "videoIds": [
+    "botr_btmjanJx_Akyo8gQO_div",
+    "botr_btmjanJx_Akyo8gQO_div_jwpsrv",
+    "botr_btmjanJx_Akyo8gQO_div_gapro",
+    "botr_btmjanJx_Akyo8gQO_div_related"
+  ],
+  "duration": 64.3333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Hindi",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/nA99xO9n.srt",
+    "https://cdn.jwplayer.com/tracks/Ge88899u.srt",
+    "https://cdn.jwplayer.com/tracks/jXq8lwZq.srt",
+    "https://cdn.jwplayer.com/tracks/OM7YWSvD.srt",
+    "https://cdn.jwplayer.com/tracks/h6KMjUhO.srt",
+    "https://cdn.jwplayer.com/tracks/6qpPGeuL.srt",
+    "https://cdn.jwplayer.com/tracks/vphMtBvo.srt",
+    "https://cdn.jwplayer.com/tracks/ffiKWX5w.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/nA99xO9n.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

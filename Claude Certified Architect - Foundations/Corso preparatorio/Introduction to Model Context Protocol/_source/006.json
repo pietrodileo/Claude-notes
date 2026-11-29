@@ -1,0 +1,55 @@
+{
+  "section": "Hands-on with MCP servers",
+  "title": "The server inspector",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296693",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 439px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1749849212%2F09_-_005_-_The_Server_Inspector_10.1749849212534.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296693#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_MVLgtQpv_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>When building MCP servers, you need a way to test your functionality without connecting to a full application. The Python MCP SDK includes a built-in browser-based inspector that lets you debug and test your server in real-time.</p>\n<h2>Starting the Inspector</h2>\n<p>First, make sure your Python environment is activated (check your project's README for the exact command). Then run the inspector with:</p>\n<pre><code>mcp dev mcp_server.py</code></pre>\n<p>This starts a development server and gives you a local URL, typically something like <code>http://127.0.0.1:6274</code>. Open this URL in your browser to access the MCP Inspector.</p>\n<h2>Using the Inspector Interface</h2>\n<p>The inspector interface is actively being developed, so it may look different when you use it. However, the core functionality remains consistent. Look for these key elements:</p>\n<ul>\n<li>A <strong>Connect</strong> button to start your MCP server</li>\n<li>Navigation tabs for <strong>Resources</strong>, <strong>Tools</strong>, <strong>Prompts</strong>, and other features</li>\n<li>A tools listing and testing panel</li>\n</ul>\n<p>Click the Connect button first to initialize your server. You'll see the connection status change from \"Disconnected\" to \"Connected\".</p>\n<h2>Testing Your Tools</h2>\n<p>Navigate to the Tools section and click \"List Tools\" to see all available tools from your server. When you select a tool, the right panel shows its details and input fields.</p>\n<p><img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1749849212%2F09_-_005_-_The_Server_Inspector_10.1749849212534.png\"/></p>\n<p>For example, to test a document reading tool:</p>\n<ol>\n<li>Select the <code>read_doc_contents</code> tool</li>\n<li>Enter a document ID (like \"deposition.md\")</li>\n<li>Click \"Run Tool\"</li>\n<li>Check the results for success and expected output</li>\n</ol>\n<p>The inspector shows both the success status and the actual returned data, making it easy to verify your tool works correctly.</p>\n<h2>Testing Tool Interactions</h2>\n<p>You can test multiple tools in sequence to verify complex workflows. For instance, after using an edit tool to modify a document, immediately test the read tool to confirm the changes were applied correctly.</p>\n<p>The inspector maintains your server state between tool calls, so edits persist and you can verify the complete functionality of your MCP server.</p>\n<h2>Development Workflow</h2>\n<p>The MCP Inspector becomes an essential part of your development process. Instead of writing separate test scripts or connecting to full applications, you can:</p>\n<ul>\n<li>Quickly iterate on tool implementations</li>\n<li>Test edge cases and error conditions</li>\n<li>Verify tool interactions and state management</li>\n<li>Debug issues in real-time</li>\n</ul>\n<p>This immediate feedback loop makes MCP server development much more efficient and helps catch issues early in the development process.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_MVLgtQpv_Akyo8gQO_div",
+    "botr_MVLgtQpv_Akyo8gQO_div_jwpsrv",
+    "botr_MVLgtQpv_Akyo8gQO_div_gapro",
+    "botr_MVLgtQpv_Akyo8gQO_div_related"
+  ],
+  "duration": 232.8666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/BaLXtut6.srt",
+    "https://cdn.jwplayer.com/tracks/eQIADhjg.srt",
+    "https://cdn.jwplayer.com/tracks/ZIcbfb22.srt",
+    "https://cdn.jwplayer.com/tracks/tatNZNtM.srt",
+    "https://cdn.jwplayer.com/tracks/BbI3WHXI.srt",
+    "https://cdn.jwplayer.com/tracks/YZsHKTzv.srt",
+    "https://cdn.jwplayer.com/tracks/mfN9S2g1.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/BaLXtut6.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

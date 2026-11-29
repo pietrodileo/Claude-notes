@@ -1,0 +1,57 @@
+{
+  "section": "Model Context Protocol",
+  "title": "Accessing resources",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276797",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559733%2F11_-_008_-_Accessing_Resources_00.1748559733698.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276797#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_l5skO0q0_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Resources in MCP allow your server to expose data that can be directly included in prompts, rather than requiring tool calls to access information. This creates a more efficient way to provide context to AI models like Claude.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559733%2F11_-_008_-_Accessing_Resources_00.1748559733698.png\"/>\n<h2>Understanding the Resource Flow</h2>\n<p>When a user types something like \"What's in the @...\" in your application, the system needs to fetch a list of available resources for autocomplete. The MCP client sends a ReadResourceRequest to the server, which responds with a list of document names that can be referenced.</p>\n<h2>Implementing Resource Reading</h2>\n<p>The core functionality happens in the <code>read_resource</code> method of your MCP client. This method takes a URI parameter that identifies which resource to fetch from the server.</p>\n<p>First, add the necessary imports to handle JSON parsing and URL validation:</p>\n<pre><code>import json\nfrom pydantic import AnyUrl</code></pre>\n<p>The main implementation makes a request to the MCP server and processes the response:</p>\n<pre><code>async def read_resource(self, uri: str) -&gt; Any:\n    result = await self.session().read_resource(AnyUrl(uri))\n    resource = result.contents[0]</code></pre>\n<h2>Handling Different Content Types</h2>\n<p>Resources can return different types of content, so you need to check the MIME type to handle the response appropriately:</p>\n<pre><code>if isinstance(resource, types.TextResourceContents):\n    if resource.mimeType == \"application/json\":\n        return json.loads(resource.text)\n    \nreturn resource.text</code></pre>\n<p>This approach ensures that JSON resources are properly parsed, while plain text resources are returned as-is.</p>\n<h2>Testing the Implementation</h2>\n<p>Once implemented, you can test the resource functionality by running your CLI application. When you type \"@\" followed by a resource name, the system will:</p>\n<ul>\n<li>Show available resources in an autocomplete list</li>\n<li>Allow you to select a resource using arrow keys and space</li>\n<li>Include the resource content directly in the prompt sent to Claude</li>\n</ul>\n<p>This means Claude receives the document content immediately without needing to make additional tool calls, making the interaction much more efficient.</p>\n<h2>Key Benefits</h2>\n<p>Resources provide several advantages over tools for accessing static information:</p>\n<ul>\n<li>Content is included directly in prompts, reducing latency</li>\n<li>No additional API calls needed during conversation</li>\n<li>Better user experience with autocomplete functionality</li>\n<li>Cleaner separation between static data and dynamic operations</li>\n</ul>\n<p>Resources work best for relatively static information that you want to make easily accessible to AI models, such as documentation, reports, or reference materials.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_l5skO0q0_Akyo8gQO_div",
+    "botr_l5skO0q0_Akyo8gQO_div_jwpsrv",
+    "botr_l5skO0q0_Akyo8gQO_div_gapro",
+    "botr_l5skO0q0_Akyo8gQO_div_related"
+  ],
+  "duration": 278.4666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Hindi",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/dijhuehm.srt",
+    "https://cdn.jwplayer.com/tracks/bjL1YWYd.srt",
+    "https://cdn.jwplayer.com/tracks/lgaDlhvw.srt",
+    "https://cdn.jwplayer.com/tracks/1eOcT8TJ.srt",
+    "https://cdn.jwplayer.com/tracks/S6bEQ625.srt",
+    "https://cdn.jwplayer.com/tracks/vhuEA81Q.srt",
+    "https://cdn.jwplayer.com/tracks/ziB0Rpxy.srt",
+    "https://cdn.jwplayer.com/tracks/SCl4cUJA.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/bjL1YWYd.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

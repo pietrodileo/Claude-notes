@@ -1,0 +1,435 @@
+1
+00:00:00,000 --> 00:00:02,040
+The next topic we're going to discuss in the world of prompt
+
+2
+00:00:02,040 --> 00:00:03,920
+engineering is the idea of being specific.
+
+3
+00:00:03,920 --> 00:00:07,310
+To be specific, we want our prompts to list out some sort of
+
+4
+00:00:07,310 --> 00:00:10,840
+guidelines or steps to somehow direct our model in a particular
+
+5
+00:00:10,840 --> 00:00:11,360
+direction.
+
+6
+00:00:11,360 --> 00:00:14,210
+For example, consider the prompt I have on the left-hand side of the
+
+7
+00:00:14,210 --> 00:00:14,720
+screen.
+
+8
+00:00:14,720 --> 00:00:17,940
+In this prompt, I'm asking Claude to write out a short story about a
+
+9
+00:00:17,940 --> 00:00:19,920
+character who discovers a hidden talent.
+
+10
+00:00:19,920 --> 00:00:25,020
+If I just put that prompt by itself into Claude, Claude can go any of
+
+11
+00:00:25,020 --> 00:00:27,200
+an infinite number of directions.
+
+12
+00:00:27,600 --> 00:00:31,340
+It can decide to vary the story length significantly. It can decide
+
+13
+00:00:31,340 --> 00:00:34,000
+to add in extra elements or remove elements from the story.
+
+14
+00:00:34,000 --> 00:00:36,840
+It might have just one character. It might introduce five different
+
+15
+00:00:36,840 --> 00:00:37,440
+characters.
+
+16
+00:00:37,440 --> 00:00:41,240
+If I want to ensure that I'm going to get a particular kind of output
+
+17
+00:00:41,240 --> 00:00:44,210
+, I might decide to put in a list of guidelines, as you see on the
+
+18
+00:00:44,210 --> 00:00:44,880
+right-hand side.
+
+19
+00:00:44,880 --> 00:00:48,620
+These guidelines will provide some high-level guidance or kind of
+
+20
+00:00:48,620 --> 00:00:51,600
+direct Claude in a specific way when it starts generating the
+
+21
+00:00:51,600 --> 00:00:52,160
+response.
+
+22
+00:00:52,800 --> 00:00:56,050
+So for example, I might decide to add in some guidelines of keeping
+
+23
+00:00:56,050 --> 00:00:59,850
+the story under a thousand words, add in some rising actions, and
+
+24
+00:00:59,850 --> 00:01:02,080
+including at least one supporting character.
+
+25
+00:01:02,080 --> 00:01:05,520
+Now I've provided a little bit of guidance to direct Claude towards
+
+26
+00:01:05,520 --> 00:01:07,920
+writing a particular kind of short story.
+
+27
+00:01:07,920 --> 00:01:11,640
+Now, there are two kinds of guidelines you're going to see very often
+
+28
+00:01:11,640 --> 00:01:12,480
+in prompts.
+
+29
+00:01:12,480 --> 00:01:15,670
+Type A on the left-hand side, it's kind of like what I just showed
+
+30
+00:01:15,670 --> 00:01:17,280
+you in the previous diagram.
+
+31
+00:01:17,760 --> 00:01:20,330
+You might decide to put in a list of guidelines and those are going
+
+32
+00:01:20,330 --> 00:01:23,040
+to list out some qualities that you want your output to have.
+
+33
+00:01:23,040 --> 00:01:26,540
+So you might try to control maybe the length of the output or the
+
+34
+00:01:26,540 --> 00:01:29,760
+structure of the output or maybe list out some different attributes
+
+35
+00:01:29,760 --> 00:01:31,040
+that the output should have.
+
+36
+00:01:31,040 --> 00:01:34,570
+On the right-hand side, the second type of guidelines that we can
+
+37
+00:01:34,570 --> 00:01:38,180
+provide are to provide some actual steps that the model should follow
+
+38
+00:01:38,180 --> 00:01:42,350
+, with the intent of making the model think about specific things or
+
+39
+00:01:42,350 --> 00:01:45,430
+choose between different directions that would hopefully increase the
+
+40
+00:01:45,430 --> 00:01:46,480
+quality of our output.
+
+41
+00:01:47,120 --> 00:01:50,380
+So for example, we might instruct Claude to maybe first brainstorm
+
+42
+00:01:50,380 --> 00:01:53,860
+three special talents that would be really interesting and then pick
+
+43
+00:01:53,860 --> 00:01:55,200
+the most interesting one.
+
+44
+00:01:55,200 --> 00:01:58,460
+We might then ask Claude to try to outline or think about some kind
+
+45
+00:01:58,460 --> 00:02:01,800
+of interesting scene that would reveal that talent and then think
+
+46
+00:02:01,800 --> 00:02:04,870
+about different kinds of supporting characters that could make the
+
+47
+00:02:04,870 --> 00:02:06,400
+story a little bit more interesting.
+
+48
+00:02:06,400 --> 00:02:09,760
+So on the left-hand side, we're really guiding attributes in the
+
+49
+00:02:09,760 --> 00:02:13,200
+output. On the right-hand side, we're trying to be a little bit more
+
+50
+00:02:13,200 --> 00:02:16,080
+specific in how Claude arrives at the final product.
+
+51
+00:02:17,120 --> 00:02:19,770
+You can absolutely, and you're going to see this very often in
+
+52
+00:02:19,770 --> 00:02:22,810
+professional prompts, you'll absolutely very often see these two
+
+53
+00:02:22,810 --> 00:02:24,240
+techniques mixed together.
+
+54
+00:02:24,240 --> 00:02:28,170
+So you might have a list of guidelines that intend to control some
+
+55
+00:02:28,170 --> 00:02:31,180
+attributes of the output and then a list of steps that the model
+
+56
+00:02:31,180 --> 00:02:32,400
+should follow as well.
+
+57
+00:02:32,400 --> 00:02:36,240
+Both of these are examples of being specific in your prompting.
+
+58
+00:02:36,240 --> 00:02:41,030
+So now we've seen some idea around what it means to be specific. Let
+
+59
+00:02:41,030 --> 00:02:44,090
+'s go back over to our prompt in progress and see if we can
+
+60
+00:02:44,090 --> 00:02:46,240
+incorporate this idea of being specific.
+
+61
+00:02:47,600 --> 00:02:49,950
+All right, so back over here, I'm taking a look at my run prompt
+
+62
+00:02:49,950 --> 00:02:50,800
+function.
+
+63
+00:02:50,800 --> 00:02:54,390
+Now just to save a little bit of time, I'm going to first paste in a
+
+64
+00:02:54,390 --> 00:02:55,440
+list of guidelines.
+
+65
+00:02:55,440 --> 00:02:59,140
+So this is kind of like that first type of being specific, where I
+
+66
+00:02:59,140 --> 00:03:02,550
+include a list of attributes that I really want to see inside of the
+
+67
+00:03:02,550 --> 00:03:03,280
+output.
+
+68
+00:03:03,280 --> 00:03:10,080
+I'm going to run that cell and then go down and run the eval again.
+
+69
+00:03:13,200 --> 00:03:17,260
+And let's see what we get here. So after a quick pause, I'm going to
+
+70
+00:03:17,260 --> 00:03:20,080
+get back a final score of 7.86.
+
+71
+00:03:20,080 --> 00:03:25,610
+That is an incredible improvement over our previous 3.92, just by
+
+72
+00:03:25,610 --> 00:03:29,450
+adding in a little bit of guidance and telling Claude precisely what
+
+73
+00:03:29,450 --> 00:03:31,680
+things we want to see inside of the output.
+
+74
+00:03:31,680 --> 00:03:35,170
+Now I'm going to try to put in a little variant of this, where I use
+
+75
+00:03:35,170 --> 00:03:37,840
+that second variation of being specific.
+
+76
+00:03:38,560 --> 00:03:41,630
+So I'm going to provide some steps that Claude should follow when
+
+77
+00:03:41,630 --> 00:03:44,160
+deciding exactly how to build up this meal plan.
+
+78
+00:03:44,160 --> 00:03:47,760
+So now in this scenario, I'm telling Claude to first do a calculation
+
+79
+00:03:47,760 --> 00:03:50,720
+and then think about this and then do a bit of planning.
+
+80
+00:03:50,720 --> 00:03:54,020
+You kind of get the idea. I'm providing some steps that Claude should
+
+81
+00:03:54,020 --> 00:03:54,560
+go through.
+
+82
+00:03:54,560 --> 00:03:58,840
+I'm going to run the cell again and then run down here and I'm going
+
+83
+00:03:58,840 --> 00:04:03,550
+to remember that score of 7.86. That is really, really high, might be
+
+84
+00:04:03,550 --> 00:04:05,760
+a little bit of a statistical anomaly.
+
+85
+00:04:07,760 --> 00:04:12,300
+And now we get 7.3. So still a dramatic improvement, but not quite as
+
+86
+00:04:12,300 --> 00:04:15,760
+good as listing out some attributes that we'd want to see inside the
+
+87
+00:04:15,760 --> 00:04:16,320
+output.
+
+88
+00:04:16,320 --> 00:04:19,990
+So for me, I'm going to revert and go back to listing out some
+
+89
+00:04:19,990 --> 00:04:21,040
+guidelines.
+
+90
+00:04:21,040 --> 00:04:24,160
+So when would you want to use one technique versus the other?
+
+91
+00:04:24,160 --> 00:04:27,750
+Well, I would generally recommend almost always listing out qualities
+
+92
+00:04:27,750 --> 00:04:30,630
+that the output should have, as I'm showing on the left hand side, on
+
+93
+00:04:30,630 --> 00:04:32,400
+just about any prompt you ever work on.
+
+94
+00:04:32,720 --> 00:04:35,350
+And you will usually want to provide steps that the model should
+
+95
+00:04:35,350 --> 00:04:38,560
+follow, as shown on the right hand side. Anytime you're asking Claude
+
+96
+00:04:38,560 --> 00:04:41,530
+to work on a more complex problem where you want to kind of force
+
+97
+00:04:41,530 --> 00:04:45,360
+Claude to consider a wider view or some extra topics beyond what it
+
+98
+00:04:45,360 --> 00:04:46,800
+naturally might want to consider.
+
+99
+00:04:46,800 --> 00:04:49,810
+For example, consider the prompt on the right hand side of the screen
+
+100
+00:04:49,810 --> 00:04:52,400
+where I ask Claude to figure out why a sales team's numbers have
+
+101
+00:04:52,400 --> 00:04:53,920
+dropped in the last quarter.
+
+102
+00:04:53,920 --> 00:04:57,320
+In this scenario, we might want to force Claude to consider some
+
+103
+00:04:57,320 --> 00:05:00,520
+extra viewpoints or extra pieces of data that it might not otherwise
+
+104
+00:05:00,520 --> 00:05:01,920
+immediately consider.
+
+105
+00:05:02,320 --> 00:05:04,700
+All right, so now that we've got a better idea of what it really
+
+106
+00:05:04,700 --> 00:05:08,080
+means to be specific and this idea of adding guidelines or steps as
+
+107
+00:05:08,080 --> 00:05:09,360
+the situation warrants,
+
+108
+00:05:09,360 --> 00:05:11,820
+let's take another break right here and then move on to our next
+
+109
+00:05:11,820 --> 00:05:13,840
+prompt engineering topic in just a moment.

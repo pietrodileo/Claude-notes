@@ -1,0 +1,447 @@
+1
+00:00:00,031 --> 00:00:02,874
+In this module, we are going to examine how we access Claude
+
+2
+00:00:03,033 --> 00:00:05,636
+and use it to generate some text. To help you understand how
+
+3
+00:00:05,657 --> 00:00:08,400
+this works, I'm going to walk you through the full lifecycle of a request
+
+4
+00:00:08,560 --> 00:00:11,262
+sent to Claude. We are going to also take a brief look
+
+5
+00:00:11,382 --> 00:00:14,506
+at what is going on behind the scenes inside of Claude. To
+
+6
+00:00:14,545 --> 00:00:17,368
+get started with this walkthrough, we are going to consider a straightforward,
+
+7
+00:00:17,530 --> 00:00:20,051
+standard chatbot app. Let's imagine that you are
+
+8
+00:00:20,071 --> 00:00:22,815
+building a web app and want to show a chat window to a user
+
+9
+00:00:22,934 --> 00:00:25,718
+in the web browser. When the user enters a message
+
+10
+00:00:25,838 --> 00:00:28,339
+and clicks send, their expectation is that some
+
+11
+00:00:28,379 --> 00:00:31,003
+response will just magically appear. Now,
+
+12
+00:00:31,022 --> 00:00:33,604
+like I said, I want to examine what is going on behind the
+
+13
+00:00:33,645 --> 00:00:36,226
+scenes here to generate this text and display it on
+
+14
+00:00:36,246 --> 00:00:39,109
+the screen. We are going to break this down into five
+
+15
+00:00:39,189 --> 00:00:41,771
+separate steps, which I've outlined at the top of this
+
+16
+00:00:41,792 --> 00:00:44,414
+diagram. And we're going to walk through each step one by
+
+17
+00:00:44,454 --> 00:00:46,956
+one. When a user enters some text and clicks
+
+18
+00:00:47,057 --> 00:00:49,558
+send, that text is going to be sent off to a server
+
+19
+00:00:49,598 --> 00:00:52,401
+that you, the developer, implement. I mentioned
+
+20
+00:00:52,420 --> 00:00:54,923
+this step just to make one thing clear. You
+
+21
+00:00:54,963 --> 00:00:57,752
+should not attempt access Vertex directly from a web
+
+22
+00:00:57,871 --> 00:01:00,418
+or mobile app. Whenever you make a request of Vertex, you
+
+23
+00:01:00,459 --> 00:01:03,106
+are required to include secret credentials. And the best
+
+24
+00:01:03,165 --> 00:01:05,733
+way to make sure that these stay secret is by never including them
+
+25
+00:01:05,832 --> 00:01:08,739
+in your client-side app, and only making requests to Vertex
+
+26
+00:01:08,760 --> 00:01:12,132
+through a server that you implement and control. On
+
+27
+00:01:12,152 --> 00:01:14,658
+to step two. Once your server has received a request from
+
+28
+00:01:14,697 --> 00:01:18,105
+the client, the server will make a request to Vertex. Usually,
+
+29
+00:01:18,147 --> 00:01:20,992
+you will make this request through one of the SDKs that Anthropic
+
+30
+00:01:21,033 --> 00:01:24,120
+has published. There are official SDK implementations
+
+31
+00:01:24,180 --> 00:01:27,328
+for Python, TypeScript, Go, and Ruby.
+
+32
+00:01:27,393 --> 00:01:29,977
+To be clear, you are not required to use an Anthropic
+
+33
+00:01:30,096 --> 00:01:32,902
+SDK. You can also use one of the official Vertex
+
+34
+00:01:33,102 --> 00:01:35,887
+SDKs published by Google. When you make this request,
+
+35
+00:01:36,027 --> 00:01:38,971
+you are required to pass long several pieces of data. In
+
+36
+00:01:39,031 --> 00:01:41,575
+particular, you need to include the name of the model that you wish
+
+37
+00:01:41,615 --> 00:01:44,480
+to run, a list of messages, which will include the text
+
+38
+00:01:44,521 --> 00:01:47,144
+that your user submitted, and a max tokens
+
+39
+00:01:47,185 --> 00:01:49,789
+value, which limits the length of text that
+
+40
+00:01:49,849 --> 00:01:52,438
+Claude will actually generate. Next up
+
+41
+00:01:52,477 --> 00:01:55,040
+is the Claude model itself, which is where our text
+
+42
+00:01:55,161 --> 00:01:57,784
+will actually be generated. This is where we are going to go
+
+43
+00:01:57,805 --> 00:02:00,608
+into a little bit of detail on the text generation process
+
+44
+00:02:00,728 --> 00:02:03,733
+within the language model. This process is complex,
+
+45
+00:02:03,893 --> 00:02:06,456
+so I'm going to give you a simplified high-level overview.
+
+46
+00:02:07,016 --> 00:02:09,661
+We are going to break down the text generation process into
+
+47
+00:02:09,681 --> 00:02:12,304
+four separate stages. In the first stage, the
+
+48
+00:02:12,405 --> 00:02:15,709
+user's input will be broken down into smaller strings.
+
+49
+00:02:15,688 --> 00:02:18,274
+Each of these text chunks are referred to as a token.
+
+50
+00:02:18,854 --> 00:02:21,539
+These tokens can be whole words, or a part of word, or
+
+51
+00:02:21,599 --> 00:02:24,324
+even a space or a symbol. To keep things clear,
+
+52
+00:02:24,384 --> 00:02:27,090
+we are going to assume that each word forms one single
+
+53
+00:02:27,169 --> 00:02:29,775
+token. Each token is then converted into
+
+54
+00:02:29,814 --> 00:02:32,539
+an embedding. An embedding is a long list of numbers,
+
+55
+00:02:32,860 --> 00:02:35,365
+and you can think of these lists as being like a number-based
+
+56
+00:02:35,405 --> 00:02:38,209
+definition of a given word. Now, an interesting
+
+57
+00:02:38,348 --> 00:02:40,891
+aspect of written language is that a single word can
+
+58
+00:02:40,931 --> 00:02:43,555
+have many possible meanings, and it is only the word's
+
+59
+00:02:43,594 --> 00:02:46,258
+position in a sentence and presence of other words
+
+60
+00:02:46,377 --> 00:02:48,961
+around it that narrows the definition down to one particular
+
+61
+00:02:49,001 --> 00:02:51,524
+meaning. For example, quantum is a word
+
+62
+00:02:51,563 --> 00:02:54,187
+that has many different definitions, and when we see this
+
+63
+00:02:54,247 --> 00:02:56,889
+word, we don't really know what it means until
+
+64
+00:02:56,930 --> 00:02:59,491
+we see other words around it. Likewise, each
+
+65
+00:02:59,592 --> 00:03:02,336
+embedding can be thought of as containing all possible meanings
+
+66
+00:03:02,536 --> 00:03:05,419
+of each word. To refine each embedding down to a single
+
+67
+00:03:05,500 --> 00:03:08,844
+precise definition, a process known as contextualization
+
+68
+00:03:08,884 --> 00:03:11,628
+is used. In contextualization, each
+
+69
+00:03:11,729 --> 00:03:14,293
+embedding is adjusted based upon other embeddings
+
+70
+00:03:14,312 --> 00:03:16,855
+around it. This process helps highlight the meaning
+
+71
+00:03:16,977 --> 00:03:19,479
+of each embedding that makes the most sense given its
+
+72
+00:03:19,560 --> 00:03:22,163
+neighbors. The last step is generation, which is where
+
+73
+00:03:22,204 --> 00:03:24,987
+the text actually gets written. By this point, each
+
+74
+00:03:25,008 --> 00:03:27,812
+of the embeddings has absorbed a tremendous amount of information
+
+75
+00:03:27,852 --> 00:03:30,355
+from their neighbors. The final process embeddings are
+
+76
+00:03:30,395 --> 00:03:33,460
+then passed to an output layer, which produces probabilities
+
+77
+00:03:33,639 --> 00:03:36,223
+for each possible next word. Now, the
+
+78
+00:03:36,283 --> 00:03:39,008
+model doesn't automatically pick the highest probability.
+
+79
+00:03:39,348 --> 00:03:42,271
+Instead, it uses a mix of probability and randomness
+
+80
+00:03:42,331 --> 00:03:44,955
+to select words, which helps create more natural and
+
+81
+00:03:44,996 --> 00:03:47,598
+varied responses. The selected word is then
+
+82
+00:03:47,740 --> 00:03:50,562
+added onto the end of our list of embeddings, and the entire
+
+83
+00:03:50,603 --> 00:03:53,205
+process repeats itself all over. After generating
+
+84
+00:03:53,325 --> 00:03:55,949
+each output token, the model will then pause and ask
+
+85
+00:03:56,008 --> 00:03:58,831
+itself several questions to decide if it is done generating
+
+86
+00:03:58,891 --> 00:04:01,794
+text. First, it will count the number of tokens
+
+87
+00:04:01,835 --> 00:04:04,718
+it has generated and see if it is larger than the max
+
+88
+00:04:04,778 --> 00:04:07,701
+tokens parameter that was provided with the input request.
+
+89
+00:04:08,242 --> 00:04:10,866
+This max tokens parameter will limit the total number
+
+90
+00:04:10,925 --> 00:04:13,709
+of tokens that the model will generate. There is also
+
+91
+00:04:13,788 --> 00:04:16,372
+a special end of sequence token that the model can
+
+92
+00:04:16,413 --> 00:04:19,036
+generate. This is not a regular word. It
+
+93
+00:04:19,117 --> 00:04:21,680
+is a special signal that the model uses to indicate that it
+
+94
+00:04:21,740 --> 00:04:24,324
+has reached what it considers to be a natural end to
+
+95
+00:04:24,365 --> 00:04:27,088
+its generation and that it should stop. Once the generation
+
+96
+00:04:27,129 --> 00:04:29,752
+is complete, the API will send response back to your
+
+97
+00:04:29,833 --> 00:04:32,576
+server. The response will contain a message which
+
+98
+00:04:32,617 --> 00:04:35,380
+has the generated text inside it, along with usage
+
+99
+00:04:35,560 --> 00:04:38,204
+and stop reason. The usage is a count of the number
+
+100
+00:04:38,264 --> 00:04:41,048
+of tokens that you fed into the model and the number of tokens
+
+101
+00:04:41,088 --> 00:04:43,653
+that were generated. The stop reason will tell you
+
+102
+00:04:43,752 --> 00:04:46,317
+exactly why the model decided to stop generating
+
+103
+00:04:46,357 --> 00:04:49,019
+text, whether it hits a natural end of sequence token
+
+104
+00:04:49,360 --> 00:04:52,225
+or maybe it exceeded the allotted number of tokens.
+
+105
+00:04:52,204 --> 00:04:54,791
+Once your server has received this response, it will send
+
+106
+00:04:54,831 --> 00:04:57,779
+the generated text back to your web or mobile app,
+
+107
+00:04:57,800 --> 00:05:00,567
+where you will display it on the screen. So that is the entire
+
+108
+00:05:00,627 --> 00:05:03,153
+flow. Now, we covered many topics in
+
+109
+00:05:03,194 --> 00:05:05,841
+this video. I don't expect you to memorize any of this
+
+110
+00:05:05,880 --> 00:05:08,608
+just yet. The only goal is to start to get you familiar
+
+111
+00:05:08,689 --> 00:05:11,576
+with some common terminology around accessing Claude through
+
+112
+00:05:11,617 --> 00:05:12,559
+the API.

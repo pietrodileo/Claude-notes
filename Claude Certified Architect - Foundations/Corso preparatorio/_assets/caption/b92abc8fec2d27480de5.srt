@@ -1,0 +1,779 @@
+1
+00:00:00,000 --> 00:00:02,400
+ In this video, we're going to move on to the next major feature
+
+2
+00:00:02,400 --> 00:00:03,600
+ inside of MCP servers,
+
+3
+00:00:03,600 --> 00:00:07,180
+ which is resources. To help you understand resources, we're going to
+
+4
+00:00:07,180 --> 00:00:07,840
+ be implementing
+
+5
+00:00:07,840 --> 00:00:10,870
+ another feature inside of our project. Here's what we're going to add
+
+6
+00:00:10,870 --> 00:00:12,720
+ in. I want to allow a user to
+
+7
+00:00:12,720 --> 00:00:16,390
+ mention a document by putting in an @ symbol and then the name of a
+
+8
+00:00:16,390 --> 00:00:18,160
+ document. Whenever they do so,
+
+9
+00:00:18,160 --> 00:00:21,290
+ I want to automatically fetch the contents of that document and
+
+10
+00:00:21,290 --> 00:00:22,640
+ insert it into the prompt that
+
+11
+00:00:22,640 --> 00:00:25,570
+ we send off to Claude. So in total, there's going to be kind of two
+
+12
+00:00:25,570 --> 00:00:26,960
+ aspects to this feature.
+
+13
+00:00:26,960 --> 00:00:30,140
+ Whenever a user types out the @ symbol inside of a message, we're
+
+14
+00:00:30,140 --> 00:00:31,040
+ going to automatically show
+
+15
+00:00:31,040 --> 00:00:33,900
+ a list of all the different documents that they can mention inside of
+
+16
+00:00:33,900 --> 00:00:35,440
+ a little autocomplete window.
+
+17
+00:00:35,440 --> 00:00:39,080
+ Then whenever a user submits a message with a mention inside of it,
+
+18
+00:00:39,080 --> 00:00:40,160
+ we're going to automatically
+
+19
+00:00:40,160 --> 00:00:43,560
+ get the contents of that document and insert it into the prompt that
+
+20
+00:00:43,560 --> 00:00:44,880
+ we send off to Claude.
+
+21
+00:00:44,880 --> 00:00:49,310
+ So for example, if a user says something like what's in the @report.
+
+22
+00:00:49,310 --> 00:00:50,160
+pdf file,
+
+23
+00:00:50,160 --> 00:00:53,240
+ I would want to assemble a prompt like this and send it to Claude. So
+
+24
+00:00:53,240 --> 00:00:54,160
+ we're going to have the
+
+25
+00:00:54,160 --> 00:00:56,840
+ query inside there from the user and then we're also going to tell
+
+26
+00:00:56,840 --> 00:00:57,840
+ Claude that the user might
+
+27
+00:00:57,840 --> 00:01:00,640
+ have referenced some document and here is the contents of the
+
+28
+00:01:00,640 --> 00:01:03,040
+ document. So the approach here,
+
+29
+00:01:03,040 --> 00:01:06,640
+ or the idea here, is that we will not have to rely upon Claude to go
+
+30
+00:01:06,640 --> 00:01:08,080
+ and make use of some tool
+
+31
+00:01:08,080 --> 00:01:11,850
+ to figure out what is inside of the @report.pdf file. Instead, the
+
+32
+00:01:11,850 --> 00:01:13,600
+ user can just preemptively
+
+33
+00:01:13,600 --> 00:01:17,140
+ mention the file and we're going to automatically insert some context
+
+34
+00:01:17,140 --> 00:01:18,160
+ ahead of time. Now one thing
+
+35
+00:01:18,160 --> 00:01:21,040
+ I want to clarify here is that we're kind of talking about two
+
+36
+00:01:21,040 --> 00:01:22,640
+ separate features. The first
+
+37
+00:01:22,640 --> 00:01:26,430
+ feature is that whenever a user types in the @ symbol, we really need
+
+38
+00:01:26,430 --> 00:01:27,920
+ the MCP server to give
+
+39
+00:01:27,920 --> 00:01:31,090
+ us a list of all the different documents that the user can possibly
+
+40
+00:01:31,090 --> 00:01:32,880
+ mention. And then the second
+
+41
+00:01:32,880 --> 00:01:36,610
+ aspect here is that whenever a user submits a message that contains a
+
+42
+00:01:36,610 --> 00:01:37,920
+ mention, then we need the
+
+43
+00:01:37,920 --> 00:01:41,340
+ MCP server to give us the contents of a single document. To get this
+
+44
+00:01:41,340 --> 00:01:43,040
+ information out of our MCP
+
+45
+00:01:43,040 --> 00:01:47,010
+ server, we are going to be making use of resources. Resources allow
+
+46
+00:01:47,010 --> 00:01:49,040
+ our MCP server to expose some
+
+47
+00:01:49,040 --> 00:01:53,140
+ amount of data to the client. We usually define one resource for each
+
+48
+00:01:53,140 --> 00:01:54,640
+ distinct read operation.
+
+49
+00:01:54,640 --> 00:01:58,200
+ So in our example, we need to get a list of documents and read the
+
+50
+00:01:58,200 --> 00:01:59,920
+ contents of a single document.
+
+51
+00:01:59,920 --> 00:02:03,260
+ So we would probably end up making two separate resources. One
+
+52
+00:02:03,260 --> 00:02:04,960
+ resource would be responsible for
+
+53
+00:02:04,960 --> 00:02:08,320
+ returning just a list of document names so we can put them inside the
+
+54
+00:02:08,320 --> 00:02:09,520
+ autocomplete. And then we
+
+55
+00:02:09,520 --> 00:02:13,100
+ would probably make another resource that will expose the contents of
+
+56
+00:02:13,100 --> 00:02:14,240
+ a single document based
+
+57
+00:02:14,240 --> 00:02:18,490
+ upon its document ID. When we define these resources, they're going
+
+58
+00:02:18,490 --> 00:02:21,200
+ to be accessed through our MCP client.
+
+59
+00:02:21,200 --> 00:02:24,080
+ So the entire flow that we're going to eventually put together here
+
+60
+00:02:24,080 --> 00:02:25,920
+ whenever user types in something
+
+61
+00:02:25,920 --> 00:02:29,180
+ like what's in the @ and then presumably they're going to put in
+
+62
+00:02:29,180 --> 00:02:30,800
+ something right there. As soon as
+
+63
+00:02:30,800 --> 00:02:34,410
+ they type in that @ character, we need to display a list of document
+
+64
+00:02:34,410 --> 00:02:36,400
+ names to put in the autocomplete.
+
+65
+00:02:36,400 --> 00:02:40,570
+ So our code is going to reach out to the MCP client, which in turn is
+
+66
+00:02:40,570 --> 00:02:42,080
+ going to send a read
+
+67
+00:02:42,080 --> 00:02:46,310
+ resource request off to the MCP server. Inside of that read resource
+
+68
+00:02:46,310 --> 00:02:47,840
+ request, we're going to include
+
+69
+00:02:47,840 --> 00:02:51,550
+ something called the URI. That is essentially the address of the
+
+70
+00:02:51,550 --> 00:02:53,120
+ resource we want to read.
+
+71
+00:02:53,120 --> 00:02:57,460
+ This URI gets defined whenever we put together our resource initially
+
+72
+00:02:57,460 --> 00:02:59,840
+. So the URI is that right there.
+
+73
+00:02:59,840 --> 00:03:05,250
+ When we send off this read resource request, the MCP server is going
+
+74
+00:03:05,250 --> 00:03:06,400
+ to look at the exact
+
+75
+00:03:06,400 --> 00:03:09,820
+ URI that we put inside of here and then run the function we put
+
+76
+00:03:09,820 --> 00:03:12,240
+ together right there. Take the
+
+77
+00:03:12,240 --> 00:03:16,100
+ result and send it back to us inside of a read resource result
+
+78
+00:03:16,100 --> 00:03:18,240
+ message. We can then take the data
+
+79
+00:03:18,240 --> 00:03:21,490
+ inside there and display it inside of our autocomplete or do whatever
+
+80
+00:03:21,490 --> 00:03:23,120
+ else we need to do with it.
+
+81
+00:03:23,120 --> 00:03:26,890
+ There are two different types of resources, direct and templated. You
+
+82
+00:03:26,890 --> 00:03:27,760
+'ll also sometimes see
+
+83
+00:03:27,760 --> 00:03:32,260
+ direct resources referred to as static resources. A direct resource
+
+84
+00:03:32,260 --> 00:03:34,240
+ just has a static URI. So it's
+
+85
+00:03:34,240 --> 00:03:37,340
+ always going to be the exact same thing, such as docs colon slash
+
+86
+00:03:37,340 --> 00:03:38,000
+ documents.
+
+87
+00:03:38,000 --> 00:03:42,430
+ A templated resource will have one or more parameters inside of its
+
+88
+00:03:42,430 --> 00:03:43,680
+ URI. So for example,
+
+89
+00:03:43,680 --> 00:03:47,170
+ we might have documents slash and then kind of a wild card right here
+
+90
+00:03:47,170 --> 00:03:49,040
+. So we can put in any document
+
+91
+00:03:49,040 --> 00:03:52,950
+ ID we want to. And whenever we ask for this resource, that document
+
+92
+00:03:52,950 --> 00:03:54,720
+ ID right there inside the URI
+
+93
+00:03:54,720 --> 00:03:59,360
+ will be automatically parsed by the Python MCP SDK and provided as a
+
+94
+00:03:59,360 --> 00:04:01,920
+ keyword argument to our function.
+
+95
+00:04:01,920 --> 00:04:04,820
+ The keyword argument will have the exact same name of whatever string
+
+96
+00:04:04,820 --> 00:04:06,000
+ you put in right there.
+
+97
+00:04:06,000 --> 00:04:10,160
+ So doc ID right there will be doc ID right there. As you can probably
+
+98
+00:04:10,160 --> 00:04:11,520
+ guess, we'll make use of
+
+99
+00:04:11,520 --> 00:04:14,900
+ templated resources anytime that we want to allow a little bit more
+
+100
+00:04:14,900 --> 00:04:17,440
+ selection or variety or customization
+
+101
+00:04:17,440 --> 00:04:21,040
+ in what someone is asking for out of our MCP server. Implementing
+
+102
+00:04:21,040 --> 00:04:22,640
+ resources is pretty straightforward.
+
+103
+00:04:22,640 --> 00:04:24,950
+ So let's go back over to our editor and we're going to add in some
+
+104
+00:04:24,950 --> 00:04:26,480
+ resources to our server right away.
+
+105
+00:04:27,280 --> 00:04:31,260
+ All right, so back over inside my editor, I will find the MCP server.
+
+106
+00:04:31,260 --> 00:04:32,320
+py file. I'm then going to
+
+107
+00:04:32,320 --> 00:04:35,290
+ scroll down a little bit and I'm going to find some comments for
+
+108
+00:04:35,290 --> 00:04:37,200
+ writing resource to return all
+
+109
+00:04:37,200 --> 00:04:40,890
+ document IDs and writing resource to return the contents of a
+
+110
+00:04:40,890 --> 00:04:42,960
+ particular document. Now for this
+
+111
+00:04:42,960 --> 00:04:47,240
+ first one right here, I put in the comment document IDs. Remember,
+
+112
+00:04:47,240 --> 00:04:48,960
+ for us, our document IDs are
+
+113
+00:04:48,960 --> 00:04:51,860
+ essentially the name of the document. So for us, we're really just
+
+114
+00:04:51,860 --> 00:04:53,040
+ returning these IDs. They're
+
+115
+00:04:53,040 --> 00:04:55,810
+ going to serve the purpose of the name. That means we can put them
+
+116
+00:04:55,810 --> 00:04:56,800
+ directly into that auto
+
+117
+00:04:56,800 --> 00:05:01,100
+ complete element. All right, so to make our resource, I'm going to
+
+118
+00:05:01,100 --> 00:05:02,240
+ delete that to do.
+
+119
+00:05:02,240 --> 00:05:07,060
+ And then I'll add in a MCP resource. The first argument is going to
+
+120
+00:05:07,060 --> 00:05:08,960
+ be the URI for accessing this
+
+121
+00:05:08,960 --> 00:05:13,760
+ thing. Again, it's kind of equivalent to a route handler. So I will
+
+122
+00:05:13,760 --> 00:05:15,200
+ use docs colon slash slash
+
+123
+00:05:15,200 --> 00:05:20,800
+ documents. And I'm also going to add in a MIME type of application
+
+124
+00:05:20,800 --> 00:05:23,520
+ slash JSON. A resource can
+
+125
+00:05:23,520 --> 00:05:27,910
+ return any type of data. So it can be plain text. It can be JSON. It
+
+126
+00:05:27,910 --> 00:05:30,080
+ can be binary data, anything.
+
+127
+00:05:30,080 --> 00:05:33,830
+ It's up to us to kind of give our client a hint as to what kind of
+
+128
+00:05:33,830 --> 00:05:35,280
+ data we are returning.
+
+129
+00:05:35,280 --> 00:05:38,370
+ To do so, we're going to define this MIME type. A MIME type of
+
+130
+00:05:38,370 --> 00:05:40,640
+ application slash JSON is a hint
+
+131
+00:05:40,640 --> 00:05:43,780
+ to our client who's eventually going to ask for this resource right
+
+132
+00:05:43,780 --> 00:05:44,720
+ here, that we're going to be
+
+133
+00:05:44,720 --> 00:05:48,930
+ sending back a string that contains some structured JSON data. And so
+
+134
+00:05:48,930 --> 00:05:50,880
+ it would be up to our client to
+
+135
+00:05:50,880 --> 00:05:54,170
+ deserialize that data, or essentially turning into some usable data
+
+136
+00:05:54,170 --> 00:05:54,720
+ structure.
+
+137
+00:05:54,720 --> 00:05:59,940
+ Underneath that decorator, I'll write out my function of list docs.
+
+138
+00:05:59,940 --> 00:06:01,440
+ And I'm going to return a
+
+139
+00:06:01,440 --> 00:06:07,720
+ list of strings. And then inside there, I will return list docs keys.
+
+140
+00:06:07,720 --> 00:06:08,720
+ So just take all the keys
+
+141
+00:06:08,720 --> 00:06:10,850
+ out of that dictionary and turn it into a list. And I'm going to
+
+142
+00:06:10,850 --> 00:06:13,280
+ return it. Now you'll notice that
+
+143
+00:06:13,280 --> 00:06:15,860
+ we are not returning distinct JSON here. In other words, we're not
+
+144
+00:06:15,860 --> 00:06:17,120
+ actually returning a string.
+
+145
+00:06:17,680 --> 00:06:21,520
+ The MCP Python SDK is going to automatically take whatever we return
+
+146
+00:06:21,520 --> 00:06:23,200
+ and turn it into a string for us.
+
+147
+00:06:23,200 --> 00:06:27,580
+ All right, let's take care of our second resource. So I'm going to
+
+148
+00:06:27,580 --> 00:06:28,880
+ delete that comment and then
+
+149
+00:06:28,880 --> 00:06:34,960
+ replace it with MCP resource docs colon slash documents. And then
+
+150
+00:06:34,960 --> 00:06:36,800
+ this time I want a templated
+
+151
+00:06:36,800 --> 00:06:41,080
+ resource because I'm putting in this wild card right here. And then
+
+152
+00:06:41,080 --> 00:06:43,760
+ my MIME type this time around,
+
+153
+00:06:43,760 --> 00:06:47,230
+ just for a little bit of variety, I'm going to be returning plain
+
+154
+00:06:47,230 --> 00:06:48,560
+ text because it's going to be
+
+155
+00:06:48,560 --> 00:06:51,170
+ just the contents of the document. And I'm not going to wrap it up in
+
+156
+00:06:51,170 --> 00:06:52,240
+ any kind of structure.
+
+157
+00:06:52,240 --> 00:06:56,550
+ Now just so you know, in a real application, something like read a
+
+158
+00:06:56,550 --> 00:06:58,160
+ document, I would probably
+
+159
+00:06:58,160 --> 00:07:02,240
+ return an entire document record. So some kind of dictionary that
+
+160
+00:07:02,240 --> 00:07:04,560
+ contains maybe the ID, the content,
+
+161
+00:07:04,560 --> 00:07:07,860
+ the author name, the author ID and stuff like that. But just for the
+
+162
+00:07:07,860 --> 00:07:08,800
+ sake of an example,
+
+163
+00:07:08,800 --> 00:07:11,860
+ I'm going to return just the text of the document to show you how we
+
+164
+00:07:11,860 --> 00:07:13,360
+ would normally return plain
+
+165
+00:07:13,360 --> 00:07:17,200
+ text. So in this scenario, my MIME type would be text plain.
+
+166
+00:07:17,200 --> 00:07:24,300
+ And then I will make fetch doc, I'm going to take doc ID, which is
+
+167
+00:07:24,300 --> 00:07:25,280
+ going to be a string.
+
+168
+00:07:25,280 --> 00:07:28,930
+ And I'm going to return a string. Once again, whatever word you put
+
+169
+00:07:28,930 --> 00:07:30,000
+ right there, it's going to
+
+170
+00:07:30,000 --> 00:07:34,000
+ show up as a keyword argument inside of your function. If we added in
+
+171
+00:07:34,000 --> 00:07:35,520
+ some additional parameters
+
+172
+00:07:35,520 --> 00:07:38,870
+ inside of here, such as maybe doc type or something like that, it
+
+173
+00:07:38,870 --> 00:07:40,640
+ would just show up as an additional
+
+174
+00:07:41,280 --> 00:07:46,190
+ keyword argument like so. Then inside of here, I'm going to first
+
+175
+00:07:46,190 --> 00:07:47,680
+ make sure that the ID that
+
+176
+00:07:47,680 --> 00:07:52,720
+ this person is asking for actually exists. So if doc ID, not in docs,
+
+177
+00:07:52,720 --> 00:07:54,800
+ I'm going to raise a value
+
+178
+00:07:54,800 --> 00:08:01,070
+ error with a F string that says doc with ID, not found. And then if
+
+179
+00:08:01,070 --> 00:08:03,280
+ we get past that check,
+
+180
+00:08:03,280 --> 00:08:08,940
+ I'll return docs doc ID. And that's it. Now let's try testing this
+
+181
+00:08:08,940 --> 00:08:10,800
+ stuff out inside of our MCP
+
+182
+00:08:10,800 --> 00:08:14,190
+ inspector once again. So remember, at our terminal, we can run the
+
+183
+00:08:14,190 --> 00:08:18,080
+ command uv run MCP dev MCP server
+
+184
+00:08:18,080 --> 00:08:23,030
+ dot pi. That's going to start up a web server at port six two seven
+
+185
+00:08:23,030 --> 00:08:24,800
+ seven or see me six two seven
+
+186
+00:08:24,800 --> 00:08:28,480
+ four is the default. So I can make sure I open that up inside my
+
+187
+00:08:28,480 --> 00:08:30,000
+ browser. Here we go. I'll click
+
+188
+00:08:30,000 --> 00:08:33,990
+ connect, I'll then find resources. And then I should be able to list
+
+189
+00:08:33,990 --> 00:08:35,360
+ out all the different
+
+190
+00:08:35,360 --> 00:08:38,190
+ resources that are available. Now when I list out resources, this is
+
+191
+00:08:38,190 --> 00:08:39,520
+ going to be specifically
+
+192
+00:08:39,520 --> 00:08:44,000
+ static or direct resources. So I'll see only doc slash documents. And
+
+193
+00:08:44,000 --> 00:08:45,760
+ then I can separately list
+
+194
+00:08:45,760 --> 00:08:49,120
+ out all my different resource templates. And so we'll see that I have
+
+195
+00:08:49,120 --> 00:08:50,560
+ one resource template

@@ -1,0 +1,67 @@
+{
+  "section": "Working with the API",
+  "title": "Accessing the API",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276716",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 439px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557570%2F05_-_001_-_Accessing_the_API_02.1748557570066.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557570%2F05_-_001_-_Accessing_the_API_03.1748557570599.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557571%2F05_-_001_-_Accessing_the_API_04.1748557571285.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557572%2F05_-_001_-_Accessing_the_API_08.1748557571907.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276716#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_fHW3vrEe_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>When building applications with AI models, you need to understand the flow of data from user input to AI-generated response. Let's walk through how this works with AWS Bedrock and see what happens behind the scenes of a typical chat application.</p>\n<h2>How Chat Applications Work</h2>\n<p>Imagine you're building a web app with a simple chat interface. A user types \"Define quantum computing\" and clicks send. Here's what actually happens:</p>\n<p><img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557570%2F05_-_001_-_Accessing_the_API_02.1748557570066.png\"/></p>\n<p>The user sees a clean interface, but there's a whole system working behind the scenes to generate that response.</p>\n<p><img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557570%2F05_-_001_-_Accessing_the_API_03.1748557570599.png\"/></p>\n<h2>The Request Flow</h2>\n<p>When a user submits text, here's the journey that message takes:</p>\n<p><img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557571%2F05_-_001_-_Accessing_the_API_04.1748557571285.png\"/></p>\n<ol>\n<li>User submits their message through your web interface</li>\n<li>Your server receives the request containing that text</li>\n<li>Your server uses the Bedrock client to make a request to AWS Bedrock</li>\n<li>The request includes the user message and a model ID (like Claude Haiku or Claude Sonnet)</li>\n<li>The chosen model processes the request and generates text</li>\n<li>AWS Bedrock sends back an assistant message containing the generated response</li>\n<li>Your server forwards this response back to the user's browser</li>\n</ol>\n<p><img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748557572%2F05_-_001_-_Accessing_the_API_08.1748557571907.png\"/></p>\n<p> </p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_fHW3vrEe_Akyo8gQO_div",
+    "botr_fHW3vrEe_Akyo8gQO_div_jwpsrv",
+    "botr_fHW3vrEe_Akyo8gQO_div_gapro",
+    "botr_fHW3vrEe_Akyo8gQO_div_related"
+  ],
+  "duration": 151.8666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/XTHklR8u.srt",
+    "https://cdn.jwplayer.com/tracks/0YMZR4Rg.srt",
+    "https://cdn.jwplayer.com/tracks/lVCa0tPZ.srt",
+    "https://cdn.jwplayer.com/tracks/QTXOswBz.srt",
+    "https://cdn.jwplayer.com/tracks/IUUty3Mx.srt",
+    "https://cdn.jwplayer.com/tracks/4n9txJmd.srt",
+    "https://cdn.jwplayer.com/tracks/Fu4zdxI6.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/XTHklR8u.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

@@ -1,0 +1,563 @@
+1
+00:00:00,000 --> 00:00:03,400
+ Let's go through a very quick exercise just to make sure everything
+
+2
+00:00:03,400 --> 00:00:04,120
+ is making sense so
+
+3
+00:00:04,120 --> 00:00:05,120
+ far.
+
+4
+00:00:05,120 --> 00:00:08,340
+ Our goal inside this exercise is to make a very simple chatbot using
+
+5
+00:00:08,340 --> 00:00:09,360
+ those three helper
+
+6
+00:00:09,360 --> 00:00:11,800
+ functions that we just put together a moment to go.
+
+7
+00:00:11,800 --> 00:00:14,040
+ Now you can read through the different steps that I think you're
+
+8
+00:00:14,040 --> 00:00:14,880
+ probably going to have
+
+9
+00:00:14,880 --> 00:00:18,280
+ to implement right here, but to understand the exercise, it might be
+
+10
+00:00:18,280 --> 00:00:19,200
+ easiest if I just
+
+11
+00:00:19,200 --> 00:00:22,540
+ give you a quick demonstration of what I would like you to try to
+
+12
+00:00:22,540 --> 00:00:23,120
+ build.
+
+13
+00:00:23,120 --> 00:00:25,320
+ So here's what we're going for.
+
+14
+00:00:25,320 --> 00:00:28,440
+ Inside of a Jupiter notebook, we're going to make a single cell like
+
+15
+00:00:28,440 --> 00:00:29,040
+ the one I've got
+
+16
+00:00:29,040 --> 00:00:30,040
+ right here.
+
+17
+00:00:30,040 --> 00:00:32,880
+ I've got my solution side of here, but I've collapsed it just so you
+
+18
+00:00:32,880 --> 00:00:33,600
+ can't see it.
+
+19
+00:00:33,600 --> 00:00:37,330
+ And now if I run the cell, I want to prompt my user to enter in some
+
+20
+00:00:37,330 --> 00:00:38,000
+ input.
+
+21
+00:00:38,000 --> 00:00:41,480
+ So for me, that's appearing up here at the top.
+
+22
+00:00:41,480 --> 00:00:44,360
+ Then I'm going to enter in some string that I want to send off to my
+
+23
+00:00:44,360 --> 00:00:44,880
+ model.
+
+24
+00:00:44,880 --> 00:00:47,480
+ In my case, I'm going to enter in write a one sentence product
+
+25
+00:00:47,480 --> 00:00:48,200
+ description.
+
+26
+00:00:48,200 --> 00:00:51,500
+ Now, if I hit enter, I'm going to wait just a second, and I should
+
+27
+00:01:51,500 --> 00:01:52,500
+ then see a response
+
+28
+00:01:52,500 --> 00:01:54,000
+ right back here.
+
+29
+00:01:54,000 --> 00:01:56,440
+ And now I should see my input up here once again, and I should be
+
+30
+00:01:56,440 --> 00:01:57,520
+ able to enter in a follow
+
+31
+00:01:57,520 --> 00:01:01,690
+ up message, that's going to still contain these previous messages as
+
+32
+00:01:01,690 --> 00:01:02,480
+ context.
+
+33
+00:01:02,480 --> 00:01:06,320
+ So I should be able to say something like make it shorter and see a
+
+34
+00:01:06,320 --> 00:01:07,560
+ response that's going
+
+35
+00:01:07,560 --> 00:01:10,750
+ to make it clear that we're still talking about a product description
+
+36
+00:01:10,750 --> 00:01:11,680
+ because we included
+
+37
+00:01:11,680 --> 00:01:14,280
+ those previous messages, and I definitely do.
+
+38
+00:01:14,280 --> 00:01:16,440
+ And then I should be able to repeat this as long as I want.
+
+39
+00:01:16,440 --> 00:01:20,880
+ So maybe I could say something like make it mention a color and I
+
+40
+00:01:20,880 --> 00:01:22,200
+ could just keep on
+
+41
+00:01:22,200 --> 00:01:24,480
+ going and going and going.
+
+42
+00:01:24,480 --> 00:01:27,050
+ Now you should still be able to complete this exercise, even if you
+
+43
+00:01:27,050 --> 00:01:27,980
+ are running a Jupiter
+
+44
+00:01:27,980 --> 00:01:30,320
+ notebook outside of VS code.
+
+45
+00:01:30,320 --> 00:01:34,560
+ So just as a quick demo, if I flip over, I've got this running inside
+
+46
+00:01:34,560 --> 00:01:35,760
+ of a browser notebook
+
+47
+00:01:35,760 --> 00:01:37,120
+ as well.
+
+48
+00:01:37,120 --> 00:01:42,760
+ And so if I run that cell, I can type in my prompt right here.
+
+49
+00:01:42,760 --> 00:01:47,350
+ So one sentence product description, and I should still see an output
+
+50
+00:01:47,350 --> 00:01:48,480
+ in the exact
+
+51
+00:01:48,480 --> 00:01:50,120
+ same way.
+
+52
+00:01:50,120 --> 00:01:52,870
+ Now this exercise is just a little bit tricky because it is going to
+
+53
+00:01:52,870 --> 00:01:53,680
+ require a little bit
+
+54
+00:01:53,680 --> 00:01:55,120
+ of basic knowledge around Python.
+
+55
+00:01:55,120 --> 00:01:57,880
+ And if you're not super familiar with Python, that's totally fine.
+
+56
+00:01:57,880 --> 00:02:00,290
+ I'm going to give you a quick hint right here on the general
+
+57
+00:02:00,290 --> 00:02:01,360
+ structure of the code you're
+
+58
+00:02:01,360 --> 00:02:03,040
+ going to write to make this work.
+
+59
+00:02:03,040 --> 00:02:05,740
+ So as a hint, I'm going to put in a little couple of comments right
+
+60
+00:02:05,740 --> 00:02:06,700
+ here in just a snippet
+
+61
+00:02:06,700 --> 00:02:08,400
+ or two of code.
+
+62
+00:02:08,400 --> 00:02:09,400
+ Here we go.
+
+63
+00:02:09,400 --> 00:02:10,840
+ This is kind of our starting point.
+
+64
+00:02:10,840 --> 00:02:13,610
+ So just in case you need a little bit of help in first make that
+
+65
+00:02:13,610 --> 00:02:14,880
+ initial list messages,
+
+66
+00:02:14,880 --> 00:02:18,800
+ we can then run our chat bot forever by putting in a while true.
+
+67
+00:02:18,800 --> 00:02:22,010
+ And then to get our user input, we can call the built in input
+
+68
+00:02:22,010 --> 00:02:22,680
+ function.
+
+69
+00:02:22,680 --> 00:02:24,950
+ And then I put in some comments for the other steps you'll have to go
+
+70
+00:02:24,950 --> 00:02:25,720
+ through, and I bet
+
+71
+00:02:25,720 --> 00:02:28,970
+ you could figure these out based upon the code that we went over in
+
+72
+00:02:28,970 --> 00:02:30,240
+ the last video around
+
+73
+00:02:30,240 --> 00:02:33,820
+ adding user messages, calling chat, and then depending on an
+
+74
+00:02:33,820 --> 00:02:35,200
+ assistant message.
+
+75
+00:02:35,200 --> 00:02:37,720
+ So I'd encourage you to give this exercise a shot.
+
+76
+00:02:37,720 --> 00:02:40,680
+ So pause the video right now and go ahead and give it a chance.
+
+77
+00:02:40,680 --> 00:02:43,560
+ All right, you've unpause, we'll go our solution right away.
+
+78
+00:02:43,560 --> 00:02:46,620
+ So I'm going to start from the snippet that I gave you just a moment
+
+79
+00:02:46,620 --> 00:02:47,120
+ to go.
+
+80
+00:02:47,120 --> 00:02:50,240
+ All we have to do is fill in a couple of lines of code.
+
+81
+00:02:50,240 --> 00:02:52,520
+ We've already got our initial list of messages.
+
+82
+00:02:52,520 --> 00:02:55,440
+ We've got a wild true right here to run this thing forever.
+
+83
+00:02:55,440 --> 00:02:57,720
+ We've collected some user input as text.
+
+84
+00:02:57,720 --> 00:03:00,560
+ Now all we have to do is fill in some different tasks right here for
+
+85
+00:03:00,560 --> 00:03:01,080
+ each of these different
+
+86
+00:03:01,080 --> 00:03:02,080
+ comments.
+
+87
+00:03:02,080 --> 00:03:05,290
+ For the first one, we're going to take whatever text a user just
+
+88
+00:03:05,290 --> 00:03:06,240
+ typed in, and we're going
+
+89
+00:03:06,240 --> 00:03:08,520
+ to add it into our list of messages.
+
+90
+00:03:08,520 --> 00:03:11,560
+ And for that, we can use the function we put together a moment ago,
+
+91
+00:03:11,560 --> 00:03:12,640
+ that add user message
+
+92
+00:03:12,640 --> 00:03:13,640
+ function.
+
+93
+00:03:13,640 --> 00:03:16,680
+ So I'll call add user message.
+
+94
+00:03:16,680 --> 00:03:19,740
+ I'll put in the list of messages I want to add to, and then whatever
+
+95
+00:03:19,740 --> 00:03:20,640
+ the user just typed
+
+96
+00:03:20,640 --> 00:03:21,640
+ in.
+
+97
+00:03:21,640 --> 00:03:24,510
+ Then we're going to take that list of messages and send it off to our
+
+98
+00:03:24,510 --> 00:03:25,560
+ API and save whatever
+
+99
+00:03:25,560 --> 00:03:26,760
+ text we got back.
+
+100
+00:03:26,760 --> 00:03:31,720
+ So I'll say our text that we're generating is going to be chat with
+
+101
+00:03:31,720 --> 00:03:32,840
+ messages.
+
+102
+00:03:32,840 --> 00:03:35,200
+ So text right here, that is the response we got back.
+
+103
+00:03:35,200 --> 00:03:36,840
+ That's the generated text.
+
+104
+00:03:36,840 --> 00:03:43,930
+ So we'll now add that generated text to our list of messages with a
+
+105
+00:03:43,930 --> 00:03:46,520
+ add assistant message.
+
+106
+00:03:46,520 --> 00:03:49,600
+ And we should probably also print that up as well.
+
+107
+00:03:49,600 --> 00:03:54,580
+ Okay, now depending upon whether you are running your notebook in VS
+
+108
+00:03:54,580 --> 00:03:55,880
+ code or not, there's one
+
+109
+00:03:55,880 --> 00:03:57,760
+ other thing you might need to do here.
+
+110
+00:03:57,760 --> 00:04:01,440
+ If you're running in VS code, you are going to want to print out the
+
+111
+00:04:01,440 --> 00:04:02,360
+ user input.
+
+112
+00:04:02,360 --> 00:04:08,080
+ So I'm going to print user input right here.
+
+113
+00:04:08,080 --> 00:04:10,780
+ I'm going to put a little carrot in the space before it just make it
+
+114
+00:04:10,780 --> 00:04:11,880
+ look like a nice little
+
+115
+00:04:11,880 --> 00:04:12,880
+ prompt.
+
+116
+00:04:12,880 --> 00:04:14,720
+ You only have to do this if you are in VS code.
+
+117
+00:04:14,720 --> 00:04:17,470
+ If you're not in VS code, if you're running your Jupyter notebook
+
+118
+00:04:17,470 --> 00:04:18,400
+ inside of a browser,
+
+119
+00:04:18,400 --> 00:04:21,280
+ you're going to automatically see the user input printed out for you.
+
+120
+00:04:21,280 --> 00:04:24,200
+ So again, only necessary if you're in VS code.
+
+121
+00:04:24,200 --> 00:04:26,950
+ I also might want to put in some nice formatting around the text
+
+122
+00:04:26,950 --> 00:04:28,280
+ right here when I print it
+
+123
+00:04:28,280 --> 00:04:29,280
+ out.
+
+124
+00:04:29,280 --> 00:04:30,280
+ But that's totally optional.
+
+125
+00:04:30,280 --> 00:04:32,080
+ Let's just run this to make sure it actually works.
+
+126
+00:04:32,080 --> 00:04:35,550
+ So I'll run it and then just as we saw previously, I get this nice
+
+127
+00:04:35,550 --> 00:04:37,040
+ little prompt up here and
+
+128
+00:04:37,040 --> 00:04:44,240
+ I'll ask for a one sentence product description.
+
+129
+00:04:44,240 --> 00:04:46,160
+ And I should see my, yep, there we go.
+
+130
+00:04:46,160 --> 00:04:47,160
+ Very good.
+
+131
+00:04:47,160 --> 00:04:48,160
+ That's my response.
+
+132
+00:04:48,160 --> 00:04:51,240
+ On this conversation, add in additional messages over time.
+
+133
+00:04:51,240 --> 00:04:58,080
+ So I could say shorten it, add a color, and so on.
+
+134
+00:04:58,080 --> 00:04:59,080
+ Very good.
+
+135
+00:04:59,080 --> 00:05:02,850
+ Now, if you had any trouble with this exercise at all, don't sweat it.
+
+136
+00:05:02,850 --> 00:05:02,920
+ .
+
+137
+00:05:02,920 --> 00:05:05,580
+ This is our first practice with AI, first time kind of taking a look
+
+138
+00:05:05,580 --> 00:05:06,400
+ at this stuff.
+
+139
+00:05:06,400 --> 00:05:09,050
+ So we get a lot more practice throughout this course, a lot more
+
+140
+00:05:09,050 --> 00:05:09,920
+ opportunities to make
+
+141
+00:05:09,920 --> 00:05:12,000
+ sure that you're super confident on what's going on.

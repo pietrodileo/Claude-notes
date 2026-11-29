@@ -1,0 +1,119 @@
+1
+00:00:00,000 --> 00:00:01,820
+ This is going to be an exciting module.
+
+2
+00:00:01,820 --> 00:00:03,700
+ We are going to learn about building agents,
+
+3
+00:00:03,700 --> 00:00:05,900
+ which are one of the most interesting use cases
+
+4
+00:00:05,900 --> 00:00:07,660
+ of language models.
+
+5
+00:00:07,660 --> 00:00:10,540
+ However, as exciting as agents are,
+
+6
+00:00:10,540 --> 00:00:12,780
+ we really have our work cut out for us.
+
+7
+00:00:12,780 --> 00:00:15,740
+ You see, the field of agents is still being explored.
+
+8
+00:00:15,740 --> 00:00:17,900
+ There are a variety of different open questions
+
+9
+00:00:17,900 --> 00:00:20,580
+ about absolutely foundational aspects of agents.
+
+10
+00:00:20,580 --> 00:00:23,660
+ For example, there isn't even a single agreed upon definition
+
+11
+00:00:23,660 --> 00:00:25,700
+ of what an agent is.
+
+12
+00:00:25,700 --> 00:00:27,580
+ So with this difficulty in mind,
+
+13
+00:00:27,580 --> 00:00:29,900
+ let me show you how we are going to cover agents
+
+14
+00:00:29,900 --> 00:00:31,660
+ inside this module.
+
+15
+00:00:31,660 --> 00:00:33,060
+ Here's our plan.
+
+16
+00:00:33,060 --> 00:00:34,460
+ We are going to kick off this section
+
+17
+00:00:34,460 --> 00:00:37,180
+ by examining two agents that have been authored
+
+18
+00:00:37,180 --> 00:00:38,720
+ and released by Anthropic.
+
+19
+00:00:38,720 --> 00:00:41,020
+ They are Claude Code and Computer Use.
+
+20
+00:00:41,020 --> 00:00:43,580
+ If we can understand how these agents were designed
+
+21
+00:00:43,580 --> 00:00:45,820
+ and how they work, we can extract some insight
+
+22
+00:00:45,820 --> 00:00:47,660
+ into what agents really are
+
+23
+00:00:47,660 --> 00:00:49,940
+ and what makes an effective agent.
+
+24
+00:00:49,940 --> 00:00:51,940
+ We are going to start with Claude Code.
+
+25
+00:00:51,940 --> 00:00:53,740
+ I'll walk you through the setup process.
+
+26
+00:00:53,740 --> 00:00:55,220
+ We'll understand its use cases
+
+27
+00:00:55,220 --> 00:00:57,660
+ and get some hands-on experience with it.
+
+28
+00:00:57,660 --> 00:01:00,220
+ We will then repeat that process with Computer Use
+
+29
+00:01:00,220 --> 00:01:01,860
+ and then circle back and analyze
+
+30
+00:01:01,860 --> 00:01:04,140
+ what makes these agents so successful.

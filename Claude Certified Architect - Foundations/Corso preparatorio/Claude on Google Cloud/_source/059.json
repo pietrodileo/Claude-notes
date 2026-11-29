@@ -1,0 +1,67 @@
+{
+  "section": "Features of Claude",
+  "title": "Citations",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289202",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 439px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621005%2F08_-_004_-_Citations_09.1748621004785.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621005%2F08_-_004_-_Citations_12.1748621005614.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289202#"
+    },
+    {
+      "text": "earth.pdf\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748559967/earth.pdf"
+    },
+    {
+      "text": "002_citations_complete.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748559974/002_citations_complete.ipynb"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_9fBniS76_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>When Claude answers questions based on documents you provide, users might assume it's just pulling information from its training data. But what if Claude is actually citing specific sources? The citations feature lets you show users exactly where Claude found its information, building trust and transparency into your AI applications.</p>\n<h2>Why Citations Matter</h2>\n<p>Without citations, users see Claude's responses as coming from memory. They have no way to verify the information or understand that it's based on specific documents you provided. Citations solve this by showing users the exact source material Claude used to generate each part of its response.</p>\n<h2>Enabling Citations</h2>\n<p>To enable citations, add two fields to your document message:</p>\n<pre><code>{\n  \"type\": \"document\",\n  \"source\": {\n    \"type\": \"base64\",\n    \"media_type\": \"application/pdf\",\n    \"data\": file_bytes,\n  },\n  \"title\": \"earth.pdf\",\n  \"citations\": { \"enabled\": True }\n}</code></pre>\n<p>The <code>title</code> field gives your document a name that appears in citations. The <code>citations</code> field with <code>enabled: True</code> tells Claude to track where it finds information.</p>\n<h2>Citation Structure</h2>\n<p>When citations are enabled, Claude's response becomes more complex. Instead of simple text, you get structured content with citation information:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621005%2F08_-_004_-_Citations_09.1748621004785.png\"/>\n<p>Each citation contains:</p>\n<ul>\n<li><strong>cited_text</strong> - The exact text Claude is referencing from your document</li>\n<li><strong>document_index</strong> - Which document (if you provided multiple)</li>\n<li><strong>document_title</strong> - The title you assigned to the document</li>\n<li><strong>start_page_number</strong> - Where the cited text begins</li>\n<li><strong>end_page_number</strong> - Where the cited text ends</li>\n</ul>\n<h2>Building Citation Interfaces</h2>\n<p>The real power of citations comes from building user interfaces that display them. You can create numbered references in the text that link to detailed citation information:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621005%2F08_-_004_-_Citations_12.1748621005614.png\"/>\n<p>When users hover over or click citation numbers, they see exactly which document and pages Claude referenced. This transparency helps users verify information and builds confidence in Claude's responses.</p>\n<h2>Citations with Plain Text</h2>\n<p>Citations aren't limited to PDFs. You can also use them with plain text documents:</p>\n<pre><code>{\n  \"type\": \"document\", \n  \"source\": {\n    \"type\": \"text\",\n    \"media_type\": \"text/plain\",\n    \"data\": article_text,\n  },\n  \"title\": \"earth article\",\n  \"citations\": { \"enabled\": True }\n}</code></pre>\n<p>With plain text, you get <code>CitationCharLocation</code> objects instead of page locations. These provide character positions within the text, allowing you to highlight the exact sentences or paragraphs Claude referenced.</p>\n<h2>When to Use Citations</h2>\n<p>Citations are essential when:</p>\n<ul>\n<li>Users need to verify information accuracy</li>\n<li>You're working with sensitive or important documents</li>\n<li>Transparency about sources builds trust in your application</li>\n<li>Users might want to read the original source material</li>\n</ul>\n<p>By implementing citations, you transform Claude from a \"black box\" that gives answers into a transparent system that shows its work, making your AI applications more trustworthy and verifiable.</p>\n</div>\n</div>\n<div>\n<h4 class=\"sj-text-downloads\"><span>Downloads</span></h4>\n<ul class=\"no-bullet\">\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748559967/earth.pdf\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>earth.pdf</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748559974/002_citations_complete.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>002_citations_complete.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n</ul>\n</div>\n",
+  "videoIds": [
+    "botr_9fBniS76_Akyo8gQO_div",
+    "botr_9fBniS76_Akyo8gQO_div_jwpsrv",
+    "botr_9fBniS76_Akyo8gQO_div_gapro",
+    "botr_9fBniS76_Akyo8gQO_div_related"
+  ],
+  "duration": 319.8666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/RYPbGYGq.srt",
+    "https://cdn.jwplayer.com/tracks/D6twmOQG.srt",
+    "https://cdn.jwplayer.com/tracks/ie5emb5D.srt",
+    "https://cdn.jwplayer.com/tracks/CAMPXFsp.srt",
+    "https://cdn.jwplayer.com/tracks/swGr3OdC.srt",
+    "https://cdn.jwplayer.com/tracks/12hs15ym.srt",
+    "https://cdn.jwplayer.com/tracks/dmlirzAI.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/ie5emb5D.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

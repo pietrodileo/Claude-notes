@@ -1,0 +1,71 @@
+{
+  "section": "Tool use with Claude",
+  "title": "The text edit tool",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287760",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623830%2F06_-_012_-_The_Text_Edit_Tool_00.1748623830120.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623831%2F06_-_012_-_The_Text_Edit_Tool_04.1748623831083.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623832%2F06_-_012_-_The_Text_Edit_Tool_12.1748623832064.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287760#"
+    },
+    {
+      "text": "https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/text-editor-tool",
+      "url": "https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/text-editor-tool"
+    },
+    {
+      "text": "005_text_editor_tool.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic/assets/1762979892/005_text_editor_tool.ipynb"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_fFoetGxi_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p><span style=\"font-size: 14pt;\"><strong>Important Note: Tool version strings can for all model versions can be found here: <a href=\"https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/text-editor-tool\" target=\"_self\">https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/text-editor-tool</a></strong></span></p>\n<p>Claude comes with one built-in tool that you don't need to create from scratch: the text editor tool. This tool gives Claude the ability to work with files and directories just like you would in a standard text editor.</p>\n<h2>What the Text Editor Tool Can Do</h2>\n<p>The text editor tool provides Claude with a comprehensive set of file manipulation capabilities:</p>\n<ul>\n<li>View file or directory contents</li>\n<li>View specific ranges of lines in a file</li>\n<li>Replace text in a file</li>\n<li>Create new files</li>\n<li>Insert text at specific lines in a file</li>\n<li>Undo recent edits to files</li>\n</ul>\n<p><img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623830%2F06_-_012_-_The_Text_Edit_Tool_00.1748623830120.png\"/></p>\n<p>This dramatically expands Claude's abilities and essentially gives it the power to act as a software engineer right out of the gate.</p>\n<h2>Understanding the Implementation Requirements</h2>\n<p>Here's where things get a bit confusing: while the tool schema is built into Claude, you still need to provide the actual implementation. Think of it this way - Claude knows how to ask for file operations, but you need to write the code that actually performs those operations.</p>\n<p><img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623831%2F06_-_012_-_The_Text_Edit_Tool_04.1748623831083.png\"/></p>\n<p>When you use other tools, you write both the JSON schema and the function implementation. With the text editor tool, Claude provides the schema knowledge, but you must write functions to handle Claude's requests to create files, read directories, replace text, and so on.</p>\n<h2>Schema Versions</h2>\n<p>While the main schema is built into Claude, you do need to include a small schema stub when making requests. The exact schema depends on which Claude model you're using:</p>\n<pre><code>def get_text_edit_schema(model):\n    if model.startswith(\"claude-3-7-sonnet\"):\n        return {\n            \"type\": \"text_editor_20250124\",\n            \"name\": \"str_replace_editor\",\n        }\n    elif model.startswith(\"claude-3-5-sonnet\"):\n        return {\n            \"type\": \"text_editor_20241022\", \n            \"name\": \"str_replace_editor\",\n        }</code></pre>\n<p><img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623832%2F06_-_012_-_The_Text_Edit_Tool_12.1748623832064.png\"/></p>\n<p>Claude sees this small schema and automatically expands it into the full text editor tool specification behind the scenes.</p>\n<h2>Practical Example</h2>\n<p>Let's see the text editor tool in action. When you ask Claude to work with files, it will use the tool to read, modify, and create files as needed.</p>\n<p>For example, if you ask Claude to \"Open the ./main.py file and summarize its contents\", Claude will:</p>\n<ol>\n<li>Use the text editor tool to view the file</li>\n<li>Read the contents</li>\n<li>Provide you with a summary</li>\n</ol>\n<p>You can take this further by asking Claude to modify files. For instance: \"Open the ./main.py file and write out a function to calculate pi to the 5th digit. Then create a ./test.py file to test your implementation.\"</p>\n<p>Claude will:</p>\n<ol>\n<li>View the existing main.py file</li>\n<li>Replace its contents with a new implementation including the pi calculation function</li>\n<li>Create a new test.py file with appropriate unit tests</li>\n</ol>\n<h2>Why Use the Text Editor Tool?</h2>\n<p>You might wonder why this tool exists when modern code editors already have AI assistants built in. The text editor tool becomes valuable in scenarios where:</p>\n<ul>\n<li>You're building applications that need to programmatically edit files</li>\n<li>You're working in environments without access to full-featured code editors</li>\n<li>You want to integrate file editing capabilities directly into your Claude-powered applications</li>\n</ul>\n<p>Essentially, the text editor tool lets you replicate much of the functionality of a fancy AI-powered code editor within your own applications, giving you fine-grained control over how Claude interacts with your file system.</p>\n</div>\n</div>\n<div>\n<h4 class=\"sj-text-downloads\"><span>Downloads</span></h4>\n<ul class=\"no-bullet\">\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic/assets/1762979892/005_text_editor_tool.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>005_text_editor_tool.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n</ul>\n</div>\n",
+  "videoIds": [
+    "botr_fFoetGxi_Akyo8gQO_div",
+    "botr_fFoetGxi_Akyo8gQO_div_jwpsrv",
+    "botr_fFoetGxi_Akyo8gQO_div_gapro",
+    "botr_fFoetGxi_Akyo8gQO_div_related"
+  ],
+  "duration": 521.1333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/g29B4Xum.srt",
+    "https://cdn.jwplayer.com/tracks/6VfRfxcF.srt",
+    "https://cdn.jwplayer.com/tracks/QUncc6Ae.srt",
+    "https://cdn.jwplayer.com/tracks/dZLzBw7g.srt",
+    "https://cdn.jwplayer.com/tracks/cUH3Ers3.srt",
+    "https://cdn.jwplayer.com/tracks/ZxPcZAGX.srt",
+    "https://cdn.jwplayer.com/tracks/lrTp88Gx.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/g29B4Xum.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

@@ -1,0 +1,75 @@
+{
+  "section": "Agents and workflows",
+  "title": "Agents and tools",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289243",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 439px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621361%2F11_-_005_-_Agents_and_Tools_00.1748621361086.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621362%2F11_-_005_-_Agents_and_Tools_04.1748621362779.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621363%2F11_-_005_-_Agents_and_Tools_05.1748621363424.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621364%2F11_-_005_-_Agents_and_Tools_11.1748621364257.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621365%2F11_-_005_-_Agents_and_Tools_16.1748621364899.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621366%2F11_-_005_-_Agents_and_Tools_19.1748621365896.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289243#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_vmbBi1xJ_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Agents represent a shift from the structured workflows we've explored earlier. While workflows excel when you know the exact steps needed to complete a task, agents shine when the path forward isn't clear. Instead of defining a rigid sequence, you give Claude a goal and a set of tools, then let it figure out how to combine those tools to achieve the objective.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621361%2F11_-_005_-_Agents_and_Tools_00.1748621361086.png\"/>\n<p>This flexibility makes agents attractive for developers. You can build an agent once, ensure it works reasonably well, and then deploy it to handle a wide variety of tasks. However, this approach comes with significant drawbacks around reliability and cost that we'll explore later.</p>\n<h2>How Tools Make the Agent</h2>\n<p>The real power of agents lies in their ability to combine simple tools in unexpected ways. Consider a basic set of datetime tools we covered earlier in the course:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621362%2F11_-_005_-_Agents_and_Tools_04.1748621362779.png\"/>\n<ul>\n<li><code>get_current_datetime</code> - Returns the current date and time</li>\n<li><code>add_duration_to_datetime</code> - Adds time to a given date</li>\n<li><code>set_reminder</code> - Creates a reminder for a specific time</li>\n</ul>\n<p>Each tool is simple on its own, but Claude can combine them to handle diverse requests:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621363%2F11_-_005_-_Agents_and_Tools_05.1748621363424.png\"/>\n<p>For \"What's the time?\", Claude simply calls <code>get_current_datetime</code>. For \"What day of the week is it in 11 days?\", it chains <code>get_current_datetime</code> followed by <code>add_duration_to_datetime</code>. More complex requests like \"Set a reminder to go to the gym next Wednesday\" require all three tools in sequence.</p>\n<p>Claude can even recognize when it needs additional information. When asked \"When does my 90-day warranty expire?\", it first asks the user when they obtained the warranty, then uses that information with <code>add_duration_to_datetime</code> to calculate the expiration date.</p>\n<h2>Tools Should Be Abstract</h2>\n<p>The key insight for building effective agents is providing reasonably abstract tools rather than hyper-specialized ones. Claude Code demonstrates this principle perfectly.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621364%2F11_-_005_-_Agents_and_Tools_11.1748621364257.png\"/>\n<p>Claude Code has access to generic, flexible tools:</p>\n<ul>\n<li><code>bash</code> - Run commands</li>\n<li><code>glob</code> - Find files</li>\n<li><code>grep</code> - Search file contents</li>\n<li><code>read</code> - Read a file</li>\n<li><code>write</code> - Create a file</li>\n<li><code>edit</code> - Edit a file</li>\n<li><code>webfetch</code> - Fetch a URL</li>\n</ul>\n<p>Notice what Claude Code doesn't have - specialized tools like \"Refactor\" or \"Run Tests\" or \"Install Dependencies\". Instead, it figures out how to accomplish these tasks by combining the basic tools available. To install dependencies, it reads project files to understand the configuration, then uses bash to run the appropriate installation commands.</p>\n<h2>Best Practice: Provide Reasonably Abstract Tools</h2>\n<p>When building agents, focus on tools that Claude can combine creatively rather than tools that solve one specific problem. Consider a social media video creation agent:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621365%2F11_-_005_-_Agents_and_Tools_16.1748621364899.png\"/>\n<p>Effective tools for this agent might include:</p>\n<ul>\n<li><code>bash</code> - Provides access to FFMPEG for video processing</li>\n<li><code>generate_image</code> - Creates images from text prompts</li>\n<li><code>text_to_speech</code> - Converts text to audio</li>\n<li><code>post_media</code> - Publishes content to social media</li>\n</ul>\n<p>This tool set enables both simple and complex interactions. A user might request \"Create and post a video on Python programming,\" and the agent handles everything automatically. Alternatively, the interaction could be more collaborative:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748621366%2F11_-_005_-_Agents_and_Tools_19.1748621365896.png\"/>\n<p>The user might say \"I want you to make a video on Python, but first I want to pick out an initial image for the video.\" The agent can generate a sample image, show it to the user for approval, then proceed with video creation once confirmed.</p>\n<p>This flexibility emerges naturally from providing the right level of abstraction in your tools. Each tool should be general enough to be useful in multiple contexts, but specific enough to accomplish meaningful work when combined with others.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_vmbBi1xJ_Akyo8gQO_div",
+    "botr_vmbBi1xJ_Akyo8gQO_div_jwpsrv",
+    "botr_vmbBi1xJ_Akyo8gQO_div_gapro",
+    "botr_vmbBi1xJ_Akyo8gQO_div_related"
+  ],
+  "duration": 302.2,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/QplpDL39.srt",
+    "https://cdn.jwplayer.com/tracks/7XoxQVan.srt",
+    "https://cdn.jwplayer.com/tracks/55qdQHdB.srt",
+    "https://cdn.jwplayer.com/tracks/JcEemcD1.srt",
+    "https://cdn.jwplayer.com/tracks/Qhzmmgni.srt",
+    "https://cdn.jwplayer.com/tracks/wZ5lhZ9g.srt",
+    "https://cdn.jwplayer.com/tracks/g7Gpyz1B.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/QplpDL39.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

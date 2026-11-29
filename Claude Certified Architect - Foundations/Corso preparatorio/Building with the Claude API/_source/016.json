@@ -1,0 +1,59 @@
+{
+  "section": "Prompt evaluation",
+  "title": "Prompt evaluation",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287731",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623381%2F04_-_001_-_Prompt_Evaluation_00.1748623381094.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623382%2F04_-_001_-_Prompt_Evaluation_10.1748623382207.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287731#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_rDzbbZeh_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>When working with Claude, writing a good prompt is just the beginning. To build reliable AI applications, you need to understand two critical concepts: prompt engineering and prompt evaluation. Prompt engineering gives you techniques for writing better prompts, while prompt evaluation helps you measure how well those prompts actually work.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623381%2F04_-_001_-_Prompt_Evaluation_00.1748623381094.png\"/>\n<h2>Prompt Engineering vs Prompt Evaluation</h2>\n<p>Prompt engineering is your toolkit for crafting effective prompts. It includes techniques like:</p>\n<ul>\n<li>Multishot prompting</li>\n<li>Structuring with XML tags</li>\n<li>Many other best practices</li>\n</ul>\n<p>These techniques help Claude understand exactly what you're asking for and how you want it to respond.</p>\n<p>Prompt evaluation takes a different approach. Instead of focusing on how to write prompts, it's about measuring their effectiveness through automated testing. You can:</p>\n<ul>\n<li>Test against expected answers</li>\n<li>Compare different versions of the same prompt</li>\n<li>Review outputs for errors</li>\n</ul>\n<h2>Three Paths After Writing a Prompt</h2>\n<p>Once you've drafted a prompt, you typically face three options for what to do next:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748623382%2F04_-_001_-_Prompt_Evaluation_10.1748623382207.png\"/>\n<p><strong>Option 1:</strong> Test the prompt once and decide it's good enough. This carries a significant risk of breaking in production when users provide unexpected inputs.</p>\n<p><strong>Option 2:</strong> Test the prompt a few times and tweak it to handle a corner case or two. While better than option 1, users will often provide very unexpected outputs that you haven't considered.</p>\n<p><strong>Option 3:</strong> Run the prompt through an evaluation pipeline to score it, then iterate on the prompt based on objective metrics. This approach requires more work and cost, but gives you much more confidence in your prompt's reliability.</p>\n<h2>Why Most Engineers Fall Into Testing Traps</h2>\n<p>Options 1 and 2 are common traps that all engineers fall into, myself included. It's natural to write a prompt for a serious application and not test it thoroughly enough. We tend to underestimate how many edge cases real users will encounter.</p>\n<p>The reality is that when you deploy a prompt to production, users will interact with it in ways you never anticipated. What seemed like a solid prompt during your limited testing can quickly break down when faced with the full variety of real-world inputs.</p>\n<h2>The Evaluation-First Approach</h2>\n<p>Option 3 represents a more systematic approach to prompt development. By running your prompt through an evaluation pipeline, you get objective metrics about its performance across a broader range of test cases. This data-driven approach lets you:</p>\n<ul>\n<li>Identify weaknesses before they become production issues</li>\n<li>Compare different prompt versions objectively</li>\n<li>Iterate with confidence based on measurable improvements</li>\n<li>Build more reliable AI applications</li>\n</ul>\n<p>While this approach requires more upfront investment in time and testing infrastructure, it pays dividends in the reliability and robustness of your final application. The goal is to catch problems during development rather than after your users encounter them.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_rDzbbZeh_Akyo8gQO_div",
+    "botr_rDzbbZeh_Akyo8gQO_div_jwpsrv",
+    "botr_rDzbbZeh_Akyo8gQO_div_gapro",
+    "botr_rDzbbZeh_Akyo8gQO_div_related"
+  ],
+  "duration": 108.1666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/TA5jYcA1.srt",
+    "https://cdn.jwplayer.com/tracks/9hKXXp9y.srt",
+    "https://cdn.jwplayer.com/tracks/nuOiqii7.srt",
+    "https://cdn.jwplayer.com/tracks/3cBgELyF.srt",
+    "https://cdn.jwplayer.com/tracks/KfioFgiq.srt",
+    "https://cdn.jwplayer.com/tracks/UAdJG7bd.srt",
+    "https://cdn.jwplayer.com/tracks/s1wbcYhK.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/TA5jYcA1.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

@@ -1,0 +1,63 @@
+{
+  "section": "Prompt engineering techniques",
+  "title": "Providing examples",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289177",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 439px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619655%2F05_-_005_-_Providing_Examples_00.1748619655115.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619655%2F05_-_005_-_Providing_Examples_04.1748619655529.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619656%2F05_-_005_-_Providing_Examples_12.1748619655959.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289177#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_xhMqTeu2_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Providing examples in your prompts is one of the most effective prompt engineering techniques you'll use. This approach, known as \"one-shot\" or \"multi-shot\" prompting, involves giving Claude sample input/output pairs to guide its responses.</p>\n<h2>How Examples Work</h2>\n<p>Let's look at a sentiment analysis example. Say you want Claude to categorize whether a tweet is positive or negative:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619655%2F05_-_005_-_Providing_Examples_00.1748619655115.png\"/>\n<p>The challenge here is sarcasm. A tweet like \"Yeah, sure, that was the best movie I've seen since 'Plan 9 from Outer Space'\" appears positive on the surface, but it's actually sarcastic and negative (Plan 9 is famously terrible).</p>\n<h2>Adding Examples to Your Prompt</h2>\n<p>To handle this, you can add examples that show Claude how to respond correctly:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619655%2F05_-_005_-_Providing_Examples_04.1748619655529.png\"/>\n<p>The key elements are:</p>\n<ul>\n<li>Clear introduction: \"Here is a example input with an ideal response\"</li>\n<li>XML tags for structure: <code>&lt;sample_input&gt;</code> and <code>&lt;ideal_output&gt;</code></li>\n<li>Concrete examples that demonstrate the desired behavior</li>\n</ul>\n<h2>Handling Corner Cases</h2>\n<p>Multi-shot prompting shines when dealing with edge cases. For the sarcasm problem, you might add:</p>\n<pre><code>Be especially careful with tweets that contain sarcasm.\nFor example:\n&lt;sample_input&gt;\nOh yeah, I really needed a flight delay tonight! Excellent!\n&lt;/sample_input&gt;\n&lt;ideal_output&gt;\nNegative\n&lt;/ideal_output&gt;</code></pre>\n<p>This gives Claude a clear pattern to recognize sarcastic content that might otherwise be misclassified.</p>\n<h2>Complex Output Formats</h2>\n<p>Examples are especially valuable when you need Claude to produce structured output like JSON objects or detailed reports. Instead of just describing the format, you show exactly what good output looks like.</p>\n<h2>Finding Good Examples from Evaluations</h2>\n<p>When running prompt evaluations, look for your highest-scoring outputs in the HTML report:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619656%2F05_-_005_-_Providing_Examples_12.1748619655959.png\"/>\n<p>Find examples that scored 10 (or your highest available score) and use those input/output pairs as examples in your prompt. This helps Claude understand what \"perfect\" looks like for your specific task.</p>\n<h2>Adding Context to Examples</h2>\n<p>For even better results, explain why an example is ideal. After showing the sample output, add a brief explanation:</p>\n<pre><code>&lt;/ideal_output&gt;\nThis meal plan is well-structured, provides detailed information on food choices and quantities, and aligns with the athlete's goals and restrictions.</code></pre>\n<p>This reinforces the specific qualities that make the output valuable.</p>\n<h2>Best Practices</h2>\n<ul>\n<li><strong>Use XML tags</strong> to clearly structure your examples</li>\n<li><strong>Start simple</strong> with one-shot prompting, then add more examples as needed</li>\n<li><strong>Focus on edge cases</strong> that Claude might struggle with</li>\n<li><strong>Include reasoning</strong> about why examples are good when possible</li>\n<li><strong>Test iteratively</strong> - add examples based on evaluation results</li>\n</ul>\n<p>Examples are particularly powerful because they show rather than tell. Instead of trying to describe every nuance of what you want, you demonstrate it directly. This makes your prompts more reliable and helps Claude understand complex requirements that might be difficult to explain in words alone.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_xhMqTeu2_Akyo8gQO_div",
+    "botr_xhMqTeu2_Akyo8gQO_div_jwpsrv",
+    "botr_xhMqTeu2_Akyo8gQO_div_gapro",
+    "botr_xhMqTeu2_Akyo8gQO_div_related"
+  ],
+  "duration": 404.1333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/QPz4wz96.srt",
+    "https://cdn.jwplayer.com/tracks/OzIxnOmn.srt",
+    "https://cdn.jwplayer.com/tracks/VPCvl8S1.srt",
+    "https://cdn.jwplayer.com/tracks/mva17JUB.srt",
+    "https://cdn.jwplayer.com/tracks/fxOkzq0y.srt",
+    "https://cdn.jwplayer.com/tracks/zr8mSTjI.srt",
+    "https://cdn.jwplayer.com/tracks/wyAZW2Na.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/OzIxnOmn.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

@@ -1,0 +1,60 @@
+{
+  "section": "Features of Claude",
+  "title": "Prompt caching in action",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276787",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 439px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276787#"
+    },
+    {
+      "text": "003_caching.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745959473/003_caching.ipynb"
+    },
+    {
+      "text": "003_caching_completed.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745959473/003_caching_completed.ipynb"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_Tct2BtU9_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-downloads\"><span>Downloads</span></h4>\n<ul class=\"no-bullet\">\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745959473/003_caching.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>003_caching.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745959473/003_caching_completed.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>003_caching_completed.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n</ul>\n</div>\n",
+  "videoIds": [
+    "botr_Tct2BtU9_Akyo8gQO_div",
+    "botr_Tct2BtU9_Akyo8gQO_div_jwpsrv",
+    "botr_Tct2BtU9_Akyo8gQO_div_gapro",
+    "botr_Tct2BtU9_Akyo8gQO_div_related"
+  ],
+  "duration": 428.2333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Hindi",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/Qv6p3k3x.srt",
+    "https://cdn.jwplayer.com/tracks/DoyarL6n.srt",
+    "https://cdn.jwplayer.com/tracks/Gu3Yuzhb.srt",
+    "https://cdn.jwplayer.com/tracks/aARDpsXF.srt",
+    "https://cdn.jwplayer.com/tracks/X4Fr5jm1.srt",
+    "https://cdn.jwplayer.com/tracks/JsWKt62x.srt",
+    "https://cdn.jwplayer.com/tracks/7BWn5eeg.srt",
+    "https://cdn.jwplayer.com/tracks/MYcmDMXn.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/DoyarL6n.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

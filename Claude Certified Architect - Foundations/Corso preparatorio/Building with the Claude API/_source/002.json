@@ -1,0 +1,45 @@
+{
+  "section": "Anthropic overview",
+  "title": "Overview of Claude models",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287722",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [],
+  "links": [],
+  "videos": [
+    {
+      "id": "botr_EvdaPJYI_Akyo8gQO_div"
+    }
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/GlWZdOXs.srt",
+    "https://cdn.jwplayer.com/tracks/L2KNwCzd.srt",
+    "https://cdn.jwplayer.com/tracks/CwlkIKrC.srt",
+    "https://cdn.jwplayer.com/tracks/GFRrVjcu.srt",
+    "https://cdn.jwplayer.com/tracks/MSW9Ojci.srt",
+    "https://cdn.jwplayer.com/tracks/nlUPuim9.srt",
+    "https://cdn.jwplayer.com/tracks/SOKv3iA4.srt"
+  ],
+  "duration": 236.1666,
+  "videoIds": [
+    "botr_EvdaPJYI_Akyo8gQO_div",
+    "botr_EvdaPJYI_Akyo8gQO_div_jwpsrv",
+    "botr_EvdaPJYI_Akyo8gQO_div_gapro",
+    "botr_EvdaPJYI_Akyo8gQO_div_related"
+  ],
+  "summaryHtml": "",
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/GlWZdOXs.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

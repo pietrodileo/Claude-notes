@@ -1,0 +1,99 @@
+{
+  "section": "Accessing Claude with the API",
+  "title": "Accessing the API",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289151",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619446%2F03_-_001_-_Accessing_the_API_01.1748619446474.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619447%2F03_-_001_-_Accessing_the_API_03.1748619446886.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619447%2F03_-_001_-_Accessing_the_API_05.1748619447285.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619448%2F03_-_001_-_Accessing_the_API_07.1748619448446.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619449%2F03_-_001_-_Accessing_the_API_09.1748619448923.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619449%2F03_-_001_-_Accessing_the_API_10.1748619449353.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619450%2F03_-_001_-_Accessing_the_API_11.1748619449882.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619450%2F03_-_001_-_Accessing_the_API_13.1748619450513.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619451%2F03_-_001_-_Accessing_the_API_15.1748619451060.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619451%2F03_-_001_-_Accessing_the_API_17.1748619451445.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619452%2F03_-_001_-_Accessing_the_API_18.1748619452060.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619452%2F03_-_001_-_Accessing_the_API_19.1748619452534.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289151#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_6iBnqKQF_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>When building applications with Claude, understanding the complete request lifecycle helps you architect better systems and debug issues more effectively. Let's walk through what happens when a user sends a message to your AI-powered chat application.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619446%2F03_-_001_-_Accessing_the_API_01.1748619446474.png\"/>\n<h2>The Complete Request Flow</h2>\n<p>The journey from user input to AI response involves five distinct steps: Request to Server, Request to Vertex, Model Processing, Response to Server, and Response to Client. Each step plays a crucial role in delivering that \"magical\" response users expect.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619447%2F03_-_001_-_Accessing_the_API_03.1748619446886.png\"/>\n<h2>Why You Need a Server</h2>\n<p>Never make API requests directly from client-side code. Here's why:</p>\n<ul>\n<li>API requests require secret credentials that must stay secure</li>\n<li>Exposing credentials in client code makes them visible to anyone</li>\n<li>Your server acts as a secure intermediary between your app and Vertex</li>\n</ul>\n<p>Always route requests through your own server that you control and secure.</p>\n<h2>Making the API Request</h2>\n<p>Your server communicates with Vertex using either Anthropic's SDKs or Google's official Vertex SDKs. Anthropic provides official SDKs for Python, TypeScript, Go, and Ruby.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619447%2F03_-_001_-_Accessing_the_API_05.1748619447285.png\"/>\n<p>Every request must include these key fields:</p>\n<ul>\n<li><strong>API Key</strong> - Identifies your request to Anthropic</li>\n<li><strong>Model</strong> - Name of the specific model to use</li>\n<li><strong>Messages</strong> - List containing the user's input text</li>\n<li><strong>Max Tokens</strong> - Limits how many tokens the model can generate</li>\n</ul>\n<p>The user's input gets placed inside a \"user\" message, which then goes into a list of messages sent to the API.</p>\n<h2>Inside Claude: Text Generation Process</h2>\n<p>Once Vertex receives your request, Claude processes it through four stages: Tokenization, Embedding, Contextualization, and Generation.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619448%2F03_-_001_-_Accessing_the_API_07.1748619448446.png\"/>\n<h3>Tokenization</h3>\n<p>Claude first breaks down the input text into smaller chunks called tokens. These can be whole words, parts of words, spaces, or symbols. For simplicity, think of each word as one token.</p>\n<h3>Embedding</h3>\n<p>Each token gets converted into an embedding - a long list of numbers that represents all possible meanings of that word. Think of embeddings as number-based definitions.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619449%2F03_-_001_-_Accessing_the_API_09.1748619448923.png\"/>\n<h3>Contextualization</h3>\n<p>Since words can have multiple meanings, Claude uses context to determine the right interpretation. The word \"quantum\" could refer to physics, computing, or just mean \"very small\" - context from surrounding words clarifies the intended meaning.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619449%2F03_-_001_-_Accessing_the_API_10.1748619449353.png\"/>\n<p>During contextualization, each embedding gets adjusted based on its neighbors, highlighting the meaning that makes most sense given the context.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619450%2F03_-_001_-_Accessing_the_API_11.1748619449882.png\"/>\n<h3>Generation</h3>\n<p>The contextualized embeddings pass through an output layer that produces probabilities for each possible next word. Claude doesn't always pick the highest probability word - it uses a mix of probability and randomness to create more natural, varied responses.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619450%2F03_-_001_-_Accessing_the_API_13.1748619450513.png\"/>\n<p>After selecting a word, Claude adds it to the sequence and repeats the entire process for the next word.</p>\n<h2>When Generation Stops</h2>\n<p>After generating each token, Claude checks several conditions to decide whether to continue:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619451%2F03_-_001_-_Accessing_the_API_15.1748619451060.png\"/>\n<ul>\n<li><strong>Max tokens reached</strong> - Has it hit the limit you specified?</li>\n<li><strong>Natural ending</strong> - Did it generate an end-of-sequence token?</li>\n<li><strong>Stop sequence</strong> - Did it encounter a predefined stop phrase?</li>\n</ul>\n<p>The end-of-sequence token is a special signal (not visible text) that Claude uses to indicate it has reached a natural conclusion.</p>\n<h2>The Response</h2>\n<p>Once generation completes, Vertex sends a response back to your server containing:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619451%2F03_-_001_-_Accessing_the_API_17.1748619451445.png\"/>\n<ul>\n<li><strong>Message</strong> - The generated text</li>\n<li><strong>Usage</strong> - Count of input and output tokens</li>\n<li><strong>Stop Reason</strong> - Why the model stopped generating</li>\n</ul>\n<p>Your server then forwards the generated text to your client application, where it appears in the chat interface.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619452%2F03_-_001_-_Accessing_the_API_18.1748619452060.png\"/>\n<h2>The Complete Picture</h2>\n<p>This entire process - from user input through tokenization, embedding, contextualization, generation, and back to the user - happens in seconds. Understanding this flow helps you build more robust applications and troubleshoot issues when they arise.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619452%2F03_-_001_-_Accessing_the_API_19.1748619452534.png\"/>\n<p>The key takeaway: always use a server as an intermediary, understand that text generation is an iterative process, and pay attention to the response metadata to monitor usage and understand model behavior.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_6iBnqKQF_Akyo8gQO_div",
+    "botr_6iBnqKQF_Akyo8gQO_div_jwpsrv",
+    "botr_6iBnqKQF_Akyo8gQO_div_gapro",
+    "botr_6iBnqKQF_Akyo8gQO_div_related"
+  ],
+  "duration": 312.5333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/fXwGGTLb.srt",
+    "https://cdn.jwplayer.com/tracks/X0nRlZ6H.srt",
+    "https://cdn.jwplayer.com/tracks/PQlgAj4C.srt",
+    "https://cdn.jwplayer.com/tracks/2CQHCgYN.srt",
+    "https://cdn.jwplayer.com/tracks/UUkvZT19.srt",
+    "https://cdn.jwplayer.com/tracks/YnLyldhX.srt",
+    "https://cdn.jwplayer.com/tracks/T8GMoW6T.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/X0nRlZ6H.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

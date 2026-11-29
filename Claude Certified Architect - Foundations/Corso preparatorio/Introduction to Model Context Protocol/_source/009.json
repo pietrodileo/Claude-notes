@@ -1,0 +1,75 @@
+{
+  "section": "Connecting with MCP clients",
+  "title": "Defining resources",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296699",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1749849287%2F09_-_007_-_Defining_Resources_01.1749849287240.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1749849287%2F09_-_007_-_Defining_Resources_02.1749849287776.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1749849288%2F09_-_007_-_Defining_Resources_05.1749849288268.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1749849289%2F09_-_007_-_Defining_Resources_06.1749849288783.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1749849289%2F09_-_007_-_Defining_Resources_07.1749849289476.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1749849290%2F09_-_007_-_Defining_Resources_18.1749849290021.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296699#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_IhbXDBxu_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Resources in MCP servers allow you to expose data to clients, similar to GET request handlers in a typical HTTP server. They're perfect for scenarios where you need to fetch information rather than perform actions.</p>\n<h2>Understanding Resources Through an Example</h2>\n<p>Let's say you want to build a document mention feature where users can type <code>@document_name</code> to reference files. This requires two operations:</p>\n<ul>\n<li>Getting a list of all available documents (for autocomplete)</li>\n<li>Fetching the contents of a specific document (when mentioned)</li>\n</ul>\n<p><img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1749849287%2F09_-_007_-_Defining_Resources_01.1749849287240.png\"/></p>\n<p>When a user mentions a document, your system automatically injects the document's contents into the prompt sent to Claude, eliminating the need for Claude to use tools to fetch the information.</p>\n<p><img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1749849287%2F09_-_007_-_Defining_Resources_02.1749849287776.png\"/></p>\n<h2>How Resources Work</h2>\n<p>Resources follow a request-response pattern. When your client needs data, it sends a <code>ReadResourceRequest</code> with a URI to identify which resource it wants. The MCP server processes this request and returns the data in a <code>ReadResourceResult</code>.</p>\n<p><img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1749849288%2F09_-_007_-_Defining_Resources_05.1749849288268.png\"/></p>\n<p>The flow looks like this: your code requests a resource from the MCP client, which forwards the request to the MCP server. The server processes the URI, runs the appropriate function, and returns the result.</p>\n<p><img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1749849289%2F09_-_007_-_Defining_Resources_06.1749849288783.png\"/></p>\n<h2>Types of Resources</h2>\n<p>There are two types of resources:</p>\n<h3>Direct Resources</h3>\n<p>Direct resources have static URIs that never change. They're perfect for operations that don't need parameters.</p>\n<pre><code>@mcp.resource(\n    \"docs://documents\",\n    mime_type=\"application/json\"\n)\ndef list_docs() -&gt; list[str]:\n    return list(docs.keys())</code></pre>\n<h3>Templated Resources</h3>\n<p>Templated resources include parameters in their URIs. The Python SDK automatically parses these parameters and passes them as keyword arguments to your function.</p>\n<pre><code>@mcp.resource(\n    \"docs://documents/{doc_id}\",\n    mime_type=\"text/plain\"\n)\ndef fetch_doc(doc_id: str) -&gt; str:\n    if doc_id not in docs:\n        raise ValueError(f\"Doc with id {doc_id} not found\")\n    return docs[doc_id]</code></pre>\n<p><img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1749849289%2F09_-_007_-_Defining_Resources_07.1749849289476.png\"/></p>\n<h2>Implementation Details</h2>\n<p>Resources can return any type of data - strings, JSON, binary data, etc. Use the <code>mime_type</code> parameter to give clients a hint about what kind of data you're returning:</p>\n<ul>\n<li><code>\"application/json\"</code> for structured data</li>\n<li><code>\"text/plain\"</code> for plain text</li>\n<li><code>\"application/pdf\"</code> for binary files</li>\n</ul>\n<p>The MCP Python SDK automatically serializes your return values. You don't need to manually convert objects to JSON strings - just return the data structure and let the SDK handle serialization.</p>\n<h2>Testing Your Resources</h2>\n<p>You can test resources using the MCP Inspector. Start your server with:</p>\n<pre><code>uv run mcp dev mcp_server.py</code></pre>\n<p>Then connect to the inspector in your browser. You'll see two sections:</p>\n<ul>\n<li><strong>Resources</strong> - Lists your direct/static resources</li>\n<li><strong>Resource Templates</strong> - Lists your templated resources</li>\n</ul>\n<p><img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1749849290%2F09_-_007_-_Defining_Resources_18.1749849290021.png\"/></p>\n<p>Click on any resource to test it. For templated resources, you'll need to provide values for the parameters. The inspector shows you the exact response structure your client will receive, including the MIME type and serialized data.</p>\n<p>Resources provide a clean way to expose read-only data from your MCP server, making it easy for clients to fetch information without the complexity of tool calls.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_IhbXDBxu_Akyo8gQO_div",
+    "botr_IhbXDBxu_Akyo8gQO_div_jwpsrv",
+    "botr_IhbXDBxu_Akyo8gQO_div_gapro",
+    "botr_IhbXDBxu_Akyo8gQO_div_related"
+  ],
+  "duration": 585.9333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/tGeGbDbu.srt",
+    "https://cdn.jwplayer.com/tracks/fTUlkxhT.srt",
+    "https://cdn.jwplayer.com/tracks/BOiJcQpS.srt",
+    "https://cdn.jwplayer.com/tracks/iCyDTOcP.srt",
+    "https://cdn.jwplayer.com/tracks/6DwOZLFK.srt",
+    "https://cdn.jwplayer.com/tracks/DqAyZlRn.srt",
+    "https://cdn.jwplayer.com/tracks/gzVL9QJB.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/tGeGbDbu.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

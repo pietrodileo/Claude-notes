@@ -1,0 +1,67 @@
+{
+  "section": "Anthropic apps - Claude Code and computer use",
+  "title": "Enhancements with MCP servers",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287792",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 439px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542913%2F10_-_004_-_Enhancements_with_MCP_Servers_01.1748542913123.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542914%2F10_-_004_-_Enhancements_with_MCP_Servers_02.1748542913748.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542914%2F10_-_004_-_Enhancements_with_MCP_Servers_13.1748542914556.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542915%2F10_-_004_-_Enhancements_with_MCP_Servers_16.1748542915462.jpg"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287792#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_ZonvuQFz_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Claude Code has an MCP client built right into it, which means you can connect MCP servers to dramatically expand what Claude can do. This opens up some really powerful possibilities for customizing your development workflow.</p>\n<h2>How MCP Extends Claude</h2>\n<p>The Model Context Protocol allows Claude Code to connect to external services and tools through MCP servers. Instead of being limited to Claude's built-in capabilities, you can add custom functionality by connecting servers that provide specific tools, resources, or integrations.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542913%2F10_-_004_-_Enhancements_with_MCP_Servers_01.1748542913123.jpg\"/>\n<p>Each MCP server can expose different types of functionality to Claude through three main components: Tools (for taking actions), Prompts (for templates), and Resources (for accessing data).</p>\n<h2>Setting Up an MCP Server</h2>\n<p>Adding an MCP server to Claude Code is straightforward. You use the command line to register your server:</p>\n<pre><code>claude mcp add [server-name] [command-to-start-server]</code></pre>\n<p>For example, if you have a document processing server that starts with <code>uv run main.py</code>, you'd run:</p>\n<pre><code>claude mcp add documents uv run main.py</code></pre>\n<p>Once registered, Claude Code will automatically connect to your server when it starts up.</p>\n<h2>Example: Document Processing</h2>\n<p>A practical example is creating a tool that lets Claude read PDF and Word documents. By building an MCP server with a \"document_path_to_markdown\" tool, you can ask Claude to convert document contents to markdown format.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542914%2F10_-_004_-_Enhancements_with_MCP_Servers_02.1748542913748.jpg\"/>\n<p>When you ask Claude to \"Convert the tests/fixtures/mcp_docs.docx file to markdown\", it will automatically use your custom tool to read the document and return the converted content.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542914%2F10_-_004_-_Enhancements_with_MCP_Servers_13.1748542914556.jpg\"/>\n<h2>Popular MCP Integrations</h2>\n<p>The MCP ecosystem includes servers for many common development tools and services:</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542915%2F10_-_004_-_Enhancements_with_MCP_Servers_16.1748542915462.jpg\"/>\n<ul>\n<li><strong>sentry-mcp</strong> - Automatically discover and fix bugs logged in Sentry</li>\n<li><strong>playwright-mcp</strong> - Gives Claude browser automation capabilities for testing and troubleshooting</li>\n<li><strong>figma-context-mcp</strong> - Exposes Figma designs to Claude</li>\n<li><strong>mcp-atlassian</strong> - Allows Claude to access Confluence and Jira</li>\n<li><strong>firecrawl-mcp-server</strong> - Adds web scraping capabilities to Claude</li>\n<li><strong>slack-mcp</strong> - Allows Claude to post messages or reply to specific threads</li>\n</ul>\n<h2>Building Your Development Workflow</h2>\n<p>The real power comes from combining multiple MCP servers that match your specific development process. You might set up:</p>\n<ul>\n<li>A Sentry server to fetch production error details</li>\n<li>A Jira server to read ticket requirements</li>\n<li>A Slack server to notify your team when work is complete</li>\n<li>Custom servers for your internal tools and APIs</li>\n</ul>\n<p>This creates a development environment where Claude can seamlessly work with all the tools and services you already use, making it a much more powerful coding assistant tailored to your specific workflow.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_ZonvuQFz_Akyo8gQO_div",
+    "botr_ZonvuQFz_Akyo8gQO_div_jwpsrv",
+    "botr_ZonvuQFz_Akyo8gQO_div_gapro",
+    "botr_ZonvuQFz_Akyo8gQO_div_related"
+  ],
+  "duration": 150.4666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/f0hdOR69.srt",
+    "https://cdn.jwplayer.com/tracks/JWrlDDtq.srt",
+    "https://cdn.jwplayer.com/tracks/Qyh53KUX.srt",
+    "https://cdn.jwplayer.com/tracks/1jzYxPkx.srt",
+    "https://cdn.jwplayer.com/tracks/Y5OQ7oPx.srt",
+    "https://cdn.jwplayer.com/tracks/idwsNX62.srt",
+    "https://cdn.jwplayer.com/tracks/aA1xZNAL.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/Qyh53KUX.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

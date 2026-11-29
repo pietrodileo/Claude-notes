@@ -1,0 +1,73 @@
+{
+  "section": "Retrieval Augmented Generation",
+  "title": "Contextual retrieval",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276778",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559588%2F09_-_009_-_Contextual_Retrieval_00.1748559588379.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559589%2F09_-_009_-_Contextual_Retrieval_04.1748559589111.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559589%2F09_-_009_-_Contextual_Retrieval_08.1748559589486.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-in-amazon-bedrock/276778#"
+    },
+    {
+      "text": "007_contextual.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745959277/007_contextual.ipynb"
+    },
+    {
+      "text": "report.md\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745959277/report.md"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_6PdP3rjE_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Contextual retrieval is a technique that improves RAG pipeline accuracy by solving a fundamental problem: when you split a document into chunks, each chunk loses its connection to the broader document context.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559588%2F09_-_009_-_Contextual_Retrieval_00.1748559588379.png\"/>\n<p>The basic idea is simple. After chunking your source document, you ask Claude to add context to each chunk before storing it in your retriever database. This pre-processing step helps \"situate\" each chunk within the larger document.</p>\n<h2>How It Works</h2>\n<p>For each text chunk, you send both the chunk and the original source document to Claude with a prompt like this:</p>\n<pre><code>Write a short and succinct snippet of text to situate this chunk within the \noverall source document for the purposes of improving search retrieval of the chunk.\n\nHere is the original source document:\n&lt;document&gt;\n{source_text}\n&lt;/document&gt;\n\nHere is the chunk we want to situate within the whole document:\n&lt;chunk&gt;\n{text_chunk}\n&lt;/chunk&gt;\n\nAnswer only with the succinct context and nothing else.\n</code></pre>\n<p>Claude might generate context like: \"This section is from a larger report about a cross-discipline group. It includes mention of INC-2023-04-011, which is also mentioned in the Cybersecurity Analysis section.\"</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559589%2F09_-_009_-_Contextual_Retrieval_04.1748559589111.png\"/>\n<p>You then combine this generated context with the original chunk text to create a \"contextualized chunk\" that gets stored in your vector and BM25 indexes.</p>\n<h2>Handling Large Documents</h2>\n<p>If your source document is too large to fit in a single prompt, you can provide a reduced set of context instead of the entire document.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748559589%2F09_-_009_-_Contextual_Retrieval_08.1748559589486.png\"/>\n<p>For any given chunk you're contextualizing, include:</p>\n<ul>\n<li>A few chunks from the start of the document (often containing summaries or abstracts)</li>\n<li>Chunks immediately preceding the target chunk (providing local context)</li>\n</ul>\n<p>This approach gives Claude enough information to generate meaningful context without overwhelming the prompt with the entire document.</p>\n<h2>Implementation Example</h2>\n<p>Here's a basic implementation of the contextual retrieval function:</p>\n<pre><code>def add_context(text_chunk, source_text):\n    prompt = f\"\"\"\n    Write a short and succinct snippet of text to situate this chunk within the \n    overall source document for the purposes of improving search retrieval of the chunk.\n    \n    Here is the original source document:\n    &lt;document&gt;\n    {source_text}\n    &lt;/document&gt;\n    \n    Here is the chunk we want to situate within the whole document:\n    &lt;chunk&gt;\n    {text_chunk}\n    &lt;/chunk&gt;\n    \n    Answer only with the succinct context and nothing else.\n    \"\"\"\n    \n    messages = []\n    add_user_message(messages, prompt)\n    result = chat(messages)\n    \n    return result[\"text\"] + \"\\n\" + text_chunk\n</code></pre>\n<p>When processing your document chunks, you'd loop through each one and generate contextualized versions:</p>\n<pre><code># Add context to each chunk, then add to the retriever\nfor i, chunk in enumerate(chunks):\n    # Build context from start chunks and preceding chunks\n    context_parts = []\n    context_parts.extend(chunks[:min(num_start_chunks, len(chunks))])\n    \n    start_idx = max(0, i - num_prev_chunks)\n    context_parts.extend(chunks[start_idx:i])\n    \n    context = \"\\n\".join(context_parts)\n    \n    contextualized_chunk = add_context(chunk, context)\n    retriever.add_document({\"content\": contextualized_chunk})\n</code></pre>\n<h2>Expected Results</h2>\n<p>The generated context provides valuable information about document structure and relationships. For example, Claude might describe a chunk as \"Section 2 of an Annual Interdisciplinary Research Review, detailing software engineering efforts to resolve stability issues in Project Phoenix. It follows the Methodology section and precedes Financial Analysis, forming part of a comprehensive report that covers ten research domains across the organization.\"</p>\n<p>This additional context helps the retrieval system better understand not just what each chunk contains, but how it fits into the larger document structure and relates to other sections. While you might not see dramatic improvements with simple documents, contextual retrieval becomes increasingly valuable as your documents become more complex with intricate cross-references and dependencies between sections.</p>\n</div>\n</div>\n<div>\n<h4 class=\"sj-text-downloads\"><span>Downloads</span></h4>\n<ul class=\"no-bullet\">\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745959277/007_contextual.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>007_contextual.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1745959277/report.md\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>report.md</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n</ul>\n</div>\n",
+  "videoIds": [
+    "botr_6PdP3rjE_Akyo8gQO_div",
+    "botr_6PdP3rjE_Akyo8gQO_div_jwpsrv",
+    "botr_6PdP3rjE_Akyo8gQO_div_gapro",
+    "botr_6PdP3rjE_Akyo8gQO_div_related"
+  ],
+  "duration": 387.7333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Hindi",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/pIcMxrdB.srt",
+    "https://cdn.jwplayer.com/tracks/1vrp7yO0.srt",
+    "https://cdn.jwplayer.com/tracks/qkdafFhK.srt",
+    "https://cdn.jwplayer.com/tracks/xqxj0zMx.srt",
+    "https://cdn.jwplayer.com/tracks/8oE9Cc3O.srt",
+    "https://cdn.jwplayer.com/tracks/FiANQATk.srt",
+    "https://cdn.jwplayer.com/tracks/zzS7n066.srt",
+    "https://cdn.jwplayer.com/tracks/SSxp7JeC.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/pIcMxrdB.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

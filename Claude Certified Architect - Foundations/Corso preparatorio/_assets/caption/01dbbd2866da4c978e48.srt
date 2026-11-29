@@ -1,0 +1,814 @@
+1
+00:00:00,000 --> 00:00:01,720
+ In this video, we are going to explore
+
+2
+00:00:01,720 --> 00:00:04,720
+ one of the greatest productivity gains around Claude Code.
+
+3
+00:00:04,720 --> 00:00:06,720
+ Because Claude is a lightweight process,
+
+4
+00:00:06,720 --> 00:00:09,400
+ you can easily run multiple copies of it.
+
+5
+00:00:09,400 --> 00:00:11,520
+ Each instance can then be given a task,
+
+6
+00:00:11,520 --> 00:00:14,480
+ and the separate instances will then work in parallel.
+
+7
+00:00:14,480 --> 00:00:16,400
+ This technique allows a single developer
+
+8
+00:00:16,400 --> 00:00:19,720
+ to command their own team of virtual software engineers.
+
+9
+00:00:19,720 --> 00:00:21,280
+ So in the remainder of this video,
+
+10
+00:00:21,280 --> 00:00:22,920
+ I'd like to show you some of the specifics
+
+11
+00:00:22,920 --> 00:00:25,840
+ of implementing this workflow on a real project.
+
+12
+00:00:25,840 --> 00:00:27,200
+ The first big challenge to address
+
+13
+00:00:27,200 --> 00:00:29,840
+ is the fact that two instances of Claude
+
+14
+00:00:29,840 --> 00:00:32,760
+ might want to work with the same file around the same time.
+
+15
+00:00:32,760 --> 00:00:34,440
+ They might end up writing conflicting code
+
+16
+00:00:34,440 --> 00:00:36,000
+ or even invalid code,
+
+17
+00:00:36,000 --> 00:00:38,240
+ because they're not aware that some other process
+
+18
+00:00:38,240 --> 00:00:40,400
+ is modifying that same file.
+
+19
+00:00:40,400 --> 00:00:41,800
+ To solve this, we can make sure
+
+20
+00:00:41,800 --> 00:00:44,880
+ that each instance gets its own separate workspace.
+
+21
+00:00:44,880 --> 00:00:47,040
+ Each instance can then work with its own copy
+
+22
+00:00:47,040 --> 00:00:48,880
+ of your project, make changes,
+
+23
+00:00:48,880 --> 00:00:50,880
+ and then eventually merge those changes
+
+24
+00:00:50,880 --> 00:00:54,040
+ back into your primary project workspace.
+
+25
+00:00:54,040 --> 00:00:55,600
+ A common way of implementing this
+
+26
+00:00:55,600 --> 00:00:58,200
+ is by using a Git work tree.
+
+27
+00:00:58,200 --> 00:01:00,520
+ Git work trees are a feature of Git.
+
+28
+00:01:00,520 --> 00:01:02,640
+ So if your project is already managed by Git,
+
+29
+00:01:02,640 --> 00:01:05,200
+ you can use work trees immediately.
+
+30
+00:01:05,200 --> 00:01:06,800
+ Work trees are like an extension
+
+31
+00:01:06,800 --> 00:01:09,720
+ of Git's built-in branching functionality.
+
+32
+00:01:09,720 --> 00:01:12,200
+ A work tree allows you to create a total copy
+
+33
+00:01:12,200 --> 00:01:14,760
+ of your project inside of a new directory
+
+34
+00:01:14,760 --> 00:01:16,560
+ on your development machine.
+
+35
+00:01:16,560 --> 00:01:19,520
+ Each work tree corresponds to a separate branch.
+
+36
+00:01:19,520 --> 00:01:21,800
+ So if we have feature A on the left
+
+37
+00:01:21,800 --> 00:01:24,080
+ and feature branch B on the right,
+
+38
+00:01:24,080 --> 00:01:26,600
+ we can easily create two separate folders,
+
+39
+00:01:26,600 --> 00:01:29,680
+ each of which contain a complete copy of our code base.
+
+40
+00:01:29,680 --> 00:01:33,560
+ Then we can run separate instances of Claude code
+
+41
+00:01:33,560 --> 00:01:35,200
+ for each work tree.
+
+42
+00:01:35,200 --> 00:01:37,520
+ They will each work in their own separate environment
+
+43
+00:01:37,520 --> 00:01:40,000
+ in total complete isolation.
+
+44
+00:01:40,000 --> 00:01:43,840
+ Once each copy of Claude code has then finished some feature,
+
+45
+00:01:43,840 --> 00:01:46,080
+ we can then commit the work for each work tree,
+
+46
+00:01:46,080 --> 00:01:48,760
+ and then merge them back into our main branch,
+
+47
+00:01:48,760 --> 00:01:51,040
+ just like we would merge a normal branch.
+
+48
+00:01:51,040 --> 00:01:54,480
+ Now, this might sound like a really complicated workflow
+
+49
+00:01:54,480 --> 00:01:56,440
+ that would be very tough to manage,
+
+50
+00:01:56,440 --> 00:01:59,320
+ but remember, you can delegate an amazing amount of work
+
+51
+00:01:59,320 --> 00:02:02,480
+ to Claude code, including tasks around Git,
+
+52
+00:02:02,480 --> 00:02:04,720
+ so we can actually get Claude code itself
+
+53
+00:02:04,720 --> 00:02:06,800
+ to manage this entire workflow.
+
+54
+00:02:06,800 --> 00:02:08,640
+ Let me show you how.
+
+55
+00:02:08,640 --> 00:02:10,320
+ First, we could write out a prompt
+
+56
+00:02:10,320 --> 00:02:13,320
+ that will ask Claude to create the work tree for us.
+
+57
+00:02:13,320 --> 00:02:16,000
+ We might ask it to also open up our code editor
+
+58
+00:02:16,000 --> 00:02:18,480
+ inside of the newly created work tree folder,
+
+59
+00:02:18,480 --> 00:02:20,760
+ and that's what I'm asking for inside this prompt.
+
+60
+00:02:20,760 --> 00:02:22,800
+ I'm asking Claude to make a new work tree
+
+61
+00:02:22,800 --> 00:02:27,280
+ inside of a directory at trees slash feature A.
+
+62
+00:02:27,280 --> 00:02:29,840
+ I'm then going to ask it to SimLink in some dependencies
+
+63
+00:02:29,840 --> 00:02:31,440
+ because those are not tracked by Git,
+
+64
+00:02:31,440 --> 00:02:33,160
+ and so they will not be automatically copied
+
+65
+00:02:33,160 --> 00:02:34,720
+ into the work tree directory.
+
+66
+00:02:34,720 --> 00:02:37,640
+ And then I'll ask Claude to also open up my code editor
+
+67
+00:02:37,640 --> 00:02:39,920
+ inside of that new subdirectory.
+
+68
+00:02:39,920 --> 00:02:41,840
+ Now, let me show you how this would actually all work.
+
+69
+00:02:41,840 --> 00:02:44,240
+ So I'm gonna take this exact prompt right here.
+
+70
+00:02:44,240 --> 00:02:46,560
+ I'm going to run it inside of Claude code.
+
+71
+00:02:46,560 --> 00:02:48,640
+ Claude will then create the work tree,
+
+72
+00:02:48,640 --> 00:02:51,120
+ create the SimLink of the virtual environment,
+
+73
+00:02:51,120 --> 00:02:53,240
+ and then open up a new code editor instance
+
+74
+00:02:53,240 --> 00:02:56,280
+ inside of this new subproject folder.
+
+75
+00:02:56,280 --> 00:02:58,280
+ Inside of my original editor window,
+
+76
+00:02:58,280 --> 00:03:00,600
+ I'll see that there is a new trees directory,
+
+77
+00:03:00,600 --> 00:03:03,320
+ and inside there is a feature A folder.
+
+78
+00:03:03,320 --> 00:03:06,920
+ Inside that feature, a folder is a total copy of my project,
+
+79
+00:03:06,920 --> 00:03:09,200
+ and that copy has been opened up automatically
+
+80
+00:03:09,200 --> 00:03:11,400
+ inside of this new editor window.
+
+81
+00:03:11,400 --> 00:03:13,080
+ So inside this new editor window,
+
+82
+00:03:13,080 --> 00:03:15,080
+ I can launch Claude code
+
+83
+00:03:15,080 --> 00:03:17,840
+ and ask it to fulfill some task.
+
+84
+00:03:17,840 --> 00:03:19,940
+ Maybe add in some new feature or write tasks
+
+85
+00:03:19,940 --> 00:03:21,740
+ or do whatever else I need.
+
+86
+00:03:21,740 --> 00:03:23,360
+ And now this instance of Claude code
+
+87
+00:03:23,360 --> 00:03:25,760
+ is running in total isolation.
+
+88
+00:03:25,760 --> 00:03:28,460
+ Before I ask Claude code to do anything inside of here,
+
+89
+00:03:28,460 --> 00:03:30,320
+ however, I want to point out
+
+90
+00:03:30,320 --> 00:03:33,500
+ that this is a really long prompt to remember,
+
+91
+00:03:33,500 --> 00:03:35,400
+ and it's really tedious to have to copy paste
+
+92
+00:03:35,400 --> 00:03:37,040
+ all over the place anytime that we would want
+
+93
+00:03:37,040 --> 00:03:38,600
+ to create a new work tree.
+
+94
+00:03:38,600 --> 00:03:41,200
+ So we're gonna do a quick side topic here really quickly,
+
+95
+00:03:41,200 --> 00:03:43,160
+ a little side feature of Claude code
+
+96
+00:03:43,160 --> 00:03:45,080
+ that makes it really easy to create
+
+97
+00:03:45,080 --> 00:03:47,760
+ and merge in these separate work trees.
+
+98
+00:03:47,760 --> 00:03:49,980
+ So we could automate this entire prompt
+
+99
+00:03:49,980 --> 00:03:52,740
+ by making use of another feature of Claude code,
+
+100
+00:03:52,740 --> 00:03:55,220
+ support for custom commands.
+
+101
+00:03:55,220 --> 00:03:58,260
+ You can add in custom slash commands to Claude code
+
+102
+00:03:58,260 --> 00:04:01,300
+ by creating a markdown file inside of a special directory
+
+103
+00:04:01,300 --> 00:04:02,660
+ inside of your project.
+
+104
+00:04:02,660 --> 00:04:06,340
+ The special directory is dot Claude slash commands.
+
+105
+00:04:06,340 --> 00:04:08,420
+ Inside of a file inside that directory,
+
+106
+00:04:08,420 --> 00:04:10,380
+ we'll write out our entire prompt,
+
+107
+00:04:10,380 --> 00:04:12,420
+ and then we can easily run this custom prompt
+
+108
+00:04:12,420 --> 00:04:14,380
+ anytime we want to.
+
+109
+00:04:14,380 --> 00:04:16,100
+ Let me show you how we can use this feature
+
+110
+00:04:16,100 --> 00:04:18,400
+ to easily create a new work tree.
+
+111
+00:04:18,400 --> 00:04:21,200
+ So inside of my original editor window,
+
+112
+00:04:21,200 --> 00:04:24,940
+ I'm going to make a new folder called dot Claude.
+
+113
+00:04:24,940 --> 00:04:27,920
+ Inside there, I'll make another folder called commands.
+
+114
+00:04:27,920 --> 00:04:30,160
+ And then inside that, I'm gonna make a file
+
+115
+00:04:30,160 --> 00:04:34,380
+ called how about create work tree dot MD.
+
+116
+00:04:34,380 --> 00:04:36,800
+ And then inside of that,
+
+117
+00:04:36,800 --> 00:04:39,720
+ I'm gonna paste the prompt that we saw just a moment ago.
+
+118
+00:04:39,720 --> 00:04:43,840
+ Now this prompt has a hard coded feature name
+
+119
+00:04:43,840 --> 00:04:46,640
+ or a hard code branch of feature underscore A.
+
+120
+00:04:46,640 --> 00:04:48,960
+ And I don't always want to have exactly that string.
+
+121
+00:04:48,960 --> 00:04:51,960
+ So I'm gonna replace it with a special string
+
+122
+00:04:51,960 --> 00:04:57,600
+ of dollar sign arguments, all capitals.
+
+123
+00:04:57,600 --> 00:05:00,280
+ This allows us to inject some additional argument
+
+124
+00:05:00,280 --> 00:05:02,440
+ when we actually run this custom command.
+
+125
+00:05:02,440 --> 00:05:03,840
+ So now if I save this file
+
+126
+00:05:03,840 --> 00:05:06,780
+ and restart Claude code very quickly,
+
+127
+00:05:06,780 --> 00:05:12,760
+ I can run slash project colon,
+
+128
+00:05:12,760 --> 00:05:15,600
+ create work tree.
+
+129
+00:05:15,600 --> 00:05:17,180
+ It's called specifically create work tree
+
+130
+00:05:17,180 --> 00:05:18,240
+ 'cause that is the name of the file
+
+131
+00:05:18,240 --> 00:05:20,080
+ I create inside that commands directory.
+
+132
+00:05:20,080 --> 00:05:21,200
+ I'll then put in a space
+
+133
+00:05:21,200 --> 00:05:23,440
+ and then the name of this new work tree.
+
+134
+00:05:23,440 --> 00:05:26,760
+ I'm gonna call it feature underscore B this time around.
+
+135
+00:05:26,760 --> 00:05:28,560
+ So now feature B is gonna be taken
+
+136
+00:05:28,560 --> 00:05:31,520
+ and substituted in for wherever I had placed dollar sign
+
+137
+00:05:31,520 --> 00:05:33,200
+ capital arguments.
+
+138
+00:05:33,200 --> 00:05:34,640
+ So now if I run this,
+
+139
+00:05:34,640 --> 00:05:37,680
+ I should very quickly see a new work tree created.
+
+140
+00:05:41,000 --> 00:05:43,680
+ And before long, I've got my new code editor instance.
+
+141
+00:05:43,680 --> 00:05:46,360
+ So now this one is open inside of work tree
+
+142
+00:05:46,360 --> 00:05:47,800
+ feature underscore B.
+
+143
+00:05:47,800 --> 00:05:49,600
+ And I can see that the additional work tree
+
+144
+00:05:49,600 --> 00:05:51,800
+ has been created inside that tree's directory.
+
+145
+00:05:51,800 --> 00:05:53,680
+ Now that we've seen how we can create multiple different
+
+146
+00:05:53,680 --> 00:05:56,680
+ work trees, I want to give you a full demo here.
+
+147
+00:05:56,680 --> 00:05:58,960
+ I'm going to create four separate work trees.
+
+148
+00:05:58,960 --> 00:06:00,280
+ Each one is going to be designed
+
+149
+00:06:00,280 --> 00:06:01,680
+ to complete some different tasks.
+
+150
+00:06:01,680 --> 00:06:04,520
+ So I'm gonna have four instances of Claude code running.
+
+151
+00:06:04,520 --> 00:06:06,240
+ The first one is going to add in some tests
+
+152
+00:06:06,240 --> 00:06:07,240
+ around documents.
+
+153
+00:06:07,240 --> 00:06:08,920
+ The second one is gonna add in some logging.
+
+154
+00:06:08,920 --> 00:06:10,760
+ The third one is gonna add in two new tools
+
+155
+00:06:10,760 --> 00:06:13,960
+ and then the fourth one is gonna add in a subtract tool.
+
+156
+00:06:13,960 --> 00:06:15,840
+ I'm going to run all these tasks in parallel
+
+157
+00:06:15,840 --> 00:06:17,960
+ and then I'm going to merge the changes from all them
+
+158
+00:06:17,960 --> 00:06:20,040
+ back into my main branch.
+
+159
+00:06:20,040 --> 00:06:21,040
+ So for step number one,
+
+160
+00:06:21,040 --> 00:06:23,080
+ I'm going to create four separate work trees.
+
+161
+00:06:23,080 --> 00:06:27,760
+ I now have four separate editor instances,
+
+162
+00:06:27,760 --> 00:06:29,960
+ one for each feature that I want to implement.
+
+163
+00:06:29,960 --> 00:06:31,680
+ I will start up Claude code in each
+
+164
+00:06:31,680 --> 00:06:33,080
+ and give each of them some directions
+
+165
+00:06:33,080 --> 00:06:34,920
+ on some feature to add in.
+
+166
+00:06:34,920 --> 00:06:36,120
+ When a work tree is complete,
+
+167
+00:06:36,120 --> 00:06:38,040
+ I will ask Claude to commit that code.
+
+168
+00:06:39,280 --> 00:06:40,560
+ Then when they are all complete,
+
+169
+00:06:40,560 --> 00:06:42,400
+ it is time to merge all these changes
+
+170
+00:06:42,400 --> 00:06:45,520
+ from these different branches back into my main branch.
+
+171
+00:06:45,520 --> 00:06:47,360
+ We do not have to do this by hand.
+
+172
+00:06:47,360 --> 00:06:49,680
+ Instead, we can ask Claude to do it for us.
+
+173
+00:06:49,680 --> 00:06:51,320
+ So I put together another prompt here,
+
+174
+00:06:51,320 --> 00:06:52,240
+ which I'm going to wire up
+
+175
+00:06:52,240 --> 00:06:55,160
+ as an additional custom command inside my project.
+
+176
+00:06:55,160 --> 00:06:56,840
+ This prompt is asking Claude to go
+
+177
+00:06:56,840 --> 00:06:59,240
+ into one of our different feature work trees,
+
+178
+00:06:59,240 --> 00:07:00,840
+ take a look at the most recent commit
+
+179
+00:07:00,840 --> 00:07:02,560
+ just to understand what was done
+
+180
+00:07:02,560 --> 00:07:04,200
+ and then attempt to merge those changes
+
+181
+00:07:04,200 --> 00:07:05,960
+ back into the main branch.
+
+182
+00:07:05,960 --> 00:07:07,280
+ I'm going to add this prompt in
+
+183
+00:07:07,280 --> 00:07:10,280
+ as another custom prompt inside my project.
+
+184
+00:07:10,280 --> 00:07:13,120
+ So inside of Claude commands, I'll make a new file.
+
+185
+00:07:13,120 --> 00:07:16,720
+ I'll call this one merge work tree, paste that in.
+
+186
+00:07:16,720 --> 00:07:18,440
+ I'll then restart Claude code.
+
+187
+00:07:18,440 --> 00:07:24,400
+ I'll then run the merge work tree command
+
+188
+00:07:24,400 --> 00:07:26,160
+ and I'm going to first ask it to merge
+
+189
+00:07:26,160 --> 00:07:28,040
+ and how about the document tests branch
+
+190
+00:07:28,040 --> 00:07:29,040
+ that was just created.
+
+191
+00:07:29,040 --> 00:07:33,840
+ I can then repeat this process
+
+192
+00:07:33,840 --> 00:07:35,840
+ for all the other work trees as well.
+
+193
+00:07:38,120 --> 00:07:42,880
+ When I merge in the subtract feature,
+
+194
+00:07:42,880 --> 00:07:44,400
+ there will be a merge conflict,
+
+195
+00:07:44,400 --> 00:07:46,240
+ but Claude is going to automatically resolve
+
+196
+00:07:46,240 --> 00:07:47,720
+ the conflict for me.
+
+197
+00:07:47,720 --> 00:07:51,440
+ When everything is merged in,
+
+198
+00:07:51,440 --> 00:07:52,840
+ I can then ask Claude to clean up
+
+199
+00:07:52,840 --> 00:07:55,360
+ all these different work trees that have been created.
+
+200
+00:07:55,360 --> 00:07:57,640
+ And that's it.
+
+201
+00:07:57,640 --> 00:07:59,720
+ So I've now implemented four separate features
+
+202
+00:07:59,720 --> 00:08:02,880
+ entirely in parallel through the use of Git work trees.
+
+203
+00:08:02,880 --> 00:08:05,560
+ This is clearly a really big productivity increase
+
+204
+00:08:05,560 --> 00:08:07

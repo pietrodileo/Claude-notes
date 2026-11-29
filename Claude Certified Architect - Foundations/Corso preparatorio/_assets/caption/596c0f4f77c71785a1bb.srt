@@ -1,0 +1,603 @@
+1
+00:00:00,000 --> 00:00:04,600
+ Let's start to make an MCP server for our CLI chatbot.
+
+2
+00:00:04,600 --> 00:00:06,880
+ As you saw, the CLI itself already works,
+
+3
+00:00:06,880 --> 00:00:08,680
+ and we can already chat with Claude,
+
+4
+00:00:08,680 --> 00:00:10,120
+ but there's no additional functionality
+
+5
+00:00:10,120 --> 00:00:12,560
+ around the MCP server tied to it just yet.
+
+6
+00:00:12,560 --> 00:00:15,040
+ So we're gonna work on adding in this MCP server
+
+7
+00:00:15,040 --> 00:00:17,680
+ that is gonna have two tools in it for right now.
+
+8
+00:00:17,680 --> 00:00:19,440
+ It is gonna have one tool to read a document
+
+9
+00:00:19,440 --> 00:00:22,840
+ and one tool to update the contents of a document.
+
+10
+00:00:22,840 --> 00:00:24,040
+ The implementation of the server
+
+11
+00:00:24,040 --> 00:00:27,280
+ is gonna be placed into the MCP server.py file
+
+12
+00:00:27,280 --> 00:00:29,480
+ inside of the root project directory.
+
+13
+00:00:29,480 --> 00:00:30,840
+ Inside of here, I've already gone through
+
+14
+00:00:30,840 --> 00:00:34,240
+ a little bit of work to set up a basic MCP server.
+
+15
+00:00:34,240 --> 00:00:36,320
+ And then I defined a collection of documents
+
+16
+00:00:36,320 --> 00:00:38,500
+ that are going to exist only in memory.
+
+17
+00:00:38,500 --> 00:00:41,200
+ And then finally, I put together some different to-do items.
+
+18
+00:00:41,200 --> 00:00:42,720
+ So these are different tasks that you and I
+
+19
+00:00:42,720 --> 00:00:45,240
+ are gonna complete inside of this file.
+
+20
+00:00:45,240 --> 00:00:46,600
+ For right now, as I just mentioned,
+
+21
+00:00:46,600 --> 00:00:48,960
+ we're gonna be working only on these first two items,
+
+22
+00:00:48,960 --> 00:00:51,200
+ writing out two tools.
+
+23
+00:00:51,200 --> 00:00:53,320
+ Now we have authored tools in the past,
+
+24
+00:00:53,320 --> 00:00:56,080
+ and we saw that, well, there's a lot of syntax there.
+
+25
+00:00:56,080 --> 00:00:58,520
+ There's those big JSON schemas,
+
+26
+00:00:58,520 --> 00:01:00,400
+ but I got good news for you here.
+
+27
+00:01:00,400 --> 00:01:02,040
+ In this project, we're making use
+
+28
+00:01:02,040 --> 00:01:05,400
+ of the official MCP Python SDK.
+
+29
+00:01:05,400 --> 00:01:08,160
+ So that's what this MCP packages
+
+30
+00:01:08,160 --> 00:01:10,040
+ that we're making use inside of here.
+
+31
+00:01:10,040 --> 00:01:13,720
+ This MCP package is going to create our MCP server for us
+
+32
+00:01:13,720 --> 00:01:17,280
+ with just one line of code, like what you see right there.
+
+33
+00:01:17,280 --> 00:01:20,960
+ This SDK also makes it really easy to define tools.
+
+34
+00:01:20,960 --> 00:01:23,040
+ To define a tool, all we have to do is write out
+
+35
+00:01:23,040 --> 00:01:25,080
+ what you see on the right-hand side over here.
+
+36
+00:01:25,080 --> 00:01:27,840
+ This will make a tool named Add integers
+
+37
+00:01:27,840 --> 00:01:30,560
+ with this description and two arguments
+
+38
+00:01:30,560 --> 00:01:33,440
+ that are going to be required to be passed into it.
+
+39
+00:01:33,440 --> 00:01:35,680
+ Once we write out a tool definition like this,
+
+40
+00:01:35,680 --> 00:01:38,960
+ behind the scenes, MCP is gonna generate a tool
+
+41
+00:01:38,960 --> 00:01:41,440
+ JSON schema for us, which we can then take
+
+42
+00:01:41,440 --> 00:01:43,160
+ and then pass off to bedrock.
+
+43
+00:01:43,160 --> 00:01:44,440
+ So right away, as you can see,
+
+44
+00:01:44,440 --> 00:01:45,880
+ it starts to get a lot easier to do
+
+45
+00:01:45,880 --> 00:01:47,920
+ some basic things like define tools.
+
+46
+00:01:47,920 --> 00:01:50,320
+ Now, as I mentioned, our first task is going to be
+
+47
+00:01:50,320 --> 00:01:52,400
+ to implement these two different tools.
+
+48
+00:01:52,400 --> 00:01:56,160
+ So let's go back over to our MCP server.py file right away,
+
+49
+00:01:56,160 --> 00:01:57,960
+ and we're gonna start to implement the first tool
+
+50
+00:01:57,960 --> 00:01:59,960
+ of reading a document.
+
+51
+00:01:59,960 --> 00:02:02,200
+ So the only goal here is to take in the name
+
+52
+00:02:02,200 --> 00:02:05,440
+ of some document and return the contents of it.
+
+53
+00:02:05,440 --> 00:02:06,840
+ All of our documents are already placed
+
+54
+00:02:06,840 --> 00:02:08,880
+ inside of this docs dictionary.
+
+55
+00:02:08,880 --> 00:02:12,200
+ The keys are the IDs or essentially names of a document
+
+56
+00:02:12,200 --> 00:02:14,600
+ and the value is a document's contents.
+
+57
+00:02:14,600 --> 00:02:16,400
+ So our tool is really simple.
+
+58
+00:02:16,400 --> 00:02:19,000
+ We're gonna take in one of these strings,
+
+59
+00:02:19,000 --> 00:02:21,760
+ look at the appropriate value inside this docs dictionary
+
+60
+00:02:21,760 --> 00:02:22,600
+ and then return it.
+
+61
+00:02:22,600 --> 00:02:24,640
+ That's all we need to do.
+
+62
+00:02:24,640 --> 00:02:27,320
+ So to implement this, I'm gonna find the first to do
+
+63
+00:02:27,320 --> 00:02:30,520
+ and right underneath it, I'm going to define a new tool
+
+64
+00:02:30,520 --> 00:02:33,400
+ by writing out @mcp.tool.
+
+65
+00:02:33,400 --> 00:02:37,840
+ I'm going to give this tool a name of read doc contents
+
+66
+00:02:37,840 --> 00:02:42,560
+ and a description of read the contents of a document
+
+67
+00:02:42,560 --> 00:02:45,040
+ and return it as a string.
+
+68
+00:02:45,040 --> 00:02:46,440
+ And remember, in a perfect world,
+
+69
+00:02:46,440 --> 00:02:49,040
+ we put in a really fleshed out description right here
+
+70
+00:02:49,040 --> 00:02:50,680
+ to make sure it's super clear to Claude
+
+71
+00:02:50,680 --> 00:02:52,400
+ exactly when to use this tool.
+
+72
+00:02:52,400 --> 00:02:55,600
+ But right now, just as usual to save a little bit of time
+
+73
+00:02:55,600 --> 00:02:57,920
+ and keep you from having to type out a bunch of text here,
+
+74
+00:02:57,920 --> 00:03:00,760
+ I'm just gonna leave in a very simple description.
+
+75
+00:03:00,760 --> 00:03:03,080
+ Then I will define my actual tool function.
+
+76
+00:03:03,080 --> 00:03:04,600
+ So this is the function to run
+
+77
+00:03:04,600 --> 00:03:07,000
+ whenever we decide to run this tool.
+
+78
+00:03:07,000 --> 00:03:08,840
+ I will call it read document.
+
+79
+00:03:08,840 --> 00:03:13,440
+ It's going to take in a argument of doc ID
+
+80
+00:03:13,440 --> 00:03:14,760
+ that is going to be a string.
+
+81
+00:03:14,760 --> 00:03:19,240
+ I'm going to set that to a field with a description
+
+82
+00:03:19,240 --> 00:03:23,640
+ of ID of the document to read.
+
+83
+00:03:23,640 --> 00:03:24,520
+ And then we need to make sure
+
+84
+00:03:24,520 --> 00:03:27,120
+ that we import this field class at the top.
+
+85
+00:03:27,120 --> 00:03:28,960
+ So I'm going to go up to the top
+
+86
+00:03:28,960 --> 00:03:33,960
+ and add an import from pydantic import field.
+
+87
+00:03:33,960 --> 00:03:39,640
+ Then back down here, inside of the function body,
+
+88
+00:03:39,640 --> 00:03:41,920
+ I'm gonna put in my actual implementation.
+
+89
+00:03:41,920 --> 00:03:42,960
+ So the first thing I'm going to do
+
+90
+00:03:42,960 --> 00:03:44,400
+ is just make sure I handle the case
+
+91
+00:03:44,400 --> 00:03:46,280
+ in which Claude asks for a document
+
+92
+00:03:46,280 --> 00:03:47,920
+ that doesn't actually exist.
+
+93
+00:03:47,920 --> 00:03:51,960
+ So I'll say if doc ID not in docs,
+
+94
+00:03:51,960 --> 00:03:54,240
+ so in other words, if the provided document ID
+
+95
+00:03:54,240 --> 00:03:57,160
+ is not found as a key inside of this dictionary,
+
+96
+00:03:57,160 --> 00:03:59,400
+ then I'm going to raise a value error
+
+97
+00:03:59,400 --> 00:04:05,360
+ with a F string of doc with ID, doc ID not found.
+
+98
+00:04:05,360 --> 00:04:08,120
+ And then if we get past that check,
+
+99
+00:04:08,120 --> 00:04:10,280
+ I'll go ahead and return the actual document.
+
+100
+00:04:10,280 --> 00:04:12,440
+ So I'll return docs at doc ID.
+
+101
+00:04:12,440 --> 00:04:16,320
+ And that's it, that's all it takes to define a tool.
+
+102
+00:04:16,320 --> 00:04:18,360
+ So we've specified the name of the tool,
+
+103
+00:04:18,360 --> 00:04:21,680
+ its description, the argument that is expected,
+
+104
+00:04:21,680 --> 00:04:25,640
+ its type and a description for that argument as well.
+
+105
+00:04:25,640 --> 00:04:28,800
+ All these different decorators and field types and whatnot
+
+106
+00:04:28,800 --> 00:04:32,600
+ are all gonna be taken together by this Python MCP SDK
+
+107
+00:04:32,600 --> 00:04:35,580
+ and it's going to generate a JSON schema for us.
+
+108
+00:04:35,580 --> 00:04:38,240
+ Now that we've implemented this first tool,
+
+109
+00:04:38,240 --> 00:04:40,440
+ I'm going to remove the to-do right there
+
+110
+00:04:40,440 --> 00:04:42,520
+ and then we will implement our other tool,
+
+111
+00:04:42,520 --> 00:04:44,160
+ the one to edit a document.
+
+112
+00:04:45,240 --> 00:04:47,720
+ So we're going to repeat the exact same process.
+
+113
+00:04:47,720 --> 00:04:52,440
+ I'll say MCP.tool, I'll give it a name of edit document
+
+114
+00:04:52,440 --> 00:04:56,920
+ with a description of edit a document
+
+115
+00:04:56,920 --> 00:05:01,440
+ by replacing a string in the document's context
+
+116
+00:05:01,440 --> 00:05:03,840
+ or semi-content with a new string.
+
+117
+00:05:03,840 --> 00:05:11,000
+ Then for the implementation, I'll call this function edit doc,
+
+118
+00:05:11,000 --> 00:05:14,240
+ actually we'll be consistent called edit document.
+
+119
+00:05:14,240 --> 00:05:16,440
+ And then we're going to take in a couple of different arguments
+
+120
+00:05:16,440 --> 00:05:18,800
+ here, first is going to be a document ID
+
+121
+00:05:18,800 --> 00:05:20,760
+ and then a old string to find
+
+122
+00:05:20,760 --> 00:05:23,680
+ and then a new string to replace the old string with.
+
+123
+00:05:23,680 --> 00:05:26,520
+ So let's write this all out, we're going to have a doc ID
+
+124
+00:05:26,520 --> 00:05:31,320
+ that will be a string with a description of ID
+
+125
+00:05:31,320 --> 00:05:36,960
+ of the document that will be edited.
+
+126
+00:05:36,960 --> 00:05:40,440
+ Old string will be a string
+
+127
+00:05:43,320 --> 00:05:47,240
+ with a description of the text to replace,
+
+128
+00:05:47,240 --> 00:05:51,080
+ must match exactly including white space.
+
+129
+00:05:51,080 --> 00:05:54,800
+ And then our new string,
+
+130
+00:05:54,800 --> 00:06:02,360
+ the new text to insert in place of the old text.
+
+131
+00:06:02,360 --> 00:06:04,800
+ So our document editing here is just a very simple find
+
+132
+00:06:04,800 --> 00:06:06,100
+ and replace, that's it.
+
+133
+00:06:06,100 --> 00:06:10,600
+ Once again inside of here, I'm going to make sure
+
+134
+00:06:10,600 --> 00:06:13,520
+ that Claude is asking for a document that actually exists.
+
+135
+00:06:13,520 --> 00:06:18,280
+ So if doc ID not in docs, raise value error
+
+136
+00:06:18,280 --> 00:06:24,320
+ with a f string of doc with ID not found.
+
+137
+00:06:24,320 --> 00:06:27,400
+ And then if we do find the correct document,
+
+138
+00:06:27,400 --> 00:06:31,320
+ here's how we will do our edit, we'll say docs at doc ID
+
+139
+00:06:31,320 --> 00:06:36,320
+ is docs at doc ID, replace old string with the new string.
+
+140
+00:06:36,320 --> 00:06:38,160
+ And that's it.
+
+141
+00:06:39,920 --> 00:06:41,600
+ All right, so just like that, we have put together
+
+142
+00:06:41,600 --> 00:06:44,920
+ two tool implementations really, really quickly.
+
+143
+00:06:44,920 --> 00:06:46,240
+ I can't repeat it enough.
+
+144
+00:06:46,240 --> 00:06:49,000
+ The finding tools with this MCP Python SDK
+
+145
+00:06:49,000 --> 00:06:50,640
+ is a lot easier than writing out
+
+146
+00:06:50,640 --> 00:06:53,120
+ the schema definition manually.
+
+147
+00:06:53,120 --> 00:06:54,520
+ Now that we've got both tools put together,
+
+148
+00:06:54,520 --> 00:06:57,600
+ I'm going to delete the to-do right there.
+
+149
+00:06:57,600 --> 00:06:59,240
+ Okay, so this is a good start.
+
+150
+00:06:59,240 --> 00:07:01,200
+ We have put together our MCP server
+
+151
+00:07:01,200 --> 00:07:03,600
+ and we've implemented two tools inside of it.

@@ -1,0 +1,551 @@
+1
+00:00:00,031 --> 00:00:02,797
+Besides just changing our prompts we send into Claude,
+
+2
+00:00:02,876 --> 00:00:05,442
+there are two other ways we could strongly influence the output
+
+3
+00:00:05,463 --> 00:00:08,268
+that we get out of it. So in this video, we're going to discuss two
+
+4
+00:00:08,308 --> 00:00:10,814
+techniques. One is pre-filling assistant messages,
+
+5
+00:00:10,974 --> 00:00:13,560
+and second is stop sequences. Let's first
+
+6
+00:00:13,580 --> 00:00:17,033
+take a look at pre-filling assistant messages. Okay,
+
+7
+00:00:17,193 --> 00:00:20,158
+let's imagine that we send Claude some kind of really
+
+8
+00:00:20,217 --> 00:00:22,801
+tough to answer question. Something like is tea or
+
+9
+00:00:22,902 --> 00:00:25,525
+coffee better at breakfast? I have absolutely
+
+10
+00:00:25,626 --> 00:00:28,410
+no idea what kind of response Claude would give me. As
+
+11
+00:00:28,449 --> 00:00:30,992
+a matter of fact, let's go over to our Jupyter notebook really quickly
+
+12
+00:00:31,314 --> 00:00:33,997
+and see what kind of response we get in the first place. Back
+
+13
+00:00:34,037 --> 00:00:36,561
+inside of my notebook, I'm creating an empty list of messages.
+
+14
+00:00:36,801 --> 00:00:39,506
+I'm then going to add in a user message with text
+
+15
+00:00:39,646 --> 00:00:42,649
+of is tea or coffee better
+
+16
+00:00:42,890 --> 00:00:45,473
+at breakfast. I then feed in
+
+17
+00:00:45,514 --> 00:00:48,079
+the list of messages to our chat function, and then I'm going to
+
+18
+00:00:48,098 --> 00:00:50,603
+print out the answer that we get back. I'm going to
+
+19
+00:00:50,664 --> 00:00:53,389
+run this. Then, if we take a look at the response,
+
+20
+00:00:53,408 --> 00:00:55,972
+we'll see that Claude is not taking a strong stance one way
+
+21
+00:00:56,073 --> 00:00:58,777
+or the other. Instead, Claude is kind of taking a middle
+
+22
+00:00:58,817 --> 00:01:01,582
+road here and saying, some people like tea and some people like
+
+23
+00:01:01,683 --> 00:01:04,268
+coffee. Overall, this response is absolutely
+
+24
+00:01:04,287 --> 00:01:06,893
+okay, but there might be some scenarios where we want to direct
+
+25
+00:01:06,953 --> 00:01:09,558
+Claude's response in one direction or another. There
+
+26
+00:01:09,599 --> 00:01:12,103
+might be a scenario where we want to always direct Claude
+
+27
+00:01:12,144 --> 00:01:14,688
+to favoring tea, or another where we want to direct
+
+28
+00:01:14,748 --> 00:01:17,373
+it towards favoring coffee. So one way we could do this
+
+29
+00:01:17,573 --> 00:01:20,680
+is by pre-filling an assistant response.
+
+30
+00:01:20,659 --> 00:01:23,162
+With message pre-filling, we're still going to assemble a list of
+
+31
+00:01:23,203 --> 00:01:25,766
+messages. We're going to put our user prompt inside there, but
+
+32
+00:01:25,786 --> 00:01:28,489
+there's going to be one extra little difference. You
+
+33
+00:01:28,528 --> 00:01:31,051
+and I are going to manually put on an assistant message
+
+34
+00:01:31,070 --> 00:01:33,894
+at the very end, and you and I are going to author
+
+35
+00:01:33,914 --> 00:01:36,737
+the content inside of that assistant message.
+
+36
+00:01:36,757 --> 00:01:39,379
+And then in Claude, we can kind of imagine this
+
+37
+00:01:39,439 --> 00:01:42,063
+is what goes on behind the scenes. We can imagine
+
+38
+00:01:42,102 --> 00:01:44,706
+that Claude is going to see that first message and say
+
+39
+00:01:44,745 --> 00:01:47,248
+to itself, OK, the user wants to know what I think
+
+40
+00:01:47,308 --> 00:01:49,831
+about coffee versus tea. It is then going to take a
+
+41
+00:01:49,871 --> 00:01:52,477
+look at the second message, which is an
+
+42
+00:01:52,596 --> 00:01:55,120
+assistant message. And because it is an assistant
+
+43
+00:01:55,162 --> 00:01:57,766
+message, Claude is going to say to itself, oh, it
+
+44
+00:01:57,865 --> 00:02:00,811
+looks like I already have some thoughts on the situation.
+
+45
+00:02:01,272 --> 00:02:03,777
+So I better continue my final response.
+
+46
+00:02:03,796 --> 00:02:06,921
+I'm going to send back using this as a starter.
+
+47
+00:02:07,483 --> 00:02:10,048
+So Claude is going to essentially use this as the start
+
+48
+00:02:10,247 --> 00:02:12,927
+of its response. Because Claude
+
+49
+00:02:12,948 --> 00:02:15,592
+sees the sentence, coffee is better because that's
+
+50
+00:02:15,611 --> 00:02:18,637
+going to very strongly steer it in the direction of supporting
+
+51
+00:02:18,717 --> 00:02:21,259
+coffee as being better at breakfast. So
+
+52
+00:02:21,300 --> 00:02:23,943
+chances are, Claude is going to give us back a final assistant
+
+53
+00:02:23,984 --> 00:02:26,508
+message that says something like, it has higher
+
+54
+00:02:26,527 --> 00:02:29,192
+caffeine, which implies talking about coffee.
+
+55
+00:02:30,252 --> 00:02:32,915
+Now the one very important thing here to distinguish is that
+
+56
+00:02:32,996 --> 00:02:35,941
+whenever we put in this final assistant message right here, Claude
+
+57
+00:02:35,980 --> 00:02:38,685
+is going to assume that that is kind of content that has already
+
+58
+00:02:38,745 --> 00:02:41,530
+been authored, and it's going to continue its response
+
+59
+00:02:41,870 --> 00:02:44,493
+from the very end of this sentence. So
+
+60
+00:02:44,593 --> 00:02:47,479
+you would kind of expect Claude to give you back a full
+
+61
+00:02:47,538 --> 00:02:50,203
+response like this, where it says coffee is better because
+
+62
+00:02:50,263 --> 00:02:52,766
+it has a higher caffeine, that is not the case.
+
+63
+00:02:52,747 --> 00:02:55,756
+It's going to continue the response from the very end of
+
+64
+00:02:55,836 --> 00:02:58,564
+whatever you pre-filled with. So in other words, this
+
+65
+00:02:58,625 --> 00:03:01,152
+is not really a complete sentence. And if
+
+66
+00:03:01,173 --> 00:03:03,901
+you want to use this, you're probably going to have to go back and kind of stitch
+
+67
+00:03:03,961 --> 00:03:06,508
+together that text right there and that text right
+
+68
+00:03:06,528 --> 00:03:09,081
+there. Okay, this is
+
+69
+00:03:09,543 --> 00:03:12,169
+when you explain it, something that's kind of hard to understand. But in
+
+70
+00:03:12,229 --> 00:03:14,735
+practice, it ends up being really easy once you see a demo or
+
+71
+00:03:14,775 --> 00:03:17,281
+two. So let's just go right out some more code and see
+
+72
+00:03:17,320 --> 00:03:20,146
+how this actually works. So back over here, if you want to steer
+
+73
+00:03:20,167 --> 00:03:22,772
+a Claude in the direction of favoring coffee, right after
+
+74
+00:03:22,793 --> 00:03:25,399
+adding in the user message, we can then add in an assistant
+
+75
+00:03:25,438 --> 00:03:28,009
+message. Pass in our list of messages,
+
+76
+00:03:28,330 --> 00:03:30,895
+and we will then put in our pre-fill here. So I
+
+77
+00:03:30,935 --> 00:03:34,079
+might say something like, coffee is better because,
+
+78
+00:03:34,139 --> 00:03:36,703
+and that's all we have to do. We are now
+
+79
+00:03:36,842 --> 00:03:39,667
+adding in two distinct messages to our initial list of messages
+
+80
+00:03:39,926 --> 00:03:42,431
+and setting those off to Claude. Again, Claude is going to see
+
+81
+00:03:42,450 --> 00:03:45,294
+the assistant message and assume that it authored this content.
+
+82
+00:03:45,716 --> 00:03:48,359
+So the rest of the response we're going to get back is
+
+83
+00:03:48,399 --> 00:03:50,962
+going to be steered towards favoring coffee. Now
+
+84
+00:03:51,103 --> 00:03:53,787
+let's run this and see what kind of response we get back.
+
+85
+00:03:53,766 --> 00:03:56,270
+And there we go. So now Claude has distinctly taken the position
+
+86
+00:03:56,289 --> 00:03:59,054
+of favoring coffee over breakfast, and it justified
+
+87
+00:03:59,093 --> 00:04:01,697
+the earlier text that we wrote in. It justified
+
+88
+00:04:01,717 --> 00:04:04,360
+it by saying coffee gives you an energy boost to start the day.
+
+89
+00:04:05,021 --> 00:04:07,645
+If we wanted to change the direction of Claude towards favoring
+
+90
+00:04:07,685 --> 00:04:10,449
+tea, we could just change coffee to tea, like
+
+91
+00:04:10,508 --> 00:04:13,193
+so, rerun it, and now we'll get some justification
+
+92
+00:04:13,233 --> 00:04:15,776
+on why tea is better. Finally, we could
+
+93
+00:04:15,877 --> 00:04:18,422
+also steer a Claude towards totally different directions.
+
+94
+00:04:18,661 --> 00:04:21,466
+So we could change the assistant message to something like neither
+
+95
+00:04:21,487 --> 00:04:24,052
+is very good because, and now Claude
+
+96
+00:04:24,091 --> 00:04:26,757
+is going to try to justify neither tea nor coffee being
+
+97
+00:04:26,898 --> 00:04:29,822
+very good at breakfast. Now that we have seen message pre-filling,
+
+98
+00:04:29,963 --> 00:04:32,728
+let's take a look at the other topic for this video, which is stop
+
+99
+00:04:32,769 --> 00:04:35,533
+sequences. Stop sequences are going to force
+
+100
+00:04:35,632 --> 00:04:38,237
+Claude to stop generating a response as
+
+101
+00:04:38,336 --> 00:04:41,201
+soon as it generates some particular string that you provide.
+
+102
+00:04:41,521 --> 00:04:44,144
+So let's imagine that we provide a prompt of count from
+
+103
+00:04:44,165 --> 00:04:46,769
+1 to 10, and naturally our expectation would
+
+104
+00:04:46,788 --> 00:04:49,471
+be that we get back 1, 2, 3, 4, 5 all the way up to 10.
+
+105
+00:04:50,132 --> 00:04:52,677
+We could stop the generation early by providing
+
+106
+00:04:52,697 --> 00:04:55,701
+a stop sequence of the string 5.
+
+107
+00:04:55,680 --> 00:04:58,564
+Then internally, whenever Claude generates the string
+
+108
+00:04:58,584 --> 00:05:01,369
+5, it's going to immediately stop the response and
+
+109
+00:05:01,428 --> 00:05:04,031
+send whatever it has generated already back to
+
+110
+00:05:04,112 --> 00:05:06,956
+us. Again, let's take a look at a quick example
+
+111
+00:05:07,036 --> 00:05:09,660
+of this. Back inside of my notebook, I'm going to scroll up and
+
+112
+00:05:09,740 --> 00:05:13,204
+find our chat function implementation. I'm
+
+113
+00:05:13,245 --> 00:05:16,529
+going to add in an additional argument to this of stop sequences,
+
+114
+00:05:17,511 --> 00:05:20,014
+and I'll default it to be an empty list. I'm then
+
+115
+00:05:20,033 --> 00:05:22,658
+going to update my parameters dictionary to add
+
+116
+00:05:22,697 --> 00:05:25,439
+in that stop sequences argument. Then I'll
+
+117
+00:05:25,459 --> 00:05:28,223
+go down to the bottom of my notebook where I will add in a new code
+
+118
+00:05:28,244 --> 00:05:30,908
+cell. I'm going to again make an empty list
+
+119
+00:05:30,927 --> 00:05:34,134
+of messages. I'll add a user message to
+
+120
+00:05:34,173 --> 00:05:36,677
+the list and I'll ask Claude to count from 1
+
+121
+00:05:37,137 --> 00:05:39,802
+to 10. I'll then feed that
+
+122
+00:05:39,862 --> 00:05:43,019
+list into the chat function and
+
+123
+00:05:43,079 --> 00:05:46,125
+print out the answer. So let's run this, and as expected,
+
+124
+00:05:46,165 --> 00:05:48,709
+we'll probably get back one through 10. Now let's
+
+125
+00:05:48,750 --> 00:05:51,254
+try to cap the sequence at 5. In
+
+126
+00:05:51,293 --> 00:05:54,038
+other words, if Claude ever generates the character 5, I want
+
+127
+00:05:54,079 --> 00:05:56,824
+to immediately stop its response and generate no more text after
+
+128
+00:05:56,863 --> 00:06:00,189
+that. To do so, I could add in a stop sequences
+
+129
+00:06:00,230 --> 00:06:03,127
+list right here. Inside of it, I'll put a string containing
+
+130
+00:06:03,146 --> 00:06:05,831
+5. Then, if I run the cell, I
+
+131
+00:06:05,850 --> 00:06:08,394
+should see 1, 2, 3, 4, the comma and the space,
+
+132
+00:06:08,815 --> 00:06:11,339
+and then 5 was generated, but because I provided that as
+
+133
+00:06:11,399 --> 00:06:13,923
+a stop sequence, the entire generation is going to end right
+
+134
+00:06:13,963 --> 00:06:16,807
+there, and 5 is not going to be included. If
+
+135
+00:06:16,848 --> 00:06:19,492
+I wanted to clip off that extra space and comma
+
+136
+00:06:19,512 --> 00:06:22,817
+right there, I could add in to my stop sequence, comma
+
+137
+00:06:22,918 --> 00:06:25,562
+space 5, like so. And now if I run this again, I'll
+
+138
+00:06:25,581 --> 00:06:27,264
+get just 1, 2, 3, 4.

@@ -1,0 +1,71 @@
+{
+  "section": "Prompt evaluation",
+  "title": "Generating test datasets",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289163",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 439px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619548%2F04_-_003_-_Generating_Test_Datasets_01.1748619548328.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619548%2F04_-_003_-_Generating_Test_Datasets_05.1748619548824.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619549%2F04_-_003_-_Generating_Test_Datasets_09.1748619549203.png"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619549%2F04_-_003_-_Generating_Test_Datasets_16.1748619549748.png"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-google-vertex/289163#"
+    },
+    {
+      "text": "001_prompt_evals.ipynb\n                                                (opens in new tab)",
+      "url": "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748559490/001_prompt_evals.ipynb"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_tSWqpAtH_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Building a custom prompt evaluation workflow starts with creating a solid prompt and then generating test data to see how well it performs. Let's walk through setting up an evaluation system for a prompt that helps users write AWS-specific code.</p>\n<h2>Setting Up the Goal</h2>\n<p>Our prompt needs to assist users in writing three specific types of output for AWS use cases:</p>\n<ul>\n<li>Python code</li>\n<li>JSON configuration files</li>\n<li>Regular expressions</li>\n</ul>\n<p>The key requirement is that when a user requests help with a task, we return clean output in one of these formats without any extra explanations, headers, or footers.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619548%2F04_-_003_-_Generating_Test_Datasets_01.1748619548328.png\"/>\n<p>Here's our initial prompt template:</p>\n<pre><code>prompt = f\"\"\"\nPlease provide a solution to the following task:\n{task}\n\"\"\"</code></pre>\n<h2>Creating an Evaluation Dataset</h2>\n<p>An evaluation dataset contains inputs that we'll feed into our prompt to test its performance. For our case, we need an array of JSON objects where each object has a \"task\" property describing what we want Claude to accomplish.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619548%2F04_-_003_-_Generating_Test_Datasets_05.1748619548824.png\"/>\n<p>You can create datasets in two ways:</p>\n<ul>\n<li>Assemble them manually</li>\n<li>Generate them automatically using Claude</li>\n</ul>\n<p>For automatic generation, using a faster model like Haiku makes sense since we're generating test data rather than production output.</p>\n<h2>Generating Test Data with Code</h2>\n<p>Let's build a function that asks Claude to generate test cases for us. The function will create a comprehensive prompt that requests specific types of AWS-related tasks.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619549%2F04_-_003_-_Generating_Test_Datasets_09.1748619549203.png\"/>\n<p>Here's the core function structure:</p>\n<pre><code>def generate_dataset():\n    prompt = \"\"\"\n    Generate an evaluation dataset for a prompt evaluation. The dataset will be used to evaluate prompts \n    that generate Python, JSON, or Regex specifically for AWS-related tasks. Generate an array of objects, \n    each representing task that requires Python, JSON, or a Regex to complete.\n    \n    Example output:\n    ```json\n    [\n        {\n            \"task\": \"Description of task\",\n        },\n        ...additional\n    ]\n    ```\n    \n    * Focus on tasks that can be solved by writing a single Python function, a single JSON object, or a single regex\n    * Focus on tasks that do not require writing much code\n    \n    Please generate 3 objects.\n    \"\"\"</code></pre>\n<h2>Implementing the Generation Logic</h2>\n<p>To get clean JSON output from Claude, we'll use the pre-filling technique with stop sequences:</p>\n<pre><code>messages = []\nadd_user_message(messages, prompt)\nadd_assistant_message(messages, \"```json\")\ntext = chat(messages, stop_sequences=[\"```\"])\nreturn json.loads(text)</code></pre>\n<p>This approach ensures Claude starts its response with properly formatted JSON and stops at the closing markdown fence.</p>\n<h2>Testing and Saving the Dataset</h2>\n<p>After running the generation function, you should get back realistic test cases like:</p>\n<ul>\n<li>Create a Python function to extract the AWS region from an ARN</li>\n<li>Write a JSON configuration for an AWS Lambda function</li>\n<li>Develop a regular expression to validate an AWS S3 bucket name</li>\n</ul>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748619549%2F04_-_003_-_Generating_Test_Datasets_16.1748619549748.png\"/>\n<p>Save your generated dataset to a file for easy reuse:</p>\n<pre><code>dataset = generate_dataset()\n\nwith open('dataset.json', 'w') as f:\n    json.dump(dataset, f, indent=2)</code></pre>\n<p>This creates a <code>dataset.json</code> file in your notebook directory containing all your test cases, ready to use for prompt evaluation in the next steps of your workflow.</p>\n</div>\n</div>\n<div>\n<h4 class=\"sj-text-downloads\"><span>Downloads</span></h4>\n<ul class=\"no-bullet\">\n<li>\n<a class=\"focus-link-v2\" href=\"https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic-poc/assets/1748559490/001_prompt_evals.ipynb\" target=\"_blank\">\n<i aria-hidden=\"true\" class=\"icon-attachment dark-bg-text\"></i><span>001_prompt_evals.ipynb</span>\n<span class=\"sr-only\">(opens in new tab)</span>\n</a>\n</li>\n</ul>\n</div>\n",
+  "videoIds": [
+    "botr_tSWqpAtH_Akyo8gQO_div",
+    "botr_tSWqpAtH_Akyo8gQO_div_jwpsrv",
+    "botr_tSWqpAtH_Akyo8gQO_div_gapro",
+    "botr_tSWqpAtH_Akyo8gQO_div_related"
+  ],
+  "duration": 284.7666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/ujKCArUW.srt",
+    "https://cdn.jwplayer.com/tracks/JX9UNjWd.srt",
+    "https://cdn.jwplayer.com/tracks/t3ndymRu.srt",
+    "https://cdn.jwplayer.com/tracks/OTO2IwIn.srt",
+    "https://cdn.jwplayer.com/tracks/22XHc6b0.srt",
+    "https://cdn.jwplayer.com/tracks/r2kwLJTk.srt",
+    "https://cdn.jwplayer.com/tracks/exErHiAL.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/JX9UNjWd.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

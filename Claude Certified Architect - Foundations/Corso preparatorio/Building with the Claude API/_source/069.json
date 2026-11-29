@@ -1,0 +1,63 @@
+{
+  "section": "Model Context Protocol",
+  "title": "Prompts in the client",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287786",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542819%2F09_-_010_-_Prompts_in_the_Client_17.1748542819284.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542819%2F09_-_010_-_Prompts_in_the_Client_11.1748542819808.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542820%2F09_-_010_-_Prompts_in_the_Client_15.1748542820224.jpg"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287786#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_xQu08m25_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Prompts in MCP define a set of user and assistant messages that can be used by the client. These prompts should be high quality, well-tested, and relevant to the overall purpose of the MCP server.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542819%2F09_-_010_-_Prompts_in_the_Client_17.1748542819284.jpg\"/>\n<h2>Implementing List Prompts</h2>\n<p>The first step is implementing the <code>list_prompts</code> method in your MCP client. This method retrieves all available prompts from the server:</p>\n<pre><code>async def list_prompts(self) -&gt; list[types.Prompt]:\n    result = await self.session().list_prompts()\n    return result.prompts</code></pre>\n<p>This simple implementation calls the session's <code>list_prompts</code> method and returns the prompts array from the result.</p>\n<h2>Getting Individual Prompts</h2>\n<p>The <code>get_prompt</code> method retrieves a specific prompt with arguments interpolated into it. When you request a prompt, you provide arguments that get passed to the prompt function as keyword arguments:</p>\n<pre><code>async def get_prompt(self, prompt_name, args: dict[str, str]):\n    result = await self.session().get_prompt(prompt_name, args)\n    return result.messages</code></pre>\n<p>The method returns the messages from the result, which form a conversation that can be fed directly into Claude.</p>\n<h2>How Prompt Arguments Work</h2>\n<p>When you define a prompt function on the server side, it can accept parameters. For example, a document formatting prompt might expect a <code>doc_id</code> parameter:</p>\n<pre><code>def format_document(doc_id: str):\n    # The doc_id gets interpolated into the prompt</code></pre>\n<p>When the client calls <code>get_prompt</code>, the arguments dictionary should contain the expected keys. The MCP server will pass these as keyword arguments to the prompt function, allowing dynamic content to be inserted into the prompt template.</p>\n<h2>Testing Prompts in the CLI</h2>\n<p>Once implemented, you can test prompts through the command-line interface. When you type a forward slash, available prompts appear as commands. Selecting a prompt may prompt you to choose from available options (like document IDs), and then the complete prompt gets sent to Claude.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542819%2F09_-_010_-_Prompts_in_the_Client_11.1748542819808.jpg\"/>\n<p>The workflow looks like this:</p>\n<ol>\n<li>User selects a prompt (like \"format\")</li>\n<li>System prompts for required arguments (like which document to format)</li>\n<li>The prompt gets sent to Claude with the interpolated values</li>\n<li>Claude can then use tools to fetch additional data and complete the task</li>\n</ol>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542820%2F09_-_010_-_Prompts_in_the_Client_15.1748542820224.jpg\"/>\n<h2>Prompt Best Practices</h2>\n<p>When creating prompts for your MCP server:</p>\n<ul>\n<li>Make them relevant to your server's purpose</li>\n<li>Test them thoroughly before deployment</li>\n<li>Use clear, specific instructions</li>\n<li>Design them to work well with your available tools</li>\n<li>Consider what arguments users will need to provide</li>\n</ul>\n<p>Prompts bridge the gap between predefined functionality and dynamic user needs, giving Claude structured starting points for complex tasks while maintaining flexibility through parameterization.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_xQu08m25_Akyo8gQO_div",
+    "botr_xQu08m25_Akyo8gQO_div_jwpsrv",
+    "botr_xQu08m25_Akyo8gQO_div_gapro",
+    "botr_xQu08m25_Akyo8gQO_div_related"
+  ],
+  "duration": 181.9666,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/7wxkjHQ5.srt",
+    "https://cdn.jwplayer.com/tracks/e1dAJMoL.srt",
+    "https://cdn.jwplayer.com/tracks/2seH2rQB.srt",
+    "https://cdn.jwplayer.com/tracks/WD8MDCya.srt",
+    "https://cdn.jwplayer.com/tracks/8f7oYe6R.srt",
+    "https://cdn.jwplayer.com/tracks/lsXmxdZ8.srt",
+    "https://cdn.jwplayer.com/tracks/zfzd4Hze.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/7wxkjHQ5.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}

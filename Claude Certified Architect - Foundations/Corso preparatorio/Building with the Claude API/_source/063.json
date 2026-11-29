@@ -1,0 +1,59 @@
+{
+  "section": "Model Context Protocol",
+  "title": "Defining tools with MCP",
+  "type": "icon-video",
+  "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287797",
+  "html": "\n<div class=\"course-fixed-content-video\">\n<div class=\"video-max\" style=\"max-width: 858px;\">\n</div>\n</div>\n",
+  "iframes": [],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542694%2F09_-_004_-_Defining_Tools_with_MCP_00.1748542693957.jpg"
+    },
+    {
+      "alt": "",
+      "src": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542694%2F09_-_004_-_Defining_Tools_with_MCP_05.1748542694369.jpg"
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287797#"
+    }
+  ],
+  "videos": [
+    {
+      "id": "botr_eLnsfV8v_Akyo8gQO_div"
+    }
+  ],
+  "summaryHtml": "\n<div>\n<h4 class=\"sj-text-details-pane-summary\"><span>Summary</span></h4>\n<div class=\"lesson-description-content\">\n<p>Building an MCP server becomes much simpler when you use the official Python SDK. Instead of manually writing complex JSON schemas for tools, the SDK handles all that complexity for you with decorators and type hints.</p>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542694%2F09_-_004_-_Defining_Tools_with_MCP_00.1748542693957.jpg\"/>\n<p>In this example, we're creating an MCP server that manages documents stored in memory. The server will provide two essential tools: one to read document contents and another to update them through find-and-replace operations.</p>\n<h2>Setting Up the MCP Server</h2>\n<p>The Python MCP SDK makes server creation incredibly straightforward. You can initialize a complete MCP server with just one line:</p>\n<pre><code>from mcp.server.fastmcp import FastMCP\n\nmcp = FastMCP(\"DocumentMCP\", log_level=\"ERROR\")</code></pre>\n<p>For this implementation, documents are stored in a simple Python dictionary where keys are document IDs and values contain the document content:</p>\n<pre><code>docs = {\n    \"deposition.md\": \"This deposition covers the testimony of Angela Smith, P.E.\",\n    \"report.pdf\": \"The report details the state of a 20m condenser tower.\",\n    \"financials.docx\": \"These financials outline the project's budget and expenditure\",\n    \"outlook.pdf\": \"This document presents the projected future performance of the\",\n    \"plan.md\": \"The plan outlines the steps for the project's implementation.\",\n    \"spec.txt\": \"These specifications define the technical requirements for the equipment\"\n}</code></pre>\n<h2>Tool Definition with Decorators</h2>\n<img src=\"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2Fa46l9irobhg0f5webscixp0bs%2Fpublic%2F1748542694%2F09_-_004_-_Defining_Tools_with_MCP_05.1748542694369.jpg\"/>\n<p>The SDK transforms tool creation from a verbose process into something clean and readable. Instead of writing lengthy JSON schemas, you use Python decorators and type hints.</p>\n<h2>Creating the Document Reader Tool</h2>\n<p>The first tool allows Claude to read any document by its ID. Here's the complete implementation:</p>\n<pre><code>@mcp.tool(\n    name=\"read_doc_contents\",\n    description=\"Read the contents of a document and return it as a string.\"\n)\ndef read_document(\n    doc_id: str = Field(description=\"Id of the document to read\")\n):\n    if doc_id not in docs:\n        raise ValueError(f\"Doc with id {doc_id} not found\")\n    \n    return docs[doc_id]</code></pre>\n<p>The <code>@mcp.tool</code> decorator automatically generates the JSON schema that Claude needs. The <code>Field</code> class from Pydantic provides parameter descriptions that help Claude understand what each argument expects.</p>\n<h2>Building the Document Editor Tool</h2>\n<p>The second tool performs simple find-and-replace operations on documents:</p>\n<pre><code>@mcp.tool(\n    name=\"edit_document\",\n    description=\"Edit a document by replacing a string in the documents content with a new string.\"\n)\ndef edit_document(\n    doc_id: str = Field(description=\"Id of the document that will be edited\"),\n    old_str: str = Field(description=\"The text to replace. Must match exactly, including whitespace.\"),\n    new_str: str = Field(description=\"The new text to insert in place of the old text.\")\n):\n    if doc_id not in docs:\n        raise ValueError(f\"Doc with id {doc_id} not found\")\n    \n    docs[doc_id] = docs[doc_id].replace(old_str, new_str)</code></pre>\n<p>This tool takes three parameters: the document ID, the text to find, and the replacement text. The implementation uses Python's built-in string <code>replace()</code> method for simplicity.</p>\n<h2>Error Handling</h2>\n<p>Both tools include basic error handling to manage cases where Claude requests a document that doesn't exist. When an invalid document ID is provided, the tools raise a <code>ValueError</code> with a descriptive message that Claude can understand and potentially act upon.</p>\n<h2>Key Benefits of the SDK Approach</h2>\n<ul>\n<li>Automatic JSON schema generation from Python type hints</li>\n<li>Clean, readable code that's easy to maintain</li>\n<li>Built-in parameter validation through Pydantic</li>\n<li>Reduced boilerplate compared to manual schema writing</li>\n<li>Type safety and IDE support for development</li>\n</ul>\n<p>The MCP Python SDK transforms what used to be a complex process of writing tool definitions into something that feels natural for Python developers. You focus on the business logic while the SDK handles the protocol details.</p>\n</div>\n</div>\n",
+  "videoIds": [
+    "botr_eLnsfV8v_Akyo8gQO_div",
+    "botr_eLnsfV8v_Akyo8gQO_div_jwpsrv",
+    "botr_eLnsfV8v_Akyo8gQO_div_gapro",
+    "botr_eLnsfV8v_Akyo8gQO_div_related"
+  ],
+  "duration": 423.5333,
+  "captionLabels": [
+    "Subtitle Settings",
+    "Off",
+    "English",
+    "French",
+    "German",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Spanish"
+  ],
+  "captionUrls": [
+    "https://cdn.jwplayer.com/tracks/FuXy0eJq.srt",
+    "https://cdn.jwplayer.com/tracks/yYEUYY8Z.srt",
+    "https://cdn.jwplayer.com/tracks/yInkO3SX.srt",
+    "https://cdn.jwplayer.com/tracks/svHMNe8K.srt",
+    "https://cdn.jwplayer.com/tracks/hksqVck0.srt",
+    "https://cdn.jwplayer.com/tracks/mYPqVs4X.srt",
+    "https://cdn.jwplayer.com/tracks/eArfceK0.srt"
+  ],
+  "englishCaptionUrl": "https://cdn.jwplayer.com/tracks/FuXy0eJq.srt",
+  "captionLanguage": "en (checked from subtitle text)"
+}
