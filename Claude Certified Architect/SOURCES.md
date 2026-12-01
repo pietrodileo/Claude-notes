@@ -8,12 +8,14 @@
 | --- | --- | --- |
 | Foundations technical courses | Original lessons, summaries, images, code, extraction metadata, and 241 archived caption files for 244 listed videos | [Eight thematic chapters](Foundations/Study%20guide/README.md), [285-entry curriculum map](Foundations/Study%20guide/COVERAGE.csv), and [source limitations](Foundations/Study%20guide/SOURCES.md) |
 | Foundations shared courses | Archived AI Fluency and Claude 101 material with their original attribution and separate extraction limits | [Foundations course index](Foundations/README.md) |
-| Professional V1 | User-supplied full-course transcript, approximately 35,504 words and 4,177 text-bearing segments | [16 concepts](Professional/01-guide.md), [timestamp map, metadata, corrections, and gaps](Professional/05-sources-and-gaps.md) |
+| Professional transcripts | V1 full-course transcript plus T2 user-supplied 18-lesson transcript and five practice sessions; T2 ends before the announced 50-question mock | [16 concepts](Professional/01-guide.md), [coverage, metadata limits, corrections, and gaps](Professional/05-sources-and-gaps.md) |
 | Separate playlist | Link only; list and transcripts not verified | Pending; excluded from processed coverage |
 
 Foundations source material and transcripts are linked from the [technical course index](Foundations/Corso%20preparatorio/README.md) and individual lessons. Original SRT files remain under the technical courses’ shared `_assets/caption/` directory. Integrated speech in a lesson is caption-derived text, not proof that the audio, slides, or demonstrations have been reviewed.
 
-## Professional transcript
+## Professional transcripts
+
+### V1 — full course by Vivek Amilkanthawar
 
 [Read the original supplied text](Professional/transcripts/V1-full-course.txt).
 
@@ -22,7 +24,15 @@ Foundations source material and transcripts are linked from the [technical cours
 - SHA-256: `e5278edcb4dafd4ea3dd69282dfdfa93cbda1d3b6ba1bae0ee4e735d8227d64e`.
 - Coverage: apparently complete spoken course, opening through conclusion; not checked against audio. First timestamp 00:01, last 168:33.
 - Origin: ASR suspected from errors, not independently established. The archived bytes are unchanged, including malformed timestamps and recognition errors.
-- Publication date remains secondary-source evidence; only the author’s primary repository confirms the video attribution. See the [detailed register](Professional/05-sources-and-gaps.md).
+- Publication date remains secondary-source evidence; only the author’s primary repository confirms the video attribution.
+
+### T2 — user-supplied video transcript
+
+[Read the archived supplied text](Professional/transcripts/T2-supplied-transcript.txt) · [YouTube source](https://www.youtube.com/watch?v=VIE3_TeG5dY&t=2097s).
+
+- Original filename: `transcript_1796115297554.txt`; 18,821 words; SHA-256: `e0157889bf0b6899af959dc97d231938b3efe1433c33d82aba119ae25e21c440`.
+- Coverage: 18 teaching segments and five practice sessions appear in the text; the 50-question mock announced at the end is absent. Audio was not checked.
+- Title, author, publication date, ASR origin, and timestamp alignment remain unverified. See the [detailed source register](Professional/05-sources-and-gaps.md).
 
 ## Known gaps
 
