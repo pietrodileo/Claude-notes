@@ -12,6 +12,8 @@ Materiale di studio per le certificazioni Claude, organizzato per percorso.
 
 Ogni certificazione ha una cartella dedicata con il proprio indice e i materiali di studio.
 
+The Architect track includes an [English Foundations study guide](Claude%20Certified%20Architect%20-%20Foundations/Study%20guide/README.md): concise thematic notes, architectural decisions, and self-assessment scenarios for experienced engineers.
+
 ## Strumenti condivisi
 
 - [Skill per generare diagrammi di studio](skills/claude-certifications-diagrams-generator/SKILL.md).
