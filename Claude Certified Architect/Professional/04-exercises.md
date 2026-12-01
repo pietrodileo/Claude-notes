@@ -171,3 +171,60 @@ C. Present public model benchmarks as proof of the contractual outcome.
 D. Double the agent count before clarifying requirements.
 
 **Answer B.** Connect a realistic commitment to evidence and responsibility. A promises an unproven property; C confuses benchmarks with the workload; D adds cost before discovery. Guide 1 and 15; D6.
+
+
+## 13 Validator-driven effort escalation
+
+A high-volume claims pipeline returns structured summaries. A cheap, low-effort pass is fast; a stronger pass costs more. A deterministic validator can verify every required field against the source claim, and it rejects uncertain or inconsistent cases. The team has not measured the low-effort cascade yet. Which experiment best tests whether it should replace a stronger single call?
+
+A. Accept every low-effort result that has valid JSON.
+
+B. Route validator rejects to a bounded higher-effort or human-review path, then compare total cost per accepted task, false accepts, quality, and tail latency against the stronger-call baseline.
+
+C. Assume the course’s reported 40% savings applies to this workload.
+
+D. Retry every output twice at low effort and stop when the model says it is confident.
+
+**Answer B.** The validator creates a possible escalation gate, but only measured false accepts and end-to-end economics justify it. A checks structure, not whether the content matches the source; C generalises one workload’s measurement; D risks loops and relies on uncalibrated confidence. Guide 4 and 10; D2/D4.
+
+## 14 Discovering tools without weakening authorization
+
+An assistant has 280 tools across 12 servers. Definitions consume a large portion of context, and several similar tools are selected incorrectly. The team uses a Claude API configuration that supports tool search. Which change best addresses the problem?
+
+A. Mark rarely used tools with `defer_loading: true`, add tool search, keep common tools readily available, and retain backend authorization on every call.
+
+B. Remove authentication from deferred tools because they are hidden until discovered.
+
+C. Send every tool definition in the active prompt and raise model effort.
+
+D. Give the model a shared administrator credential so a wrong selection cannot be denied.
+
+**Answer A.** Tool search reduces what is loaded into active model context; all definitions are still supplied to the API, and deferral does not enforce access. B confuses discovery with authorization; C preserves the context and choice overload; D broadens the impact of a wrong call. Test search recall and cache behavior on the deployed API. Guide 7–8; D3/D5.
+
+## 15 Reliability metrics and safe rollout
+
+An agent completes 80% of claims correctly per run. Customers may rely on it for several claims in sequence, so the team needs a measure of the chance that every one of three runs succeeds. A new version improves the offline mean by 2%, but has not seen live traffic. Which plan is strongest?
+
+A. Gate on `pass@3` alone, then switch all traffic at once.
+
+B. Measure `pass^3` across representative repeated trials, then use a shadow run or stable customer/case-level A/B assignment with a predefined primary outcome and latency, cost, and safety guardrails; ramp gradually.
+
+C. Use only one deterministic golden-set run because online outputs vary.
+
+D. Assign each individual request independently to a variant and compare whichever version has the higher mean after one day.
+
+**Answer B.** `pass^3` asks whether all three attempts succeed; `pass@3` asks whether at least one succeeds. Shadow testing limits exposure, while stable assignment avoids one case crossing variants. Predefined guardrails and gradual rollout make the comparison actionable. A measures the wrong reliability property and has no safe rollout; C misses stochastic variation; D risks contamination and arbitrary stopping. Statistical power and run duration still depend on traffic and expected effect. Guide 10 and 12; D4.
+
+## 16 Delegating a partner-owned task
+
+A repair-network partner operates its own scheduling agent. Harbor Line must ask it to negotiate appointment slots, wait for a long-running task, receive status, and hand the result back. Harbor Line does not own the partner’s scheduling tools. Which integration pattern is the closest fit?
+
+A. Expose every partner tool as a local MCP server and make Harbor Line’s model reproduce the negotiation.
+
+B. Use A2A task delegation: discover the partner through its Agent Card, authenticate to the advertised endpoint, track task status, and evaluate completion and failure handling.
+
+C. Call a fixed API endpoint once and treat the immediate response as the completed booking.
+
+D. Ask the model to navigate the partner’s website without a contract or authorization boundary.
+
+**Answer B.** The partner owns the whole asynchronous outcome, which is task-level delegation. MCP is suitable when the model needs to select individual reusable capabilities; a direct API is preferable for a known deterministic operation but does not, by itself, model the partner’s long-running task lifecycle. A adds an unnecessary tool mirror; C ignores asynchronous status; D has no reliable contract. A2A is a separate open protocol, so validate the partner’s version, authentication, and task semantics. Guide 7–8; D3/D5.
