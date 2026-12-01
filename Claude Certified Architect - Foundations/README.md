@@ -6,6 +6,12 @@ Materiale di preparazione per l’esame **Claude Certified Architect – Foundat
 
 [Percorso ufficiale su Anthropic Academy](https://anthropic-partners.skilljar.com/page/claude-certified-architect-foundations-prep-courses).
 
+## Guida di studio rapida
+
+[Apri gli appunti per concetti e decisioni architetturali](Guida%20di%20studio/README.md): otto capitoli in italiano per SWE e AI engineer, con spiegazioni accorpate fra corsi, trade-off, failure mode, matrice delle decisioni e 16 scenari di autoverifica. [Fonti e limiti](Guida%20di%20studio/FONTI.md) distinguono principi, dettagli di versione e applicazioni progettuali.
+
+La guida consolida i prerequisiti Foundations; non include ancora il materiale Professional. Le trascrizioni complete restano negli indici sottostanti.
+
 ## Corsi tecnici
 
 [Apri l’indice dei cinque corsi tecnici](Corso%20preparatorio/README.md): 285 voci nel programma, 244 lezioni video e 241 tracce inglesi integrate nel testo.

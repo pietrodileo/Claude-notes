@@ -4,6 +4,8 @@
 
 **5 corsi tecnici · 285 voci nel programma · 244 video · 241 tracce inglesi integrate**
 
+[Guida di studio rapida in italiano](../Guida%20di%20studio/README.md) · [Matrice delle decisioni](../Guida%20di%20studio/DECISIONI.md) · [Scenari di autoverifica](../Guida%20di%20studio/SCENARI.md)
+
 [Catalogo ufficiale Architect](https://anthropic-partners.skilljar.com/page/claude-certified-architect-foundations-prep-courses) · Acquisito il 29 novembre 2026.
 
 | Corso | Voci | Video | Sottotitoli integrati |
