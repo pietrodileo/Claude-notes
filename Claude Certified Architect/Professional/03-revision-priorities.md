@@ -6,17 +6,17 @@ For 6 December, the official reference weights are: D1 Solution Design & Archite
 
 ## Essential
 
-1. **Patterns and autonomy boundaries — guide 1–3.** D1 requires pattern selection, decomposition, and orchestration; these decisions shape everything else. Justify both an agent and a workflow, and identify evidence that would change the choice.
+1. **Patterns, decomposition, and durable orchestration — guide 1–3.** D1 requires pattern selection and orchestration; these choices shape the system. Justify an agent versus a workflow, split only independent work, and plan traceability, resume, budgets, and rollout for long-running runs.
 
-2. **Data access and tool authority — guide 7–8 and 13.** Central to D3/D5 and a prerequisite for integration. Distinguish authentication, authorisation, and discovery, and locate enforcement in the right backend.
+2. **Integration and identity boundaries — guide 7–8 and 13.** Central to D3/D5. Distinguish direct API, MCP tool discovery, and A2A task delegation; separate authentication, authorization, discovery, and backend enforcement. For remote MCP, verify protocol version, resource audience, and token handling.
 
-3. **RAG and index diagnosis — guide 9 and 11.** D3 requires chunking, indexing, and retrieval matched to data and queries. Distinguish missing evidence, stale chunks, broken semantic boundaries, and invalid aggregation over top-k results.
+3. **Retrieval and index diagnosis — guide 9 and 11.** D3 requires chunking, indexing, and retrieval matched to data. Distinguish missing evidence, stale chunks, metadata/access filters, broken boundaries, reranking limits, and invalid aggregation over top-k results. Treat study metrics as benchmark evidence, not answer-quality guarantees.
 
-4. **Release criteria — guide 10 and 12.** D4 requires datasets, metrics, mixed methodologies, and iterative improvement. Design a gate that does not sacrifice safety for better average accuracy.
+4. **Evaluation and controlled rollout — guide 10 and 12.** D4 requires representative datasets, mixed graders, and iterative improvement. Grade agent outcomes and trajectories; choose pass@k or pass^k according to the product reliability requirement; distinguish offline evals, shadow runs, and online A/B tests.
 
-5. **Context budgets and reuse — guide 4–6.** D2 and D3’s progressive-discovery objective. Distinguish window capacity, context quality, caching, and on-demand loading.
+5. **Context, effort, and progressive discovery — guide 4–7.** D2 and D3. Distinguish window capacity, context quality, caching, `effort`, validator-driven escalation, and on-demand tool loading. Use exact model names and limits only after checking current documentation.
 
-6. **Production observability and quality — guide 11.** Required by D3/D4 and necessary for regression detection. Choose stage-level signals, percentiles, and segments while retaining useful evidence without indiscriminate sensitive-data logging.
+6. **Production observability and operational cost — guide 11–12.** Required by D3/D4 and necessary for diagnosis. Trace each stage, segment quality, track cost per success, and distinguish retryable rate limits from spend caps; protect logged data.
 
 7. **Compliance and human review — guide 13–14.** D5 includes failure modes, controls, regulations, and ethics. Trace data flows and check feature eligibility; knowing acronyms is insufficient.
 
@@ -24,15 +24,15 @@ For 6 December, the official reference weights are: D1 Solution Design & Archite
 
 ## Further study
 
-1. **Evaluate retrieval separately from generation.** A technical dependency for diagnosis; the course recommends the principle without developing datasets or tooling. Describe one case where relevant evidence is not retrieved and another where it is retrieved but misinterpreted.
+1. **Evaluate retrieval separately from generation.** A technical dependency for diagnosis; the course gives a pipeline but no runnable eval. Cover evidence recall, metadata filters, reranking, citations, and a failure after successful retrieval. Do not treat Contextual Retrieval's benchmark deltas as guaranteed answer gains.
 
 2. **Index and context lifecycle.** Extends D2/D3: updates, deletions, embedding migrations, and tensions between shared context and isolation. The course does not provide a complete implementation.
 
-3. **Routing and cost per useful outcome.** D4: include errors, fallbacks, review, and retries in the cost. The cheapest model per token can create more rework.
+3. **Cost per accepted task and rate-limit recovery.** D4: include validator false accepts, escalation, review, and retries. Compare low-effort cascades with a single stronger model; treat a 429 according to its header and error code, not as a blanket retry signal.
 
 4. **Effective Claude Code configuration — guide 16.** D7 and an application of D5: managed controls, permission rules, and command-filter limitations. Prioritise according to your knowledge gap, not the 7% alone.
 
-5. **Integration authentication and platform compatibility.** The course leaves implementation details open: use documentation for the selected version and deployment. This is necessary for concrete system design; it is not an invented exam checklist.
+5. **Protocol, authentication, and platform compatibility.** Verify the selected MCP/A2A versions, OAuth resource audience, provider-specific feature support, and downstream authorization. Documentation claims do not replace a tested integration.
 
 ## Foundations refresher
 
@@ -55,4 +55,4 @@ These links point to verified repository indexes. Numbers identify lessons; they
 
 Identify the requested outcome and hard constraints first; then assess every alternative against all requirements. Do not automatically eliminate a larger model, verifier, or additional agent: ask what problem it solves and what evidence justifies it. For multiple-response items, select the stated number.
 
-The November guide specifies 63 items in 120 minutes: approximately 1 minute 54 seconds per item as an arithmetic average, not a mandated limit. The course’s two-pass strategy is the author’s suggestion. A score of 720 on a 100–1,000 scale does not mean 72% correct. Mock-test thresholds are not used as official predictors of passing.
+The November guide specifies 63 items in 120 minutes: approximately 1 minute 54 seconds per item as an arithmetic average, not a mandated limit. The courses’ pacing strategies and readiness thresholds are author suggestions. A score of 720 on a 100–1,000 scale does not mean 72% correct. Mock-test thresholds are not used as official predictors of passing. The separate Foundations D1 weight shown by some community references does not transfer to Professional D1.
