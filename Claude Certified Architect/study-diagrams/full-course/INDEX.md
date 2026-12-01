@@ -1,6 +1,6 @@
 # Claude Certified Architect — illustrated study cards
 
-**Prompt plan: 29 cards across Foundations and Professional. Images not generated yet.** The deck uses the Associate Foundations illustrated-card style and consolidates the current unified Architect study guide by concept.
+**Complete: all 29 study-card images are generated and visually checked.** The deck uses the Associate Foundations illustrated-card style and consolidates the current unified Architect study guide by concept.
 
 - [Visual specification](STYLE-GUIDE.md)
 - [Generation prompts and source maps](generation-prompts.md)
@@ -14,35 +14,35 @@ The deck has one system map, twelve concise Foundations prerequisite cards, and 
 
 | Page | Layer | Study card | Primary coverage | Status |
 | --- | --- | --- | --- | --- |
-| 01/29 | Map | Architecture decisions through a system lifecycle | D1–D7 | Prompt ready; image pending |
-| 02/29 | Foundations | API state, message blocks, and budgets | API, context, output | Prompt ready; image pending |
-| 03/29 | Foundations | Specify prompts and evaluate behavior | Prompting, datasets, graders | Prompt ready; image pending |
-| 04/29 | Foundations | Execute the complete tool loop | Tool schemas, dispatch, results, errors | Prompt ready; image pending |
-| 05/29 | Foundations | Build a retrieval pipeline | Full context, ingestion, chunking, indexes | Prompt ready; image pending |
-| 06/29 | Foundations | Retrieve and rank the right evidence | Semantic + lexical search, RRF, reranking | Prompt ready; image pending |
-| 07/29 | Foundations | Choose a workflow or agent pattern | Chaining, parallelization, routing, agent loop | Prompt ready; image pending |
-| 08/29 | Foundations | Understand MCP components and primitives | Host, client, server, tools, resources, prompts | Prompt ready; image pending |
-| 09/29 | Foundations | Choose models and extended thinking | Capability, quality, latency, cost | Prompt ready; image pending |
-| 10/29 | Foundations | Reuse stable prompt prefixes | Prompt caching mechanism and limits | Prompt ready; image pending |
-| 11/29 | Foundations | Handle multimodal files and code execution | Images, PDFs, citations, Files API, sandbox | Prompt ready; image pending |
-| 12/29 | Foundations | Adapt to cloud provider boundaries | Anthropic API, Vertex AI, Bedrock | Prompt ready; image pending |
-| 13/29 | Foundations | Separate Claude Code guidance and enforcement | `CLAUDE.md`, Skills, hooks, permissions, automation | Prompt ready; image pending |
-| 14/29 | Professional | Define value and hard constraints first | Guide §1 · D1 | Prompt ready; image pending |
-| 15/29 | Professional | Bound workflow and agent autonomy | Guide §2 · D1 | Prompt ready; image pending |
-| 16/29 | Professional | Split multi-agent work only when it pays | Guide §3 · D1 | Prompt ready; image pending |
-| 17/29 | Professional | Select models and enforce output contracts | Guide §4 · D2, D4 | Prompt ready; image pending |
-| 18/29 | Professional | Engineer context and disclose resources progressively | Guide §5 · D2, D3 | Prompt ready; image pending |
-| 19/29 | Professional | Make prompt caching economical | Guide §6 · D2, D4 | Prompt ready; image pending |
-| 20/29 | Professional | Choose API, MCP, or A2A task delegation | Guide §7 · D3 | Prompt ready; image pending |
-| 21/29 | Professional | Enforce identity and least privilege | Guide §8 · D3, D5 | Prompt ready; image pending |
-| 22/29 | Professional | Design retrieval around data and evidence | Guide §9 · D3 | Prompt ready; image pending |
-| 23/29 | Professional | Turn evaluations into release gates | Guide §10 · D4, D5 | Prompt ready; image pending |
-| 24/29 | Professional | Trace quality and diagnose failures | Guide §11 · D3, D4 | Prompt ready; image pending |
-| 25/29 | Professional | Prove optimization before rollout | Guide §12 · D4 | Prompt ready; image pending |
-| 26/29 | Professional | Contain injection and review high-impact actions | Guide §13 · D5 | Prompt ready; image pending |
-| 27/29 | Professional | Trace data boundaries and compliance scope | Guide §14 · D5 | Prompt ready; image pending |
-| 28/29 | Professional | Communicate SLAs, risks, and handoff evidence | Guide §15 · D6 | Prompt ready; image pending |
-| 29/29 | Professional | Configure Claude Code for teams | Guide §16 · D7, D5 | Prompt ready; image pending |
+| 01/29 | Map | Architecture decisions through a system lifecycle | D1–D7 | [View PNG](images/01-architect-study-map.png) · generated and visually checked |
+| 02/29 | Foundations | API state, message blocks, and budgets | API, context, output | [View PNG](images/02-foundations-api-state-and-budgets.png) · generated and visually checked |
+| 03/29 | Foundations | Specify prompts and evaluate behavior | Prompting, datasets, graders | [View PNG](images/03-foundations-prompting-and-evaluation.png) · generated and visually checked |
+| 04/29 | Foundations | Execute the complete tool loop | Tool schemas, dispatch, results, errors | [View PNG](images/04-foundations-tool-loop.png) · generated and visually checked |
+| 05/29 | Foundations | Build a retrieval pipeline | Full context, ingestion, chunking, indexes | [View PNG](images/05-foundations-rag-pipeline-and-chunking.png) · generated and visually checked |
+| 06/29 | Foundations | Retrieve and rank the right evidence | Semantic + lexical search, RRF, reranking | [View PNG](images/06-foundations-hybrid-retrieval-and-diagnosis.png) · generated and visually checked |
+| 07/29 | Foundations | Choose a workflow or agent pattern | Chaining, parallelization, routing, agent loop | [View PNG](images/07-foundations-workflows-and-agents.png) · generated and visually checked |
+| 08/29 | Foundations | Understand MCP components and primitives | Host, client, server, tools, resources, prompts | [View PNG](images/08-foundations-mcp-primitives.png) · generated and visually checked |
+| 09/29 | Foundations | Choose models and extended thinking | Capability, quality, latency, cost | [View PNG](images/09-foundations-models-and-thinking.png) · generated and visually checked |
+| 10/29 | Foundations | Reuse stable prompt prefixes | Prompt caching mechanism and limits | [View PNG](images/10-foundations-prompt-caching.png) · generated and visually checked |
+| 11/29 | Foundations | Handle multimodal files and code execution | Images, PDFs, citations, Files API, sandbox | [View PNG](images/11-foundations-multimodal-files-and-code.png) · generated and visually checked |
+| 12/29 | Foundations | Adapt to cloud provider boundaries | Anthropic API, Vertex AI, Bedrock | [View PNG](images/12-foundations-provider-boundaries.png) · generated and visually checked |
+| 13/29 | Foundations | Separate Claude Code guidance and enforcement | `CLAUDE.md`, Skills, hooks, permissions, automation | [View PNG](images/13-foundations-claude-code-controls.png) · generated and visually checked |
+| 14/29 | Professional | Define value and hard constraints first | Guide §1 · D1 | [View PNG](images/14-professional-requirements-and-value.png) · generated and visually checked |
+| 15/29 | Professional | Bound workflow and agent autonomy | Guide §2 · D1 | [View PNG](images/15-professional-workflow-agent-choice.png) · generated and visually checked |
+| 16/29 | Professional | Split multi-agent work only when it pays | Guide §3 · D1 | [View PNG](images/16-professional-multiagent-decomposition.png) · generated and visually checked |
+| 17/29 | Professional | Select models and enforce output contracts | Guide §4 · D2, D4 | [View PNG](images/17-professional-model-routing-output-contracts.png) · generated and visually checked |
+| 18/29 | Professional | Engineer context and disclose resources progressively | Guide §5 · D2, D3 | [View PNG](images/18-professional-context-engineering.png) · generated and visually checked |
+| 19/29 | Professional | Make prompt caching economical | Guide §6 · D2, D4 | [View PNG](images/19-professional-prompt-caching-economics.png) · generated and visually checked |
+| 20/29 | Professional | Choose API, MCP, or A2A task delegation | Guide §7 · D3 | [View PNG](images/20-professional-api-mcp-a2a-delegation.png) · generated and visually checked |
+| 21/29 | Professional | Enforce identity and least privilege | Guide §8 · D3, D5 | [View PNG](images/21-professional-identity-least-privilege.png) · generated and visually checked |
+| 22/29 | Professional | Design retrieval around data and evidence | Guide §9 · D3 | [View PNG](images/22-professional-rag-data-and-evidence.png) · generated and visually checked |
+| 23/29 | Professional | Turn evaluations into release gates | Guide §10 · D4, D5 | [View PNG](images/23-professional-evals-release-gates.png) · generated and visually checked |
+| 24/29 | Professional | Trace quality and diagnose failures | Guide §11 · D3, D4 | [View PNG](images/24-professional-observability-diagnosis.png) · generated and visually checked |
+| 25/29 | Professional | Prove optimization before rollout | Guide §12 · D4 | [View PNG](images/25-professional-optimization-experiments.png) · generated and visually checked |
+| 26/29 | Professional | Contain injection and review high-impact actions | Guide §13 · D5 | [View PNG](images/26-professional-safety-human-review.png) · generated and visually checked |
+| 27/29 | Professional | Trace data boundaries and compliance scope | Guide §14 · D5 | [View PNG](images/27-professional-compliance-data-boundaries.png) · generated and visually checked |
+| 28/29 | Professional | Communicate SLAs, risks, and handoff evidence | Guide §15 · D6 | [View PNG](images/28-professional-slas-handoff.png) · generated and visually checked |
+| 29/29 | Professional | Configure Claude Code for teams | Guide §16 · D7, D5 | [View PNG](images/29-professional-claude-code-teams.png) · generated and visually checked |
 
 ## Coverage against the official Professional blueprint
 
