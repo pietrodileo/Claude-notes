@@ -34,6 +34,7 @@ Each row names one study topic. The Foundations link is the prerequisite explana
 
 ## Complete chapter indexes
 
+- [Illustrated study cards](study-diagrams/full-course/INDEX.md) — 29-card prompt plan in the Associate Foundations visual style; image generation pending.
 - [Foundations: eight chapters, coverage, and 16 scenarios](Foundations/Study%20guide/README.md)
 - [Professional: 16 concepts, priorities, and 16 scenarios](Professional/README.md)
 - [One decision matrix across both layers](DECISIONS.md)
