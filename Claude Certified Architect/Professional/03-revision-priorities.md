@@ -1,5 +1,7 @@
 # Prioritised revision
 
+[← Architect guide](../README.md) · [Professional index](README.md) · [Decision matrix](../DECISIONS.md) · [Sources](../SOURCES.md)
+
 For 6 December, the official reference weights are: D1 Solution Design & Architecture 17%; D2 Claude Models, Prompting & Context Engineering 13%; D3 Integration 19%; D4 Evaluation, Testing & Optimization 16%; D5 Governance, Safety & Risk Management 14%; D6 Stakeholder Communication & Lifecycle Management 14%; D7 Developer Productivity & Operational Enablement 7%. These are domain weights, not probabilities for individual topics. Source: [November 2026 Exam Guide](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946331/Claude_Certified_Architect_-_Professional_Exam_Guide.pdf), section 6.
 
 ## Essential
@@ -47,7 +49,7 @@ These links point to verified repository indexes. Numbers identify lessons; they
 | Patterns | API 076–082 | Avoid confusing call count with autonomy |
 | Claude Code | CLAUDE.md, Permission Modes, Hooks | Distinguish guidance, configuration, and runtime |
 
-[Building with the Claude API index](https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect%20-%20Foundations/Corso%20preparatorio/Building%20with%20the%20Claude%20API/README.md) · [MCP index](https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect%20-%20Foundations/Corso%20preparatorio/Introduction%20to%20Model%20Context%20Protocol/README.md) · [Claude Code in Action index](https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect%20-%20Foundations/Corso%20preparatorio/Claude%20Code%20in%20Action/README.md).
+[Building with the Claude API index](../Foundations/Corso%20preparatorio/Building%20with%20the%20Claude%20API/README.md) · [MCP index](../Foundations/Corso%20preparatorio/Introduction%20to%20Model%20Context%20Protocol/README.md) · [Claude Code in Action index](../Foundations/Corso%20preparatorio/Claude%20Code%20in%20Action/README.md).
 
 ## Exercise method
 

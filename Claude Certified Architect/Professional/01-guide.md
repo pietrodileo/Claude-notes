@@ -1,5 +1,7 @@
 # Thematic study guide
 
+[← Architect guide](../README.md) · [Professional index](README.md) · [Decision matrix](../DECISIONS.md) · [Sources](../SOURCES.md)
+
 Preparation for Claude Certified Architect – Professional on 6 December 2026. English edition dated 1 December 2026, based on the supplied transcript of Vivek Amilkanthawar’s full course. The reference syllabus is Exam Guide v1.1 effective November 2026; the 7 December revision is excluded from the mapping.
 
 **Attribution.** Unlabelled paragraphs summarise the course. **Clarification** corrects or qualifies a course claim; **Additional explanation** identifies reasoning or design choices added here. V1 references use timestamps from the attachment and links to the video: they were checked against the text, not audiovisual playback. D1–D7 identify official domains, not invented objective numbers.
@@ -16,6 +18,8 @@ Complete the architecture with four stages: input → processing → output → 
 
 **Sources:** V1 [12:41](https://www.youtube.com/watch?v=YjjeATv2Edc&t=761), [20:54](https://www.youtube.com/watch?v=YjjeATv2Edc&t=1254), [108:44](https://www.youtube.com/watch?v=YjjeATv2Edc&t=6524), [148:20](https://www.youtube.com/watch?v=YjjeATv2Edc&t=8900). Domains D1 and D6.
 
+**Foundations refresher:** [Workflows and agents: how much autonomy is useful?](../Foundations/Study%20guide/05-workflows-agents.md).
+
 ## 2 Augmented LLMs workflows and agents
 
 An **augmented LLM** is a model with retrieval, tools, or memory. A **workflow** defines execution paths in code; an **agent** lets the model dynamically choose its process and tools based on intermediate results. These patterns compose: a workflow can contain a bounded agentic step.
@@ -30,6 +34,8 @@ Decomposition makes subtasks independently verifiable through clear contracts. F
 
 **Connections:** Foundations API lessons 076–082 on agents and workflows. **Sources:** V1 [09:22](https://www.youtube.com/watch?v=YjjeATv2Edc&t=562), [12:06](https://www.youtube.com/watch?v=YjjeATv2Edc&t=726), [14:23](https://www.youtube.com/watch?v=YjjeATv2Edc&t=863). D1.
 
+**Foundations refresher:** [Workflows and agents: how much autonomy is useful?](../Foundations/Study%20guide/05-workflows-agents.md).
+
 ## 3 When to split work across agents
 
 **Mechanism.** A subagent works with its own context window, assignment, and tools, then returns a result to the coordinator. Isolation reduces interference between investigations; parallel execution explores independent directions. The benefit must outweigh delegation and synthesis costs.
@@ -42,6 +48,8 @@ Split work when sufficiently valuable, independent subproblems exist. Avoid spli
 
 **Connections:** depends on decomposition and context management; requires evaluations of the overall outcome. **Sources:** V1 [18:28](https://www.youtube.com/watch?v=YjjeATv2Edc&t=1108), [19:24](https://www.youtube.com/watch?v=YjjeATv2Edc&t=1164), [21:43](https://www.youtube.com/watch?v=YjjeATv2Edc&t=1303). D1.
 
+**Foundations refresher:** [API, context, and structured output](../Foundations/Study%20guide/01-api-context-output.md) · [Workflows and agents: how much autonomy is useful?](../Foundations/Study%20guide/05-workflows-agents.md).
+
 ## 4 Model selection prompting and output format
 
 Model selection balances capability, latency, and cost on your workload. Start with an inexpensive model and move up until it meets requirements, or establish a reference with a capable model and optimise downward. Let the evaluation set decide. A router makes sense when distinct request classes genuinely need different models; it is unnecessary when one inexpensive model meets all requirements.
@@ -53,6 +61,8 @@ The course recommends stable system-prompt templates, few-shot examples that dem
 **Original example.** An extractor always returns a valid object containing `currency` and `amount`. The schema does not prove that the currency matches the invoice: compare values with evidence and validate business rules before issuing a payment.
 
 **Connections:** Foundations API 013, 016–021, 025–028, and 051. **Sources:** V1 [26:26](https://www.youtube.com/watch?v=YjjeATv2Edc&t=1586), [28:16](https://www.youtube.com/watch?v=YjjeATv2Edc&t=1696), [30:08](https://www.youtube.com/watch?v=YjjeATv2Edc&t=1808). D2 and D4.
+
+**Foundations refresher:** [API, context, and structured output](../Foundations/Study%20guide/01-api-context-output.md) · [Prompt engineering and evaluation](../Foundations/Study%20guide/02-prompt-evaluation.md) · [Models, caching, thinking, documents, and cloud](../Foundations/Study%20guide/07-performance-cloud.md).
 
 ## 5 Context engineering and progressive disclosure
 
@@ -68,6 +78,8 @@ Context contains instructions, data, history, and tool results. All compete for 
 
 **Sources:** V1 [31:15](https://www.youtube.com/watch?v=YjjeATv2Edc&t=1875), [32:06](https://www.youtube.com/watch?v=YjjeATv2Edc&t=1926), [127:55](https://www.youtube.com/watch?v=YjjeATv2Edc&t=7675). D2 and D3.
 
+**Foundations refresher:** [API, context, and structured output](../Foundations/Study%20guide/01-api-context-output.md) · [Claude Code: context, enforcement, and automation](../Foundations/Study%20guide/08-claude-code.md).
+
 ## 6 Prompt caching
 
 **Key idea.** Reuse processing of a stable prefix; this is not response caching. Keep variable blocks after reusable content.
@@ -80,6 +92,8 @@ Context contains instructions, data, history, and tool results. All compete for 
 
 **Connections:** Foundations API 055–057. **Sources:** V1 [29:03](https://www.youtube.com/watch?v=YjjeATv2Edc&t=1743), [82:39](https://www.youtube.com/watch?v=YjjeATv2Edc&t=4959). D2 and D4.
 
+**Foundations refresher:** [Models, caching, thinking, documents, and cloud](../Foundations/Study%20guide/07-performance-cloud.md).
+
 ## 7 APIs MCP and delegation to other agents
 
 **Architectural decision.** Direct API/CLI calls suit specific integrations already known to your code. MCP standardises exposure and discovery of tools and data between applications and servers. Agent-to-agent delegation assigns a task to an executor with its own context and behaviour, rather than invoking only a function.
@@ -91,6 +105,8 @@ A single lookup does not automatically require an MCP server. Several clients re
 **Additional explanation.** Discovery and authorisation are separate controls: excluding a tool from the prompt does not make its backend inaccessible. Authenticate the principal and authorise the action and resource on every call. Specify tool inputs, outputs, and errors clearly enough for the model to recover appropriately; define timeouts and bounded retries. Adopting MCP alone does not solve access control.
 
 **Connections:** Foundations API 031–039 and 060–070; Introduction to Model Context Protocol course. **Sources:** V1 [35:50](https://www.youtube.com/watch?v=YjjeATv2Edc&t=2150), [38:21](https://www.youtube.com/watch?v=YjjeATv2Edc&t=2301), [39:56](https://www.youtube.com/watch?v=YjjeATv2Edc&t=2396). D3.
+
+**Foundations refresher:** [Tool use: contract, execution, and errors](../Foundations/Study%20guide/03-tool-use.md) · [MCP: integration, primitives, and responsibilities](../Foundations/Study%20guide/06-mcp.md).
 
 ## 8 Least privilege identity and authorised actions
 
@@ -105,6 +121,8 @@ For a refund, the LLM’s decision is a proposal. The service verifies amount, c
 **Trade-offs.** Controls can block legitimate work; distinguish transient errors, authorisation denials, and requests needing human intervention. Do not grant broad privileges merely to eliminate errors.
 
 **Sources:** V1 [36:20](https://www.youtube.com/watch?v=YjjeATv2Edc&t=2180), [37:09](https://www.youtube.com/watch?v=YjjeATv2Edc&t=2229), [41:37](https://www.youtube.com/watch?v=YjjeATv2Edc&t=2497), [133:59](https://www.youtube.com/watch?v=YjjeATv2Edc&t=8039). D3 and D5.
+
+**Foundations refresher:** [Tool use: contract, execution, and errors](../Foundations/Study%20guide/03-tool-use.md) · [MCP: integration, primitives, and responsibilities](../Foundations/Study%20guide/06-mcp.md).
 
 ## 9 RAG structured data and full context
 
@@ -122,6 +140,8 @@ RAG retrieves evidence at request time and passes it to the model. Separate inge
 
 **Connections:** Foundations API 044–050. **Sources:** V1 [46:26](https://www.youtube.com/watch?v=YjjeATv2Edc&t=2786), [48:23](https://www.youtube.com/watch?v=YjjeATv2Edc&t=2903), [49:32](https://www.youtube.com/watch?v=YjjeATv2Edc&t=2972), [52:16](https://www.youtube.com/watch?v=YjjeATv2Edc&t=3136), [53:28](https://www.youtube.com/watch?v=YjjeATv2Edc&t=3208). D3.
 
+**Foundations refresher:** [RAG, hybrid search, and context quality](../Foundations/Study%20guide/04-rag-search.md).
+
 ## 10 Evals as release criteria
 
 **Key idea.** Define correctness before optimising. A golden set contains realistic inputs and expected answers or explicit criteria, including incidents, edge cases, adversarial inputs, and cases requiring abstention. The course suggests starting with a small set of real cases; that number does not establish production coverage.
@@ -135,6 +155,8 @@ Measure accuracy, latency, cost, safety, and security separately. An accurate an
 **Architectural decision.** Prompts, models, and context affect behaviour: a candidate configuration must pass predefined thresholds and regression checks before release. **Clarification:** the gate reduces measured risk; it does not prove the absence of errors on unseen inputs.
 
 **Connections:** Foundations API 016–022. **Sources:** V1 [68:12](https://www.youtube.com/watch?v=YjjeATv2Edc&t=4092), [68:56](https://www.youtube.com/watch?v=YjjeATv2Edc&t=4136), [69:52](https://www.youtube.com/watch?v=YjjeATv2Edc&t=4192), [70:45](https://www.youtube.com/watch?v=YjjeATv2Edc&t=4245), [73:26](https://www.youtube.com/watch?v=YjjeATv2Edc&t=4406). D4 and D5.
+
+**Foundations refresher:** [Prompt engineering and evaluation](../Foundations/Study%20guide/02-prompt-evaluation.md).
 
 ## 11 Observability and diagnosis
 
@@ -150,6 +172,8 @@ The course’s diagnostic tree asks: what changed? What does the symptom correla
 
 **Sources:** V1 [58:19](https://www.youtube.com/watch?v=YjjeATv2Edc&t=3499), [59:44](https://www.youtube.com/watch?v=YjjeATv2Edc&t=3584), [61:07](https://www.youtube.com/watch?v=YjjeATv2Edc&t=3667), [80:02](https://www.youtube.com/watch?v=YjjeATv2Edc&t=4802), [136:46](https://www.youtube.com/watch?v=YjjeATv2Edc&t=8206). D3 and D4.
 
+**Foundations refresher:** [Prompt engineering and evaluation](../Foundations/Study%20guide/02-prompt-evaluation.md) · [RAG, hybrid search, and context quality](../Foundations/Study%20guide/04-rag-search.md).
+
 ## 12 Optimisation and experimental comparison
 
 Establish a baseline and objectives, then change one component to understand its effect. The course calls comparing old and new configurations on the same golden set “A/B testing.” **Methodological clarification:** that is a controlled offline comparison; an online A/B test assigns comparable traffic to variants and measures real outcomes. These checks answer different questions and may both be necessary.
@@ -164,6 +188,8 @@ Streaming reduces the wait for initial tokens, not necessarily completion time. 
 
 **Sources:** V1 [61:36](https://www.youtube.com/watch?v=YjjeATv2Edc&t=3696), [76:37](https://www.youtube.com/watch?v=YjjeATv2Edc&t=4597), [77:31](https://www.youtube.com/watch?v=YjjeATv2Edc&t=4651), [82:27](https://www.youtube.com/watch?v=YjjeATv2Edc&t=4947). D4.
 
+**Foundations refresher:** [Prompt engineering and evaluation](../Foundations/Study%20guide/02-prompt-evaluation.md) · [Models, caching, thinking, documents, and cloud](../Foundations/Study%20guide/07-performance-cloud.md).
+
 ## 13 Safety prompt injection and human review
 
 The course distinguishes hallucination, prompt injection, tool misuse, context poisoning, and drift. Mitigations operate at input, action, and output layers: request screening; least-privilege tools with execution controls; and answer validation before use.
@@ -177,6 +203,8 @@ The course distinguishes hallucination, prompt injection, tool misuse, context p
 **Additional explanation.** Approval must bind to the exact action: principal, recipient, currency, and amount. A subsequent change needs revalidation. Self-reported confidence is not a sufficiently calibrated estimate to decide alone when a control can be skipped.
 
 **Sources:** V1 [88:16](https://www.youtube.com/watch?v=YjjeATv2Edc&t=5296), [89:33](https://www.youtube.com/watch?v=YjjeATv2Edc&t=5373), [90:28](https://www.youtube.com/watch?v=YjjeATv2Edc&t=5428), [91:03](https://www.youtube.com/watch?v=YjjeATv2Edc&t=5463), [92:17](https://www.youtube.com/watch?v=YjjeATv2Edc&t=5537). D5.
+
+**Foundations refresher:** [Tool use: contract, execution, and errors](../Foundations/Study%20guide/03-tool-use.md) · [Claude Code: context, enforcement, and automation](../Foundations/Study%20guide/08-claude-code.md).
 
 ## 14 Compliance and data boundaries
 
@@ -193,6 +221,8 @@ Before choosing products or citing certifications, map data creation, transfer, 
 Bias and fairness require disaggregated results for relevant groups; a good average is insufficient. Transparency includes making AI use and service limitations understandable.
 
 **Sources:** V1 [99:35](https://www.youtube.com/watch?v=YjjeATv2Edc&t=5975), [100:13](https://www.youtube.com/watch?v=YjjeATv2Edc&t=6013), [101:57](https://www.youtube.com/watch?v=YjjeATv2Edc&t=6117), [102:35](https://www.youtube.com/watch?v=YjjeATv2Edc&t=6155). D5.
+
+**Foundations refresher:** [Models, caching, thinking, documents, and cloud](../Foundations/Study%20guide/07-performance-cloud.md).
 
 ## 15 SLAs decisions and handoff
 
@@ -217,3 +247,6 @@ Handoff transfers architecture and rationale, evaluations and golden sets, failu
 **Clarification.** A command-text deny rule is not a complete boundary against every route to the same effect. **Additional explanation:** combine configuration, sandboxing, absence of write credentials, and database permissions. Verify that the actual tool and runtime load the intended controls: a local rule does not automatically protect other executors.
 
 **Connections:** Foundations Claude Code in Action lessons on CLAUDE.md, Permission Modes, and Hooks. **Sources:** V1 [119:48](https://www.youtube.com/watch?v=YjjeATv2Edc&t=7188), [120:41](https://www.youtube.com/watch?v=YjjeATv2Edc&t=7241), [121:53](https://www.youtube.com/watch?v=YjjeATv2Edc&t=7313), [154:22](https://www.youtube.com/watch?v=YjjeATv2Edc&t=9262). D7 and D5.
+
+**Foundations refresher:** [Claude Code: context, enforcement, and automation](../Foundations/Study%20guide/08-claude-code.md).
+

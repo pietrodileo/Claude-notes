@@ -1,5 +1,7 @@
 # Original scenario exercises
 
+[← Architect guide](../README.md) · [Professional index](README.md) · [Decision matrix](../DECISIONS.md) · [Sources](../SOURCES.md)
+
 Written for this guide. These are not real exam questions or a calibrated simulation of exam difficulty. Numerical values are scenario assumptions. Explain your choice before reading the answer.
 
 ## 1 Auditing a workflow

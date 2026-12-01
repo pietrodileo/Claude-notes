@@ -1,5 +1,7 @@
 # Sources and gaps register
 
+[← Architect guide](../README.md) · [Professional index](README.md) · [Decision matrix](../DECISIONS.md) · [Sources](../SOURCES.md)
+
 ## First edition status
 
 V1 establishes the guide’s foundation: 16 consolidated concepts, a decision matrix, revision priorities, and 12 original exercises. Repeated cases from later episodes are integrated into the relevant concepts. Future videos will update these sections; a video description without a transcript will not count as a processed source.
@@ -13,7 +15,7 @@ V1 establishes the guide’s foundation: 16 consolidated concepts, a decision ma
 | Author | Vivek Amilkanthawar, confirmed by the [course repository](https://github.com/vivek081166/ccarp-study-kit/blob/main/README.md), which links the same video |
 | Publication | 29 July 2026 according to the [indexed NatokHD mirror](https://natokhd.com/video/ccar-p-full-course-all-16-episodes-in-one-video-free/YjjeATv2Edc). Not verified directly on YouTube |
 | Duration | The mirror lists 2:48:39; the transcript ends at 168:33, or 2:48:33 |
-| Transcript actually processed | User attachment CCAR-P Full Course All 16 Episodes in One Video _Free_.txt; 35,504 words and 4,177 text-bearing segments |
+| Transcript actually processed | [Archived user attachment](transcripts/V1-full-course.txt); original filename CCAR-P Full Course All 16 Episodes in One Video _Free_.txt; 35,504 words and 4,177 text-bearing segments |
 | Coverage | Apparently complete spoken content: opening, 16 blocks, and conclusion are present. Not validated against audio; extraction omissions cannot be ruled out |
 | Caption origin | Not declared in the file. Errors are consistent with automatic ASR, but automatic origin is unverified |
 | Timestamps | Checked against the attachment; YouTube navigation links are constructed from those timestamps. Playback not verified |
