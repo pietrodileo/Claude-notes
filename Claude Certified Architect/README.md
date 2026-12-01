@@ -10,7 +10,7 @@ For the **6 December 2026 Professional exam**, use **Exam Guide v1.1 effective N
 
 1. Open the [decision matrix](DECISIONS.md) and explain the choice, an alternative, and the condition that would change your decision.
 2. Use the topic map below to repair specific gaps. Skip the Foundations explanation when you can already justify its mechanism and limits.
-3. Answer the [16 Foundations scenarios](Foundations/Study%20guide/SCENARIOS.md), then the [12 Professional scenarios](Professional/04-exercises.md), before reading their solutions. These are original preparation exercises.
+3. Answer the [16 Foundations scenarios](Foundations/Study%20guide/SCENARIOS.md), then the [16 Professional scenarios](Professional/04-exercises.md), before reading their solutions. These are original preparation exercises.
 4. Follow the [prioritised Professional revision](Professional/03-revision-priorities.md); use the [Foundations refresher priorities](Foundations/Study%20guide/README.md#priorities-for-an-experienced-swe--ai-engineer) only where needed.
 
 ## Topic map
@@ -35,7 +35,7 @@ Each row names one study topic. The Foundations link is the prerequisite explana
 ## Complete chapter indexes
 
 - [Foundations: eight chapters, coverage, and 16 scenarios](Foundations/Study%20guide/README.md)
-- [Professional: 16 concepts, priorities, and 12 scenarios](Professional/README.md)
+- [Professional: 16 concepts, priorities, and 16 scenarios](Professional/README.md)
 - [One decision matrix across both layers](DECISIONS.md)
 - [Source register, transcript locations, and known gaps](SOURCES.md)
 
@@ -47,4 +47,4 @@ For current product behaviour, follow the version-qualified official references 
 
 ## Pending playlist
 
-The separate [YouTube playlist](https://www.youtube.com/playlist?list=PLPsBalbS2-zs) has **not** been transcribed or integrated. The supplied full-course transcript is a different processed source. Playlist discovery, metadata verification, and transcription remain future work; no missing video content has been reconstructed.
+The separate [YouTube playlist](https://www.youtube.com/playlist?list=PLPsBalbS2-zs) has **not** been transcribed or integrated. The Professional guide now uses two supplied transcript files; the second video’s title, author, date, and timestamps remain unverified. Playlist discovery, metadata verification, and transcription remain future work; no missing video content has been reconstructed.
