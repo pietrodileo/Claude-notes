@@ -22,6 +22,9 @@ Complete the architecture with four stages: input → processing → output → 
 
 **Foundations refresher:** [Workflows and agents: how much autonomy is useful?](../Foundations/Study%20guide/05-workflows-agents.md).
 
+**Illustrated study card — Define value and hard constraints first.**
+
+![Professional card 14: Define value and hard constraints first](../study-diagrams/full-course/images/14-professional-requirements-and-value.png)
 ## 2 Augmented LLMs workflows and agents
 
 An **augmented LLM** is a model with retrieval, tools, or memory. A **workflow** defines execution paths in code; an **agent** lets the model dynamically choose its process and tools based on intermediate results. These patterns compose: a workflow can contain a bounded agentic step.
@@ -38,6 +41,9 @@ Decomposition makes subtasks independently verifiable through clear contracts. F
 
 **Foundations refresher:** [Workflows and agents: how much autonomy is useful?](../Foundations/Study%20guide/05-workflows-agents.md).
 
+**Illustrated study card — Bound workflow and agent autonomy.**
+
+![Professional card 15: Bound workflow and agent autonomy](../study-diagrams/full-course/images/15-professional-workflow-agent-choice.png)
 ## 3 When to split work across agents
 
 **Mechanism.** A subagent works with its own context window, assignment, and tools, then returns a result to the coordinator. Isolation reduces interference between investigations; parallel execution explores independent directions. The benefit must outweigh delegation and synthesis costs.
@@ -54,6 +60,9 @@ Split work when sufficiently valuable, independent subproblems exist. Avoid spli
 
 **Foundations refresher:** [API, context, and structured output](../Foundations/Study%20guide/01-api-context-output.md) · [Workflows and agents: how much autonomy is useful?](../Foundations/Study%20guide/05-workflows-agents.md).
 
+**Illustrated study card — Split multi-agent work only when it pays.**
+
+![Professional card 16: Split multi-agent work only when it pays](../study-diagrams/full-course/images/16-professional-multiagent-decomposition.png)
 ## 4 Model selection prompting and output format
 
 Model selection balances capability, latency, and cost on your workload. Start with an inexpensive model and move up until it meets requirements, or establish a reference with a capable model and optimise downward. Let the evaluation set decide. A router makes sense when distinct request classes genuinely need different models; it is unnecessary when one inexpensive model meets all requirements.
@@ -74,6 +83,9 @@ The course recommends stable system-prompt templates, few-shot examples that dem
 
 **Foundations refresher:** [API, context, and structured output](../Foundations/Study%20guide/01-api-context-output.md) · [Prompt engineering and evaluation](../Foundations/Study%20guide/02-prompt-evaluation.md) · [Models, caching, thinking, documents, and cloud](../Foundations/Study%20guide/07-performance-cloud.md).
 
+**Illustrated study card — Select models and enforce output contracts.**
+
+![Professional card 17: Select models and enforce output contracts](../study-diagrams/full-course/images/17-professional-model-routing-output-contracts.png)
 ## 5 Context engineering and progressive disclosure
 
 Context contains instructions, data, history, and tool results. All compete for space and attention; degradation can begin before the context-window limit. Sessions that worsen with length suggest context overload, but do not by themselves prove a model regression.
@@ -90,6 +102,9 @@ Context contains instructions, data, history, and tool results. All compete for 
 
 **Foundations refresher:** [API, context, and structured output](../Foundations/Study%20guide/01-api-context-output.md) · [Claude Code: context, enforcement, and automation](../Foundations/Study%20guide/08-claude-code.md).
 
+**Illustrated study card — Engineer context and disclose resources progressively.**
+
+![Professional card 18: Engineer context and disclose resources progressively](../study-diagrams/full-course/images/18-professional-context-engineering.png)
 ## 6 Prompt caching
 
 **Key idea.** Reuse processing of a stable prefix; this is not response caching. Keep variable blocks after reusable content.
@@ -104,6 +119,9 @@ Context contains instructions, data, history, and tool results. All compete for 
 
 **Foundations refresher:** [Models, caching, thinking, documents, and cloud](../Foundations/Study%20guide/07-performance-cloud.md).
 
+**Illustrated study card — Make prompt caching economical.**
+
+![Professional card 19: Make prompt caching economical](../study-diagrams/full-course/images/19-professional-prompt-caching-economics.png)
 ## 7 APIs MCP and delegation to other agents
 
 **Architectural decision.** Call a direct API from application code when a step must happen deterministically after validation (for example, submitting an approved payment). A CLI fits an agent runtime that has a shell and an established command-line interface. Use MCP when a model should choose among reusable tools, resources, or prompts exposed to one or more hosts. Use agent-to-agent delegation when another agent owns a whole outcome or long-running task; A2A is an open protocol with Agent Cards and task-level interactions, not an Anthropic-specific API.
@@ -120,6 +138,9 @@ A single lookup does not automatically require an MCP server. Several clients re
 
 **Foundations refresher:** [Tool use: contract, execution, and errors](../Foundations/Study%20guide/03-tool-use.md) · [MCP: integration, primitives, and responsibilities](../Foundations/Study%20guide/06-mcp.md).
 
+**Illustrated study card — Choose API, MCP, or A2A task delegation.**
+
+![Professional card 20: Choose API, MCP, or A2A task delegation](../study-diagrams/full-course/images/20-professional-api-mcp-a2a-delegation.png)
 ## 8 Least privilege identity and authorised actions
 
 Read the tool list as a set of powers. If an assistant reads tickets and drafts replies, remove tools for refunds and account deletion. Logging and confirmations do not justify unnecessary privileges. If an action is genuinely required, retain it behind controls proportionate to its risk.
@@ -138,6 +159,9 @@ For a refund, the LLM’s decision is a proposal. The service verifies amount, c
 
 **Foundations refresher:** [Tool use: contract, execution, and errors](../Foundations/Study%20guide/03-tool-use.md) · [MCP: integration, primitives, and responsibilities](../Foundations/Study%20guide/06-mcp.md).
 
+**Illustrated study card — Enforce identity and least privilege.**
+
+![Professional card 21: Enforce identity and least privilege](../study-diagrams/full-course/images/21-professional-identity-least-privilege.png)
 ## 9 RAG structured data and full context
 
 RAG retrieves evidence at request time and passes it to the model. Separate ingestion from the query path: generation quality depends both on what was indexed and what was retrieved.
@@ -158,6 +182,9 @@ RAG retrieves evidence at request time and passes it to the model. Separate inge
 
 **Foundations refresher:** [RAG, hybrid search, and context quality](../Foundations/Study%20guide/04-rag-search.md).
 
+**Illustrated study card — Design retrieval around data and evidence.**
+
+![Professional card 22: Design retrieval around data and evidence](../study-diagrams/full-course/images/22-professional-rag-data-and-evidence.png)
 ## 10 Evals as release criteria
 
 **Key idea.** Define correctness before optimising. A golden set contains realistic inputs and expected answers or explicit criteria, including incidents, edge cases, adversarial inputs, and cases requiring abstention. The course suggests starting with a small set of real cases; that number does not establish production coverage.
@@ -176,6 +203,9 @@ For agents, grade both the user-visible outcome and the trajectory/tool calls: a
 
 **Foundations refresher:** [Prompt engineering and evaluation](../Foundations/Study%20guide/02-prompt-evaluation.md).
 
+**Illustrated study card — Turn evaluations into release gates.**
+
+![Professional card 23: Turn evaluations into release gates](../study-diagrams/full-course/images/23-professional-evals-release-gates.png)
 ## 11 Observability and diagnosis
 
 HTTP 200 can contain a false answer. Infrastructure health does not measure AI quality. Use end-to-end traces with stage timing, retrieval and tool metrics, rubric-based output sampling, and usage measurement.
@@ -192,6 +222,9 @@ The course’s diagnostic tree asks: what changed? What does the symptom correla
 
 **Foundations refresher:** [Prompt engineering and evaluation](../Foundations/Study%20guide/02-prompt-evaluation.md) · [RAG, hybrid search, and context quality](../Foundations/Study%20guide/04-rag-search.md).
 
+**Illustrated study card — Trace quality and diagnose failures.**
+
+![Professional card 24: Trace quality and diagnose failures](../study-diagrams/full-course/images/24-professional-observability-diagnosis.png)
 ## 12 Optimisation and experimental comparison
 
 Establish a baseline and objectives, then change one component to understand its effect. The course calls comparing old and new configurations on the same golden set “A/B testing.” **Methodological clarification:** that is a controlled offline comparison; an online A/B test assigns comparable traffic to variants and measures real outcomes. These checks answer different questions and may both be necessary.
@@ -212,6 +245,9 @@ Streaming reduces the wait for initial tokens, not necessarily completion time. 
 
 **Foundations refresher:** [Prompt engineering and evaluation](../Foundations/Study%20guide/02-prompt-evaluation.md) · [Models, caching, thinking, documents, and cloud](../Foundations/Study%20guide/07-performance-cloud.md).
 
+**Illustrated study card — Prove optimization before rollout.**
+
+![Professional card 25: Prove optimization before rollout](../study-diagrams/full-course/images/25-professional-optimization-experiments.png)
 ## 13 Safety prompt injection and human review
 
 The course distinguishes hallucination, prompt injection, tool misuse, context poisoning, and drift. Mitigations operate at input, action, and output layers: request screening; least-privilege tools with execution controls; and answer validation before use.
@@ -228,6 +264,9 @@ The course distinguishes hallucination, prompt injection, tool misuse, context p
 
 **Foundations refresher:** [Tool use: contract, execution, and errors](../Foundations/Study%20guide/03-tool-use.md) · [Claude Code: context, enforcement, and automation](../Foundations/Study%20guide/08-claude-code.md).
 
+**Illustrated study card — Contain injection and review high-impact actions.**
+
+![Professional card 26: Contain injection and review high-impact actions](../study-diagrams/full-course/images/26-professional-safety-human-review.png)
 ## 14 Compliance and data boundaries
 
 Before choosing products or citing certifications, map data creation, transfer, storage, and access. Include the model, retrieval, external tools, and logs. The course uses GDPR to highlight minimisation, erasure, and processing constraints; HIPAA for PHI and BAAs; and FedRAMP for the service’s authorised boundary.
@@ -246,6 +285,9 @@ Bias and fairness require disaggregated results for relevant groups; a good aver
 
 **Foundations refresher:** [Models, caching, thinking, documents, and cloud](../Foundations/Study%20guide/07-performance-cloud.md).
 
+**Illustrated study card — Trace data boundaries and compliance scope.**
+
+![Professional card 27: Trace data boundaries and compliance scope](../study-diagrams/full-course/images/27-professional-compliance-data-boundaries.png)
 ## 15 SLAs decisions and handoff
 
 Present a decision with its benefit, cost, and objective. “This model reduces cost and latency, with a measured accuracy loss and fallback for critical cases” enables comparison; “it is technically correct” leaves the trade-off implicit.
@@ -260,6 +302,9 @@ Handoff transfers the architecture and rationale, evaluations and thresholds, fa
 
 **Sources:** V1 [109:46](https://www.youtube.com/watch?v=YjjeATv2Edc&t=6586), [111:15](https://www.youtube.com/watch?v=YjjeATv2Edc&t=6675), [114:04](https://www.youtube.com/watch?v=YjjeATv2Edc&t=6844), [115:31](https://www.youtube.com/watch?v=YjjeATv2Edc&t=6931); T2 L16–L17 (no timecodes). D6.
 
+**Illustrated study card — Communicate SLAs, risks, and handoff evidence.**
+
+![Professional card 28: Communicate SLAs, risks, and handoff evidence](../study-diagrams/full-course/images/28-professional-slas-handoff.png)
 ## 16 Claude Code for teams
 
 **Key idea.** Instructions and controls serve different purposes. `CLAUDE.md` communicates project conventions and commands; settings, permissions, and hooks control runtime execution. “Do not touch production” is not a substitute for access control.
@@ -276,3 +321,6 @@ For repeatable team work, invoke Claude Code in CI/non-interactive workflows or 
 
 **Foundations refresher:** [Claude Code: context, enforcement, and automation](../Foundations/Study%20guide/08-claude-code.md).
 
+**Illustrated study card — Configure Claude Code for teams.**
+
+![Professional card 29: Configure Claude Code for teams](../study-diagrams/full-course/images/29-professional-claude-code-teams.png)
