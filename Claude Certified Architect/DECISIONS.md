@@ -1,8 +1,8 @@
 # Architect decision matrix
 
-[← Architect guide](README.md) · [Foundations exercises](Foundations/Study%20guide/SCENARIOS.md) · [Professional exercises](Professional/04-exercises.md)
+[← Architect guide](README.md) · [Study path](STUDY-PATH.md) · [Foundations exercises](Foundations/Study%20guide/SCENARIOS.md) · [Professional exercises](Professional/04-exercises.md)
 
-Start with the scenario and all hard constraints. **F** links explain prerequisite mechanics; **P** links add architecture, operational constraints, or version clarifications. Shared choices are consolidated here; different failure modes remain separate even when they use the same component. Read the linked conditions before applying a row.
+Use this matrix during consolidation, after the [step-by-step study path](STUDY-PATH.md). For each row, start with the scenario and hard constraints. **F** links explain prerequisite mechanics; **P** links add architecture, operational constraints, or version clarifications. Shared choices are consolidated here; distinct failure modes remain separate even when they use the same component.
 
 | Scenario / requirement | Candidate choice | Rationale | Trade-off / verification | Notes |
 | --- | --- | --- | --- | --- |
