@@ -1,6 +1,6 @@
 # Claude Certified Architect — illustrated study cards
 
-[Open the visual gallery to preview or download all 29 cards](GALLERY.md).
+[Open the visual gallery to preview or download all 29 cards](GALLERY.md) · [Follow the step-by-step study path](../../STUDY-PATH.md).
 
 **Complete: all 29 study-card images are generated and visually checked.** The deck uses the Associate Foundations illustrated-card style and consolidates the current unified Architect study guide by concept.
 
@@ -12,7 +12,7 @@
 
 ## Scope and order
 
-The deck has one system map, twelve concise Foundations prerequisite cards, and sixteen deeper Professional decision cards. Foundations cards explain the mechanism; related Professional cards add system-level selection criteria, controls, trade-offs, and operational failure modes. A small amount of terminology repeats so each image can be studied on its own; explanations are not duplicated wholesale.
+The deck has one system map, twelve concise Foundations prerequisite cards, and sixteen deeper Professional decision cards. Its image order is for browsing by layer; follow the [study path](../../STUDY-PATH.md) for the learning and practice sequence. Foundations cards explain the mechanism; related Professional cards add system-level selection criteria, controls, trade-offs, and operational failure modes. A small amount of terminology repeats so each image can be studied on its own; explanations are not duplicated wholesale.
 
 | Page | Layer | Study card | Primary coverage | Status |
 | --- | --- | --- | --- | --- |
