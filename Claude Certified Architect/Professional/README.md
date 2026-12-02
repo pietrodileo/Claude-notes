@@ -4,6 +4,8 @@
 
 English preparation for **6 December 2026**, mapped to **Exam Guide v1.1 effective November 2026**. The revision effective 7 December is excluded.
 
+Follow the [canonical step-by-step study path](../STUDY-PATH.md). This page is a material index: read the thematic guide in sections 1–16 order, then use the matrix and exercises; the priorities page ranks review but does not define a separate chapter sequence.
+
 | Material | Purpose |
 | --- | --- |
 | [Thematic guide](01-guide.md) | 16 concepts: mechanisms, decisions, alternatives, constraints, and failure modes |
