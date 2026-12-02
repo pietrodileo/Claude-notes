@@ -4,6 +4,11 @@
 
 [← Guide](README.md) · [Next: prompts and evaluation →](02-prompt-evaluation.md)
 
+
+**Illustrated study card:**
+
+![Foundations study card 02: API state, message blocks, and budgets](../../study-diagrams/full-course/images/02-foundations-api-state-and-budgets.png)
+
 ## The contract that matters
 
 The Messages API is stateless with respect to the conversation: usable context is the context included in the request. Your application stores the history and builds the context to send. This is not a statement about service data retention, nor does it mean every Claude product has the same session model.
