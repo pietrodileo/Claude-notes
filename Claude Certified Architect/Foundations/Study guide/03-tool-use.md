@@ -4,6 +4,11 @@
 
 [← Guide](README.md) · [Next: RAG →](04-rag-search.md)
 
+
+**Illustrated study card:**
+
+![Foundations study card 04: Execute the complete tool loop](../../study-diagrams/full-course/images/04-foundations-tool-loop.png)
+
 ## The model proposes; the runtime executes
 
 A tool extends the model with current data, calculations, or actions. For a **client tool**, Claude produces the name and arguments; your code executes the function. Declaring a tool does not execute anything by itself.
