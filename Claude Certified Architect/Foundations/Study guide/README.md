@@ -30,13 +30,13 @@ Read a chapter, close it, and answer its checkpoint question. If you can explain
 
 **Quick refresher:** tokenization, chat interfaces, creating keys, notebook setup, and product overviews. Skip these tutorials if you already understand their principles. Recheck numerical product limits against the version you use.
 
-These priorities reflect technical dependencies and your experience; **they are not official exam weights**. Prep courses are not an exam blueprint. These chapters establish the prerequisite layer; use the [shared topic index](../../README.md#topic-map) to continue into the Professional material without rereading fundamentals.
+These priorities reflect technical dependencies and your experience; **they are not official exam weights**. Prep courses are not an exam blueprint. These chapters establish the prerequisite layer; use the [shared topic index](../../README.md#topic-map) to continue into the Professional material without rereading fundamentals. Use these priorities during the Foundations check in the [canonical study path](../../STUDY-PATH.md), rather than as another sequence.
 
-## Three review paths
+## Place in the full study path
 
-- **Already familiar with the APIs:** start with the [scenarios](SCENARIOS.md), then read the chapters behind any mistakes.
-- **Building agents but consolidating Anthropic specifics:** follow 1 → 3 → 6 → 8, then evaluation and retrieval.
-- **Reading everything:** follow the table, then work through the decision matrix and scenarios without consulting the solutions.
+Follow the [canonical step-by-step route](../../STUDY-PATH.md). This guide is the prerequisite reference for that route, not a competing schedule: use the chapter table above to repair mechanisms that are still unclear. If several are unfamiliar, read chapters 1–8 in order; otherwise skip to the linked Foundations refreshers in the Professional guide.
+
+The Foundation scenarios are optional checks for prerequisite understanding. They are original exercises, not exam questions.
 
 ## Editorial conventions
 
