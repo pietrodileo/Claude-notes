@@ -4,6 +4,8 @@
 
 For 6 December, the official reference weights are: D1 Solution Design & Architecture 17%; D2 Claude Models, Prompting & Context Engineering 13%; D3 Integration 19%; D4 Evaluation, Testing & Optimization 16%; D5 Governance, Safety & Risk Management 14%; D6 Stakeholder Communication & Lifecycle Management 14%; D7 Developer Productivity & Operational Enablement 7%. These are domain weights, not probabilities for individual topics. Source: [November 2026 Exam Guide](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946331/Claude_Certified_Architect_-_Professional_Exam_Guide.pdf), section 6.
 
+This page is a prioritisation aid, not the reading sequence. Follow the [canonical study path](../STUDY-PATH.md) for order; use **Essential** to rank review and **Further study** to target remaining dependencies.
+
 ## Essential
 
 1. **Patterns, decomposition, and durable orchestration — guide 1–3.** D1 requires pattern selection and orchestration; these choices shape the system. Justify an agent versus a workflow, split only independent work, and plan traceability, resume, budgets, and rollout for long-running runs.
