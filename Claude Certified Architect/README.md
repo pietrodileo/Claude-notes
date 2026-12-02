@@ -6,11 +6,15 @@ One English study guide for experienced software and AI engineers: Foundations s
 
 Browse or download [all 29 illustrated study cards](study-diagrams/full-course/GALLERY.md), or open the [card index and coverage map](study-diagrams/full-course/INDEX.md).
 
+Download the updated Foundations handbooks with the Architect learning-path and Professional-course supplement: [English PDF](output/pdf/Architect-Foundations-Study-Handbook-updated.pdf) and [Italian PDF](output/pdf/Architect-Foundations-Study-Handbook-IT-aggiornato.pdf).
+
 For the **6 December 2026 Professional exam**, use **Exam Guide v1.1 effective November 2026**. The revision effective 7 December is excluded. Foundations preparation courses are prerequisites, not evidence of Professional exam weights; see the [verified blueprint and priority list](Professional/03-revision-priorities.md).
 
 ## Start here
 
 Follow the [recommended study path](STUDY-PATH.md); it is the single step-by-step order for the material. In brief: confirm scope and priorities → check Foundations gaps → read Professional sections 1–16 → consolidate with the decision matrix → practise scenarios and repair misses.
+
+For the separate Anthropic Partner Network [Claude Architect learning path](LEARNING-PATH-CATALOG.md), see its course map and extraction gaps. Several courses overlap with this exam material, while others are distinct prerequisites or optional courses.
 
 Use the topic map below as a cross-reference between prerequisite mechanics and Professional decisions, not as a second reading order.
 
@@ -38,9 +42,11 @@ Each row names one study topic. The Foundations link is the prerequisite explana
 - [Step-by-step study path](STUDY-PATH.md) — the recommended learning and practice order.
 - [Illustrated study-card gallery](study-diagrams/full-course/GALLERY.md) — preview and download all 29 generated cards; [card index and blueprint coverage](study-diagrams/full-course/INDEX.md), visual specification, and source maps.
 - [Foundations: eight chapters, coverage, and 16 scenarios](Foundations/Study%20guide/README.md)
-- [Professional: 16 concepts, priorities, and 16 scenarios](Professional/README.md)
+- [Professional: 16 concepts, priorities, 16 scenarios, and official Skilljar lesson notes](Professional/README.md)
 - [One decision matrix across both layers](DECISIONS.md)
 - [Source register, transcript locations, and known gaps](SOURCES.md)
+- [Official Claude Architect path: course map and extraction gaps](LEARNING-PATH-CATALOG.md)
+- [Official Claude Architect path: paraphrased lesson notes](LEARNING-PATH-COURSE-NOTES.md)
 
 ## Reading conventions
 

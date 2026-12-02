@@ -6,6 +6,25 @@ This is the single recommended sequence for the current unified guide. It is des
 
 > **Scope:** this path covers the material currently integrated in this repository. The separate Professional YouTube playlist has not yet been transcribed; see [sources and gaps](SOURCES.md).
 
+## Add the official Claude Architect learning path
+
+The [Anthropic Partner Network Claude Architect learning path](LEARNING-PATH-CATALOG.md) is a complementary course sequence of about nine hours. It prepares learners to qualify an opportunity, design a Claude architecture, and explain the choices. It is useful preparation, but it is not the Professional exam blueprint. Use the linked [course map](LEARNING-PATH-CATALOG.md) and [paraphrased lesson notes](LEARNING-PATH-COURSE-NOTES.md) to review its coverage and open items.
+
+| Sequence | Course | Material and review status |
+| --- | --- | --- |
+| Core | [AI Capabilities and Limitations](LEARNING-PATH-COURSE-NOTES.md#ai-capabilities-and-limitations) | Reviewed through *Next Steps*; interactive activities and quiz remain open. |
+| Core | [AI Fluency for Builders](LEARNING-PATH-COURSE-NOTES.md#ai-fluency-for-builders) | Nine instructional lessons reviewed; quiz remains open. |
+| Core | [Claude Platform and Model Foundations](https://anthropic-partners.skilljar.com/path/claude-architect/claude-platform-model-foundations) | A similarly named archive exists; equivalence with the live path course is unverified. |
+| Role | [Claude Platform 101](LEARNING-PATH-COURSE-NOTES.md#claude-platform-101) | All 13 instructional lessons reviewed; quiz remains open. |
+| Role | [Claude Code 101](LEARNING-PATH-COURSE-NOTES.md#claude-code-101) | First 7 of 12 instructional lessons reviewed; finish `CLAUDE.md`, subagents, Skills, MCP, and hooks. |
+| Role | [Introduction to Model Context Protocol](https://anthropic-partners.skilljar.com/path/claude-architect/introduction-to-model-context-protocol) | An archive exists; equivalence with the live path course is unverified. |
+| Role | [Introduction to subagents](LEARNING-PATH-COURSE-NOTES.md#introduction-to-subagents) | All four instructional lessons reviewed. |
+| Role | [Product Foundations](LEARNING-PATH-COURSE-NOTES.md#product-foundations) | All three lessons reviewed; scenario remains open. |
+| Role | [Deployment Architecture](LEARNING-PATH-COURSE-NOTES.md#deployment-architecture) | All five lessons reviewed; simulations remain open. |
+| Role | [Delivery Methodology](LEARNING-PATH-COURSE-NOTES.md#delivery-methodology) | All seven lessons reviewed; practice scenarios remain open. |
+
+Treat the course status as a coverage ledger, not proof of completion in Skilljar. Review the [official Professional course notes](Professional/07-official-course-notes.md) alongside the Professional guide: they summarize five modules, while the guide gives the exam-oriented 16-section sequence. Quizzes and interactive activities are not included in the exported notes.
+
 ## Use the same review loop for every topic
 
 Read the Professional section and its embedded study card. Before moving on, close the notes and explain:
