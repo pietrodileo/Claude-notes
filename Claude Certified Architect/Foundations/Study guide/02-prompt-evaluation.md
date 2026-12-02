@@ -4,6 +4,11 @@
 
 [← Guide](README.md) · [Next: tool use →](03-tool-use.md)
 
+
+**Illustrated study card:**
+
+![Foundations study card 03: Specify prompts and evaluate behavior](../../study-diagrams/full-course/images/03-foundations-prompting-and-evaluation.png)
+
 ## A prompt is a measurable specification
 
 A good prompt makes the **task, input, constraints, output, and edge-case behavior** explicit. For an engineer, the objective is to reduce the interpretations consistent with the instructions.
