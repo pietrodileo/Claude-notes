@@ -1,8 +1,8 @@
 # Architect illustrated study-card gallery
 
-[← Architect guide](../../README.md) · [Card index and blueprint coverage](INDEX.md) · [Visual specification](STYLE-GUIDE.md)
+[← Architect guide](../../README.md) · [Step-by-step study path](../../STUDY-PATH.md) · [Card index and blueprint coverage](INDEX.md) · [Visual specification](STYLE-GUIDE.md)
 
-All 29 cards are embedded below. Expand a card to preview it; use **Open or download the full-size PNG** to view or save the original image.
+All 29 cards are embedded below. Expand a card to preview it; use **Open or download the full-size PNG** to view or save the original image. The gallery is a visual reference, not a separate study order; use the [step-by-step path](../../STUDY-PATH.md) to move through the material.
 
 <details>
 <summary><strong>01/29 · Map</strong> — Architecture decisions through a system lifecycle</summary>
