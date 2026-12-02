@@ -4,6 +4,11 @@
 
 [← Guide](README.md) · [Next: MCP →](06-mcp.md)
 
+
+**Illustrated study card:**
+
+![Foundations study card 07: Choose a workflow or agent pattern](../../study-diagrams/full-course/images/07-foundations-workflows-and-agents.png)
+
 ## The distinction is control over the path
 
 In a **workflow**, the application determines the execution path. It can include LLM decisions, branches, and loops; it need not be linear. In an **agent**, the model dynamically chooses how to use tools to pursue a goal.
