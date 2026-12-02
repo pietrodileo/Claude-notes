@@ -4,6 +4,11 @@
 
 [← Guide](README.md) · [Decision matrix →](DECISIONS.md)
 
+
+**Illustrated study card:**
+
+![Foundations study card 13: Separate Claude Code guidance and enforcement](../../study-diagrams/full-course/images/13-foundations-claude-code-controls.png)
+
 ## Four components, four different jobs
 
 | Component | Purpose | Example | Limitation |
