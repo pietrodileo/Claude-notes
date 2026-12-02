@@ -4,6 +4,8 @@
 
 One English study guide for experienced software and AI engineers: Foundations supplies the mechanisms; Professional adds architectural choices, operational constraints, and system-design reasoning. Use the topic map to read both layers in context instead of repeating whole courses. The original source lessons and transcripts are archived alongside the guide.
 
+Browse or download [all 29 illustrated study cards](study-diagrams/full-course/GALLERY.md), or open the [card index and coverage map](study-diagrams/full-course/INDEX.md).
+
 For the **6 December 2026 Professional exam**, use **Exam Guide v1.1 effective November 2026**. The revision effective 7 December is excluded. Foundations preparation courses are prerequisites, not evidence of Professional exam weights; see the [verified blueprint and priority list](Professional/03-revision-priorities.md).
 
 ## Start here
@@ -34,7 +36,7 @@ Each row names one study topic. The Foundations link is the prerequisite explana
 
 ## Complete chapter indexes
 
-- [Illustrated study cards](study-diagrams/full-course/INDEX.md) — 29 generated and visually checked cards in the Associate Foundations visual style; prompts and source maps included.
+- [Illustrated study-card gallery](study-diagrams/full-course/GALLERY.md) — preview and download all 29 generated cards; [card index and blueprint coverage](study-diagrams/full-course/INDEX.md), visual specification, and source maps.
 - [Foundations: eight chapters, coverage, and 16 scenarios](Foundations/Study%20guide/README.md)
 - [Professional: 16 concepts, priorities, and 16 scenarios](Professional/README.md)
 - [One decision matrix across both layers](DECISIONS.md)
