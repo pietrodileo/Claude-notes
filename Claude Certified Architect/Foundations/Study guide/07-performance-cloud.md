@@ -4,6 +4,17 @@
 
 [← Guide](README.md) · [Next: Claude Code →](08-claude-code.md)
 
+
+**Illustrated study cards:**
+
+![Foundations study card 09: Choose models and extended thinking](../../study-diagrams/full-course/images/09-foundations-models-and-thinking.png)
+
+![Foundations study card 10: Reuse stable prompt prefixes](../../study-diagrams/full-course/images/10-foundations-prompt-caching.png)
+
+![Foundations study card 11: Handle multimodal files and code execution](../../study-diagrams/full-course/images/11-foundations-multimodal-files-and-code.png)
+
+![Foundations study card 12: Adapt to cloud provider boundaries](../../study-diagrams/full-course/images/12-foundations-provider-boundaries.png)
+
 ## Choose the model for the task
 
 The courses position Opus for capability and complex tasks, Sonnet for balance and coding, and Haiku for speed and cost. This is family-level orientation, not a permanent specification: thinking availability, limits, and performance require a specific model ID and version.
