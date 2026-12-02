@@ -8,6 +8,8 @@ Browse or download [all 29 illustrated study cards](study-diagrams/full-course/G
 
 Download the updated Foundations handbooks with the Architect learning-path and Professional-course supplement: [English PDF](output/pdf/Architect-Foundations-Study-Handbook-updated.pdf) and [Italian PDF](output/pdf/Architect-Foundations-Study-Handbook-IT-aggiornato.pdf).
 
+The Italian handbook also has an [editable Markdown source](handbooks/Architect-Foundations-Study-Handbook-IT.md) and a [PDF build script](handbooks/build_handbook_it.py).
+
 For the **6 December 2026 Professional exam**, use **Exam Guide v1.1 effective November 2026**. The revision effective 7 December is excluded. Foundations preparation courses are prerequisites, not evidence of Professional exam weights; see the [verified blueprint and priority list](Professional/03-revision-priorities.md).
 
 ## Start here
