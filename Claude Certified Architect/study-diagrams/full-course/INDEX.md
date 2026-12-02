@@ -1,5 +1,7 @@
 # Claude Certified Architect — illustrated study cards
 
+[Open the visual gallery to preview or download all 29 cards](GALLERY.md).
+
 **Complete: all 29 study-card images are generated and visually checked.** The deck uses the Associate Foundations illustrated-card style and consolidates the current unified Architect study guide by concept.
 
 - [Visual specification](STYLE-GUIDE.md)
