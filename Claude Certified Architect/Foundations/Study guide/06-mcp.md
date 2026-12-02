@@ -4,6 +4,11 @@
 
 [← Guide](README.md) · [Next: performance and cloud →](07-performance-cloud.md)
 
+
+**Illustrated study card:**
+
+![Foundations study card 08: Understand MCP components and primitives](../../study-diagrams/full-course/images/08-foundations-mcp-primitives.png)
+
 ## MCP and tool use complement one another
 
 Tool calling describes how a model requests an operation and receives the result. **Model Context Protocol** standardizes how applications discover and use capabilities exposed by servers: tools, resources, and prompts. It is not a model, a vector database, or a replacement for orchestration.
