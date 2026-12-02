@@ -10,10 +10,9 @@ For the **6 December 2026 Professional exam**, use **Exam Guide v1.1 effective N
 
 ## Start here
 
-1. Open the [decision matrix](DECISIONS.md) and explain the choice, an alternative, and the condition that would change your decision.
-2. Use the topic map below to repair specific gaps. Skip the Foundations explanation when you can already justify its mechanism and limits.
-3. Answer the [16 Foundations scenarios](Foundations/Study%20guide/SCENARIOS.md), then the [16 Professional scenarios](Professional/04-exercises.md), before reading their solutions. These are original preparation exercises.
-4. Follow the [prioritised Professional revision](Professional/03-revision-priorities.md); use the [Foundations refresher priorities](Foundations/Study%20guide/README.md#priorities-for-an-experienced-swe--ai-engineer) only where needed.
+Follow the [recommended study path](STUDY-PATH.md); it is the single step-by-step order for the material. In brief: confirm scope and priorities → check Foundations gaps → read Professional sections 1–16 → consolidate with the decision matrix → practise scenarios and repair misses.
+
+Use the topic map below as a cross-reference between prerequisite mechanics and Professional decisions, not as a second reading order.
 
 ## Topic map
 
@@ -36,6 +35,7 @@ Each row names one study topic. The Foundations link is the prerequisite explana
 
 ## Complete chapter indexes
 
+- [Step-by-step study path](STUDY-PATH.md) — the recommended learning and practice order.
 - [Illustrated study-card gallery](study-diagrams/full-course/GALLERY.md) — preview and download all 29 generated cards; [card index and blueprint coverage](study-diagrams/full-course/INDEX.md), visual specification, and source maps.
 - [Foundations: eight chapters, coverage, and 16 scenarios](Foundations/Study%20guide/README.md)
 - [Professional: 16 concepts, priorities, and 16 scenarios](Professional/README.md)
