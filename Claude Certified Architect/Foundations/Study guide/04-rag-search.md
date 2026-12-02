@@ -4,6 +4,13 @@
 
 [← Guide](README.md) · [Next: workflows and agents →](05-workflows-agents.md)
 
+
+**Illustrated study cards:**
+
+![Foundations study card 05: Build a retrieval pipeline](../../study-diagrams/full-course/images/05-foundations-rag-pipeline-and-chunking.png)
+
+![Foundations study card 06: Retrieve and rank the right evidence](../../study-diagrams/full-course/images/06-foundations-hybrid-retrieval-and-diagnosis.png)
+
 ## The first choice: full documents or retrieval?
 
 If a few documents fit in context at an acceptable cost, passing them in full is a simple baseline: it introduces no selection errors. RAG becomes useful for large collections, documents exceeding the context window, or reducing per-request context. It adds ingestion, indexing, and another failure mode: the answer may fail because the required evidence was never retrieved.
