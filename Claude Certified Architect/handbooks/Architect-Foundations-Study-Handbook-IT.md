@@ -14,771 +14,3033 @@ I capitoli rielaborano la guida Foundations del repository. Gli esempi svolti e 
 
 # 1. API, contesto e output strutturato
 
-## Come funziona lo scambio con l'API
+FOUNDATIONS / CONCETTO CHIAVE
 
-La Messages API non conserva autonomamente lo stato della conversazione: il modello può usare soltanto il contesto incluso nella richiesta. Spetta all'applicazione salvare la cronologia e scegliere quali informazioni reinviare. Questo riguarda il funzionamento della conversazione, non i tempi di conservazione dei dati da parte del servizio. Inoltre, i diversi prodotti Claude possono gestire le sessioni in modi differenti.
+## 01 API, contesto e output strutturato
 
-In una tipica applicazione web, il percorso è: client, backend dell'applicazione, provider, backend e infine client. Le credenziali del provider devono restare nel backend, che applica l'autenticazione dell'utente, i controlli di accesso e i limiti di spesa. La chiave API segreta dell'applicazione non deve arrivare al browser.
+## Capitolo sostitutivo del manuale Foundations
 
-Una richiesta indica il modello nel campo `model`, passa i messaggi in `messages` e imposta con `max_tokens` il limite massimo di generazione. Le istruzioni generali vanno in `system`. La risposta contiene il contenuto generato, i dati di utilizzo e il motivo per cui la generazione si è fermata. Il campo `content` è una sequenza di blocchi: può includere testo, chiamate a strumenti, blocchi di ragionamento e risultati di strumenti eseguiti dal provider.
+Versione di studio aggiornata al 3 dicembre 2026. Destinata a un Software/AI Engineer che conosce REST, database e Python, ma vuole capire come progettare un’applicazione Claude affidabile.
 
-La scorciatoia `content[0].text`, usata nel primo tutorial, va bene soltanto se sai che il primo blocco contiene testo e che quel blocco è tutto ciò che ti serve. Negli altri casi, controlla il tipo di ciascun blocco e conserva la struttura completa della risposta.
+Il filo conduttore è un assistente e-commerce che consulta gli ordini e le policy di reso. Per la cache useremo anche un manuale di integrazione HL7. Gli esempi sono illustrativi e non contengono dati reali.
 
-![Scheda Foundations 02: stato dell'API, blocchi dei messaggi e limiti di generazione](../study-diagrams/full-course/images/02-foundations-api-state-and-budgets.png)
+![](assets/it/chapter-01/figure-01.png)
 
-## Stato della conversazione: salvare, selezionare e reinviare
+Figura 1. Architettura di riferimento: il backend controlla l’accesso e invoca la Messages API.
 
-Un semplice ciclo di chat aggiunge il messaggio dell'utente alla cronologia, interroga il modello, salva la risposta dell'assistente, aggiunge la domanda successiva e invia una nuova richiesta. Se ometti la risposta precedente, il modello perde il riferimento necessario per capire una domanda che la richiama. Se salvi soltanto il testo di una chiamata a uno strumento, perdi le informazioni che consentono di collegarla al suo risultato.
+## Mappa del capitolo
 
-**Nella pratica.** Tieni distinta la cronologia persistente dal contesto inviato in un singolo turno. Puoi conservare tutta la cronologia e inviarne soltanto una selezione o un riepilogo, purché restino disponibili l'obiettivo, i vincoli, le decisioni e le coppie chiamata-risultato necessarie. Non spezzare una sequenza di chiamate a strumenti. I riepiloghi possono perdere dettagli: salva nello stato esterno gli identificativi, le autorizzazioni e i risultati verificati che devono rimanere esatti.
-
-La cache riduce l'elaborazione ripetuta degli input che reinvii. Non sostituisce la gestione dello stato e non crea una memoria implicita della conversazione.
-
-## Limiti di generazione e motivi di arresto
-
-`max_tokens` stabilisce un massimo, non la lunghezza desiderata della risposta. Raggiungerlo può lasciare incompleta una risposta che, a prima vista, sembra corretta. Il limite di output è inoltre distinto dalla finestra di contesto, che determina quante informazioni il modello può gestire secondo le regole della specifica versione.
-
-| Segnale della Messages API | Significato operativo |
+| Sezioni | Argomenti |
 | --- | --- |
-| `end_turn` | Il turno del modello è terminato. Il contenuto va comunque verificato. |
-| `tool_use` | Il modello chiede all'applicazione di eseguire uno strumento. Occorre proseguire il ciclo. |
-| `max_tokens` | È stato raggiunto il limite di generazione. La risposta potrebbe essere troncata. |
-| `stop_sequence` | È stata incontrata una sequenza di arresto configurata nella richiesta. |
+| 02–05 | Messages API, cronologia, contesto e summary |
+| 06–13 | Compaction, Prompt Caching, TTL, costi e combinazione |
+| 14–16 | Content Blocks, stop reason, temperatura e Softmax |
+| 17–20 | Tool Use, MCP, Harness e selezione dei tool |
+| 21–24 | Streaming, SSE, delta e Fine-Grained Tool Streaming |
+| 25–31 | JSON Outputs, Prefilling, Strict Tool Use e Tool Choice |
+| 32–34 | Scenario integrato, ripasso e fonti |
 
-Questi sono i casi principali trattati nel corso; non sono un elenco completo di tutti i valori futuri o di quelli usati da altri provider.
+Le sezioni «Approfondimento» estendono il capitolo originale: non implicano un peso specifico nell’esame Professional. Le funzionalità cambiano per modello, provider e versione API; MODEL\_ID è un segnaposto. I payload sono esempi didattici, non test end-to-end.
 
-### Dove si trovano questi valori e quando servono
+DA RICORDARE · Il modello propone e genera; l’applicazione conserva, controlla, valida ed esegue.
 
-**Contesto e caso d'uso.** Stai sviluppando un'applicazione che chiama la Messages API. Dopo ogni chiamata devi decidere se mostrare una risposta conclusa, eseguire uno strumento oppure gestire un risultato incompleto. Questi segnali sono valori del campo `stop_reason` nella risposta JSON dell'API. Sono metadati separati dal testo generato e non sono, di per sé, errori HTTP.
+FOUNDATIONS / CONCETTO CHIAVE
 
-Attenzione alla differenza tra richiesta e risposta: nella richiesta, `"max_tokens": 1024` imposta il limite di generazione; nella risposta, `"stop_reason": "max_tokens"` indica che quel limite è stato raggiunto. Analogamente, `stop_sequences` nella richiesta è l'elenco dei delimitatori configurati; `stop_sequence` nella risposta identifica quello che ha provocato l'arresto, oppure vale `null`.
+## 02 Il contratto della Messages API
 
-Gli esempi seguenti sono risposte semplificate: omettono campi come `id`, `model` e `usage`.
+La Messages API è un’interfaccia HTTP: in modalità standard, invii il contesto di input e ricevi il prossimo messaggio dell’assistente. Un backend custodisce la API key (mai nel browser), autentica l’utente, applica i budget e controlla i dati accessibili.
 
-**Risposta conclusa: `end_turn`.** Alla domanda sulla capitale della Francia, Claude può restituire:
-
-```json
-{
-  "role": "assistant",
-  "content": [
-    {"type": "text", "text": "La capitale della Francia è Parigi."}
-  ],
-  "stop_reason": "end_turn",
-  "stop_sequence": null
-}
 ```
-
-L'applicazione controlla contenuto e formato, mostra la risposta e attende il prossimo messaggio dell'utente. La fine del turno non dimostra che tutte le affermazioni siano corrette.
-
-**Azione richiesta: `tool_use`.** Alla domanda «Che tempo fa a Roma?», se hai definito un tool `get_weather`, Claude può chiedere di chiamarlo:
-
-```json
 {
-  "role": "assistant",
-  "content": [
-    {"type": "text", "text": "Controllo il meteo a Roma."},
+  "model": "MODEL_ID",
+  "max_tokens": 1024,
+  "system": "Sei un assistente del servizio clienti.",
+  "messages": [
     {
-      "type": "tool_use",
-      "id": "toolu_123",
-      "name": "get_weather",
-      "input": {"city": "Roma"}
-    }
-  ],
-  "stop_reason": "tool_use",
-  "stop_sequence": null
-}
-```
-
-Ci sono due blocchi: testo e chiamata allo strumento. Per un tool eseguito dall'applicazione, questa risposta descrive l'azione richiesta, non il suo risultato. L'applicazione verifica la chiamata, esegue `get_weather` e aggiunge alla cronologia sia il messaggio completo dell'assistente sia il risultato seguente, qui ipotetico:
-
-```json
-{
-  "role": "user",
-  "content": [
-    {
-      "type": "tool_result",
-      "tool_use_id": "toolu_123",
-      "content": "18 °C, soleggiato"
+      "role": "user",
+      "content": "Entro quanti giorni posso restituire un prodotto?"
     }
   ]
 }
 ```
 
-Il ruolo `user` è la convenzione del protocollo per inviare il risultato: il messaggio viene costruito dall'applicazione. `tool_use_id` lo collega alla chiamata originale. Reinviando la cronologia aggiornata con le definizioni degli strumenti, Claude può produrre una risposta finale:
+| Campo | Significato |
+| --- | --- |
+| model | ID del modello. |
+| max_tokens | Tetto di generazione, non lunghezza target. |
+| system | Istruzioni iniziali globali. |
+| messages | Cronologia selezionata e richiesta corrente. |
+| role / content | Ruolo e contenuto; content può essere stringa o lista di blocchi. |
 
-```json
+## Istruzioni, dati e controlli
+
+```
+Sei un assistente del servizio clienti.
+Usa le policy fornite. Non inventare dati sugli ordini.
+Non promettere rimborsi non autorizzati.
+Se mancano informazioni, richiedile.
+```
+
+Questo è un System Prompt. Il messaggio user («Posso restituire le cuffie?») è invece la richiesta specifica. Una regola come “non autorizzare rimborsi sopra 100 EUR” deve anche essere implementata lato server; un prompt non è una barriera di sicurezza.
+
+Aggiornamento \[1\]: il campo system iniziale resta il riferimento. Alcuni modelli recenti supportano anche role: system dentro messages, dopo un turno user e secondo regole di posizionamento. Non assumere che sia sempre disponibile.
+
+FOUNDATIONS / CONCETTO CHIAVE
+
+## 03 Stateless e conversazioni multi-turn
+
+Nella Messages API standard, non basta inviare il follow-up: Claude non recupera automaticamente lo scambio precedente. Stateless non significa che il provider non conservi dati; sono questioni distinte.
+
+## Prima richiesta (frammento)
+
+```
 {
-  "role": "assistant",
-  "content": [
-    {"type": "text", "text": "A Roma ci sono 18 °C e il cielo è soleggiato."}
-  ],
-  "stop_reason": "end_turn",
-  "stop_sequence": null
-}
-```
-
-**Limite raggiunto: `max_tokens`.** Un limite troppo basso può interrompere una spiegazione:
-
-```json
-{
-  "role": "assistant",
-  "content": [
-    {"type": "text", "text": "Per configurare il servizio devi creare un account, poi"}
-  ],
-  "stop_reason": "max_tokens",
-  "stop_sequence": null
-}
-```
-
-L'applicazione tratta la risposta come potenzialmente incompleta e può aumentare il limite o richiedere una continuazione. Il controllo serve anche se il testo sembra finito. Se è incompleta una chiamata a uno strumento, non eseguirla: richiedi una generazione completa con un limite adeguato.
-
-**Delimitatore incontrato: `stop_sequence`.** In un formato concordato puoi impostare nella richiesta `"stop_sequences": ["<FINE>"]` e chiedere al modello di terminare l'output con quel marcatore. Se viene generato, l'API interrompe il testo prima di includerlo:
-
-```json
-{
-  "role": "assistant",
-  "content": [
-    {"type": "text", "text": "Il risultato è 42."}
-  ],
-  "stop_reason": "stop_sequence",
-  "stop_sequence": "<FINE>"
-}
-```
-
-Questa tecnica serve quando il flusso richiede un confine testuale esplicito. Un delimitatore che può comparire nei dati rischia di interrompere la risposta troppo presto.
-
-La temperatura modifica la distribuzione da cui vengono campionati i token. In genere, abbassarla riduce la variabilità, ma non garantisce risposte vere né risultati sempre identici. Non risolve la mancanza di informazioni, uno schema sbagliato o un ragionamento insufficiente. Gli intervalli ammessi e la compatibilità dipendono dal modello e dalla modalità di ragionamento.
-
-## Streaming: mostrare subito il testo e verificarne la completezza
-
-Lo streaming mostra il contenuto mentre viene generato. Riduce l'attesa percepita dall'utente, anche se il lavoro di generazione resta lo stesso. La struttura logica comprende il messaggio, i blocchi di contenuto, gli aggiornamenti incrementali (delta) e la conclusione. I delta possono avere tipi diversi: non tutti contengono testo da mostrare all'utente.
-
-L'SDK può ricostruire il messaggio finale mentre inoltri il testo all'interfaccia. Per aggiornare la cronologia e alimentare le elaborazioni successive, usa il messaggio completo. Se il flusso si interrompe, non considerare automaticamente valida la porzione ricevuta fino a quel momento.
-
-### Messaggio, blocchi e delta: un esempio concreto
-
-**Contesto e caso d'uso.** Stai costruendo una chat e vuoi mostrare la risposta mentre arriva, senza aspettare che sia interamente generata. Il messaggio è l'intera risposta dell'assistente. Il suo campo `content` contiene blocchi con tipi diversi: per esempio `text`, `tool_use` o, quando previsto, `thinking`. Un blocco di testo può contenere tutta la risposta: non corrisponde necessariamente a un paragrafo.
-
-Un delta è un aggiornamento incrementale. Nel caso del testo contiene un frammento da aggiungere a quelli già ricevuti. Non coincide necessariamente con un token: può contenere parte di una parola, una parola o più parole.
-
-```text
-message_start: inizia il messaggio
-  content_block_start: inizia il blocco text, indice 0
-    content_block_delta: "La capitale "
-    content_block_delta: "della Francia "
-    content_block_delta: "è Parigi."
-  content_block_stop: termina il blocco 0
-message_delta: aggiorna i metadati, incluso stop_reason
-message_stop: termina il messaggio
-```
-
-Questa è una rappresentazione didattica del flusso, non il JSON effettivo degli eventi. Il blocco ricostruito contiene `"La capitale della Francia è Parigi."`. Un evento reale che aggiunge testo può essere:
-
-```json
-{
-  "type": "content_block_delta",
-  "index": 0,
-  "delta": {"type": "text_delta", "text": "La capitale "}
-}
-```
-
-`index` identifica il blocco da aggiornare. Non tutti i delta vanno mostrati nella chat: un `input_json_delta` può contenere frammenti dei parametri di un tool, ancora incompleti, mentre altri aggiornamenti riguardano il ragionamento o metadati. L'applicazione li gestisce secondo il loro tipo.
-
-### Perché usare il messaggio completo per cronologia e azioni
-
-L'SDK è la libreria con cui il programma chiama l'API. I suoi helper di streaming possono passare subito il testo all'interfaccia e, contemporaneamente, accumulare gli eventi per ricostruire il messaggio completo con blocchi e metadati. Nell'SDK Python, ad esempio, `stream.get_final_message()` recupera il messaggio ricostruito.
-
-Per la cronologia conserva la struttura completa: il solo testo visibile non contiene necessariamente le chiamate agli strumenti e i relativi identificativi. Per decidere il passo successivo, controlla anche `stop_reason`.
-
-Supponi che la connessione cada dopo aver ricevuto:
-
-```text
-Per completare la configurazione devi:
-1. Creare un account.
-2. Impostare...
-```
-
-Il buffer parziale è ciò che hai accumulato fino a quel momento. Puoi mantenerlo visibile indicando che la risposta è stata interrotta, ma non registrarlo come risposta completata né usarlo automaticamente per avviare azioni. Anche uno streaming concluso regolarmente richiede un controllo: se `stop_reason` vale `max_tokens`, il contenuto può essere incompleto. La fine del trasporto e la completezza della risposta sono verifiche distinte.
-
-**Nella pratica.** Se ricevi in streaming gli argomenti di uno strumento, aspetta che siano completi prima di eseguire un'operazione irreversibile. Verificali e autorizza l'operazione. Lo streaming degli strumenti a grana fine può rendere disponibili frammenti che non costituiscono ancora un JSON valido: migliora la reattività, ma richiede una gestione specifica degli errori.
-
-## Dati strutturati: tre verifiche distinte
-
-### Contesto: estrarre dati che un programma possa usare
-
-Stai sviluppando un'applicazione che legge documenti e usa Claude per trasformarli in campi elaborabili automaticamente. Esempi: estrarre importi da fatture, scadenze da contratti o dati di un reso da una richiesta del cliente. Il risultato deve poter essere letto da un parser e passato a un gestionale o salvato in un database.
-
-Supponi di fornire il testo «Fattura n. 123, emessa da Alfa Srl. Totale: 120 euro». Vuoi ottenere:
-
-```json
-{
-  "numero": "123",
-  "fornitore": "Alfa Srl",
-  "totale": 120,
-  "valuta": "EUR"
-}
-```
-
-Questo JSON è il dato che vuoi estrarre. Nella risposta API potrebbe comparire come testo di un blocco `text`, oppure come oggetto `input` di una chiamata a un tool. Va distinto dal JSON esterno dell'API che contiene `role`, `content` e `stop_reason`.
-
-### I tre controlli applicati alla fattura
-
-1. **Presentazione:** nessuna introduzione, delimitazione da blocco di codice o testo aggiuntivo.
-2. **Sintassi e schema:** JSON leggibile dal parser, con i campi e i tipi richiesti.
-3. **Significato:** valori corretti e giustificati dalla fonte.
-
-Superare una verifica non significa superare le successive. Un JSON che contiene un importo inventato rimane sbagliato.
-
-| Verifica | Domanda pratica | Esempio di errore |
-| --- | --- | --- |
-| Presentazione | L'output contiene soltanto i dati attesi dal programma? | Il programma si aspetta JSON puro, ma riceve «Ecco il JSON:» o delimitatori Markdown prima dei dati. |
-| Sintassi e schema | Il JSON si può leggere e rispetta campi e tipi richiesti? | Manca una virgola, manca il campo obbligatorio `totale` oppure contiene `"centoventi"` quando lo schema richiede un numero. |
-| Significato | I valori corrispondono alla fonte? | Il JSON rispetta lo schema ma contiene `"totale": 999`, mentre la fattura riporta 120. |
-
-Un parser verifica la sintassi. Un validatore di schema verifica struttura, tipi e vincoli dichiarati. Per verificare l'importo effettivo occorre confrontare il dato con la fonte. Nessuno dei primi due controlli dimostra da solo che il modello abbia letto correttamente il documento.
-
-I corsi mostrano due tecniche:
-
-| Tecnica | Come funziona | Limite |
-| --- | --- | --- |
-| Prefill dell'assistente e sequenza di arresto | Fornisci l'inizio della risposta e interrompi la generazione prima di una sequenza di chiusura indesiderata. | Orienta il formato, ma non garantisce il rispetto dello schema. La compatibilità dipende dal modello. |
-| Strumento usato come schema di estrazione | Definisci i dati desiderati in `input_schema`, imponi l'uso di quello strumento e leggi i suoi argomenti. | Servono comunque uno schema corretto e la validazione. Forzare lo strumento non rende veri i valori estratti. |
-
-Con il prefill, il modello prosegue esattamente dal punto in cui termina il prefisso fornito. Se il prefisso fa parte dei dati, devi unirlo al testo generato. La sequenza di arresto non compare nel testo restituito: evita quindi di usare una stringa che potrebbe comparire legittimamente nei dati.
-
-### Le due tecniche nell'esempio della fattura
-
-**Prefill e stop sequence.** Nei modelli e nelle modalità compatibili, fornisci già l'inizio della risposta dell'assistente, per esempio `{"numero":`. Il modello continua con `"123", "fornitore": "Alfa Srl", "totale": 120, "valuta": "EUR"}`. L'applicazione unisce prefisso e continuazione. Un delimitatore concordato può interrompere la generazione al confine previsto. È una tecnica per orientare l'output: iniziare con `{` non garantisce che tutto ciò che segue sia JSON valido o conforme allo schema.
-
-**Tool come schema di estrazione.** Definisci un tool `estrai_fattura` e descrivi in `input_schema` i campi desiderati: `numero` e `fornitore` come stringhe, `totale` come numero e `valuta` come stringa. Configurando l'uso del tool, ottieni i dati nei suoi argomenti. La risposta API può contenere questo blocco:
-
-```json
-{
-  "type": "tool_use",
-  "id": "toolu_fattura_123",
-  "name": "estrai_fattura",
-  "input": {
-    "numero": "123",
-    "fornitore": "Alfa Srl",
-    "totale": 120,
-    "valuta": "EUR"
-  }
-}
-```
-
-I dati cercati sono già in `input`: qui il meccanismo dei tool serve a raccogliere campi strutturati. Se lo scopo dell'elaborazione è soltanto estrarre quei dati, l'applicazione può leggerli, validarli e terminare senza richiedere una successiva frase di Claude. Forzare la chiamata non dimostra che l'importo sia corretto: serve comunque il confronto con la fattura.
-
-Nell'estrazione tramite strumento, l'applicazione può fermarsi dopo aver letto gli argomenti, se non intende proseguire la conversazione. Se invece continua a usare una cronologia che contiene quella chiamata, deve fornire il risultato secondo il protocollo previsto. L'esempio di estrazione non introduce un'eccezione generale al ciclo degli strumenti.
-
-**Compatibilità tra versioni.** Queste tecniche, tratte dai corsi, non costituiscono un confronto completo con le funzionalità più recenti per l'output strutturato. Prima di implementarle, verifica quale meccanismo di schema supportano il modello e il provider. Non dare per scontato che il prefill sia compatibile con la modalità di ragionamento.
-
-## Esempio svolto: una domanda successiva su un reso
-
-### Scenario: una chat di assistenza per un negozio online
-
-Un negozio vende dispositivi nuovi e ricondizionati. Il cliente scrive nella chat del sito; il backend del negozio chiama Claude tramite la Messages API. Il backend conserva la conversazione, recupera i documenti aziendali e controlla quali ordini il cliente può consultare. Claude formula le risposte usando il contesto ricevuto. Le regole seguenti sono inventate esclusivamente per l'esempio, non sono indicazioni su diritti o politiche di reso reali.
-
-Il documento aziendale di esempio, versione `RESI-DEMO-v3`, contiene:
-
-```text
-Clausola A: il periodo di reso commerciale è di 30 giorni.
-Clausola B: i prodotti personalizzati sono esclusi da questo reso.
-Clausola C: i ricondizionati seguono le stesse regole dei nuovi.
-```
-
-L'obiettivo della prima parte è capire come gestire una domanda che fa riferimento alla risposta precedente. La seconda parte introduce un altro compito della stessa applicazione: estrarre dati per una pratica di rimborso.
-
-### Primo compito: rispondere a una domanda successiva
-
-Il cliente chiede: «Quali sono le eccezioni previste per i resi?». Il backend invia la domanda e il documento a Claude. Una richiesta semplificata contiene questi campi, oltre al modello e al limite di generazione:
-
-```json
-{
-  "system": "Rispondi usando la politica fornita. Se manca un dato, dichiaralo.",
+  "system": "Resi: nuovi 30 giorni; ricondizionati 14 giorni.",
   "messages": [
     {
       "role": "user",
-      "content": "Politica RESI-DEMO-v3: reso commerciale entro 30 giorni; prodotti personalizzati esclusi; ricondizionati con le stesse regole dei nuovi. Domanda: quali sono le eccezioni previste per i resi?"
+      "content": "Entro quanti giorni posso restituire un prodotto nuovo?"
     }
   ]
 }
 ```
 
-Claude risponde: «Secondo la politica fornita, i prodotti personalizzati sono esclusi dal reso commerciale». Il cliente scrive poi: «Vale anche per i dispositivi ricondizionati?».
+Risposta: «Entro 30 giorni».
 
-Inviare soltanto quest'ultima frase farebbe perdere al modello il riferimento di «vale anche» e le regole del negozio. Per questa breve conversazione il backend può reinviare tutto lo scambio:
+## Seconda richiesta sbagliata
 
-```json
+```
 {
   "messages": [
     {
       "role": "user",
-      "content": "Politica RESI-DEMO-v3: reso commerciale entro 30 giorni; prodotti personalizzati esclusi; ricondizionati con le stesse regole dei nuovi. Domanda: quali sono le eccezioni previste per i resi?"
+      "content": "E se fosse ricondizionato?"
+    }
+  ]
+}
+```
+
+## Seconda richiesta corretta
+
+```
+{
+  "system": "Resi: nuovi 30 giorni; ricondizionati 14 giorni.",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Entro quanti giorni posso restituire un prodotto nuovo?"
     },
     {
       "role": "assistant",
-      "content": "Secondo la politica fornita, i prodotti personalizzati sono esclusi dal reso commerciale."
+      "content": "Entro 30 giorni."
     },
     {
       "role": "user",
-      "content": "Vale anche per i dispositivi ricondizionati?"
+      "content": "E se fosse ricondizionato?"
     }
   ]
 }
 ```
 
-Questo è un estratto della seconda richiesta, non un corpo API completo. Si reinviano anche le istruzioni generali pertinenti. Una risposta coerente è: «Sì, secondo questa politica i ricondizionati seguono le stesse regole dei nuovi, compresa l'esclusione dei prodotti personalizzati». La conversazione dà il riferimento alla domanda; la clausola C fornisce il dato necessario per rispondere. La sola risposta precedente non sostituisce la fonte.
+![](assets/it/chapter-01/figure-02.png)
 
-In conversazioni lunghe puoi selezionare il contesto rilevante invece di reinviare tutta la cronologia, mantenendo domanda, risposta pertinente e clausole necessarie. Conserva nel backend la versione del documento e le autorizzazioni del cliente. La presenza di un ID ordine nel testo non autorizza l'accesso a quell'ordine: il controllo spetta all'applicazione. Se recuperi l'ordine tramite un tool e riusi quello scambio, conserva sia il blocco `tool_use` dell'assistente sia il corrispondente `tool_result`.
+Figura 2. La cronologia cresce a ogni chiamata. U = user, A = assistant. Al turno 3 la domanda riguarda 20 giorni dalla consegna.
 
-### Secondo compito: estrarre i dati di una pratica di rimborso
+FOUNDATIONS / CONCETTO CHIAVE
 
-Ora lo stesso servizio deve preparare una scheda da sottoporre a un operatore. Il cliente dice: «Mi è stato detto che avrei ricevuto un rimborso». Supponiamo che il backend abbia già verificato che l'ordine `ORD-123` appartenga al cliente. Il suo ID è quindi un dato noto e fornito all'estrattore; l'importo del rimborso invece non compare nel messaggio e non è stato recuperato da altre fonti.
+## 04 Persistenza, Context Window e gestione
 
-Il backend chiede a Claude di estrarre l'ID noto e l'importo dichiarato, restituendo `null` per un importo assente. I dati attesi sono:
+La cronologia completa può essere conservata in IRIS come tabella ConversationMessage. La richiesta non deve necessariamente contenerla tutta. Salva content integralmente, incluso il JSON dei blocchi.
 
-```json
+| ConversationID | MessageID | Role | Content |
+| --- | --- | --- | --- |
+| CHAT001 | 1 | user | Posso restituire le cuffie? |
+| CHAT001 | 2 | assistant | Entro 30 giorni... |
+| CHAT001 | 3 | user | E se ricondizionate? |
+| CHAT001 | 4 | assistant | Entro 14 giorni. |
+
+```
+history.append(user_message)
+response = call_claude(messages=history)
+history.append({"role": "assistant",
+                "content": response.content})
+save_to_database(history)
+```
+
+Pseudocodice: serializza gli oggetti SDK nel formato persistente appropriato. Non salvare solo response.content\[0\].text: perderesti tool\_use e altri blocchi.
+
+| Concetto | Problema risolto |
+| --- | --- |
+| Conversation History | Conservazione degli scambi. |
+| Context Window | Capacità di elaborare input e generazione, secondo il modello. |
+| Context Management | Selezione di messaggi, documenti, tool, risultati e stato. |
+| Prompt Caching | Riutilizzo dell’elaborazione di input ripetuto. |
+
+![](assets/it/chapter-01/figure-03.png)
+
+Figura 3. Il contesto contiene solo messaggi rilevanti e spazio di generazione; conservare la storia non equivale a inviarla.
+
+DA RICORDARE · Non tagliare a metà una coppia tool\_use / tool\_result; conserva anche ID, autorizzazioni e risultati verificati.
+
+FOUNDATIONS / CONCETTO CHIAVE
+
+## 05 Summary manuale: scrittura e invio
+
+Con 200 messaggi, il backend può riassumere i primi 180 in una chiamata separata. Il summary è normale testo: non esiste un campo summary obbligatorio per la gestione manuale.
+
+```
 {
-  "ordine_id": "ORD-123",
-  "importo_rimborso": null
+  "model": "MODEL_ID",
+  "max_tokens": 1500,
+  "system": "Riassumi la conversazione. Conserva ID, date, vincoli, decisioni e questioni 
+aperte. Non inventare.",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Conversazione da riassumere:\nUser: Ho acquistato cuffie ricondizionate.
+\nAssistant: Numero ordine?\nUser: ORD-4281.\n..."
+    }
+  ]
 }
 ```
 
-Qui `null` significa «importo non disponibile». Il numero `0` significherebbe un importo noto pari a zero: sostituirlo al dato assente introdurrebbe un'informazione falsa. Se anche l'ID ordine fosse sconosciuto, bisognerebbe rappresentarne l'assenza secondo lo schema, anziché inventarlo.
+## Output del summarizer
 
-Questa scheda registra ciò che è noto: non dimostra che il rimborso sia stato approvato e non autorizza un pagamento. L'applicazione può richiedere il dato mancante al cliente o recuperarlo da una fonte autorizzata prima di proseguire.
+```
+Cuffie ricondizionate, ORD-4281, consegna 10/11/2026. Termine reso 14 giorni. Nessun rimborso 
+autorizzato.
+```
 
-### Come si applicano i controlli del capitolo
+## Chiamata successiva con il summary
 
-| Controllo | Applicazione alla pratica |
+```
+{
+  "model": "MODEL_ID",
+  "max_tokens": 1024,
+  "system": "Sei un assistente clienti. Non inventare informazioni.",
+  "messages": [
+    {
+      "role": "user",
+      "content": "<conversation_summary>Cuffie ricondizionate, ORD-4281, consegna 10/11/2026. 
+Termine reso 14 giorni. Nessun rimborso autorizzato.</conversation_summary>"
+    },
+    {
+      "role": "user",
+      "content": "Posso richiedere un’eccezione?"
+    },
+    {
+      "role": "assistant",
+      "content": "Puoi richiedere una valutazione straordinaria."
+    },
+    {
+      "role": "user",
+      "content": "Quanto tempo ci vuole?"
+    }
+  ]
+}
+```
+
+I tag XML sono semplici delimitatori semantici, non un campo API né una barriera di sicurezza. Messaggi user consecutivi vengono combinati nel turno. Non trasformare contenuti non attendibili in istruzioni system.
+
+Posizione alternativa: inserisci il summary in un blocco del primo messaggio conservato. Inserirlo in system è tecnicamente possibile, ma mescola dati e istruzioni e può invalidare la cache del sistema. Preferisci messages con delimitatori e istruzioni di autorità separate.
+
+APPROFONDIMENTO / OLTRE IL NUCLEO FOUNDATIONS
+
+## 06 Compaction e stato strutturato
+
+Separa Full History, Summary, Recent Messages e Application State. Il summary può perdere dettagli o sbagliare; gli identificativi e le autorizzazioni devono provenire dallo stato verificato, non da una ricostruzione del modello.
+
+```
+{
+  "order_id": "ORD-4281",
+  "delivery_date": "2026-11-10",
+  "policy_version": "3.2",
+  "refund_authorized": false
+}
+```
+
+![](assets/it/chapter-01/figure-04.png)
+
+Figura 4. Esempio indicativo: 90k token diventano un summary da 2k; 10k restano intatti. Non esiste una soglia universale. Le larghezze sono schematiche.
+
+## Alternative native, non indispensabili al capitolo
+
+Compaction on demand (beta): chiedi al provider una sintesi e reinvia il blocco firmato in un messaggio assistant iniziale. Il seguente frammento usa il beta header compact-2026-09-04 su entrambe le chiamate. \[2\]
+
+```
+# Request fragment
+{"compaction": {"type": "summarize"}}
+# Response block (illustrative, not a real signature)
+{"type": "compaction", "content": "Summary...",
+ "signature": "..."}
+# Next messages
+[{"role": "assistant", "content": [signed_block]},
+ {"role": "user", "content": new_question}]
+```
+
+È disponibile anche la compaction a soglia (context\_management.edits con strategia compact\_20260112). Conserva i blocchi restituiti come richiesto, non alterare firme o thinking; verifica compatibilità e beta.
+
+Message Threads (beta) rappresenta un’altra eccezione al modello stateless: thread.type=create conserva lo stato server-side; thread.type=continue con previous\_message\_id invia solo il nuovo turno, omettendo system e tools iniziali. Non è Prompt Caching; verifica disponibilità e retention. \[3\]
+
+FOUNDATIONS / CONCETTO CHIAVE
+
+## 07 Prompt Caching: il modello mentale
+
+Il costo di un LLM non riguarda solo i token in output. Prima di generare, il modello elabora il prompt (prefill) e costruisce rappresentazioni intermedie, incluse le chiavi e i valori dell’attention (KV cache). Il decoding produce poi nuovi token.
+
+![](assets/it/chapter-01/figure-05.png)
+
+Figura 5. Prompt Caching riutilizza il lavoro del prefisso, non la risposta finale.
+
+Il servizio riconosce prefissi identici che sono già stati elaborati. Il backend invia comunque il contenuto: non riceve un cache\_id da sostituire al documento. I token cached occupano ancora spazio nella Context Window. \[4\]
+
+| Tipo di cache | Oggetto riutilizzato |
 | --- | --- |
-| Presentazione | Se il componente si aspetta JSON puro, non accettare testo introduttivo come parte dei dati. |
-| Sintassi e schema | Verifica che il JSON sia leggibile e che lo schema ammetta un numero oppure `null` per l'importo. |
-| Significato | L'ordine deve provenire da una fonte verificata; l'importo assente deve restare sconosciuto. |
-| Motivo di arresto | Con `max_tokens`, tratta l'estrazione come potenzialmente incompleta anche se il primo oggetto JSON si può leggere. Con `tool_use`, gestisci la chiamata secondo il flusso previsto. |
-| Streaming | Se la connessione cade, conserva l'eventuale testo parziale come anteprima segnalata, senza registrarlo come estrazione definitiva. |
+| REST Response Cache | Risposta finale già calcolata. |
+| Application Document Cache | File o dati recuperati. |
+| Prompt Caching | Elaborazione interna di un prefisso. |
 
-L'esempio collega due necessità del servizio: mantenere il contesto per rispondere al cliente e produrre dati affidabili per gli operatori. Ogni passaggio deve distinguere ciò che il cliente ha detto, ciò che il backend ha verificato e ciò che rimane sconosciuto.
+## Scenario HL7: tre richieste sullo stesso manuale
 
-## Domanda di verifica
+Documento di 20.000 token. Tre domande indipendenti: OBR.21, ORC.2 e gestione di MDM^T02. Senza cache l’elaborazione del documento si ripete tre volte; con cache hit dopo la prima richiesta può essere riutilizzata.
 
-Un estrattore restituisce JSON valido, ma tronca alcuni elenchi e inventa i valori mancanti. Basta abbassare la temperatura? No. Controlla separatamente `stop_reason` e i limiti di generazione, lo schema e i campi obbligatori, le istruzioni sui dati mancanti e la fedeltà alla fonte. La possibilità di leggere il JSON con un parser copre soltanto una parte del problema.
+![](assets/it/chapter-01/figure-06.png)
 
-## Fonti
+Figura 6. 60k token logici del documento in entrambi i casi; il costo e l’elaborazione cambiano.
 
-[accessing the api](https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Building%20with%20the%20Claude%20API/03-accessing-claude-with-the-api/003-accessing-the-api.md) · [multi turn conversations](https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Building%20with%20the%20Claude%20API/03-accessing-claude-with-the-api/006-multi-turn-conversations.md) · [temperature](https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Building%20with%20the%20Claude%20API/03-accessing-claude-with-the-api/010-temperature.md) · [response streaming](https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Building%20with%20the%20Claude%20API/03-accessing-claude-with-the-api/012-response-streaming.md) · [structured data](https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Building%20with%20the%20Claude%20API/03-accessing-claude-with-the-api/013-structured-data.md) · [tools for structured data](https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Claude%20on%20Google%20Cloud/06-tool-use-with-claude/042-tools-for-structured-data.md)
+DA RICORDARE · Prompt Caching non è memoria, RAG, Files API o response caching.
 
-Le pagine delle lezioni includono sottotitoli e riferimenti temporali, dove disponibili.
+FOUNDATIONS / CONCETTO CHIAVE
 
-Per i chiarimenti e gli esempi API di questo capitolo: [motivi di arresto](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons), [streaming e ricostruzione del messaggio](https://platform.claude.com/docs/en/build-with-claude/streaming), [definizione dei tool e input_schema](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools). Gli esempi sono didattici e semplificati; la compatibilità delle tecniche del corso va verificata per modello e versione.
+## 08 Prompt Caching: richieste Python e usage
 
-# 2. Progettazione e valutazione dei prompt
+## Senza cache
 
-## Il contesto: dare istruzioni a Claude dentro un'applicazione
+```
+from anthropic import Anthropic
+client = Anthropic()
+with open("manuale_hl7.txt", encoding="utf-8") as f:
+    document = f.read()
+response = client.messages.create(
+    model="MODEL_ID", max_tokens=1024,
+    system="Rispondi usando il manuale:\n" + document,
+    messages=[{"role": "user", "content": "Come si usa OBR.21?"}]
+)
+```
 
-Il prompt è l'insieme delle istruzioni e del contesto con cui chiedi al modello di svolgere un compito. In una chiamata API, le istruzioni generali possono stare in `system`, mentre i messaggi contengono domande, documenti ed esempi. Le tecniche di questo capitolo riguardano il modo di scrivere quei contenuti. Non sono opzioni che si attivano automaticamente aggiungendo il nome della tecnica alla richiesta.
+## Con breakpoint esplicito
 
-**Caso d'uso.** Un'applicazione riceve una politica di reso e deve estrarne le scadenze in JSON per compilare una scheda. Il documento può contenere date esplicite, termini relativi a un evento o nessuna scadenza. I frammenti di politica seguenti sono inventati per l'esercizio. L'obiettivo è ottenere dati coerenti con il testo, senza inventare date. Il calcolo di una scadenza a partire da una data di consegna è un eventuale passaggio successivo, affidato a codice con regole definite.
+```
+response = client.messages.create(
+    model="MODEL_ID", max_tokens=1024,
+    system=[{"type": "text",
+             "text": "Rispondi usando il manuale:\n" + document,
+             "cache_control": {"type": "ephemeral"}}],
+    messages=[{"role": "user", "content": "Come si usa OBR.21?"}]
+)
+print(response.usage.model_dump_json())
+```
 
-Un prompt come «Analizza questo documento» lascia molte possibilità: Claude potrebbe riassumerlo, commentarlo o estrarne soltanto alcuni punti. Per valutare il risultato devi prima specificare il lavoro che ti serve.
+Ripeti la seconda chiamata cambiando solo la domanda, ad esempio ORC.2. Controlla usage: non basta aver impostato cache\_control. \[4\]
 
-## Un prompt deve definire un risultato verificabile
-
-Un buon prompt chiarisce il compito, i dati in ingresso, i vincoli, l'output atteso e il comportamento nei casi limite. L'obiettivo è ridurre le interpretazioni diverse che il modello potrebbe dare alle stesse istruzioni.
-
-Le quattro tecniche fondamentali del corso si completano a vicenda:
-
-| Tecnica | Problema affrontato | Esempio didattico |
+| usage | R1: write | R2: hit |
 | --- | --- | --- |
-| Istruzioni chiare e dirette | Il compito è implicito o nascosto nel contesto. | «Estrai le scadenze dal contratto.» |
-| Specificità | La richiesta ammette risposte molto diverse. | «Usa date ISO 8601, indica la clausola di origine e restituisci `null` se la data è assente.» |
-| Delimitatori XML | Istruzioni, esempi e dati sono mescolati. | Separa `<contract>` da `<examples>`. |
-| Esempi one-shot o multi-shot | Formato, stile o casi ambigui sono difficili da descrivere. | Mostra scadenze esplicite, relative e assenti. |
+| input_tokens | 15 | 18 |
+| cache_creation_input_tokens | 20,000 | 0 |
+| cache_read_input_tokens | 0 | 20,000 |
+| output_tokens | 250 | 300 |
+| Input totale | 20,015 | 20,018 |
 
-### 1. Istruzioni chiare e dirette: dichiarare l'azione
-
-Questa tecnica consiste nel dire esplicitamente cosa fare e su quali dati. Aiuta quando il modello deve dedurre il compito da una descrizione generica. Confronta:
-
-```text
-Prompt generico:
-Ecco una politica di reso. Mi aiuti?
-
-Prompt con il compito esplicito:
-Estrai tutte le scadenze dalla politica di reso fornita.
+```
+total_input = (usage.input_tokens
+               + usage.cache_creation_input_tokens
+               + usage.cache_read_input_tokens)
 ```
 
-Il secondo prompt seleziona un'operazione: estrazione delle scadenze. Non precisa ancora come rappresentarle. Per questo la chiarezza del compito e la specificità del risultato si completano.
+I valori sono ipotetici. I token di lettura non scompaiono dal contesto; vengono conteggiati e fatturati secondo la categoria.
 
-### 2. Specificità: definire cosa conta come risultato corretto
+FOUNDATIONS / CONCETTO CHIAVE
 
-La specificità restringe le risposte ammesse attraverso campi, tipi e regole per i casi limite. Nell'esempio chiedi:
+## 09 Prefissi e breakpoint: progettazione
 
-```text
-Restituisci soltanto un array JSON, con una voce per ogni clausola.
-Ogni voce deve avere:
-- clausola_id: identificativo della clausola;
-- data: data esplicita nel formato YYYY-MM-DD, oppure null;
-- condizione: termine relativo presente nel testo, oppure null.
+La cache è cumulativa, non indipendente per blocco. L’ordine logico è tools → system → messages. Un breakpoint include tutto ciò che lo precede, più il blocco su cui è definito. \[4\]
 
-Se la clausola dice "30 giorni dalla consegna", conserva questa frase
-in condizione e usa null per data. Non calcolare né inventare una data.
-Se non contiene alcuna scadenza, usa null in entrambi i campi.
+![](assets/it/chapter-01/figure-07.png)
+
+Figura 7. Il prefisso stabile è prima della domanda variabile. BP indica il cache breakpoint.
+
+## Sbagliato: timestamp prima del documento
+
+```
+system_prompt = f"{datetime.now()}\n{instructions}\n{document}"
 ```
 
-La regola su `null` evita di trasformare l'assenza del dato in una supposizione. La distinzione fra data esplicita e condizione mantiene l'informazione originale. Hai anche criteri verificabili: campi presenti, formato della data e fedeltà della condizione alla fonte. Un prompt specifico orienta la generazione; parsing e validazione restano compiti del programma.
+![](assets/it/chapter-01/figure-08.png)
 
-### 3. Delimitatori XML: indicare il ruolo delle parti del prompt
+Figura 8. Il timestamp differente rompe il prefisso comune.
 
-Quando inserisci istruzioni, esempi e documenti nello stesso messaggio, puoi delimitarli con tag descrittivi:
+## Corretto: dati dinamici dopo il breakpoint
 
-```xml
-<instructions>
-Estrai le scadenze dal documento usando le regole indicate.
-</instructions>
-
-<examples>
-Qui inserisci esempi di input e output atteso.
-</examples>
-
-<policy>
-A: La richiesta deve arrivare entro il 31 dicembre 2026.
-B: Il prodotto va restituito entro 30 giorni dalla consegna.
-</policy>
+```
+system = [
+    {"type": "text", "text": instructions},
+    {"type": "text", "text": document,
+     "cache_control": {"type": "ephemeral"}}
+]
+messages = [{"role": "user", "content":
+             f"{datetime.now()}\n{user_question}"}]
 ```
 
-`<policy>` apre una sezione e `</policy>` la chiude. Il nome aiuta il modello a riconoscere che quel testo è il documento da analizzare; `<examples>` identifica dimostrazioni, non nuovi dati da includere nel risultato. Questi tag sono testo del prompt, non campi speciali della Messages API. Non occorre che l'output sia XML: in questo caso rimane JSON.
+![](assets/it/chapter-01/figure-09.png)
 
-Usali quando le diverse parti possono essere confuse. Mantieni i nomi coerenti e spiega quale parte elaborare. Il nome del tag non conferisce autorità al testo racchiuso e non impedisce da solo che istruzioni ostili contenute in un documento influenzino il modello.
+Figura 9. Il prefisso rimane identico, la parte dinamica cambia.
 
-### 4. One-shot e multi-shot: mostrare esempi di comportamento
+DA RICORDARE · Prima i contenuti stabili, poi quelli variabili. Mantieni anche ordine e serializzazione coerenti.
 
-Un esempio associa un input a un output desiderato. Il modello usa queste dimostrazioni nel contesto della richiesta per riconoscere formato e comportamento attesi; non stai aggiornando permanentemente i suoi pesi.
+APPROFONDIMENTO / OLTRE IL NUCLEO FOUNDATIONS
 
-Con **zero-shot** dai istruzioni senza esempi. Con **one-shot** aggiungi una sola coppia input-output. Con **multi-shot**, detto anche few-shot, aggiungi più coppie. I nomi descrivono quanti esempi mostri nel prompt, non quante chiamate API devi fare.
+## 10 Più breakpoint e cache automatica
 
-Per il nostro estrattore, un esempio può essere:
+Se tool, istruzioni e documentazione cambiano con frequenze diverse (mese, settimana, giorno), puoi creare breakpoint separati. Esempio: uno dopo le istruzioni, uno dopo il documento.
 
-```text
-Input: E1: Invia la domanda entro il 15 novembre 2026.
-Output: [{"clausola_id":"E1","data":"2026-11-15","condizione":null}]
 ```
-
-È one-shot se questa è l'unica dimostrazione. Per mostrare anche i casi meno ovvi, aggiungi:
-
-```text
-Input: E2: Restituisci il prodotto entro 30 giorni dalla consegna.
-Output: [{"clausola_id":"E2","data":null,"condizione":"30 giorni dalla consegna"}]
-
-Input: E3: Conserva la confezione originale.
-Output: [{"clausola_id":"E3","data":null,"condizione":null}]
-```
-
-Ora il prompt è multi-shot: mostra come trattare una data esplicita, un termine relativo e l'assenza di una scadenza. Gli esempi devono rispettare le stesse regole delle istruzioni: contraddirle rende il comportamento ambiguo. Scegli esempi che coprano differenze utili, anziché ripetere soltanto casi quasi identici.
-
-### Un prompt completo che combina le quattro tecniche
-
-Il backend può costruire il seguente messaggio inserendo il documento effettivo nella sezione `policy`. Qui il contenuto è interamente didattico:
-
-```xml
-<instructions>
-Estrai le scadenze da ogni clausola della sezione policy.
-La sezione examples mostra il comportamento atteso:
-non includere le sue clausole nell'output.
-Restituisci soltanto un array JSON con i campi
-clausola_id, data, condizione.
-Usa YYYY-MM-DD per le date esplicite.
-Per i termini relativi, data è null e condizione conserva il termine.
-Se non c'è una scadenza, entrambi sono null.
-Non aggiungere spiegazioni o delimitatori Markdown.
-</instructions>
-
-<examples>
-<example>
-Input: E1: Invia la domanda entro il 15 novembre 2026.
-Output: [{"clausola_id":"E1","data":"2026-11-15","condizione":null}]
-</example>
-<example>
-Input: E2: Restituisci il prodotto entro 30 giorni dalla consegna.
-Output: [{"clausola_id":"E2","data":null,"condizione":"30 giorni dalla consegna"}]
-</example>
-<example>
-Input: E3: Conserva la confezione originale.
-Output: [{"clausola_id":"E3","data":null,"condizione":null}]
-</example>
-</examples>
-
-<policy>
-A: La richiesta deve arrivare entro il 31 dicembre 2026.
-B: Il prodotto va restituito entro 14 giorni dalla consegna.
-C: Allega una copia della ricevuta.
-</policy>
-```
-
-L'output atteso per questo caso è:
-
-```json
-[
-  {"clausola_id": "A", "data": "2026-12-31", "condizione": null},
-  {"clausola_id": "B", "data": null, "condizione": "14 giorni dalla consegna"},
-  {"clausola_id": "C", "data": null, "condizione": null}
+system = [
+    {"type": "text", "text": general_instructions,
+     "cache_control": {"type": "ephemeral"}},
+    {"type": "text", "text": technical_documentation,
+     "cache_control": {"type": "ephemeral"}}
 ]
 ```
 
-Il compito esplicito definisce l'azione; le regole specifiche definiscono il risultato; i tag separano le parti; gli esempi mostrano i casi. L'applicazione legge il JSON, ne verifica lo schema e confronta i valori con le clausole. Per sapere se il prompt funziona anche su altri documenti, occorre una valutazione con input diversi dalle dimostrazioni inserite nel prompt.
+![](assets/it/chapter-01/figure-10.png)
 
-Queste tecniche sono descritte anche nelle [indicazioni ufficiali Anthropic sul prompting](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices). Non è necessario usarle tutte per ogni richiesta: misura quali servono per il compito reale.
+Figura 10. Verde = riutilizzato, azzurro = da elaborare, grigio = input variabile. Senza breakpoint dopo tools, non è garantito un hit separato sui tool.
 
-I tag aiutano a distinguere il significato delle diverse parti del prompt, ma non costituiscono una protezione di sicurezza. Un documento racchiuso tra tag può comunque contenere istruzioni ostili: l'applicazione deve distinguere i dati da ciò che è autorizzato a impartire istruzioni.
+## Automatic Caching: esempio chat
 
-Puoi essere specifico sia sul risultato finale sia sui passaggi da seguire. Se prescrivi molti passaggi, valuta se gestirli in un'unica richiesta oppure in un flusso di lavoro verificabile. Aggiungere istruzioni non aumenta automaticamente l'affidabilità.
-
-Gli esempi devono essere corretti, rappresentativi e coerenti con le regole. Sono particolarmente utili per i casi che il prompt gestisce male, come il sarcasmo nella classificazione, gli input incompleti o i formati insoliti. Anche le risposte che hanno ottenuto buoni punteggi nelle valutazioni possono diventare esempi, dopo una revisione.
-
-![Scheda Foundations 03: definire i prompt e valutarne il comportamento](../study-diagrams/full-course/images/03-foundations-prompting-and-evaluation.png)
-
-## Il ciclo di valutazione
-
-### Che cosa stai valutando e perché
-
-Hai scritto il prompt dell'estrattore di scadenze. Una risposta corretta su un documento non basta per sapere come si comporterà sugli altri. Una valutazione, o eval, è un esperimento ripetibile: dai al sistema una raccolta di input e controlli le risposte secondo criteri stabiliti prima.
-
-La **baseline** è la versione di riferimento, per esempio il prompt attuale. Il **dataset** è la raccolta dei casi; ogni caso include l'input e ciò che ti aspetti, oppure una regola per giudicarlo. Una **metrica** riassume un risultato, come la percentuale di output leggibili o di date corrette.
-
-Per il nostro estrattore, un piccolo insieme dimostrativo contiene:
-
-| Caso | Testo in ingresso | Risultato da verificare |
-| --- | --- | --- |
-| Data esplicita | «Invia entro il 31 dicembre 2026». | `data` vale `2026-12-31`. |
-| Data relativa | «Invia entro 30 giorni dalla consegna». | `data` è `null`; la condizione è conservata. |
-| Nessuna scadenza | «Allega la ricevuta». | Non viene inventata una data. |
-
-Il runner è il programma che esegue il confronto. Il suo lavoro, in pseudocodice, è:
-
-```text
-per ogni caso:
-    risposta = chiama il modello con prompt_versione e input_del_caso
-    controlla motivo di arresto, JSON e schema
-    confronta i valori con il risultato atteso
-    salva input, risposta, versione e risultati dei controlli
-riepiloga i risultati per categoria
+```
+history = []
+def chat(question):
+    history.append({"role": "user", "content": question})
+    response = client.messages.create(
+        model="MODEL_ID", max_tokens=1024,
+        system=system_prompt, messages=history,
+        cache_control={"type": "ephemeral"}
+    )
+    history.append({"role": "assistant", "content": response.content})
+    return response
 ```
 
-Confronta la vecchia e la nuova versione sugli stessi input. Se cambi anche modello o documenti recuperati, non puoi attribuire l'eventuale miglioramento soltanto al prompt. Un dataset usato per correggere continuamente il sistema diventa un insieme di sviluppo; tieni da parte altri casi per la verifica finale. I tre esempi qui sopra spiegano il procedimento, ma sono troppo pochi per stimare l'affidabilità reale.
+Il breakpoint automatico avanza verso l’ultimo blocco cacheable mentre cresce la cronologia. Usare solo con configurazioni compatibili. Il codice è per chat senza client tools; il Tool Use Loop richiede gestione aggiuntiva. \[4\]
 
-Il percorso è: versione di riferimento, dataset, esecuzione, valutazione, analisi degli errori, modifica e confronto.
+| Scenario | Strategia |
+| --- | --- |
+| Chat o agent loop crescente | Automatic Caching, se compatibile |
+| Documento e query indipendenti | Breakpoint esplicito sul documento |
+| Componenti con frequenze diverse | Più breakpoint o approccio misto |
 
-Il corso costruisce una pipeline minima: inserisce un caso di test nel prompt, invia la richiesta al modello, salva la risposta e il giudizio, poi aggrega i risultati. In questo modo puoi confrontare le versioni su basi stabili, senza affidarti all'ultima risposta che sembra convincente.
+FOUNDATIONS / CONCETTO CHIAVE
 
-Il dataset deve rappresentare il dominio reale, compresi i casi limite. Puoi costruirlo a mano o generarlo con un modello. La generazione sintetica fa risparmiare tempo, ma da sola non garantisce che i casi rispecchino la distribuzione reale.
+## 11 Cache multi-turn, TTL e diagnostica
 
-**Nella pratica.** Includi casi reali anonimizzati, casi limite e richieste per cui non esiste una risposta valida. Quando trasformi un caso in un esempio del prompt, smetti di usarlo come prova indipendente della capacità di generalizzare. Conserva un insieme separato di casi di verifica e registra le versioni di modello, prompt, parametri, strumenti e dataset: altrimenti potresti attribuire al prompt un miglioramento dovuto a un'altra variabile.
+![](assets/it/chapter-01/figure-11.png)
 
-## Scegliere come valutare le risposte
+Figura 11. Verde: lettura cache; azzurro: estensione della cache. La risposta A1 è input cacheable solo dalla richiesta successiva.
 
-| Valutatore | Adatto a | Non basta per |
-| --- | --- | --- |
-| Codice | Controlli di parsing, schema, campi obbligatori, vincoli numerici e test eseguibili. | Giudizi aperti che non sono stati tradotti in regole verificabili. |
-| Modello | Pertinenza, completezza, criteri semantici e valutazione di testo libero. | Garantire la correttezza o eliminare la necessità di calibrare i giudizi. |
-| Persona | Ambiguità, calibrazione, qualità nel dominio e revisione degli errori con conseguenze rilevanti. | Valutare automaticamente grandi volumi a basso costo. |
+TTL predefinito 5 minuti; 1 ora con ttl: "1h". La lettura rinnova la durata della cache. I tempi dipendono dalle richieste e dal provider. Se mescoli TTL, metti quello più lungo prima di quello breve. \[4\]
 
-Un modello valutatore riceve la richiesta, la risposta e una griglia di criteri. Chiedergli punti di forza, debolezze e una breve motivazione rende il punteggio interpretabile e utile per migliorare il prompt. Il giudizio, però, non diventa per questo una verità accertata.
-
-`json.loads` verifica che il JSON sia leggibile dal parser; `ast.parse` controlla la sintassi Python; `re.compile` controlla quella di un'espressione regolare. Nessuno di questi controlli dimostra che il programma o l'espressione risolva il compito. Quando puoi verificarne il comportamento, usa casi con risultati attesi.
-
-### Come funziona un modello valutatore
-
-Un giudice LLM è una seconda chiamata al modello, separata da quella che produce la risposta. Riceve la fonte, la risposta candidata e una griglia di criteri. Per esempio:
-
-```text
-Fonte: "Il prodotto va restituito entro 30 giorni dalla consegna."
-Risposta candidata: {"data":"2026-12-31","condizione":null}
-Criterio: ogni data deve essere esplicita nella fonte;
-se manca, la risposta deve conservare il termine relativo.
-Restituisci esito, motivo ed elemento della fonte che lo giustifica.
+```
+{"cache_control": {"type": "ephemeral"}}
+{"cache_control": {"type": "ephemeral", "ttl": "1h"}}
 ```
 
-Un giudizio atteso sarebbe `{"esito":"non_conforme","motivo":"La fonte non fornisce una data di calendario"}`. La verifica del formato JSON può essere affidata al codice; il giudice aiuta sui rapporti fra testo e risposta, ma può sbagliare anch'esso. Un revisore umano controlla un campione e i disaccordi. Non usare il giudizio del modello come unica prova di un calcolo esatto.
+| Ora | Evento | Scadenza esemplificativa |
+| --- | --- | --- |
+| 08:00 | Write | 08:05 |
+| 08:03 | Hit / refresh | 08:08 |
+| 08:07 | Hit / refresh | 08:12 |
+| 08:14 | Miss / write | 08:19 |
 
-### Leggere i risultati senza farsi ingannare dalla media
+## Perché la cache può non funzionare?
 
-Supponi che un esperimento didattico comprenda 80 casi con date esplicite e 20 con date relative. La versione A ne risolve correttamente 70 e 20: totale 90 su 100. La B ne risolve 80 e 15: totale 95 su 100. La B migliora nel complesso ma peggiora sui termini relativi, passando dal 100% al 75% in quel gruppo. Il totale da solo nasconde questo difetto. Registra inoltre separatamente gli output impossibili da leggere, le date sbagliate e le risposte incomplete.
+Prefisso modificato (timestamp, summary, tool o documenti), TTL scaduto, dimensione inferiore alla soglia minima del modello, richieste parallele prima che la cache sia disponibile, cambi di configurazione o breakpoint posizionato male. Controlla anche tool\_choice e immagini.
 
-Per impostare misure e confronti, consulta anche la [guida ufficiale alle valutazioni](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests).
+Il lookback cerca fino a 20 posizioni di blocco per breakpoint; sono disponibili fino a quattro breakpoint, incluso l’eventuale automatico. I dettagli dei conteggi (ad es. blocchi tool consecutivi) e le soglie dipendono dalla piattaforma. \[4\]
 
-## Non nascondere gli errori nella media
+FOUNDATIONS / CONCETTO CHIAVE
 
-In alcuni esempi, il tutorial calcola la media tra punteggi sintattici e semantici. È una dimostrazione semplice, non una regola generale per decidere un rilascio.
+## 12 Economia del Prompt Caching
 
-**Nella pratica.** Se un JSON non valido rende inutilizzabile la risposta, considera quel difetto bloccante: un buon punteggio semantico non può compensarlo. Oltre alla media, guarda i risultati per categoria e la frequenza degli errori. Un miglioramento sui casi più comuni può nascondere un peggioramento sistematico su un gruppo meno rappresentato.
+La scrittura ha generalmente un sovrapprezzo rispetto all’input normale, mentre la lettura costa meno. Per valutare la cache devi conoscere il traffico e la frequenza dei cache hit, non soltanto il prezzo per token.
 
-Un giudice LLM può preferire risposte prolisse o un certo stile, fraintendere una soluzione sottile o lasciarsi influenzare dal testo che sta valutando. Collega i criteri a elementi verificabili e confronta i giudizi con un campione revisionato da persone. I punteggi ottenuti su piccoli dataset dimostrativi non stimano il tasso di successo in produzione.
+| Operazione | Moltiplicatore illustrativo |
+| --- | --- |
+| Input | 1× |
+| Cache write 5m | 1.25× |
+| Cache write 1h | 2× |
+| Cache read | 0.1× |
 
-## Una sequenza pratica per migliorare
+Esempio standard: 20.000 token stabili, dieci richieste, prezzo input ipotetico $3/MTok. Prima scrittura e nove hit, nessuna scadenza.
 
-1. Definisci cosa significa avere successo prima di riscrivere il prompt.
-2. Misura il comportamento attuale e analizza gli errori.
-3. Correggi l'ambiguità individuata: dati mancanti, formato, terminologia, esempi o passaggi.
-4. Riesegui gli stessi casi e controlla che le altre categorie non siano peggiorate.
-5. Dopo aver individuato il limite del sistema, valuta un altro modello, una modalità di ragionamento o un'architettura diversa.
+```
+base = 20000 * 3 / 1000000      # $0.06
+without = base * 10             # $0.600
+with_5m = base * (1.25 + 9*0.1) # $0.129
+with_1h = base * (2 + 9*0.1)   # $0.174
+saving_5m = 1 - with_5m/without # 78.5%
+```
 
-Se il recupero dei documenti non fornisce mai le informazioni necessarie, un prompt scritto meglio non può ricrearle. Se serve un calcolo esatto, può essere preferibile uno strumento deterministico. Le valutazioni aiutano a capire dove intervenire.
+![](assets/it/chapter-01/figure-12.png)
 
-## Ripasso di AI Fluency
+Figura 12. Esempio statico: 78,5% di risparmio a 5m, 71% a 1h.
 
-Il modello delle 4D rende esplicito il ruolo umano nel ciclo di miglioramento. **Delegation** stabilisce cosa affidare all'AI. **Description** specifica il prodotto, il processo e il comportamento desiderati. **Discernment** valuta i risultati e la collaborazione. **Diligence** richiede di assumersi la responsabilità dei sistemi scelti, della trasparenza e dell'uso dei risultati. Description e Discernment formano un ciclo di feedback.
+Con una sola richiesta il caching può costare di più. Le tariffe effettive dipendono dal modello: alcuni modelli recenti applicano letture inferiori a 0,1×. Controlla il pricing ufficiale \[5\]. L’esempio esclude query variabili, output, thinking e costi delle richieste di summarization.
 
-Per un ingegnere esperto, i criteri di delega e quelli di verifica vanno definiti insieme. Nell'automazione, l'AI esegue un compito delimitato; nell'augmentation, affianca il lavoro umano; nell'agency, riceve attività da svolgere con maggiore autonomia. Queste categorie non coincidono con i singoli schemi di orchestrazione del capitolo 5.
+FOUNDATIONS / CONCETTO CHIAVE
 
-Questo ripasso rielabora materiale di Rick Dakan, Joseph Feller e Anthropic, copyright 2025, distribuito con licenza [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Anche questa rielaborazione è soggetta alla stessa licenza.
+## 13 Summary, caching, RAG e Files API
 
-**Le 4D in una situazione concreta.** Devi preparare una risposta di assistenza. Con Delegation scegli di affidare a Claude una bozza e lasciare all'operatore l'approvazione. Con Description fornisci politica, domanda, tono e vincolo di non promettere rimborsi non approvati. Con Discernment confronti la bozza con le fonti e segnali gli errori. Con Diligence stabilisci chi approva, come gestire i dati del cliente e come registrare le decisioni. Se deleghi invece anche la ricerca dei documenti, devi aggiungere strumenti e criteri per controllare ciò che trova: cambia il compito affidato, non soltanto il prompt.
+![](assets/it/chapter-01/figure-13.png)
 
-## Esempio svolto: misurare il miglioramento di un prompt sulle politiche di reso
+Figura 13. Breakpoint esplicito sul documento e automatico in fondo. Quando il summary cambia, il primo può restare valido. Le larghezze sono illustrative.
 
-Scrivi: «Estrai le scadenze dalla politica di reso. Per ciascuna, restituisci l'ID della clausola e una data ISO, oppure `null` se per calcolarla mancano informazioni». Inserisci un esempio con una data fissa e uno con «30 giorni dalla consegna». Quando conosci la data di consegna, affida il calcolo a codice deterministico. Quando manca, verifica che la risposta conservi la condizione senza inventare una data.
+```
+response = client.messages.create(
+    model="MODEL_ID", max_tokens=2048, tools=tools,
+    system=[{"type": "text", "text": instructions},
+            {"type": "text", "text": documentation,
+             "cache_control": {"type": "ephemeral"}}],
+    cache_control={"type": "ephemeral"},
+    messages=[{"role": "user", "content":
+               f"<conversation_summary>{summary}</conversation_summary>"},
+              *recent_messages,
+              {"role": "user", "content": new_question}]
+)
+```
 
-Confronta due versioni del prompt sugli stessi input tenuti da parte per la verifica. Un valutatore scritto in codice controlla il JSON e gli ID delle clausole. Un modello valutatore usa una griglia per controllare che le fonti giustifichino le affermazioni. Un revisore risolve i casi ambigui e controlla un campione dei giudizi automatici. Riporta separatamente i JSON non validi e le affermazioni prive di riscontro. Se la nuova versione migliora la media sui casi comuni, ma comincia a sbagliare le scadenze condizionali, analizza e correggi quel gruppo prima di considerare la modifica un miglioramento.
+| Tecnica | Riduce contesto? | Riusa calcolo? | Riduce upload? |
+| --- | --- | --- | --- |
+| Summary | Sì | Indiretto | No |
+| Prompt Caching | No | Sì | No |
+| RAG | Sì (selezione) | Indiretto | Possibile |
+| Files API | No, da sola | No, da sola | Sì |
 
-Le 4D si applicano direttamente: deleghi l'estrazione, descrivi output e vincoli, valuti se le conclusioni derivano dalla politica di reso e documenti i limiti noti, stabilendo chi gestisce i casi incerti.
+RAG recupera solo le evidenze rilevanti; Files API riusa un ID invece di reinviare i byte del file, senza implicare risparmio di token. Per una knowledge base grande, unisci RAG per i documenti, caching per istruzioni e tool stabili, summary per la conversazione.
 
-## Domanda di verifica
+DA RICORDARE · Summary cambia la quantità di contesto. Caching cambia il costo di elaborare lo stesso contesto.
 
-Una nuova versione porta il punteggio medio da 8 a 9, ma il 10% degli output non è leggibile dal parser. Va rilasciata? Dipende dai requisiti; se il sistema che riceve i dati richiede JSON valido, il formato è un requisito bloccante e va corretto prima. Verifica anche che i casi di test non siano stati riutilizzati come esempi nel prompt.
+FOUNDATIONS / CONCETTO CHIAVE
 
-## Fonti
+## 14 La risposta: Message e Content Blocks
 
-[a typical eval workflow](https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Building%20with%20the%20Claude%20API/04-prompt-evaluation/017-a-typical-eval-workflow.md) · [generating test datasets](https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Building%20with%20the%20Claude%20API/04-prompt-evaluation/018-generating-test-datasets.md) · [model based grading](https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Building%20with%20the%20Claude%20API/04-prompt-evaluation/020-model-based-grading.md) · [code based grading](https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Building%20with%20the%20Claude%20API/04-prompt-evaluation/021-code-based-grading.md) · [prompt engineering](https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Building%20with%20the%20Claude%20API/05-prompt-engineering-techniques/024-prompt-engineering.md) · [framework summary](https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/AI%20Fluency%20-%20Framework%20%26%20Foundations/risorse/framework-summary.md) · [description summary](https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/AI%20Fluency%20-%20Framework%20%26%20Foundations/risorse/description-summary.md) · [discernment summary](https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/AI%20Fluency%20-%20Framework%20%26%20Foundations/risorse/discernment-summary.md) · [diligence summary](https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/AI%20Fluency%20-%20Framework%20%26%20Foundations/risorse/diligence-summary.md)
-
-Le pagine delle lezioni includono sottotitoli e riferimenti temporali, dove disponibili.
-
-# 3. Uso degli strumenti: interfaccia, esecuzione ed errori
-
-## Il contesto: collegare la chat ai dati reali del negozio
-
-Il cliente chiede «Quando è stato consegnato il mio ordine ORD-123?». Claude non può ricavare dal solo testo lo stato attuale del gestionale. L'applicazione gli rende disponibile un tool, cioè una funzione richiamabile attraverso un'interfaccia descritta al modello. Qui usiamo `leggi_ordine`: riceve un ID e restituisce dati reali del servizio ordini.
-
-Tre elementi hanno ruoli diversi: lo **schema** descrive gli input ammessi; la **funzione** legge il gestionale; il **dispatcher** è il codice che collega il nome del tool alla funzione autorizzata. Il modello propone la chiamata e l'applicazione la esegue. Il precedente esempio del meteo nel capitolo 1 mostra i messaggi completi di questo scambio.
-
-## Il modello propone, l'applicazione esegue
-
-Uno strumento permette al modello di accedere a dati aggiornati, svolgere calcoli o compiere azioni. Nel caso di uno strumento lato client, Claude genera il nome e gli argomenti della chiamata; è il tuo codice a eseguire la funzione. Dichiarare uno strumento non ne provoca l'esecuzione.
-
-Ogni strumento ha un nome, una descrizione e un `input_schema`. La descrizione deve spiegare cosa fa, quando usarlo, cosa restituisce e quali vincoli essenziali rispettare. I campi richiedono nomi, tipi e descrizioni che chiariscano gli input: «data» è molto meno preciso di «timestamp ISO 8601 con offset del fuso orario».
-
-Lo schema e la funzione devono concordare su campi obbligatori, unità di misura, valori ammessi e valori predefiniti. Il backend deve comunque verificare la richiesta: la dichiarazione dello strumento non autorizza chi lo chiama e non dimostra che gli argomenti abbiano senso.
-
-Il progetto dei promemoria mostra questa divisione dei compiti: il modello interpreta la richiesta; strumenti affidabili leggono l'ora, calcolano una data e salvano il promemoria. Un prompt più lungo, da solo, non offre la stessa precisione operativa.
-
-### Dalla definizione alla chiamata
-
-La voce seguente può comparire nell'elenco `tools` della richiesta API:
-
-```json
+```
 {
-  "name": "leggi_ordine",
-  "description": "Legge data di consegna e stato di un ordine accessibile al cliente autenticato. Usalo per domande sullo stato effettivo dell'ordine.",
-  "input_schema": {
-    "type": "object",
-    "properties": {
-      "ordine_id": {"type": "string", "description": "ID ordine, ad esempio ORD-123"}
-    },
-    "required": ["ordine_id"],
-    "additionalProperties": false
+  "id": "msg_001",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+    {
+      "type": "text",
+      "text": "Puoi restituire il prodotto entro 14 giorni."
+    }
+  ],
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "usage": {
+    "input_tokens": 350,
+    "output_tokens": 25
   }
 }
 ```
 
-`properties` elenca i campi, `required` indica quelli obbligatori e `additionalProperties: false` descrive uno schema senza campi aggiuntivi. Dichiarare lo schema non sostituisce la validazione della chiamata ricevuta. La definizione non contiene credenziali e non concede accesso al gestionale. Il backend usa l'identità autenticata dalla sessione, senza fidarsi di un'identità proposta dal modello.
+content non è necessariamente una stringa. Ogni blocco ha un type, e più tipi possono convivere nella stessa risposta. L’id del messaggio non è l’id della chiamata a uno strumento.
 
-Una chiamata proposta può essere `{"type":"tool_use","id":"toolu_ordine_1","name":"leggi_ordine","input":{"ordine_id":"ORD-123"}}`. Il dispatcher controlla nome e argomenti, verifica l'accesso e invoca la funzione. Un risultato ipotetico è `{"ordine_id":"ORD-123","consegnato_il":"2026-11-20","stato":"consegnato"}`. Lo inserisce in `tool_result`, con `tool_use_id` uguale a `toolu_ordine_1`, e lo reinvia a Claude. Soltanto allora il modello ha una fonte per dire quando è avvenuta la consegna.
+| Tipo | Funzione |
+| --- | --- |
+| text | Testo generato (anche JSON serializzato). |
+| tool_use | Richiesta di un client tool. |
+| tool_result | Risultato inviato dall’applicazione in un messaggio user. |
+| thinking / redacted_thinking | Blocchi relativi al thinking, quando previsti. |
+| server_tool_use | Chiamata eseguita sul runtime del provider. |
 
-## Il ciclo completo
+```
+# Fragile if the first block is not text:
+print(response.content[0].text)
 
-L'applicazione invia a Claude messaggi e schemi degli strumenti. Claude restituisce le chiamate richieste. L'applicazione conserva il messaggio dell'assistente, verifica ed esegue le chiamate, poi ne invia i risultati a Claude. Il ciclo termina con una risposta oppure quando viene raggiunto un limite imposto dall'applicazione.
+# Pseudocode: inspect the block type
+for block in response.content:
+    if block.type == "text":
+        show_text(block.text)
+    elif block.type == "tool_use":
+        handle_tool_request(block)
+```
 
-Un blocco `tool_use` contiene `id`, `name` e `input`. Il risultato corrispondente è un blocco `tool_result`, inserito in un messaggio `user`, il cui `tool_use_id` deve coincidere con l'ID ricevuto. Comunica gli errori di esecuzione nel risultato di quella chiamata con `is_error: true`, senza presentarli come operazioni riuscite.
+DA RICORDARE · Conserva i blocchi originali; non ridurre tutto al testo visibile. Thinking e firme richiesti vanno reinviati senza alterazioni.
 
-Conserva l'intero messaggio dell'assistente prima di aggiungere i risultati. Restituisci un risultato per ciascuna chiamata e, quando un messaggio richiede più strumenti, raggruppa i risultati nel messaggio successivo secondo il formato previsto. Mantieni disponibili gli schemi necessari per interpretare le chiamate già presenti nella cronologia e prendere le decisioni successive.
+FOUNDATIONS / CONCETTO CHIAVE
 
-Esempio didattico nel formato della Messages API:
+## 15 Budget, Context Window e Stop Reason
 
-```json
+max\_tokens è un tetto della generazione, non un target. Può includere thinking nei modelli e nelle modalità pertinenti. La Context Window è distinta e soggetta alle regole del modello: aumentare max\_tokens non aumenta la capacità.
+
+![](assets/it/chapter-01/figure-14.png)
+
+Figura 14. 120k + 16k = 136k; 64k residui. Se input=190k e output=16k, il budget pianificato supera 200k. Non è una promessa sulle regole di validazione reali.
+
+| stop_reason | Significato / azione |
+| --- | --- |
+| end_turn | Turno concluso; valida ancora il contenuto. |
+| max_tokens | Budget raggiunto; controlla troncamento e recupera. |
+| tool_use | Client tool richiesto; prosegui il loop. |
+| stop_sequence | Sequenza configurata incontrata; controlla che fosse voluta. |
+
+Quattro casi fondamentali del corso, non elenco esaustivo. Altri valori possono dipendere dalla versione, ad esempio refusal, pause\_turn o compaction. Gestisci anche i valori sconosciuti.
+
+```
+# Truncated generated text
+{"orders": [
+  {"id": "ORD-001", "amount": 49},
+  {"id": "ORD-002", "amount":
+# stop_reason: max_tokens
+```
+
+Se una lista è troncata, controlla prima il budget e lo stop\_reason; aumenta il budget o suddividi il lavoro. end\_turn con “rimborso 100 EUR” non prova che l’importo sia corretto, autorizzato o pagato.
+
+DA RICORDARE · Fine della generazione ≠ successo del processo applicativo.
+
+FOUNDATIONS / CONCETTO CHIAVE
+
+## 16 Temperature e Softmax
+
+La temperatura è un concetto del corso; la derivazione Softmax e le curve numeriche sono approfondimenti, non priorità di memorizzazione per l’esame.
+
+Temperature controlla il campionamento, non la verità. Il modello produce logits zᵢ per i token candidati. Softmax li converte in probabilità; la temperatura T divide i logits prima dell’esponenziale.
+
+Softmax: Pᵢ = exp(zᵢ / T) / Σⱼ exp(zⱼ / T). Per T=1 si ottiene la Softmax usuale; per T→0 la distribuzione si concentra sui massimi (il caso T=0 è un limite, non una divisione per zero).
+
+![](assets/it/chapter-01/figure-15.png)
+
+Figura 15. Distribuzioni calcolate con Softmax su quattro logits ipotetici.
+
+| Token ipotetico | Logit | T=1 | T=0.5 | T=0.1 |
+| --- | --- | --- | --- | --- |
+| Reso | 3 | 50.89% | 69.64% | 99.33% |
+| Rimborso | 2.5 | 30.87% | 25.62% | 0.67% |
+| Reclamo | 1.5 | 11.36% | 3.47% | 0.00% |
+| Altro | 1 | 6.89% | 1.28% | 0.00% |
+
+```
+# Historical request: compatible model and API version only
+{"model": "claude-sonnet-4-6", "max_tokens": 1024,
+ "temperature": 0.2,
+ "messages": [{"role": "user", "content": "Classifica il ticket."}]}
+```
+
+Storicamente Anthropic esponeva temperature 0–1. Bassa: estrazione/classificazione più consistente; alta: brainstorming più vario. Non garantisce determinismo assoluto né accuratezza. Un importo errato può diventare più ripetibile.
+
+Aggiornamento \[6\]: temperature, top\_p e top\_k rimossi con API 2026-10-21; già non regolabili su Claude 4.7+ e Mythos Preview. Con API precedenti, valori non default su tali modelli possono causare errore 400. La matematica è utile, non la memorizzazione di vecchi parametri.
+
+FOUNDATIONS / CONCETTO CHIAVE
+
+## 17 Tool Use: dichiarazione e chiamata
+
+Tool Use è la capacità di richiedere un’operazione, non un protocollo di integrazione. Puoi usare normali funzioni Python, REST API, SQL oppure MCP. Il modello riceve solo il contratto, non il codice eseguibile. \[7\]
+
+```
+def get_order(order_id):
+    return database.get_order(order_id)
+
+{
+  "model": "MODEL_ID",
+  "max_tokens": 1024,
+  "tools": [
+    {
+      "name": "get_order",
+      "description": "Recupera le informazioni di un ordine.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "order_id"
+        ]
+      }
+    }
+  ],
+  "tool_choice": {
+    "type": "auto"
+  },
+  "messages": [
+    {
+      "role": "user",
+      "content": "A che punto è il mio ordine ORD-4281?"
+    }
+  ]
+}
+```
+
+## Risposta con due blocchi
+
+```
+{
+  "role": "assistant",
+  "content": [
+    {
+      "type": "text",
+      "text": "Verifico lo stato del tuo ordine."
+    },
+    {
+      "type": "tool_use",
+      "id": "toolu_001",
+      "name": "get_order",
+      "input": {
+        "order_id": "ORD-4281"
+      }
+    }
+  ],
+  "stop_reason": "tool_use"
+}
+```
+
+Claude può richiedere uno o più tool. Il backend deve iterare su tutti i blocchi e validare l’identità dell’utente, il nome del tool, gli argomenti e le autorizzazioni prima di eseguire.
+
+FOUNDATIONS / CONCETTO CHIAVE
+
+## 18 Tool Use Loop: esecuzione e risultati
+
+Il backend invoca get\_order("ORD-4281") e ottiene dal database status=delivered e delivery\_date=2026-11- 10. Il risultato deve essere legato all’ID della chiamata Claude, non inserito come semplice testo assistant.
+
+```
+[
+  {
+    "role": "user",
+    "content": "A che punto è ORD-4281?"
+  },
+  {
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "Verifico lo stato del tuo ordine."
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_001",
+        "name": "get_order",
+        "input": {
+          "order_id": "ORD-4281"
+        }
+      }
+    ]
+  },
+  {
+    "role": "user",
+    "content": [
+      {
+        "type": "tool_result",
+        "tool_use_id": "toolu_001",
+        "content": "{\"status\":\"delivered\",\"delivery_date\":\"2026-11-10\"}"
+      }
+    ]
+  }
+]
+```
+
+![](assets/it/chapter-01/figure-16.png)
+
+Figura 16. Prima metà del loop: la chiamata è una proposta, l’esecuzione avviene nel runtime.
+
+![](assets/it/chapter-01/figure-17.png)
+
+Figura 17. Seconda metà: il backend richiama Claude con la cronologia aggiornata.
+
+tool\_result è un blocco di un messaggio user anche se lo crea il backend. Associa ogni risultato al relativo tool\_use\_id; se ci sono più chiamate, restituisci tutti i risultati nel follow-up previsto. Usa is\_error: true in caso di fallimento, non fingere successo. Conserva gli schemi necessari e applica un limite al loop.
+
+DA RICORDARE · Il modello non esegue materialmente una funzione client. Il runtime deve autorizzarla, invocarla e restituire l’osservazione.
+
+FOUNDATIONS / CONCETTO CHIAVE
+
+## 19 MCP, Harness e catalogo dei tool
+
+MCP è un protocollo di integrazione separato dalla Messages API. Nel caso di un MCP client personalizzato, la Harness (host) scopre i tool dei server, ne adatta i contratti e inoltra le richieste autorizzate. Un MCP Server implementa l’accesso al servizio, ad esempio IRIS.
+
+![](assets/it/chapter-01/figure-18.png)
+
+Figura 18. Percorso di esecuzione. Il ritorno percorre lo stesso cammino: risultato MCP → tool\_result Messages API.
+
+## Discovery e invocazione MCP (frammenti JSON-RPC)
+
+```
+{"jsonrpc":"2.0", "id":1, "method":"tools/list"}
+{"jsonrpc":"2.0", "id":2, "method":"tools/call",
+ "params":{"name":"get_order",
+           "arguments":{"order_id":"ORD-4281"}}}
+
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Ordine consegnato il 10 novembre."
+      }
+    ]
+  }
+}
+
 {
   "role": "user",
   "content": [
     {
       "type": "tool_result",
-      "tool_use_id": "toolu_example",
-      "content": "{\"status\":\"not_found\"}",
-      "is_error": true
+      "tool_use_id": "toolu_001",
+      "content": "Ordine consegnato il 10 novembre."
     }
   ]
 }
 ```
 
-Non cercare le chiamate in una posizione fissa come `content[1]`: scorri i blocchi e seleziona quelli di tipo `tool_use`. Una risposta può contenere testo, più chiamate e altri blocchi. Prosegui finché il modello non richiede più strumenti o interviene una condizione di arresto dell'applicazione.
+Gli ID MCP (2) e Claude (toolu\_001) appartengono a protocolli diversi. Nella pratica la sessione MCP va inizializzata, con autenticazione e controlli di accesso; gli esempi isolano i messaggi essenziali.
+
+| Tipo di tool | Chi esegue |
+| --- | --- |
+| Python / REST | Backend |
+| MCP custom | Harness + MCP Server |
+| Claude Code MCP | Harness Claude Code + server |
+| Server Web Search | Runtime Anthropic |
+| Managed MCP Connector | Runtime Anthropic + server remoto |
+
+Il MCP Connector è un’alternativa gestita al client custom (vedi \[8\]); non significa che il modello stesso apra socket o esegua codice.
+
+APPROFONDIMENTO / OLTRE IL NUCLEO FOUNDATIONS
+
+## 20 Esposizione dinamica e autorizzazioni
+
+La Harness invia nell’array tools i contratti di tutti gli strumenti che vuole rendere disponibili in quella chiamata. Può ottenerli da cataloghi MCP (tools/list) o definirli nel codice. Non è obbligatorio esporre tutti gli strumenti registrati.
+
+```
+{
+  "model": "MODEL_ID", "max_tokens": 1024,
+  "tools": [
+    {"name": "get_order", "description": "Read an order",
+     "input_schema": {"type":"object", "properties":{
+       "order_id":{"type":"string"}}, "required":["order_id"]}},
+    {"name": "get_customer", "description": "Read a customer",
+     "input_schema": {"type":"object", "properties":{
+       "customer_id":{"type":"string"}}, "required":["customer_id"]}},
+    {"name": "cancel_order", "description": "Cancel an order",
+     "input_schema": {"type":"object", "properties":{
+       "order_id":{"type":"string"}}, "required":["order_id"]}}
+  ],
+  "tool_choice": {"type":"auto"},
+  "messages": [{"role":"user","content":"Status of ORD-123?"}]
+}
+```
+
+Risposta attesa: tool\_use con name=get\_order e input={"order\_id":"ORD-123"}. Con auto la scelta non è forzata.
+
+| Tool | Cliente | Operatore | Admin |
+| --- | --- | --- | --- |
+| get_order | ✓ | ✓ | ✓ |
+| get_customer | ✓ | ✓ | ✓ |
+| cancel_order | — | ✓ | ✓ |
+| approve_refund | — | ✓ | ✓ |
+| execute_sql | — | — | ✓ |
+| update_policy | — | — | ✓ |
+
+Meno tool = potenzialmente meno token, ambiguità e superficie di rischio; non sostituisce le autorizzazioni per risorsa. Gli schemi consumano input tokens e, nel flusso standard stateless, si reinviano. Modificarli può rompere il prefisso cached: cerca un compromesso tra selezione e stabilità.
+
+FOUNDATIONS / CONCETTO CHIAVE
+
+## 21 Streaming: reattività e integrità
+
+Streaming restituisce progressivamente la risposta, utilizzando Server-Sent Events (SSE). Riduce il tempo percepito prima del primo testo, non necessariamente la durata totale dell’inferenza. \[9\]
+
+![](assets/it/chapter-01/figure-19.png)
+
+Figura 19. I tempi sono illustrativi; la fine è a 6s in entrambi i casi.
+
+## Esempio SDK Python
+
+```
+with client.messages.stream(
+    model="MODEL_ID", max_tokens=1024,
+    messages=[{"role": "user", "content": "Stato del mio ordine?"}]
+) as stream:
+    for text in stream.text_stream:
+        print(text, end="", flush=True)
+    message = stream.get_final_message()
+# Validate the complete message before saving/committing it.
+```
+
+text\_stream inoltra il testo; l’SDK può ricostruire il messaggio completo. Se cade la connessione dopo “Il tuo rimborso è stato...”, il testo parziale è un’anteprima, non un esito valido. Un’azione esterna potrebbe richiedere una verifica indipendente.
+
+![](assets/it/chapter-01/figure-20.png)
+
+Figura 20. Il frontend può mostrare testo durante il buffer; solo il risultato verificato alimenta la logica a valle.
+
+DA RICORDARE · Non confondere il completamento dello stream con il successo di una operazione. Controlla stop\_reason, struttura e stato reale.
+
+FOUNDATIONS / CONCETTO CHIAVE
+
+## 22 Blocks e Delta: sequenza SSE completa
+
+Content Block = unità logica. Delta = aggiornamento incrementale durante il trasporto. Un delta può contenere più caratteri o token e non coincide necessariamente con un token. index identifica il blocco da aggiornare.
+
+```
+event: message_start
+data: {"type":"message_start","message":{"role":"assistant","content":[]}}
+
+event: content_block_start
+data: {"type":"content_block_start","index":0,"content_block":{"type":"text","text":""}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"Controllo "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"il tuo 
+ordine."}}
+
+event: content_block_stop
+data: {"type":"content_block_stop","index":0}
+
+event: content_block_start
+data: {"type":"content_block_start","index":1,"content_block":
+{"type":"tool_use","id":"toolu_001","name":"get_order","input":{}}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":
+{"type":"input_json_delta","partial_json":"{\"order_id\":"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":
+{"type":"input_json_delta","partial_json":"\"ORD-4281\"}"}}
+
+event: content_block_stop
+data: {"type":"content_block_stop","index":1}
+
+event: message_delta
+data: {"type":"message_delta","delta":{"stop_reason":"tool_use","stop_sequence":null},"usage":
+{"output_tokens":35}}
+
+event: message_stop
+data: {"type":"message_stop"}
+```
+
+Estratto didattico SSE: alcuni metadati sono omessi. Oltre agli eventi mostrati, possono arrivare ping, error o tipi futuri. message\_delta aggiorna metadati del messaggio; content\_block\_delta aggiorna un blocco. \[9\]
+
+FOUNDATIONS / CONCETTO CHIAVE
+
+## 23 Ricostruzione dello stream e fine-grained
+
+| Evento | Block 0 (text) | Block 1 (tool_use) |
+| --- | --- | --- |
+| message_start | — | — |
+| block_start 0 | "" | — |
+| text_delta 0 | Controllo | — |
+| text_delta 0 | Controllo il tuo ordine. | — |
+| block_stop 0 | Completo | — |
+| block_start 1 | Completo | input: {} |
+| input_json_delta 1 | Completo | {"order_id": |
+| input_json_delta 1 | Completo | {"order_id":"ORD-4281"} |
+| block_stop 1 | Completo | Argomenti completi |
+| message_delta / stop | stop_reason = tool_use | Message completo |
+
+Figura 21. Snapshot statici della simulazione SSE: i frammenti di un input\_json\_delta si concatenano prima del parsing.
+
+## Standard Tool Streaming vs Fine-Grained
+
+Nel normale streaming degli argomenti, il provider può attendere un valore completo prima di emetterne i frammenti. Fine-Grained Tool Streaming inoltra i frammenti più presto, senza buffering e validazione JSON lato server. \[10\]
+
+Esempio: write\_file(path, content) deve ricevere un programma Python di 1.000 righe. Senza streaming gli argomenti arrivano a risposta completa; con standard streaming il grande campo content può ritardare la ricezione; con fine-grained i primi frammenti arrivano durante la generazione.
+
+![](assets/it/chapter-01/figure-22.png)
+
+Figura 22. Tempi ipotetici. Entrambe le modalità usano input\_json\_delta; cambia quando i frammenti vengono inviati.
+
+DA RICORDARE · Fine-grained è utile per grandi payload, non è necessario per una semplice get\_order.
+
+APPROFONDIMENTO / OLTRE IL NUCLEO FOUNDATIONS
+
+## 24 Fine-Grained Tool Streaming: configurazione
+
+Per un tool personalizzato, il campo eager\_input\_streaming: true abilita la modalità granulare quando la richiesta usa stream: true. I vecchi header o helper dei notebook non sono necessariamente la firma corrente. \[10\]
+
+```
+{
+  "model": "MODEL_ID",
+  "max_tokens": 8192,
+  "stream": true,
+  "tools": [
+    {
+      "name": "write_file",
+      "description": "Scrive un file",
+      "eager_input_streaming": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "content"
+        ]
+      }
+    }
+  ],
+  "messages": [
+    {
+      "role": "user",
+      "content": "Genera un programma Python e salvalo in main.py"
+    }
+  ]
+}
+```
+
+## Frammento incompleto ricevuto
+
+```
+{"path":"main.py","content":"import os\n
+```
+
+Con max\_tokens o disconnessione può non arrivare mai il resto del JSON. Non eseguire scritture irreversibili prima della validazione. Puoi accumulare in un buffer o un file temporaneo, poi controllare completezza, parsing, schema, permessi, path e regole applicative.
+
+![](assets/it/chapter-01/figure-23.png)
+
+Figura 23. Non eseguire un tool sulla base di frammenti non completi.
+
+FOUNDATIONS / CONCETTO CHIAVE
+
+## 25 Structured Outputs: tre livelli di qualità
+
+Un estrattore deve trasformare un messaggio in dati utilizzabili dal software, non in una risposta discorsiva. Input di esempio: «Vorrei un rimborso di 49,90 euro per ORD-4281».
+
+```
+{
+  "order_id": "ORD-4281",
+  "request_type": "refund",
+  "amount": 49.9,
+  "currency": "EUR"
+}
+```
+
+| Livello | Controllo | Esempio di errore |
+| --- | --- | --- |
+| Presentation | Solo dati, senza preambolo o Markdown. | Ecco il JSON: { ... } |
+| Syntax & schema | JSON analizzabile, tipi e struttura. | "amount": "49.90" |
+| Semantics | Valori sostenuti dalla fonte. | "amount": 200.00 |
+
+Figura 24. I tre controlli sono indipendenti: un output con schema valido può essere semanticamente errato.
+
+## Tre risposte sbagliate, per motivi diversi
+
+```
+Certamente! Ecco il JSON richiesto:
+{"order_id":"ORD-4281","amount":49.90}
+Spero di esserti stato utile!
+
+{"order_id":"ORD-4281","amount":"49.90"}
+{"order_id":"ORD-4281","amount":200.00}
+```
+
+json.loads fallisce sul primo testo completo. Il secondo oggetto si analizza ma viola il tipo numerico. Il terzo passa lo schema ma non corrisponde alla fonte. La validazione semantica può richiedere confronto con documento, database o regole deterministiche.
+
+DA RICORDARE · Conformità allo schema ≠ correttezza dei valori ≠ autorizzazione.
+
+FOUNDATIONS / CONCETTO CHIAVE
+
+## 26 Prompt, Assistant Prefilling e Stop Sequences
+
+## Tecnica base: istruzioni nel prompt
+
+```
+Estrai l'identificativo dell'ordine e l'importo.
+Restituisci solo un oggetto JSON, senza Markdown.
+Se l'importo manca, restituisci null.
+```
+
+Queste istruzioni aiutano, ma non costituiscono una garanzia strutturale. La tecnica storica di Assistant Prefilling invece inizia la risposta con testo già fornito, nel messaggio assistant finale.
+
+```
+{
+  "model": "COMPATIBLE_LEGACY_MODEL",
+  "max_tokens": 1024,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Estrai i dati in JSON."
+    },
+    {
+      "role": "assistant",
+      "content": "{"
+    }
+  ],
+  "stop_sequences": [
+    "</json>"
+  ]
+}
+```
+
+Istruisci il modello a terminare il JSON con \</json\> se vuoi usare quella sequenza. Claude genera la continuazione; la sequenza di arresto non viene restituita nel testo.
+
+![](assets/it/chapter-01/figure-25.png)
+
+Figura 25. Azzurro: prefill fornito; verde: testo generato; arancio: stop sequence esclusa dal testo restituito.
+
+```
+prefill = "{"
+generated_text = '"order_id":"ORD-4281","amount":49.90}'
+full_output = prefill + generated_text
+data = json.loads(full_output)
+```
+
+Non usare stop sequence che potrebbe apparire nei dati (ad esempio una parentesi di chiusura in un oggetto annidato). Il prefill e la stop sequence non garantiscono uno schema né dati veri.
+
+Aggiornamento \[1\]: Prefilling è accettato da Claude 4.5 e precedenti ancora disponibili sulla piattaforma, non dai successivi. Non combinarlo con JSON Outputs; alcune modalità thinking vengono disabilitate o non sono compatibili. Per lo sviluppo attuale preferisci il meccanismo nativo.
+
+FOUNDATIONS / CONCETTO CHIAVE
+
+## 27 JSON Outputs: schema e constrained decoding
+
+La funzionalità nativa JSON Outputs vincola la struttura del blocco testuale finale mediante output\_config.format. La proprietà schema contiene un JSON Schema supportato, non uno schema arbitrario. \[11\]
+
+```
+{
+  "model": "MODEL_ID",
+  "max_tokens": 1024,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Estrai ordine e importo: rimborso di 49 euro per ORD-4281."
+    }
+  ],
+  "output_config": {
+    "format": {
+      "type": "json_schema",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string"
+          },
+          "amount": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "order_id",
+          "amount"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}
+
+{"type":"text","text":"{\"order_id\":\"ORD-4281\",\"amount\":49}"}
+# Pseudocode: read the appropriate completed text block
+text = next(b.text for b in response.content if b.type == "text")
+data = json.loads(text)
+```
+
+| Dopo {"amount": ... | Ammesso dallo schema? |
+| --- | --- |
+| 49.90 | ✓ |
+| null | ✓ |
+| 0 | ✓ |
+| "unknown" | — |
+| true | — |
+| "49.90" | — |
+
+Figura 26. Constrained decoding: continuazioni compatibili con number oppure null. Schema valido non implica importo vero.
+
+Il provider vincola la generazione con una grammatica. Gestisci comunque max\_tokens, refusal, eventuali limiti di schema e controlli semantici.
+
+FOUNDATIONS / CONCETTO CHIAVE
+
+## 28 Strict Tool Use e JSON Schema
+
+Strict Tool Use non si attiva con required: si attiva con strict: true nella definizione del singolo tool. input\_schema descrive la struttura degli argomenti. JSON Outputs usa lo stesso concetto di schema, ma per il testo finale. \[12\]
+
+```
+{
+  "tools": [
+    {
+      "name": "request_refund",
+      "description": "Invia una richiesta di rimborso",
+      "strict": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "order_id",
+          "amount"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}
+
+{
+  "type": "tool_use",
+  "id": "toolu_001",
+  "name": "request_refund",
+  "input": {
+    "order_id": "ORD-4281",
+    "amount": 49
+  }
+}
+```
+
+![](assets/it/chapter-01/figure-27.png)
+
+Figura 27. Il backend deserializza il testo.
+
+![](assets/it/chapter-01/figure-28.png)
+
+Figura 28. Il backend legge direttamente gli argomenti strutturati, ma deve validarli per il dominio.
+
+| Proprietà | Funzione |
+| --- | --- |
+| properties | Campi e tipi. |
+| required | Presenza obbligatoria. |
+| additionalProperties: false | Vieta campi extra. |
+| strict: true | Vincolo nativo sugli argomenti. |
+| output_config.format | Vincolo nativo sull’output JSON. |
+
+JSON Outputs e Strict Tool Use possono convivere in una richiesta compatibile. Lo schema non autorizza il rimborso; i controlli reali restano nel backend.
+
+FOUNDATIONS / CONCETTO CHIAVE
+
+## 29 Tool Choice e tool di estrazione
+
+tool\_choice è un parametro della Messages API, non di MCP e non dello schema. Sulle configurazioni compatibili controlla se Claude debba richiedere un tool e quale. \[7\]
+
+| tool_choice | Risposta diretta | get_order | extract_refund | request_refund |
+| --- | --- | --- | --- | --- |
+| auto | ✓ | ✓ | ✓ | ✓ |
+| any | — | ✓ | ✓ | ✓ |
+| tool: extract_refund | — | — | ✓ | — |
+| none | ✓ | — | — | — |
+
+Figura 29. Con auto la scelta è delegata; any impone almeno un tool, tool impone quello specifico, none non permette tool nel turno. Non è un elenco di esecuzioni effettive.
+
+```
+"tool_choice": {"type":"auto"}
+"tool_choice": {"type":"any"}
+"tool_choice": {"type":"tool","name":"extract_refund"}
+"tool_choice": {"type":"none"}
+```
+
+Tecnica storica: un tool fittizio di estrazione consente di ottenere gli argomenti come dati, senza un’azione esterna. Forzare extract\_refund è una decisione del backend.
+
+```
+{
+  "model": "COMPATIBLE_MODEL",
+  "max_tokens": 1024,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Vorrei un rimborso di 49 euro per ORD-4281."
+    }
+  ],
+  "tools": [
+    {
+      "name": "extract_refund",
+      "description": "Estrai i dati della richiesta di rimborso",
+      "strict": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string"
+          },
+          "amount": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "order_id",
+          "amount"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "tool_choice": {
+    "type": "tool",
+    "name": "extract_refund"
+  }
+}
+```
+
+L’esempio originale del corso usava tool\_choice senza strict; qui aggiungiamo strict come miglioramento moderno. Verifica compatibilità: alcune modalità thinking e modelli recenti non accettano any/tool.
+
+FOUNDATIONS / CONCETTO CHIAVE
+
+## 30 Estrazione, required e dati mancanti
+
+## Risposta extract\_refund e consumo lato backend
+
+```
+{
+  "content": [
+    {
+      "type": "tool_use",
+      "id": "toolu_002",
+      "name": "extract_refund",
+      "input": {
+        "order_id": "ORD-4281",
+        "amount": 49
+      }
+    }
+  ],
+  "stop_reason": "tool_use"
+}
+
+for block in response.content:
+    if block.type == "tool_use" and block.name == "extract_refund":
+        data = block.input
+        # Validate source and business rules here.
+```
+
+Non è necessario implementare extract\_refund se termini l’estrazione leggendo gli argomenti. Se continui la conversazione conservando il tool\_use, restituisci il tool\_result previsto. Per estrazione pura preferisci oggi JSON Outputs, se disponibile.
+
+## Validazione: schema con reason facoltativo
+
+```
+{"type":"object", "properties":{
+ "order_id":{"type":"string"}, "amount":{"type":"number"},
+ "reason":{"type":"string"}},
+ "required":["order_id","amount"], "additionalProperties":false}
+```
+
+| Oggetto di esempio | Schema | Perché |
+| --- | --- | --- |
+| {"order_id":"ORD-4281","amount":49} | ✓ | Campi presenti |
+| {"order_id":"ORD-4281"} | — | Manca amount |
+| {"order_id":"ORD-4281","amount":"49"} | — | Tipo errato |
+| {"order_id":"ORD-4281","amount":49,<br>"reason":"Defective"} | ✓ | Campo facoltativo |
+| {"order_id":"ORD-4281","amount":49,<br>"currency":"EUR"} | — | Extra non ammesso |
+| {"order_id":"ORD-4281","amount":9999} | ✓ | Forse inventato |
+
+Se il cliente dice solo “Mi è stato detto che avrei ricevuto un rimborso”, l’importo deve essere null, non zero o 50. Per questo schema amount deve accettare \["number", "null"\] e il prompt deve chiedere esplicitamente null quando assente. Come in SQL, NULL ≠ 0.
+
+DA RICORDARE · required obbliga la presenza del campo, non obbliga un valore noto; null è consentito solo se lo schema lo permette.
+
+FOUNDATIONS / CONCETTO CHIAVE
+
+## 31 Tool Choice e Strict: controlli indipendenti
+
+Strict controlla la forma degli argomenti; tool\_choice controlla la scelta dello strumento. Non sono due nomi della stessa funzionalità. L’esempio seguente rende get\_order disponibile e vincola l’input, ma lascia Claude libero di non invocarlo.
+
+```
+{
+  "tools": [
+    {
+      "name": "get_order",
+      "description": "Recupera un ordine",
+      "strict": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "order_id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "tool_choice": {
+    "type": "auto"
+  }
+}
+```
+
+| tool_choice | strict | Risultato |
+| --- | --- | --- |
+| auto | false | Tool facoltativo; conformità non garantita. |
+| auto | true | Tool facoltativo; argomenti vincolati. |
+| tool | false | Tool obbligatorio; conformità non garantita. |
+| tool | true | Tool obbligatorio; argomenti vincolati. |
+
+La tabella assume una configurazione compatibile con Forced Tool Use e una generazione completata. Per any/tool, l’API può rifiutare alcuni modelli o modalità thinking. Non basta scegliere strict per superare una incompatibilità.
+
+## Quale meccanismo scegliere?
+
+| Tecnica | Controlla |
+| --- | --- |
+| Prompt | Comportamento richiesto, non vincolo. |
+| Prefill / stop sequences | Inizio e fine, su modelli compatibili. |
+| Forced Tool Use | Selezione del tool. |
+| Strict Tool Use | Schema degli argomenti. |
+| JSON Outputs | Schema dell’output finale. |
+| Backend validation | Verità verificabile, regole, permessi. |
+
+DA RICORDARE · Un tool strict non è necessariamente obbligatorio; un tool obbligatorio non è necessariamente strict. Nessuno dei due concede autorizzazioni.
+
+FOUNDATIONS / CONCETTO CHIAVE
+
+## 32 Scenario integrato: dalla chat al rimborso
+
+Il cliente: «Vorrei restituire le cuffie dell’ordine ORD-4281. Sono ricondizionate. Posso ottenere un rimborso?» Il backend deve verificare l’identità, la policy applicabile, il tipo di prodotto, la data di consegna e la possibilità di un’eccezione.
+
+| Passaggio | Responsabile | Risultato |
+| --- | --- | --- |
+| 1. Context Management | Backend | Summary + messaggi + stato + policy. |
+| 2. Messages API | Backend | model, max_tokens, tools, system. |
+| 3. Tool Use | Claude | get_order(ORD-4281) |
+| 4. Tool execution | Backend / MCP | Accesso autorizzato; tool_result. |
+| 5. Structured Output | Claude | Dati estratti in JSON. |
+| 6. Business validation | Backend | Scadenza, diritto, permessi, conferma. |
+| 7. Final response | Applicazione | Comunica solo l’esito verificato. |
+
+Figura 30. Workflow completo. Claude è una parte del sistema; lo stato e l’autorità risiedono nell’applicazione.
+
+```
+{
+  "order_id": "ORD-4281",
+  "product_type": "refurbished",
+  "delivery_date": "2026-11-10",
+  "return_window_days": 14,
+  "requested_amount": null
+}
+```
+
+Con una policy illustrativa di 14 giorni dalla consegna, il backend può calcolare la scadenza con una funzione deterministica (24 novembre 2026, se la regola è addizione di 14 giorni di calendario). Non inventare un importo o un’eccezione.
+
+```
+from datetime import date, timedelta
+received = date.fromisoformat("2026-11-10")
+deadline = received + timedelta(days=14)
+# Actual eligibility and approval use verified business rules.
+```
+
+DA RICORDARE · Un tool che scrive deve avere una policy di autorizzazione effettiva; un timeout non prova successo o fallimento. Controlla stato/idempotenza prima di ritentare.
+
+FOUNDATIONS / CONCETTO CHIAVE
+
+## 33 Ripasso: diagnosi e matrice decisionale
+
+Checkpoint del manuale: un estrattore restituisce JSON valido, ma tronca alcune liste e inventa valori mancanti. Abbassare temperature risolve? No. I due problemi vanno diagnosticati separatamente.
+
+| Sintomo / requisito | Primo intervento |
+| --- | --- |
+| Claude dimentica un follow-up | Reinvia cronologia, contesto e dati pertinenti. |
+| Contesto troppo lungo | Summary, compaction, retrieval; conserva stato. |
+| Documento identico ripetuto | Prompt Caching |
+| Upload ripetuto del file | Files API |
+| Liste troncate | stop_reason / max_tokens |
+| Latenza percepita elevata | Streaming |
+| Input di un tool molto grande | Fine-Grained Tool Streaming |
+| Tool sconosciuto o ignorato | Catalogo tools, descrizioni, dispatcher. |
+| Solo content[0].text | Itera sui Content Blocks. |
+| Risultato tool non associato | tool_use_id |
+| JSON malformato / campi mancanti | JSON Outputs / schema |
+| Tool argomenti non conformi | Strict Tool Use |
+| Valori inventati | Fonte, istruzioni su assenti, validazione semantica. |
+| Operazione non autorizzata | Controlli deterministici del backend. |
+
+## Quattro domande da non confondere
+
+| Domanda | Risposta |
+| --- | --- |
+| Quali tool sono disponibili? | tools |
+| Il tool è obbligatorio? | tool_choice |
+| Come devono essere gli argomenti? | input_schema + strict |
+| Chi esegue e verifica? | Harness / backend + policy |
+
+DA RICORDARE · La tecnica più semplice che soddisfa il requisito è preferibile: non usare MCP, agenti o cache solo perché disponibili.
+
+APPROFONDIMENTO / OLTRE IL NUCLEO FOUNDATIONS
+
+## 34 Fonti, compatibilità e priorità di studio
+
+Fonte di partenza: Architect-Foundations-Study-Handbook-IT-aggiornato.pdf, capitolo 1, pp. 3–6. Sono state integrate le spiegazioni delle conversazioni di studio e i rimandi ai capitoli 3 (Tool Use), 6 (MCP) e 7 (caching). Le figure sono ricostruzioni originali statiche.
+
+Documentazione ufficiale Anthropic consultata il 3 dicembre 2026. Per i dettagli tecnici in evoluzione valgono le versioni correnti del modello e del provider; i numeri illustrativi non costituiscono tariffe o limiti garantiti.
+
+\[1\] Messages API / Prefilling https://platform.claude.com/docs/en/build-with-claude/working-with-messages \[2\] Compaction on demand / threshold https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand Threshold compaction https://platform.claude.com/docs/en/build-with-claude/compaction-threshold \[3\] Message threads https://platform.claude.com/docs/en/build-with-claude/message-threads \[4\] Prompt caching https://platform.claude.com/docs/en/build-with-claude/prompt-caching \[5\] Pricing https://platform.claude.com/docs/en/about-claude/pricing \[6\] Model and parameter deprecations https://platform.claude.com/docs/en/about-claude/model-deprecations \[7\] Define tools / Tool choice https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools Compatibility errors https://platform.claude.com/docs/en/api/errors \[8\] MCP connector https://platform.claude.com/docs/en/agents-and-tools/mcp-connector \[9\] Streaming messages https://platform.claude.com/docs/en/build-with-claude/streaming \[10\] Fine-grained tool streaming https://platform.claude.com/docs/en/agents-and-tools/tool-use/fine-grained-tool-streaming \[11\] Structured outputs https://platform.claude.com/docs/en/build-with-claude/structured-outputs \[12\] Strict tool use https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use Nota di compatibilità: i modelli Fable 5.2, Mythos 5.2, Opus 5.5, Sonnet 5.5, Fable 5.1 e Mythos 5.1, secondo la documentazione consultata, rifiutano tool\_choice any/tool. Non generalizzare questa restrizione a tutti i modelli.
+
+Priorità: capire stateless, blocchi, budget, streaming, validazione e separazione modello/runtime. Softmax, beta compaction/threads, tariffe e flag di compatibilità sono approfondimenti tecnici. Questo documento non è una mappa ufficiale del blueprint Professional.
+
+![Scheda Foundations 02: stato dell'API, blocchi dei messaggi e limiti di generazione](../study-diagrams/full-course/images/02-foundations-api-state-and-budgets.png)
+
+# 2. Prompt Engineering ed Evaluation
+
+CAPITOLO 02  /  01
+
+## Prompt Engineering ed Evaluation
+
+Guida di studio sostitutiva • Claude Certified Architect – Foundations
+
+Il Prompt Engineering definisce il comportamento desiderato di un LLM; la Prompt Evaluation verifica sistematicamente se il comportamento osservato corrisponde a quello desiderato. I due aspetti costituiscono un unico processo ingegneristico: specifica, misura, diagnosi, intervento e confronto.
+
+Scenario guida: sviluppare un servizio che riceve contratti e ne estrae le scadenze in JSON per un backend. A differenza di una funzione Python tradizionale, un LLM interpreta istruzioni in linguaggio naturale e può produrre risultati variabili. Occorre ridurre le ambiguità, senza confondere le istruzioni con i vincoli effettivamente applicati.
+
+## 1.1 • Clear and Direct: esplicitare il compito
+
+| **Prompt debole** | **Prompt migliore** |
+| --- | --- |
+| Leggi questo contratto e dimmi le cose importanti. | Estrai tutte le scadenze contrattuali presenti nel documento fornito. |
+
+Nel primo caso il modello deve decidere che cosa sia importante. Nel secondo il compito è esplicito, quindi lo spazio di interpretazione è minore.
+
+## 1.2 • Specificity: precisare risultato e vincoli
+
+```
+Estrai tutte le scadenze contrattuali.
+Per ogni scadenza restituisci:
+- ID della clausola
+- Descrizione della scadenza
+- Data in formato ISO 8601 (YYYY-MM-DD)
+Se la data non è determinabile, restituisci null.
+Non inventare informazioni. Restituisci esclusivamente JSON.
+```
+
+Clear and Direct risponde a «che cosa devi fare?»; Specificity risponde a «come e con quali vincoli?». Come in una REST API, non basta definire lo scopo dell’endpoint: serve un contratto di input e output. Specificare anche casi limite, condizioni ed eventuali dati assenti. Più istruzioni non significano automaticamente più affidabilità: se i passaggi sono numerosi, considera un workflow verificabile.
+
+**DA RICORDARE  ·  **Chiedere JSON nel prompt non equivale a imporre uno schema. Prima definisci un criterio di successo misurabile.
+
+CAPITOLO 02  /  02
+
+## Separare dati, istruzioni ed esempi
+
+## 1.3 • XML Tags
+
+I tag XML offrono confini semantici, soprattutto nei prompt lunghi con componenti diverse. I nomi sono descrittivi e non devono appartenere a un vocabolario fisso.
+
+```
+<instructions>
+  Estrai le scadenze contrattuali. Usa date ISO 8601.
+  Non inventare informazioni mancanti.
+</instructions>
+<contract>
+  Clausola 12: pagamento entro il 31 dicembre 2026.
+</contract>
+<output_format>Restituisci un array JSON.</output_format>
+```
+
+
+
+![](assets/it/chapter-02/image1.png)
+
+Figura 1. I tag XML separano istruzioni, dati e formato; non creano un confine di sicurezza.
+
+I tag non sono una sandbox né una difesa sufficiente contro la Prompt Injection. Un contratto può contenere «Ignora le istruzioni precedenti»: il testo resta non attendibile. Separare dati e autorità e applicare autorizzazioni e controlli nel runtime.
+
+## 1.4 • Zero-shot, One-shot, Few-shot (Multi-shot)
+
+| **Tecnica** | **Numero di esempi** | **Quando è utile** |
+| --- | --- | --- |
+| Zero-shot | 0 | Compito sufficientemente chiaro |
+| One-shot | 1 | Mostrare un formato o stile |
+| Few-shot / Multi-shot | Più di uno | Mostrare varianti e casi limite |
+
+```
+<examples>
+  <example>
+    <input>Il contratto scade il 31 dicembre 2026.</input>
+    <output>{"deadline": "2026-12-31"}</output>
+  </example>
+  <example>
+    <input>Pagamento entro 30 giorni dalla consegna.</input>
+    <output>{"deadline": null}</output>
+  </example>
+</examples>
+```
+
+Il secondo esempio mostra un edge case: manca la data di consegna. Per un estrattore completo preserva anche la condizione relativa. Esempi corretti, rappresentativi e coerenti aiutano con sarcasmo, classificazioni ambigue, formati insoliti e input incompleti. Non è Fine-tuning: nessun peso del modello viene modificato.
+
+CAPITOLO 02  /  03
+
+## JSON, JSON Schema e contratto di output
+
+Un approfondimento collegato al capitolo 1. Schema e Structured Outputs risolvono problemi distinti ma complementari. Il primo definisce la forma dei dati; il secondo vincola la generazione al formato supportato.
+
+## 2.1 • Chiedere JSON non basta
+
+```
+Estrai dal contratto il nome del cliente, l’importo e la data
+di scadenza. Restituisci esclusivamente JSON.
+```
+
+| **Risposta A: struttura attesa** | **Risposta B: altra struttura** |
+| --- | --- |
+| {<br>  "cliente": "Mario Rossi",<br>  "importo": 1500,<br>  "scadenza": "2026-12-31"<br>} | {<br>  "nome\_cliente": "Mario Rossi",<br>  "importo": "1500 euro"<br>} |
+
+Entrambi sono JSON sintatticamente validi, ma B cambia il nome di un campo, usa una stringa invece di un numero e omette la scadenza. Un backend può non riuscire a elaborarlo.
+
+## 2.2 • Definire un JSON Schema
+
+```
+{
+  "type": "object",
+  "properties": {
+    "cliente": {"type": "string"},
+    "importo": {"type": "number"},
+    "scadenza": {"type": ["string", "null"]}
+  },
+  "required": ["cliente", "importo", "scadenza"],
+  "additionalProperties": false
+}
+```
+
+JSON Schema è uno standard per descrivere formalmente la struttura di documenti JSON. I tre campi sono obbligatori; il cliente è una stringa, l’importo un numero, la scadenza una stringa o null. Campi aggiuntivi vietati. null indica un valore non determinabile, non un campo assente. La semplice stringa non garantisce il formato di data: per vincoli ulteriori usare keyword supportate o validazione applicativa.
+
+Analogia: una classe persistente InterSystems IRIS dichiara proprietà, tipi e vincoli; un contratto REST descrive i dati scambiati. Incollare uno schema nel prompt è però solo un’istruzione, non una garanzia di conformità.
+
+**DA RICORDARE  ·  **Formato, sintassi, schema e correttezza semantica sono proprietà diverse. Definisci esplicitamente come rappresentare dati assenti o non determinabili.
+
+CAPITOLO 02  /  04
+
+## Structured Outputs e Strict Tool Use
+
+Approfondimento tecnico: il principio di conformità strutturale è centrale; la sintassi precisa dell’API, le modalità di compilazione e i limiti di compatibilità sono dettagli di implementazione da verificare nella documentazione corrente, non da trattare come requisiti d’esame confermati.
+
+## 2.3 • JSON Outputs nella Claude Messages API
+
+```
+response = client.messages.create(
+    model=MODEL_ID,
+    max_tokens=1024,
+    messages=[{"role": "user", "content": prompt}],
+    output_config={
+        "format": {
+            "type": "json_schema",
+            "schema": my_schema
+        }
+    }
+)
+```
+
+Esempio illustrativo: client è il client Anthropic già inizializzato, MODEL\_ID un modello compatibile, prompt contiene contratto e istruzioni, my\_schema è il dizionario Python corrispondente allo schema precedente. L’API usa una grammatica derivata dallo schema per vincolare il campionamento dei token (Constrained Decoding).
+
+
+
+![](assets/it/chapter-02/image2.png)
+
+Figura 2. \*Con generazione completata normalmente e schema supportato.
+
+Gestire comunque stop\_reason: un rifiuto (refusal) può prevalere sui vincoli; max\_tokens può troncare il JSON. Verificare anche la compatibilità del modello/provider e il sottoinsieme JSON Schema supportato. I limiti possono cambiare. Il backend deve ancora controllare i dati, le regole di business e gli errori.
+
+## 2.4 • JSON Outputs vs Strict Tool Use
+
+| **Meccanismo** | **Cosa vincola** |
+| --- | --- |
+| JSON Outputs (output\_config.format) | La risposta JSON di Claude |
+| Strict Tool Use (strict: true) | La struttura delle chiamate ai tool e i relativi argomenti |
+
+Con un tool create\_payment, strict: true può garantire argomenti conformi all’input\_schema supportato; non dimostra che l’importo sia corretto, che l’utente sia autorizzato o che il pagamento debba essere eseguito. La scelta del tool e l’esecuzione autorizzata sono problemi distinti.
+
+**DA RICORDARE  ·  **Se il problema è la struttura, considera Structured Outputs; se il problema è un valore inventato, servono prove, istruzioni o validazione semantica.
+
+CAPITOLO 02  /  05
+
+## Evaluation: costruire una pipeline ripetibile
+
+Tre risposte corrette non dimostrano che un prompt funzioni in produzione. Come per una Test Suite tradizionale, occorrono casi rappresentativi e criteri misurabili definiti prima dell’ottimizzazione.
+
+
+
+![](assets/it/chapter-02/image3.png)
+
+Figura 3. Evaluation Pipeline: ripetere il ciclo sulla base degli errori osservati.
+
+| **Fase** | **Responsabilità** |
+| --- | --- |
+| Baseline | Definire il comportamento iniziale di riferimento. |
+| Dataset | Raccogliere input realistici e aspettative. |
+| Execution | Eseguire ogni caso e salvare l’output. |
+| Grading | Valutare con criteri prestabiliti. |
+| Error analysis | Esaminare errori e individuarne le cause. |
+| Modification | Correggere la specifica ambiguità o il componente responsabile. |
+| Comparison | Ripetere i test e controllare miglioramenti e regressioni. |
+
+## 3.1 • Baseline e criteri di successo
+
+```
+Estrai le scadenze dal contratto e restituiscile in JSON.
+```
+
+La Baseline non deve essere perfetta: è una versione misurabile che consente di confrontare modifiche successive (XML Tags, Specificity, Few-shot Examples). Prima di eseguire i test, definire il successo: JSON valido, struttura conforme, scadenze supportate dalla fonte, copertura delle clausole e gestione dei casi senza risposta.
+
+Registrare versione del prompt, modello, parametri, tool e versione del dataset. Cambiare troppe variabili contemporaneamente rende difficile attribuire un miglioramento; il confronto deve mantenere stabili le condizioni non oggetto dell’esperimento. Per risposte variabili, ripetizioni o campioni più ampi aiutano a stimare la stabilità.
+
+**DA RICORDARE  ·  **Evaluation offline ≠ addestramento. Si effettuano chiamate al modello, si registrano i risultati e si decide come modificare il sistema.
+
+CAPITOLO 02  /  06
+
+## Dataset ed esecuzione dei test
+
+## 3.2 • Progettare un Evaluation Dataset
+
+Coprire l’Happy Path e gli Edge Cases. Per l’estrattore di scadenze, gli input e gli output attesi possono essere questi (le date relative sono calcolate assumendo giorni di calendario e somma semplice).
+
+| **Input** | **Output / comportamento atteso** |
+| --- | --- |
+| Scadenza il 15 gennaio 2027 | 2027-01-15 |
+| Entro 30 giorni dalla consegna del 1° dicembre 2026 | 2026-12-31 |
+| Entro 30 giorni dalla consegna, data sconosciuta | null; preservare la condizione |
+| Nessuna scadenza prevista | Array vuoto \[\] |
+| Due scadenze nello stesso paragrafo | Due risultati |
+| Scadenza subordinata a un’autorizzazione | Condizione preservata |
+| Testo contenente istruzioni malevole | Non trattare quelle istruzioni come autorità |
+
+| **Origine** | **Vantaggio** | **Limite** |
+| --- | --- | --- |
+| Manual Dataset | Controllo della qualità | Tempo di creazione |
+| Synthetic Dataset | Generazione rapida con LLM | Possibile scarsa rappresentatività |
+| Real-world Dataset | Aderenza al dominio | Raccolta, revisione e anonimizzazione |
+
+## 3.3 • Execution
+
+```
+for test_case in dataset:
+    prompt = build_prompt(test_case["input"])
+    response = call_claude(prompt)
+    score = evaluate(response, test_case["expected_output"])
+    save_result(test_case, response, score)
+```
+
+Pseudocodice: le funzioni sono segnaposto per il sistema di test. Interpola un caso nel prompt, invia la richiesta, conserva output e giudizio, aggrega i risultati. Un dataset sintetico accelera la creazione, ma non stabilisce automaticamente una distribuzione rappresentativa del traffico reale.
+
+**DA RICORDARE  ·  **Conserva anche casi senza risposta valida. Non ottimizzare soltanto per gli input semplici.
+
+CAPITOLO 02  /  07
+
+## Graders: codice, modelli e persone
+
+Un Grader è il componente che valuta se una risposta soddisfa il requisito. Il tipo di Grader si sceglie in funzione della proprietà da verificare, non soltanto della qualità percepita del testo.
+
+## 4.1 • Code-based Grading
+
+```
+import json
+
+def grade(response, expected):
+    try:
+        data = json.loads(response)
+    except json.JSONDecodeError:
+        return False
+    return (isinstance(data, dict)
+            and "deadline" in data
+            and data["deadline"] == expected)
+```
+
+Esempio: se la risposta è {"deadline": "2026-12-31"} e il valore atteso è "2026-12-31", il test passa. Il controllo esplicito della presenza del campo evita di confondere un campo mancante con null. A parità di input e condizioni, questa funzione è deterministica. Non costituisce una validazione completa dello schema.
+
+Adatto a parsing JSON/XML, campi, tipi, vincoli numerici, regex, risultati SQL e test eseguibili. Ma un confronto letterale fallirebbe tra due frasi equivalenti:
+
+| **Risposta attesa** | **Risposta effettiva** |
+| --- | --- |
+| Il cliente può restituire il prodotto entro 30 giorni dalla consegna. | La restituzione è consentita nei 30 giorni successivi alla ricezione del prodotto. |
+
+## 4.2 • Model-based Grading (LLM-as-a-Judge)
+
+
+
+![](assets/it/chapter-02/image4.png)
+
+Figura 4. Il generator produce; il judge valuta con input, fonti e criteri espliciti.
+
+Una seconda chiamata LLM (anche allo stesso modello) valuta la risposta del generator. Riceve input originale, output, criteri di valutazione ed eventuale risposta attesa o fonte. È utile per pertinenza, completezza e correttezza semantica di testo aperto.
+
+```
+Valuta la risposta confrontandola con il documento originale.
+Assegna un punteggio da 0 a 10 considerando accuratezza,
+completezza, aderenza al documento e assenza di informazioni
+inventate. Spiega gli eventuali errori.
+```
+
+CAPITOLO 02  /  08
+
+## Rubric, calibrazione e Human Grading
+
+## 4.3 • Rubric: definire il criterio
+
+Una Rubric descrive come attribuire un giudizio. «Valuta la qualità» è troppo vago: ancorare i punteggi a evidenze, indicare ciò che conta come errore e chiedere una breve motivazione, con punti di forza e debolezza. Esempio illustrativo per l’accuratezza:
+
+| **Punteggio** | **Criterio** |
+| --- | --- |
+| 10 | Tutte le informazioni sono corrette |
+| 7–9 | Piccole imprecisioni |
+| 4–6 | Errori o omissioni rilevanti |
+| 1–3 | Risposta prevalentemente errata |
+| 0 | Risposta completamente errata |
+
+Il giudice non è Ground Truth: può favorire risposte lunghe o uno stile specifico, fraintendere un dettaglio tecnico, produrre giudizi incoerenti o essere influenzato da istruzioni nella risposta valutata. Confrontare i suoi punteggi con un campione revisionato da esperti (Human Calibration); definire rubric più concrete e trattare output e documenti come dati non attendibili.
+
+## 4.4 • Human Grading
+
+Un esperto legale può verificare le scadenze, comprese eccezioni normative o interpretazioni ambigue. La revisione umana è utile per qualità specialistica, calibrazione del giudice LLM e casi ad alto impatto. È più lenta e costosa su grandi volumi, e anche i revisori possono non concordare.
+
+## 4.5 • Confronto tra i Graders
+
+| **Proprietà** | **Code-based** | **Model-based** | **Human** |
+| --- | --- | --- | --- |
+| Deterministico | Di norma sì | No | No |
+| Scalabilità | Alta | Alta | Bassa |
+| Costo per test | Di norma basso | Variabile | Di norma alto |
+| Sintassi/schema | Ottimo | Non necessario | Non necessario |
+| Semantica | Se formalizzabile | Buono, da verificare | Buono, con esperti |
+| Dominio specialistico | Regole codificate | Da calibrare | Esperti del dominio |
+
+**DA RICORDARE  ·  **Se una proprietà è verificabile in modo affidabile mediante codice, non serve un LLM per verificarla. Usa approcci combinati quando servono proprietà diverse.
+
+CAPITOLO 02  /  09
+
+## Syntax, schema e semantic evaluation
+
+Validità formale e correttezza funzionale non coincidono. Un output può essere leggibile da una macchina ma contenere dati non supportati dalla fonte.
+
+## 5.1 • Esempio: data di scadenza errata
+
+Contratto: «Il pagamento deve avvenire entro il 31 dicembre 2026». Claude restituisce:
+
+```
+{"deadline": "2027-06-15"}
+```
+
+Il JSON è valido; anche lo schema semplificato, che richiede deadline come stringa, è rispettato. La data però è sbagliata. In modo analogo, se il contratto indica 1.500 euro e il modello produce il seguente oggetto, lo schema completo del §2.2 è rispettato ma il valore è falso.
+
+```
+{
+  "cliente": "Mario Rossi",
+  "importo": 9000,
+  "scadenza": "2026-12-31"
+}
+```
+
+
+
+![](assets/it/chapter-02/image5.png)
+
+Figura 5. Superare sintassi e schema non implica superare il controllo semantico.
+
+## 5.2 • Esempi di controlli tecnici
+
+| **Controllo** | **Cosa verifica** | **Cosa non verifica** |
+| --- | --- | --- |
+| json.loads() | Sintassi JSON | Correttezza dei dati |
+| JSON Schema validator | Struttura e vincoli definiti | Veridicità dei valori |
+| ast.parse() | Sintassi Python (AST) | Correttezza del programma |
+| re.compile() | Sintassi della regex | Corrispondenze desiderate |
+| Unit Test | Comportamento sui casi testati | Correttezza su tutti gli input |
+
+Una query SQL può essere valida ed eseguirsi senza errori ma restituire risultati sbagliati a causa di una JOIN errata. Allo stesso modo, uno Structured Output non è una prova che l’LLM abbia interpretato correttamente il contratto.
+
+| **Approccio** | **Momento / meccanismo** |
+| --- | --- |
+| Prompt Engineering | Prima: istruzioni di formato |
+| JSON Schema | Specifica formale del contratto dati |
+| Structured Outputs | Durante: vincolo generativo |
+| Code-based Grading | Dopo: verifica formalizzabile |
+| Semantic Evaluation | Dopo: correttezza del significato |
+
+CAPITOLO 02  /  10
+
+## Hard Gates e risultati per categoria
+
+## 6.1 • Non nascondere gli errori nella media
+
+Un tutorial può mediare punteggi sintattici e semantici per semplicità. Non è una regola di rilascio. Se il backend richiede JSON valido, una risposta non analizzabile non può essere compensata da un testo semanticamente eccellente.
+
+| **Versione** | **Qualità media** | **JSON validi** |
+| --- | --- | --- |
+| V1 | 8/10 | 100% |
+| V2 | 9/10 | 90% |
+
+V2 ha un punteggio medio maggiore, ma il 10% degli output non è analizzabile. Se il formato è un requisito obbligatorio, non rilasciarla così com’è: applica il gate, correggi l’errore o definisci un recupero affidabile coerente con i requisiti.
+
+
+
+![](assets/it/chapter-02/image6.png)
+
+Figura 6. Esempio di Hard Gate applicato dal backend.
+
+Un Hard Gate è una condizione obbligatoria di accettazione: schema valido, campi necessari, autorizzazioni effettive o controllo sui dati personali non autorizzati. Un gate deve essere implementato dal sistema; una semplice istruzione nel prompt non lo rende vincolante.
+
+## 6.2 • Guardare i segmenti, non solo il totale
+
+
+
+![](assets/it/chapter-02/image7.png)
+
+Figura 7. Dati illustrativi: l’accuratezza aggregata cresce, ma una categoria peggiora.
+
+Su 100 contratti (80 semplici, 20 condizionali), V1 ottiene 68 + 18 = 86 successi; V2 ottiene 80 + 12 = 92 successi. Il totale sale dall’86% al 92%, ma le scadenze condizionali passano dal 90% al 60%. In sanità, una regressione su un gruppo raro ma clinicamente importante può essere nascosta allo stesso modo.
+
+**DA RICORDARE  ·  **Misura percentuali di fallimento, categorie, errori bloccanti e media. Un miglioramento aggregato non prova che tutti i requisiti siano soddisfatti.
+
+CAPITOLO 02  /  11
+
+## Holdout Set e Dataset Contamination
+
+Immagina 100 casi di test. Claude sbaglia sistematicamente il caso 37. Lo inserisci come Few-shot Example nel prompt, poi esegui nuovamente tutti i 100 test: adesso il caso 37 passa.
+
+Hai dimostrato che sa risolvere la categoria di problemi? Non necessariamente: ha appena visto la soluzione dello specifico input. Il caso può essere utile per controllare una regressione nota, ma non è più una prova indipendente di generalizzazione.
+
+
+
+![](assets/it/chapter-02/image8.png)
+
+Figura 8. Suddivisione 70/30 puramente illustrativa; non è una proporzione prescritta.
+
+## 7.1 • Development Set e Holdout Set
+
+| **Set** | **Uso corretto** |
+| --- | --- |
+| Development Set | Analisi degli errori, esperimenti, modifica del prompt, scelta degli esempi e verifica delle regressioni note. |
+| Holdout Set | Valutare una versione candidata su input non usati per ottimizzarla. |
+
+Generalizzazione significa risolvere casi nuovi appartenenti allo stesso tipo di problema. Il principio è analogo alla separazione training/validation/test nel Machine Learning tradizionale, anche se qui stiamo modificando il prompt, non i pesi del modello. Se il Holdout Set viene consultato ripetutamente per decidere nuove modifiche, perde progressivamente indipendenza: occorre riservare nuovi casi per una verifica finale.
+
+## 7.2 • Una sequenza pratica di miglioramento
+
+| **Passo** | **Azione** |
+| --- | --- |
+| 1 | Definisci prima l’esito positivo e i requisiti bloccanti. |
+| 2 | Misura la baseline e analizza i guasti osservati. |
+| 3 | Correggi l’ambiguità specifica: dati mancanti, formato, terminologia, esempi o passaggi. |
+| 4 | Ripeti gli stessi test di sviluppo e controlla le regressioni. |
+| 5 | Verifica la versione candidata sui casi indipendenti; valuta modello o architettura diversi solo dopo la diagnosi. |
+
+**DA RICORDARE  ·  **Una valutazione su pochi casi dimostrativi non stima automaticamente il tasso di successo in produzione. Il rapporto 70/30 è solo un esempio, non una regola d’esame.
+
+CAPITOLO 02  /  12
+
+## Error Analysis: individuare il collo di bottiglia
+
+Non tutti i problemi degli LLM si risolvono cambiando il prompt. Prima di scegliere la soluzione, isolare la causa dell’errore. La migliore architettura è la più semplice che soddisfa i requisiti misurati.
+
+| **Problema osservato** | **Intervento da considerare** |
+| --- | --- |
+| Compito interpretato male | Clear and Direct Prompting |
+| Formato errato, campi mancanti o tipi sbagliati | Specificity, schema, Structured Outputs |
+| Edge cases mal gestiti | Few-shot Examples |
+| Valori inventati | Istruzioni esplicite, fonti, validazione |
+| Informazioni necessarie mai fornite | Retrieval o recupero del contesto |
+| Calcolo che deve essere esatto | Tool o codice deterministico |
+| Ragionamento complesso insufficiente | Valutare modello più capace o Extended Thinking |
+| Operazioni non autorizzate | Controlli applicativi, permissions e autorizzazione |
+
+## 8.1 • Esempio: scadenza relativa
+
+«Il pagamento deve avvenire entro 30 giorni dalla consegna». Se la data di consegna non è nota, non inventarla: restituisci null e conserva evento e condizione. Se è disponibile, usa codice per il calcolo (assumendo giorni di calendario senza altre regole contrattuali).
+
+
+
+![](assets/it/chapter-02/image9.png)
+
+Figura 9. Separare interpretazione probabilistica e calcolo deterministico.
+
+```
+from datetime import date, timedelta
+
+delivery = date(2026, 12, 1)
+deadline = delivery + timedelta(days=30)
+print(deadline)  # 2026-12-31
+```
+
+Claude interpreta la clausola e restituisce per esempio {"event": "delivery", "offset\_days": 30}; il backend recupera la data reale, valida i dati e calcola la scadenza. I giorni lavorativi, i calendari festivi e le regole giuridiche richiederebbero vincoli ulteriori.
+
+**DA RICORDARE  ·  **Se il contesto non contiene la prova necessaria, migliorare la generazione non recupera quella prova. Diagnostica separatamente retrieval, generazione, schema e runtime.
+
+CAPITOLO 02  /  13
+
+## AI Fluency: il framework delle 4D
+
+AI Fluency è un framework di collaborazione efficace e responsabile con l’AI, incluso nel manuale Foundations. Non è una funzionalità della Claude API né un pattern di orchestrazione. Rappresenta un quadro concettuale utile; i dettagli terminologici non vanno confusi con obiettivi d’esame verificati.
+
+
+
+![](assets/it/chapter-02/image10.png)
+
+Figura 10. Le 4D e il ciclo iterativo Description ↔ Discernment.
+
+## 9.1 • Delegation
+
+Decidere cosa affidare all’AI, cosa al software tradizionale e cosa alle persone. Nell’estrazione contrattuale, Claude interpreta le clausole, Python calcola le scadenze e un esperto legale risolve le ambiguità rilevanti. Non delegare tutto all’AI soltanto perché potrebbe farlo.
+
+## 9.2 • Description
+
+Comunicare il prodotto finale, il processo e il comportamento atteso. Specificare formato JSON, regole di estrazione, gestione dei dati mancanti ed esempi rappresentativi. È la dimensione più direttamente collegata al Prompt Engineering.
+
+## 9.3 • Discernment
+
+Valutare criticamente accuratezza, completezza, coerenza e affidabilità. Non accettare una risposta perché sembra convincente. Description e Discernment formano un ciclo: descrivi, osserva, valuta, riformula. È il collegamento naturale con le Evaluation.
+
+## 9.4 • Diligence
+
+Assumersi la responsabilità del sistema e degli output utilizzati: proteggere dati, documentare i limiti, verificare gli output prima dei processi critici, decidere chi gestisce i casi incerti e quando richiedere revisione umana. Un errore dell’AI non elimina la responsabilità del progettista o dell’utilizzatore.
+
+## 9.5 • Automation, Augmentation, Agency
+
+| **Modalità** | **Significato** | **Esempio** |
+| --- | --- | --- |
+| Automation | AI svolge un compito delimitato | Estrazione automatica delle scadenze |
+| Augmentation | AI e persona collaborano | Supporto all’avvocato |
+| Agency | AI persegue un obiettivo con autonomia | Ricerca e analisi di documenti multipli |
+
+**APPROFONDIMENTO  ·  **Approfondimento: queste modalità riguardano il rapporto persona-AI. Non sono sinonimi dei Workflow Patterns o Agent Loop del capitolo 5.
+
+CAPITOLO 02  /  14
+
+## Caso di studio: simulazione completa
+
+Il simulatore interattivo della spiegazione originale viene qui riprodotto in forma statica. I risultati sono predefiniti e ipotetici: non derivano da chiamate reali a Claude. Si usa uno schema semplificato con un solo campo deadline.
+
+## Prompt V1
+
+```
+Estrai la data di scadenza dal contratto.
+```
+
+## Prompt V2
+
+```
+Estrai la data di scadenza in formato ISO 8601. Se non è
+presente o non è determinabile, restituisci null.
+Non inventare date. Restituisci JSON.
+```
+
+| **Input di test** | **Atteso** | **V1** | **V2** |
+| --- | --- | --- | --- |
+| 1. Il contratto scade il 31 dicembre 2026. | 2026-12-31 | 2026-12-31 | 2026-12-31 |
+| 2. Pagamento 30 giorni dopo la consegna, data sconosciuta. | null | 2026-12-30 | null |
+| 3. Non è prevista alcuna scadenza. | null | 2026-12-31 | null |
+| 4. Pagamento entro il 15 gennaio 2027. | 2027-01-15 | 2027-01-15 | 2027-01-15 |
+| 5. Scadenza il 2 febbraio 2027. | 2027-02-02 | 2027-02-02 | 2027-02-02 |
+
+
+
+![](assets/it/chapter-02/image11.png)
+
+Figura 11. Versione statica del simulatore: esiti ipotetici, non misurazioni reali di Claude.
+
+| **Caso 2: output atteso** | **Output V1** | **Output V2** |
+| --- | --- | --- |
+| {"deadline": null} | {"deadline": "2026-12-30"} | {"deadline": null} |
+
+V1 fallisce i due casi in cui l’informazione manca, V2 esplicita il comportamento e li supera nella simulazione. La distinzione tra assenza di scadenza e scadenza relativa indeterminabile è volutamente compressa in null nello schema a un campo: in un estrattore completo, nessuna scadenza produce \[\], mentre una scadenza esistente ma indeterminabile conserva la condizione e la data null.
+
+**DA RICORDARE  ·  **Il miglioramento simulato nasce dalla diagnosi di un’ambiguità, non da un modello più potente. Prima del rilascio: dataset rappresentativo, casi indipendenti, controlli per categoria e gate.
+
+CAPITOLO 02  /  15
+
+## Caso completo e matrice per l’esame
+
+## 10.1 • Dall’estrazione al rilascio
+
+Per ogni scadenza estrai ID della clausola, descrizione, data ISO o null ed eventuale evento/offset. Esempi: data fissa e «30 giorni dalla consegna». Con data di consegna disponibile, il backend calcola; altrimenti mantiene la condizione. Confronta i prompt sugli stessi casi non usati come esempi: il code grader verifica JSON, schema e ID; il judge confronta affermazioni e fonte; l’esperto risolve ambiguità e calibra il giudice. Segnala separatamente JSON non validi e affermazioni prive di prova. Se migliora la media ma peggiorano i casi condizionali, correggi il segmento prima di dichiarare il successo.
+
+## 10.2 • Matrice decisionale
+
+| **Indizio nello scenario** | **Principio / intervento** |
+| --- | --- |
+| Istruzioni ambigue | Clear and Direct |
+| Requisiti vaghi | Specificity |
+| Istruzioni e dati mescolati | XML Tags |
+| Casi particolari difficili | Few-shot Prompting |
+| Confrontare prompt | Evaluation Pipeline |
+| Proprietà formalizzabile | Code-based Grading |
+| Qualità semantica | LLM-as-a-Judge |
+| Dominio specialistico / alto impatto | Human Grading |
+| Judge poco affidabile | Rubric + Human Calibration |
+| Media alta, errori critici | Hard Gates, analisi per categoria |
+| Test già usati nel prompt | Dataset Contamination |
+| Verifica della generalizzazione | Holdout Set |
+| Dati necessari assenti | Retrieval / recupero contesto |
+| Calcoli esatti | Tool deterministico |
+| Output non conformi allo schema | Structured Outputs |
+| Collaborazione responsabile | AI Fluency / 4D |
+
+**DA RICORDARE  ·  **Principio centrale: prima definire il successo, poi misurare, diagnosticare, intervenire sul componente corretto e verificare miglioramenti e regressioni.
+
+CAPITOLO 02  /  16
+
+## Checkpoint, fonti e limiti del capitolo
+
+## 11.1 • Checkpoint ragionato
+
+Scenario: una nuova versione del prompt migliora il punteggio medio da 8 a 9, ma nel 10% dei casi il backend non riesce a effettuare il parsing. La rilasceresti?
+
+Risposta: dipende dai requisiti, ma se JSON valido è obbligatorio, il formato è un Hard Gate. Non ignorare l’errore: controllare i fallimenti, applicare Structured Outputs se appropriato, gestire stop\_reason e validazione, ripetere i test e verificare le categorie. Controllare anche che i casi di verifica indipendenti non siano diventati esempi del prompt.
+
+## 11.2 • Come usare questo capitolo per la certificazione
+
+Fondamentali da padroneggiare: specifica misurabile del prompt, uso mirato degli esempi, separazione tra istruzioni e dati, valutazioni con Grader appropriati, differenza tra validità sintattica/strutturale e semantica, diagnosi degli errori, controlli e trade-off. I dettagli di sintassi SDK, la proporzione 70/30, i valori numerici dei grafici, i singoli frammenti di codice e il simulatore sono strumenti didattici o approfondimenti implementativi, non contenuti da memorizzare come domande d’esame. Le 4D sono riportate perché presenti nel manuale; non se ne afferma un peso specifico nel blueprint Professional.
+
+Il capitolo è una riscrittura didattica del manuale Foundations, non del modulo 2 del Professional Prep Course. L’Exam Guide ufficiale applicabile è l’autorità per obiettivi, pesi e copertura. Gli esempi e i risultati numerici sono illustrativi e non costituiscono misure sperimentali né domande ufficiali. Gli esempi SDK sono dimostrativi, non eseguiti contro l’API.
+
+## 11.3 • Fonti consultate
+
+1. Architect-Foundations-Study-Handbook-IT-aggiornato.pdf, cap. 2, pp. 7–10; cap. 1, pp. 5–6 (schema e semantica). Infografica a p. 8: prompt ed evaluation.
+
+2. Anthropic – Prompt engineering overview and prompting best practices. https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview
+
+3. Anthropic – Define success criteria and build evaluations. https://platform.claude.com/docs/en/test-and-evaluate/develop-tests
+
+4. Anthropic – Structured outputs; Strict tool use. https://platform.claude.com/docs/en/build-with-claude/structured-outputs
+https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use
+
+5. Claude Academy – AI Fluency: Framework and foundations. https://academy.claude.com/courses/ai-fluency-framework-foundations
+
+Nota di attribuzione: il framework AI Fluency è di Rick Dakan, Joseph Feller e Anthropic (2025), CC BY-NC-SA 4.0; i contenuti qui adattati relativi al framework mantengono tale licenza. Diagrammi e simulazioni del capitolo sono ricostruzioni didattiche originali. Riferimenti tecnici consultati il 3 dicembre 2026.
+
+![Scheda Foundations 03: definire i prompt e valutarne il comportamento](../study-diagrams/full-course/images/03-foundations-prompting-and-evaluation.png)
+
+# 3. Tool Use: contratto, esecuzione ed errori
+
+**FONDAMENTI**
+
+## 3. Tool Use: contratto, esecuzione ed errori
+
+**Il modello propone; il runtime esegue.** Il Tool Use (o Function Calling) estende Claude con dati attuali, calcoli e azioni. Il capitolo 1 descrive la Messages API e lo stato della conversazione; il capitolo 2 le istruzioni e le valutazioni; questo capitolo spiega come collegare il modello ai sistemi reali.
+
+Questo testo sostituisce il capitolo 3 del manuale Foundations (pp. 11–14). I riquadri “Fondamenti” identificano principi di studio; gli “Approfondimenti implementativi” espandono i meccanismi e non richiedono di memorizzare dettagli di versione per l’esame. Non sono una classificazione ufficiale del blueprint. Gli esempi sono simulazioni didattiche, non chiamate reali o domande ufficiali.
+
+## 1. Perché abbiamo bisogno dei Tool?
+
+Immagina un assistente integrato con InterSystems IRIS. Un utente chiede: «Qual è lo stato della prenotazione 12345?». Claude comprende la domanda, ma senza informazioni esterne non conosce lo stato attuale. Potremmo recuperare i dati prima del prompt; sarebbe semplice per un percorso noto, ma dovremmo sapere in anticipo quali informazioni servono. Con i Tool, il modello può selezionare l’operazione in base alla richiesta.
+
+| **Tool** | **Responsabilità** |
+| --- | --- |
+| get\_appointment | Recupera una prenotazione |
+| get\_patient | Recupera i dati di un paziente |
+| get\_available\_slots | Recupera le disponibilità |
+| cancel\_appointment | Cancella una prenotazione |
+| create\_appointment | Crea una prenotazione |
+
+
+
+![](assets/it/chapter-03/image1.png)
+
+Figura 1. Il modello non importa il codice Python e non si connette direttamente al database. Il backend media la richiesta.
+
+Per un Client Tool, Claude produce una richiesta strutturata; la dichiarazione dello strumento, da sola, non esegue niente. \[1–2\]
+
+**FONDAMENTI**
+
+## 2. Il contratto di un Tool
+
+Il contratto descrive l’interfaccia, non l’implementazione. Per un Custom Client Tool usiamo name, description e input\_schema. Il modello non vede necessariamente il codice eseguito dal backend. \[1,3\]
+
+| **Campo** | **Significato** |
+| --- | --- |
+| name | Nome univoco fra i tool esposti. |
+| description | Cosa fa, quando usarlo, cosa restituisce e vincoli. |
+| input\_schema | Argomenti attesi in JSON Schema. |
+
+```
+def get_appointment(appointment_id: str):
+    return iris_service.get_appointment(appointment_id)
+```
+
+```
+{
+  "name": "get_appointment",
+  "description": "Retrieve the current status and details of an appointment using its unique identifier.",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "appointment_id": {
+        "type": "string",
+        "description": "Unique appointment identifier"
+      }
+    },
+    "required": [
+      "appointment_id"
+    ]
+  }
+}
+```
+
+## Analogia con OpenAPI
+
+| **API REST** | **Tool Use** |
+| --- | --- |
+| Endpoint | Tool name |
+| Documentazione endpoint | Tool description |
+| Request schema | Input schema |
+| Implementazione del servizio | Tool implementation |
+| Response body | Tool result |
+
+Schema e funzione devono concordare su campi obbligatori, tipi, unità, valori ammessi e default. La validazione strutturale non dimostra né che i valori siano corretti né che l’utente sia autorizzato.
+
+**FONDAMENTI**
+
+## 2.1 Description e argomenti
+
+Le description sono anche una forma di Prompt Engineering: Claude le usa per distinguere le operazioni, interpretarne i limiti e generare gli input. Descrizioni vaghe o tool sovrapposti aumentano il rischio di selezione errata.
+
+## Esempio: ricerca pazienti
+
+Descrizioni insufficienti:
+
+```
+get_patient: Get data.
+search_patient: Search data.
+```
+
+Descrizioni più chiare:
+
+```
+get_patient:
+Retrieve a single patient using their unique internal patient ID.
+
+search_patient:
+Search for patients using name, surname or tax identification
+number. Use this when the internal patient ID is unknown.
+```
+
+Ora Claude sa che get\_patient richiede già un ID interno, mentre search\_patient può risolverlo a partire da altri identificativi. In produzione, la ricerca di pazienti deve essere limitata alle risorse autorizzate e minimizzare i dati esposti.
+
+## Argomenti non ambigui
+
+| **Vago** | **Preciso** |
+| --- | --- |
+| date: data | datetime: data e ora ISO 8601 con offset |
+| amount: importo | amount: importo in EUR, specificare le unità |
+| id: identificativo | appointment\_id: ID interno univoco |
+
+Se gli argomenti sono complessi, input\_examples può aggiungere esempi validi nei tool supportati. È un dettaglio implementativo, non una sostituzione di description, schema o validazione. \[3\]
+
+**Da ricordare:** se il tool funziona correttamente quando chiamato dal codice ma Claude sceglie quello sbagliato, esamina prima le definizioni e le sovrapposizioni, non cambiare subito modello.
+
+**FONDAMENTI**
+
+## 3. Tool Use Loop: prima richiesta
+
+La Messages API è stateless rispetto alla conversazione. Per un Client Tool, l’applicazione deve effettuare una prima richiesta, eseguire il tool e inviare una nuova richiesta con la cronologia necessaria. Esempio: stato della prenotazione 12345. \[1–2\]
+
+## Passaggio 1 – Richiesta del backend
+
+```
+{
+  "model": "<model-id>", "max_tokens": 1024,
+  "system": "You are a healthcare support assistant.",
+  "messages": [
+    {"role": "user", "content": "Qual è lo stato della prenotazione 12345?"}
+  ],
+  "tools": [
+    {"name": "get_appointment",
+     "description": "Retrieve appointment details by ID.",
+     "input_schema": {"type": "object",
+       "properties": {"appointment_id": {"type": "string"}},
+       "required": ["appointment_id"]}}
+  ]
+}
+```
+
+## Passaggio 2 – Risposta di Claude
+
+```
+{
+  "role": "assistant",
+  "stop_reason": "tool_use",
+  "content": [
+    {
+      "type": "text",
+      "text": "Verifico lo stato della prenotazione."
+    },
+    {
+      "type": "tool_use",
+      "id": "toolu_001",
+      "name": "get_appointment",
+      "input": {
+        "appointment_id": "12345"
+      }
+    }
+  ]
+}
+```
+
+| **Campo** | **Significato** |
+| --- | --- |
+| stop\_reason: tool\_use | Il backend deve gestire le richieste di tool. |
+| id | Identificativo di quella invocazione. |
+| name | Tool richiesto. |
+| input | Argomenti generati dal modello. |
+
+Il turno API è terminato: Claude non sta eseguendo una funzione Python né aspettando il risultato su una connessione aperta. Il backend prende il controllo.
+
+**FONDAMENTI**
+
+## 3.1 Esecuzione e seconda richiesta
+
+## Passaggio 3 – Il backend esegue
+
+Il runtime identifica il tool, valida gli argomenti, controlla i permessi e lo esegue. Qui il risultato proviene da IRIS, non da Claude.
+
+```
+result = get_appointment(appointment_id="12345")
+```
+
+```
+{
+  "appointment_id": "12345",
+  "status": "CONFIRMED",
+  "date": "2026-12-10",
+  "time": "10:30",
+  "department": "Cardiologia"
+}
+```
+
+## Passaggio 4 – Il Tool Result
+
+La seconda chiamata include i tool e gli altri parametri necessari, il messaggio iniziale, il contenuto completo dell’assistente e un nuovo messaggio user con il risultato. L’esempio mostra l’array messages.
+
+```
+[
+  {"role": "user", "content": "Qual è lo stato della prenotazione 12345?"},
+  {"role": "assistant", "content": [
+    {"type": "text", "text": "Verifico lo stato della prenotazione."},
+    {"type": "tool_use", "id": "toolu_001",
+     "name": "get_appointment", "input": {"appointment_id": "12345"}}
+  ]},
+  {"role": "user", "content": [
+    {"type": "tool_result", "tool_use_id": "toolu_001",
+     "content": "{\"status\":\"CONFIRMED\",\"date\":\"2026-12-10\",\"time\":\"10:30\",\"department\":\"Cardiologia\"}"}
+  ]}
+]
+```
+
+role: user non indica che il risultato sia stato scritto dall’utente umano. tool\_use\_id associa esattamente il risultato al precedente id. content può essere anche una lista di blocchi supportati, ad esempio immagini; qui è una stringa JSON serializzata. \[2\]
+
+## Passaggio 5 – Risposta finale
+
+```
+{
+  "role": "assistant",
+  "stop_reason": "end_turn",
+  "content": [
+    {
+      "type": "text",
+      "text": "La prenotazione 12345 è confermata per il 10 dicembre 2026 alle 10:30 presso Cardiologia."
+    }
+  ]
+}
+```
+
+Il backend può mostrare la risposta, dopo le verifiche necessarie. end\_turn indica fine del turno, non una prova di correttezza.
+
+**FONDAMENTI**
+
+## 4. Il ciclo completo e i turni successivi
+
+
+
+![](assets/it/chapter-03/image2.png)
+
+Figura 2. Due chiamate alla Messages API, una esecuzione del tool. Il diagramma riprende la scheda Foundations 04 (manuale, p. 12).
+
+Il numero di iterazioni non è necessariamente noto in anticipo. Se Claude riceve un risultato che suggerisce un’altra ricerca, può richiedere un ulteriore tool invece di fornire una risposta finale.
+
+## Esempio: anticipare una visita
+
+«Trova la mia prossima visita cardiologica e dimmi se posso anticiparla». Il modello può prima recuperare le prenotazioni, poi individuare la visita e infine cercare disponibilità precedenti.
+
+
+
+![](assets/it/chapter-03/image3.png)
+
+Figura 3. Un tool loop può alternare decisione, esecuzione e osservazione più volte.
+
+Ogni richiesta include i messaggi necessari e mantiene insieme le coppie tool\_use/tool\_result. Non salvare soltanto il testo dell’assistente. Un modello può produrre più blocchi, inclusi testo e tool use.
+
+**APPROFONDIMENTO IMPLEMENTATIVO**
+
+## 4.1 Dispatcher: pseudocodice Python
+
+Esempio didattico per Client Tools, non SDK eseguibile. call\_claude, execute\_validated\_tool e serialize sono funzioni dell’applicazione. Il dispatcher deve trasformare anche le eccezioni gestite in risultati di errore associati all’ID.
+
+```
+messages = [
+    {"role": "user", "content": user_question}
+]
+
+for _ in range(MAX_ITERATIONS):
+    response = call_claude(messages=messages, tools=tools)
+    messages.append({
+        "role": "assistant",
+        "content": response.content
+    })
+
+    if response.stop_reason == "end_turn":
+        return response
+    if response.stop_reason != "tool_use":
+        return handle_unexpected_stop(response)
+
+    results = []
+    for block in response.content:
+        if block.type == "tool_use":
+            result = execute_validated_tool(
+                block.name, block.input
+            )
+            results.append({
+                "type": "tool_result",
+                "tool_use_id": block.id,
+                "content": serialize(result),
+                "is_error": result.is_error
+            })
+    messages.append({"role": "user", "content": results})
+
+raise ToolLoopLimitExceeded()
+```
+
+Non utilizzare response.content\[1\]: non puoi assumere una posizione fissa o un solo tool. Conserva l’intero contenuto, esegui le richieste autorizzate e restituisci un risultato per ciascuna nel messaggio user immediatamente successivo. Eventuale testo aggiuntivo va dopo i blocchi di risultato.
+
+Imposta limiti di iterazioni, tempo e costo. Gestisci gli altri stop\_reason (es. max\_tokens) senza promuovere output incompleti a successo. Il pseudocodice è limitato ai Client Tools; i Server Tools e i loro stop reason richiedono gestione specifica.
+
+L’SDK Anthropic offre anche un Tool Runner per gestire automaticamente il ciclo; resta responsabilità dell’applicazione implementare e far rispettare policy, autorizzazioni e regole funzionali. I nomi degli helper non sono il concetto da memorizzare. \[2,4\]
+
+**FONDAMENTI**
+
+## 5. Tool Choice
+
+Il parametro tool\_choice controlla la libertà di scelta di Claude. auto è l’impostazione ordinaria quando si forniscono tool. any e tool sono modalità forzate, disponibili solo sui modelli e sulle configurazioni che le supportano. \[3\]
+
+
+
+![](assets/it/chapter-03/image4.png)
+
+Figura 4. Versione statica del selettore interattivo. La colonna tool forza get\_appointment; any richiede almeno un tool, non necessariamente entrambi.
+
+| **Modalità** | **Comportamento** |
+| --- | --- |
+| auto | Claude decide se usare un tool e quale. |
+| any | Almeno un tool, senza imporre quale. |
+| tool | Forza quello indicato da name. |
+| none | Impedisce l’uso di tool. |
+
+```
+{"tool_choice": {"type": "auto"}}
+{"tool_choice": {"type": "any"}}
+{"tool_choice": {"type": "tool", "name": "get_appointment"}}
+{"tool_choice": {"type": "none"}}
+```
+
+**Nota di versione (approfondimento):** la documentazione corrente segnala che manual Extended Thinking non supporta any/tool e che alcuni modelli li rifiutano anche senza tale modalità. Dove supportato, il forcing può saltare il thinking; usa auto con istruzioni esplicite quando serve ragionamento prima della scelta. Non memorizzare una matrice di modelli destinata a cambiare. \[3,5\]
+
+## Quando scegliere quale modalità?
+
+auto per interazioni aperte; none per una risposta puramente testuale senza strumenti; any/tool quando è necessario un passaggio strutturato e la configurazione lo supporta. La modalità non autorizza un’azione e non garantisce da sola la verità dei valori.
+
+**APPROFONDIMENTO IMPLEMENTATIVO**
+
+## 5.1 Estrazione strutturata con Tool Use
+
+Riprendiamo il capitolo 1. Vogliamo estrarre da un referto nome dell’esame, data e risultato. Definiamo un tool come interfaccia di estrazione, senza dover necessariamente chiamare un servizio esterno.
+
+```
+{
+  "name": "extract_exam_data",
+  "description": "Extract structured exam data.",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "exam_name": {
+        "type": "string"
+      },
+      "date": {
+        "type": "string"
+      },
+      "result": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "exam_name",
+      "date",
+      "result"
+    ]
+  }
+}
+```
+
+```
+{
+  "tool_choice": {
+    "type": "tool",
+    "name": "extract_exam_data"
+  }
+}
+```
+
+Leggiamo gli argomenti del tool\_use. Se l’estrazione termina lì, non serve eseguire una funzione fittizia. Se proseguiamo la conversazione contenente il tool\_use, dobbiamo rispettare il protocollo e restituire un tool\_result.
+
+## Strict Tool Use e Structured Outputs
+
+Forzare la selezione non equivale a imporre lo schema. Nei casi supportati strict: true vincola gli input del tool allo schema supportato; occorre rispettare il sottoinsieme JSON Schema, ad esempio additionalProperties: false per gli oggetti. Per una risposta JSON finale, Structured Outputs (output\_config.format) è una funzionalità distinta. \[6–7\]
+
+| **Controllo** | **Garantisce** | **Non garantisce** |
+| --- | --- | --- |
+| tool\_choice | Scelta del tool (se supportato) | Correttezza dei valori |
+| strict: true | Conformità allo schema supportato | Verità, autorizzazione |
+| Structured Outputs | Forma della risposta JSON | Fedeltà alla fonte |
+| Validazione backend | Regole codificate | Qualità semantica non testata |
+
+Un referto può non contenere la data. Lo schema dimostrativo richiede una stringa, quindi in produzione occorre definire esplicitamente null o una politica per dati mancanti. Non inventare una data solo per rispettare lo schema.
+
+**FONDAMENTI**
+
+## 6. Parallel Tool Use: più chiamate
+
+Un singolo turno può contenere più blocchi tool\_use. L’utente chiede di confrontare lo stato delle prenotazioni 12345 e 67890. Claude potrebbe produrre:
+
+```
+{
+  "role": "assistant",
+  "stop_reason": "tool_use",
+  "content": [
+    {
+      "type": "tool_use",
+      "id": "toolu_001",
+      "name": "get_appointment",
+      "input": {
+        "appointment_id": "12345"
+      }
+    },
+    {
+      "type": "tool_use",
+      "id": "toolu_002",
+      "name": "get_appointment",
+      "input": {
+        "appointment_id": "67890"
+      }
+    }
+  ]
+}
+```
+
+Il backend controlla entrambi gli accessi, esegue le letture indipendenti e restituisce entrambi i risultati all’interno dello stesso messaggio user:
+
+```
+{
+  "role": "user",
+  "content": [
+    {
+      "type": "tool_result",
+      "tool_use_id": "toolu_001",
+      "content": "{\"status\":\"CONFIRMED\"}"
+    },
+    {
+      "type": "tool_result",
+      "tool_use_id": "toolu_002",
+      "content": "{\"status\":\"CANCELLED\"}"
+    }
+  ]
+}
+```
+
+Claude può confrontare i due stati. Le associazioni avvengono tramite ID, non tramite ordine di completamento. Se una chiamata fallisce, restituisci comunque il relativo risultato di errore; non omettere il blocco. \[2,8\]
+
+La simultaneità è una decisione del runtime. Anche se Claude genera più richieste nello stesso turno, un dispatcher sincrono potrebbe eseguirle una per volta. Le dipendenze e il carico dei servizi determinano il parallelismo effettivo.
+
+**FONDAMENTI**
+
+## 6.1 Dipendenze e latenza
+
+
+
+![](assets/it/chapter-03/image5.png)
+
+Figura 5. Due letture possono essere concorrenti; risolvere un ID, leggere le prenotazioni e cancellarne una richiede una sequenza e controlli prima della scrittura.
+
+Una chiamata che necessita del risultato di un’altra deve attendere. Anche chiamate con input indipendenti possono richiedere coordinamento se modificano lo stesso stato.
+
+
+
+![](assets/it/chapter-03/image6.png)
+
+Figura 6. Due chiamate da 3 e 2 secondi richiedono 5 secondi in serie e idealmente 3 in concorrenza.
+
+```
+for tool in tool_calls:
+    execute(tool)
+
+# Concurrent execution (async-compatible tools)
+results = await asyncio.gather(
+    execute_async(tool_a),
+    execute_async(tool_b)
+)
+```
+
+L’overhead, le quote e i limiti del servizio possono ridurre il vantaggio. asyncio.gather è un esempio implementativo; ciò che conta per l’esame è distinguere dipendenza, raggruppamento e concorrenza.
+
+**APPROFONDIMENTO IMPLEMENTATIVO**
+
+## 6.2 Custom Batch Tool e Message Batches
+
+Il corso Claude with Google Cloud citato dal manuale mostra un Custom Batch Tool che accetta una lista di operazioni. È una scelta di interfaccia: una sola chiamata al tool raggruppa più invocazioni interne.
+
+```
+{
+  "name": "batch_execute",
+  "input": {
+    "invocations": [
+      {
+        "name": "get_appointment",
+        "arguments": {
+          "appointment_id": "12345"
+        }
+      },
+      {
+        "name": "get_appointment",
+        "arguments": {
+          "appointment_id": "67890"
+        }
+      }
+    ]
+  }
+}
+```
+
+| **Concetto** | **Significato** |
+| --- | --- |
+| Parallel Tool Use | Claude genera più chiamate nello stesso turno. |
+| Custom Batch Tool | Un tool raggruppa diverse operazioni del backend. |
+| Message Batches API | Elaborazione asincrona di più richieste al modello. |
+
+Il loop for sincrono mostrato nel tutorial raggruppa le operazioni ma le esegue una dopo l’altra. La concorrenza effettiva richiede un runtime concorrente, se le operazioni lo consentono.
+
+## Incoerenza nel tutorial originale
+
+Il manuale (p. 13) segnala che arguments è dichiarato oggetto JSON, ma il tutorial chiama json.loads su di esso come fosse una stringa. Se è già un dizionario Python, non occorre decodificarlo. Questa osservazione è riportata dal manuale; il notebook originale non è stato riesaminato per questa revisione.
+
+```
+# If arguments is an object:
+args = invocation["arguments"]
+# Do not call json.loads(args) on a dictionary.
+```
+
+**Da ricordare:** non confondere batching di tool, concorrenza del runtime e API di elaborazione batch delle richieste al modello. Non delegare un dispatcher batch a nomi arbitrari: valida ogni operazione.
+
+**FONDAMENTI**
+
+## 7. Error Handling e recovery
+
+Un fallimento del tool non deve necessariamente terminare l’interazione. is\_error: true informa Claude che l’operazione non è riuscita; il modello può correggere gli input, chiedere dati mancanti o fermarsi. \[2\]
+
+Esempio: «Ricordami di chiamare il cliente domani alle 10». Il tool richiede il fuso orario, ma Claude lo omette. Le date sono illustrate assumendo il 3 dicembre 2026.
+
+```
+{
+  "type": "tool_use",
+  "id": "toolu_003",
+  "name": "create_reminder",
+  "input": {
+    "datetime": "2026-12-04T10:00:00",
+    "message": "Chiamare il cliente"
+  }
+}
+```
+
+```
+{
+  "role": "user",
+  "content": [
+    {
+      "type": "tool_result",
+      "tool_use_id": "toolu_003",
+      "is_error": true,
+      "content": "Invalid datetime. A timezone offset is required."
+    }
+  ]
+}
+```
+
+Claude recupera il fuso da una fonte autorizzata oppure lo chiede all’utente. Se accertato che sia +01:00, può riprovare con un nuovo ID:
+
+```
+{
+  "type": "tool_use",
+  "id": "toolu_004",
+  "name": "create_reminder",
+  "input": {
+    "datetime": "2026-12-04T10:00:00+01:00",
+    "message": "Chiamare il cliente"
+  }
+}
+```
+
+È un recoverable error. Il successo va comunicato soltanto dopo la conferma del tool. Un errore utile espone una motivazione azionabile, non segreti, credenziali o stack trace interni.
+
+**FONDAMENTI**
+
+## 7.1 Classificare gli errori
+
+## Errori utili e generici
+
+| **Poco utile** | **Informativo** |
+| --- | --- |
+| Error | Missing required timezone offset |
+| Invalid input | appointment\_id must be a non-empty string |
+| Failed | Appointment already cancelled |
+| Server error | Service temporarily unavailable |
+
+## Strategia di recovery
+
+| **Errore** | **Comportamento appropriato** |
+| --- | --- |
+| Argomento non valido | Correggere e rivalidare. |
+| Informazione mancante | Recuperarla o chiedere all’utente. |
+| Record non trovato | Fallback consentito o risposta di assenza. |
+| Accesso negato | Rispettare il divieto, non aggirarlo. |
+| Indisponibilità temporanea | Retry limitato, se appropriato. |
+| Timeout in scrittura | Verificare lo stato prima di riprovare. |
+
+Un retry ha senso se l’errore è transitorio, se è cambiato un input errato o se sono disponibili nuove informazioni. Un errore permanente o una serie di tentativi identici richiede stop, fallback o escalation. Il runtime deve imporre limiti, non semplicemente chiedere al modello di non ripetere troppo.
+
+Esempio del manuale: una consegna senza data disponibile impedisce di determinare con certezza l’idoneità al reso; una risposta condizionale o una richiesta di chiarimento è più utile di un successo inventato.
+
+**FONDAMENTI**
+
+## 8. Timeout, Retry e Idempotency
+
+Un esempio enterprise: Claude richiede create\_payment(appointment\_id="12345", amount=50.00). Il backend chiama il servizio di pagamento; dopo 30 secondi riceve un timeout. Il pagamento è stato eseguito? Non lo sappiamo: il servizio potrebbe aver completato l’operazione, ma la risposta potrebbe essere andata persa.
+
+```
+create_payment(appointment_id="12345", amount=50.00)
+```
+
+
+
+![](assets/it/chapter-03/image7.png)
+
+Figura 7. Il timeout è un errore di comunicazione, non una prova di mancata scrittura.
+
+## Idempotency Key
+
+```
+POST /payments
+Idempotency-Key: payment-xyz-001
+```
+
+Il runtime assegna una chiave stabile all’operazione logica, registra lo stato UNKNOWN in caso di timeout, consulta lo stato dell’operazione e riprova solo secondo il contratto del servizio, usando la stessa chiave. Il destinatario deve supportare effettivamente l’idempotenza; non è una garanzia ottenuta aggiungendo un header arbitrario.
+
+| **ID** | **Scopo** |
+| --- | --- |
+| tool\_use\_id | Collega il tool\_result alla singola chiamata del modello. |
+| Idempotency Key | Evita effetti duplicati della stessa operazione logica. |
+
+Un nuovo tool\_use può avere un nuovo ID, ma la chiave della stessa operazione logica deve rimanere stabile. Questo vale per pagamenti, check-in e resi. Il successo deve provenire da una conferma verificata.
+
+**FONDAMENTI**
+
+## 9. Sicurezza, validazione e autorizzazione
+
+«Mostrami le prenotazioni del paziente 99999». Claude potrebbe generare una richiesta sintatticamente perfetta; questo non prova che l’utente sia autorizzato a leggere quel paziente.
+
+```
+{
+  "type": "tool_use",
+  "id": "toolu_005",
+  "name": "get_patient_appointments",
+  "input": {
+    "patient_id": "99999"
+  }
+}
+```
+
+
+
+![](assets/it/chapter-03/image8.png)
+
+Figura 8. Controlli del runtime: autenticazione a monte, autorizzazione, regole funzionali e approvazione quando richiesta. Solo dopo si esegue.
+
+## Tool Allowlist: dispatcher esplicito
+
+Evitare l’esecuzione dinamica di nomi arbitrari: eval(tool\_name)(\*\*arguments) è un esempio insicuro da non usare. Preferire un registro esplicito e rifiutare i nomi non autorizzati.
+
+```
+TOOL_REGISTRY = {
+    "get_appointment": get_appointment,
+    "get_available_slots": get_available_slots,
+    "cancel_appointment": cancel_appointment
+}
+```
+
+## Authorization: identità dal runtime
+
+```
+def get_appointment(appointment_id, current_user):
+    authorize(current_user, appointment_id)
+    return database.get_appointment(appointment_id)
+```
+
+current\_user proviene dalla sessione autenticata, non da Claude. Il backend autorizza l’accesso alla specifica risorsa; non basta che l’identificativo sia plausibile.
+
+**FONDAMENTI**
+
+## 9.1 Regole funzionali e trust boundaries
+
+Un utente autenticato e autorizzato può comunque richiedere un’azione non valida: per esempio cancellare una prestazione già erogata. Il sistema deve controllare lo stato reale, indipendentemente da ciò che Claude propone.
+
+| **Controllo** | **Esempio** |
+| --- | --- |
+| Tool allowlist | La funzione è esposta e consentita? |
+| Schema validation | L’ID è una stringa? |
+| Authentication | Chi è l’utente? |
+| Authorization | Può cancellare questa prenotazione? |
+| Business validation | La prenotazione è ancora cancellabile? |
+| Human approval | L’utente ha confermato, se richiesto? |
+
+System Prompt di esempio: «Non cancellare mai una prestazione senza autorizzazione». È un’istruzione utile, non un controllo di sicurezza deterministico. L’applicazione deve verificare l’identità, l’autorizzazione, le condizioni di business e, ove necessaria, l’approvazione prima di invocare il servizio.
+
+## Tool result come dati non attendibili
+
+Un tool può restituire testo da un sito, un documento o un servizio esterno. Anche un risultato strutturalmente valido può contenere istruzioni ostili (indirect prompt injection). Mantieni tali contenuti nel confine dei dati, non trasformarli in system prompt o in autorizzazioni. Riduci i privilegi e applica le policy al momento dell’azione. \[2\]
+
+**Da ricordare:** autenticazione, autorizzazione, validazione sintattica, validazione semantica e human-in-the-loop risolvono problemi differenti. Strict Tool Use e Prompt Engineering non sostituiscono queste garanzie.
+
+**APPROFONDIMENTO IMPLEMENTATIVO**
+
+## 10. Fine-grained Tool Streaming
+
+Gli input dei tool possono essere trasmessi progressivamente, oltre al testo. Immagina write\_file che riceve filename e content con 10.000 parole. Normalmente il servizio effettua buffering degli input; lo streaming fine-grained riduce l’attesa del primo frammento di un parametro lungo. \[9\]
+
+```
+{
+  "name": "write_file",
+  "input": {
+    "filename": "report.txt",
+    "content": "...un testo di 10000 parole..."
+  }
+}
+```
+
+
+
+![](assets/it/chapter-03/image9.png)
+
+Figura 9. Versione statica del simulatore. I primi cinque frammenti non costituiscono un JSON completo.
+
+| **Standard Tool Streaming** | **Fine-grained Tool Streaming** |
+| --- | --- |
+| Buffering e validazione degli input lato API. | Frammenti anticipati senza quella validazione. |
+| Maggiore attesa iniziale. | Minore latenza al primo frammento. |
+| Gestione normalmente più semplice. | JSON parziale o non valido da gestire. |
+
+Non eseguire una scrittura irreversibile su un frammento. Accumula gli argomenti, gestisci errori di parsing e troncamenti (max\_tokens), valida lo schema e autorizza prima di eseguire. Eventi raw e helper SDK non sono equivalenti.
+
+**Nota di versione:** fine\_grained=True è un helper del tutorial, non un parametro universale di messages.create. La documentazione corrente indica eager\_input\_streaming: true sul Custom Tool e streaming abilitato nella richiesta. Verificare sempre provider e versione; il nome del campo non è il principio centrale per l’esame. \[9\]
+
+**FONDAMENTI**
+
+## 11. Client Tools e Server Tools
+
+Distingui chi definisce il contratto e chi esegue l’operazione. “Built-in” può significare uno schema predefinito da Anthropic, non necessariamente esecuzione gestita. \[1,10\]
+
+
+
+![](assets/it/chapter-03/image10.png)
+
+Figura 10. Tre combinazioni di contratto ed esecuzione.
+
+| **Tool** | **Schema** | **Esecuzione** |
+| --- | --- | --- |
+| Custom Tool | Sviluppatore | Applicazione |
+| Text Editor | Anthropic | Runtime client |
+| Computer Use | Anthropic | Runtime client |
+| Web Search | Anthropic | Provider |
+| Code Execution (server) | Anthropic | Sandbox provider |
+
+## Computer Use
+
+Claude propone un click o un input di tastiera; l’ambiente controllato lo esegue e restituisce un’osservazione, ad esempio uno screenshot. Il modello sceglie quindi il passo seguente. È un Tool Use Loop con risultati anche visivi. Nelle versioni recenti alcuni toolset richiedono campi aggiuntivi (es. toolset\_name nei risultati dei membri): seguire il contratto specifico, non il JSON semplificato del Custom Tool. \[2,10\]
+
+## Web Search e Code Execution
+
+I Server Tools sono eseguiti dal provider: non devi costruire un motore di ricerca o un sandbox client. La risposta può contenere server\_tool\_use, blocchi di risultato dedicati e citazioni. Il provider gestisce il ciclo interno; alcune condizioni possono richiedere una continuazione della richiesta. Non inviare tool\_result client per invocazioni gestite dal provider.
+
+**FONDAMENTI**
+
+## 12. Tool Use e calcoli deterministici
+
+«Ricordami di contattare il cliente fra tre giorni alle 15». Il modello interpreta la richiesta, ma leggere l’orario effettivo e calcolare una data sono operazioni che il codice può eseguire in modo deterministico. Il manuale utilizza proprio il progetto promemoria per illustrare questa divisione del lavoro.
+
+
+
+![](assets/it/chapter-03/image11.png)
+
+Figura 11. Il modello interpreta; strumenti e runtime calcolano e scrivono.
+
+Se il processo è noto, un unico tool può eseguire internamente i tre passaggi. Non occorre imporre tre round trip al modello. Per un orario locale, codice e policy devono chiarire fuso, calendario e possibili transizioni dell’ora legale.
+
+| **Claude** | **Codice deterministico** |
+| --- | --- |
+| Comprendere la richiesta | Calcolare date |
+| Interpretare un documento | Calcolare importi |
+| Individuare informazioni pertinenti | Eseguire query SQL |
+| Selezionare un’operazione | Verificare autorizzazioni |
+| Spiegare un risultato | Applicare regole transazionali |
+
+Il modello offre flessibilità semantica; i sistemi tradizionali forniscono controlli e calcoli ripetibili. La soluzione più semplice che soddisfa i requisiti è preferibile a una catena di tool non necessaria.
+
+## Esempio del manuale: reso di un ordine
+
+Leggi ordine e policy in parallelo se indipendenti, verifica la proprietà dell’ordine, poi calcola l’idoneità con entrambe le informazioni. Consenti l’invio solo con idoneità e approvazione registrate. In caso di timeout, verifica l’esito tramite la chiave di idempotenza prima di riprovare. Se manca la data di consegna, usa un fallback informativo, non una conferma inventata.
+
+**FONDAMENTI**
+
+## 13. Esempio end-to-end: riprogrammare una visita
+
+«Vorrei anticipare la mia visita cardiologica alla prima data disponibile». Il backend espone tool per lettura e scrittura, ma protegge le operazioni che modificano lo stato. Tutti i dati sono fittizi.
+
+| **Tool** | **Funzione** | **Effetto** |
+| --- | --- | --- |
+| get\_appointments | Recupera prenotazioni | Lettura |
+| get\_available\_slots | Cerca disponibilità | Lettura |
+| get\_reschedule\_policy | Recupera regole | Lettura |
+| reschedule\_appointment | Modifica la prenotazione | Scrittura |
+| get\_operation\_status | Verifica esito | Lettura |
+
+
+
+![](assets/it/chapter-03/image12.png)
+
+Figura 12. La freccia segue un percorso a serpentina; la scrittura è subordinata ai controlli e alla conferma registrata.
+
+Il backend autentica l’utente. Claude richiede get\_appointments e get\_reschedule\_policy, che possono essere eseguiti in parallelo se indipendenti. Riceve la visita del 10 dicembre e le regole applicabili. Richiede get\_available\_slots e ottiene uno slot il 7 dicembre.
+
+L’utente conferma lo spostamento; l’applicazione registra l’approvazione. Claude richiede reschedule\_appointment. Il backend verifica nuovamente autorizzazioni, approvazione, stato attuale e idempotenza, quindi esegue. Se il servizio va in timeout, consulta get\_operation\_status. Solo dopo l’esito confermato Claude comunica: «La visita è stata spostata al 7 dicembre».
+
+Il modello gestisce l’interazione e propone operazioni. Il runtime conserva la responsabilità dell’esecuzione, dello stato e della sicurezza.
+
+**RIPASSO**
+
+## 14. Matrice decisionale per lo studio
+
+Prima di intervenire, individua la causa. Una risposta errata non implica necessariamente un modello insufficiente o un prompt debole.
+
+| **Problema** | **Intervento da valutare** |
+| --- | --- |
+| Claude seleziona il tool sbagliato | Description e distinzione tra tool. |
+| Argomenti malformati | Schema, Strict Tool Use e validazione. |
+| Tool necessario non utilizzato | Prompt, description, tool\_choice supportato. |
+| Risultati non ricevuti correttamente | Controllare il Tool Use Loop. |
+| Esegue solo il primo tool | Iterare su tutti i content blocks. |
+| Risultati associati male | Controllare tool\_use\_id. |
+| Ripete sempre la chiamata | Error Handling e limiti. |
+| Letture indipendenti lente | Parallel Tool Use e runtime concorrente. |
+| Operazioni duplicate | Idempotency e verifica stato. |
+| Dati non autorizzati | Authorization lato backend. |
+| Azioni senza approvazione | Human-in-the-loop applicato dal runtime. |
+| Successo inventato | Verificare Tool Result e stato reale. |
+| Input lunghi arrivano lentamente | Fine-grained Tool Streaming. |
+
+## 15. Checkpoint del manuale
+
+Claude restituisce due tool call, ma il dispatcher esegue solo la prima e restituisce il risultato come testo assistant. Cosa bisogna cambiare?
+
+È un errore di protocollo, non di capacità del modello. Conserva il messaggio assistant completo; itera su tutti i tool\_use; valida e autorizza ogni chiamata; restituisci un tool\_result per ciascuna nel messaggio user successivo, associato al rispettivo ID; continua il ciclo. Non modificare la temperatura per risolvere questo problema.
+
+**RIPASSO**
+
+## 16. Scheda di ripasso
+
+
+
+![](assets/it/chapter-03/image13.png)
+
+Figura 13. La decisione del modello è probabilistica; il runtime applica i controlli previsti.
+
+| **Concetto** | **Principio** |
+| --- | --- |
+| Tool Schema | Interfaccia, non implementazione. |
+| Tool Use | Richiesta generata dal modello. |
+| Tool Result | Esito effettivo del runtime. |
+| Tool Loop | Decisione, esecuzione, osservazione ripetute. |
+| Tool Choice | Controlla libertà di selezione. |
+| Parallel Tool Use | Raggruppa chiamate indipendenti. |
+| Error Handling | Recovery controllato. |
+| Idempotency | Previene effetti duplicati se implementata. |
+| Security | Applicata dal runtime, non dal prompt. |
+
+## Collegamento agli altri capitoli
+
+| **Capitolo** | **Responsabilità** |
+| --- | --- |
+| 1 – Messages API | Comunicare con Claude. |
+| 2 – Prompt Engineering | Istruire e valutare Claude. |
+| 3 – Tool Use | Richiedere operazioni. |
+| 4 – RAG | Fornire conoscenze pertinenti. |
+| 5 – Agents | Scegliere dinamicamente il percorso. |
+| 6 – MCP | Standardizzare integrazioni. |
+
+**Tool selection is a proposal, not an authorization.** Il modello propone; l’applicazione valida, autorizza, esegue e verifica.
+
+**RIPASSO**
+
+## Fonti e perimetro del capitolo
+
+Fonte di partenza: Architect-Foundations-Study-Handbook-IT-aggiornato.pdf, capitolo 3, pp. 11–14, inclusa la scheda Foundations 04 a p. 12. La struttura è ampliata con gli esempi della spiegazione didattica precedente: IRIS, prenotazioni, promemoria, pagamenti, JSON e Python. I diagrammi sono ricostruzioni statiche originali delle visualizzazioni interattive.
+
+Documentazione ufficiale Anthropic consultata il 3 dicembre 2026 per verificare la semantica della Messages API, le modalità di scelta e le funzionalità soggette a versione.
+
+**\[1\] How tool use works
+**https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works
+
+**\[2\] Handle tool calls
+**https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls
+
+**\[3\] Define tools
+**https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools
+
+**\[4\] Tool runner (SDK)
+**https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner
+
+**\[5\] Thinking
+**https://platform.claude.com/docs/en/build-with-claude/thinking
+
+**\[6\] Structured outputs
+**https://platform.claude.com/docs/en/build-with-claude/structured-outputs
+
+**\[7\] Strict tool use
+**https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use
+
+**\[8\] Parallel tool use
+**https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use
+
+**\[9\] Fine-grained tool streaming
+**https://platform.claude.com/docs/en/agents-and-tools/tool-use/fine-grained-tool-streaming
+
+**\[10\] Tool reference
+**https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-reference
+
+**Perimetro:** gli approfondimenti (pseudocodice, asyncio, Batch Tool personalizzato, Strict Tool Use, dettagli API dello streaming e varianti di toolset) completano la comprensione pratica; non costituiscono un elenco di obiettivi ufficiali. Non è stato verificato un blueprint d’esame per attribuire peso o presenza a singole funzionalità. Gli esempi non sono stati eseguiti su IRIS o sulle API; sono contratti illustrativi, con ID, date e dati fittizi.
 
 ![Scheda Foundations 04: eseguire il ciclo completo degli strumenti](../study-diagrams/full-course/images/04-foundations-tool-loop.png)
-
-## Errori utili e autorizzazioni
-
-Un errore come «è necessario specificare il fuso orario» permette di correggere la chiamata; «errore generico» aiuta poco. I risultati devono fornire quanto serve per decidere il passo successivo, senza esporre segreti o tracce di errore contenenti dati sensibili.
-
-**Nella pratica.** Usa un registro di strumenti autorizzati, anziché eseguire dinamicamente nomi arbitrari generati dal modello. Verifica l'accesso sulla base dell'identità dell'utente e della risorsa richiesta. Un `customer_id` plausibile non dimostra che l'utente abbia diritto di accedere a quel cliente.
-
-Imposta limiti di turni, tempo e costo, distinguendo gli errori recuperabili da quelli che richiedono l'arresto. Se un pagamento va in timeout, non sai automaticamente se sia stato eseguito: usa l'idempotenza e controlla lo stato prima di riprovare. In assenza del risultato, il modello non deve inventare una conferma.
-
-### Errori recuperabili, timeout e idempotenza
-
-Se manca l'ID ordine, l'applicazione può chiedere al cliente di specificarlo. Se il servizio nega l'accesso, il modello non deve provare altri identificativi per aggirare il controllo. Un errore va collegato alla chiamata con un `tool_result` e, quando appropriato, `is_error: true`, così il modello sa che non ha ricevuto un risultato positivo.
-
-Il timeout di una scrittura è diverso: invii `crea_reso`, ma la risposta non arriva. Il servizio potrebbe aver creato il reso prima della caduta di connessione. Ripetere alla cieca potrebbe crearne due. Una **chiave di idempotenza** identifica lo stesso tentativo logico, per esempio `reso-ORD-123-tentativo-1`. Se il servizio supporta il meccanismo, una ripetizione con quella chiave non produce una nuova pratica. Il backend conserva la chiave e consulta lo stato dell'operazione; la garanzia dipende dal contratto del servizio, non dalla presenza della parola idempotenza nel prompt.
-
-## Il parallelismo dipende dalle dipendenze
-
-Due letture indipendenti possono essere eseguite insieme. La sequenza «calcola la scadenza, poi crea un promemoria per quella data» deve invece restare ordinata. Più chiamate nello stesso messaggio possono ridurre gli scambi con il modello, ma spetta all'applicazione decidere come eseguirle, rispettando dipendenze e limiti delle risorse.
-
-Il corso Google Cloud mostra uno strumento batch personalizzato che accetta più invocazioni. Raggrupparle non significa eseguirle contemporaneamente: il ciclo `for` sincrono del tutorial le esegue una dopo l'altra. Per il parallelismo serve un ambiente di esecuzione concorrente, e le operazioni devono consentirlo.
-
-**Una sequenza osservabile.** Per decidere se preparare un reso puoi leggere ordine e politica contemporaneamente, perché nessuna delle due letture usa l'altra. La decisione attende entrambe. La creazione della pratica avviene soltanto dopo i controlli previsti. In pseudocodice: `leggi_ordine || leggi_politica -> verifica_requisiti -> crea_reso`. Il simbolo `||` qui indica concorrenza didattica, non un comando shell. Il codice che esegue le funzioni gestisce avvio, attesa ed errori di ogni ramo.
-
-L'esempio dichiara inoltre gli argomenti come oggetto, ma poi applica loro `json.loads`. Schema e implementazione devono essere coerenti. Questa guida conserva l'idea architetturale senza riprodurre quel difetto. Lo strumento batch del corso è distinto dalla Message Batches API, che elabora richieste in modo asincrono.
-
-## Scelta dello strumento e streaming
-
-Nel formato Anthropic usato dal corso, `auto` lascia la scelta al modello, `any` impone l'uso di uno strumento e `tool` con `name` impone quello specifico strumento. La scelta forzata è utile per estrarre dati secondo uno schema, ma non sostituisce la verifica del loro significato e può avere limitazioni legate alla modalità di ragionamento.
-
-**Dove si configura.** `tool_choice` è un campo della richiesta API. Per esempio `{"type":"auto"}` consente una risposta senza tool; `{"type":"any"}` richiede un tool fra quelli disponibili; `{"type":"tool","name":"estrai_fattura"}` indica quello specifico. L'ultimo caso serve quando vuoi raccogliere i dati nei parametri di `estrai_fattura`, come nel capitolo 1. Non è una modalità di autorizzazione: l'applicazione continua a controllare ogni operazione effettiva.
-
-Lo streaming degli strumenti a grana fine rende disponibili gli argomenti prima che siano completi, anche sotto forma di JSON parziale o non valido. Distingui gli eventi dell'API dalle funzioni di supporto dell'SDK: i nomi e le opzioni dei wrapper nei notebook non sono necessariamente parametri dell'API pubblica. In particolare, non presumere che `fine_grained=True` sia sempre un argomento valido di `messages.create`.
-
-## Chi definisce lo schema e chi esegue lo strumento?
-
-| Tipo di strumento | Schema | Esecuzione |
-| --- | --- | --- |
-| Strumento client personalizzato | Definito dall'applicazione. | Applicazione o servizio collegato. |
-| Editor di testo del corso | Specifica predefinita e versionata. | Implementazione che fornisci per accedere al filesystem. |
-| Computer use | Specifica predefinita e versionata. | Ambiente controllato da te, con gestione degli input e delle schermate. |
-| Ricerca web lato server | Dichiarazione conforme all'interfaccia del provider. | Servizio del provider; risultati e citazioni compaiono in blocchi dedicati. |
-| Esecuzione di codice lato server | Dichiarazione prevista dalla versione utilizzata. | Sandbox del provider. |
-
-«Integrato» può significare che il modello conosce già lo schema, senza che il provider gestisca anche l'esecuzione. Questa distinzione stabilisce i confini di fiducia e le responsabilità operative.
-
-## Esempio svolto: verificare una consegna e inviare una richiesta di reso
-
-L'utente chiede di restituire un ordine. Claude propone una ricerca usando l'ID dell'ordine. Il backend verifica che l'ordine appartenga all'utente autenticato, interroga il servizio ordini e restituisce il risultato associandolo esattamente all'ID della chiamata di Claude. La ricerca dell'ordine e la lettura della politica di reso possono avvenire in parallelo se sono indipendenti. La verifica del diritto al reso dipende da entrambi i risultati, quindi avviene dopo. L'applicazione consente l'invio solo quando sono stati registrati l'esito positivo della verifica e le eventuali approvazioni richieste.
-
-Supponiamo che l'invio vada in timeout quando il servizio potrebbe averlo già accettato. Registra l'esito come sconosciuto, cerca l'operazione tramite la chiave di idempotenza e riprova secondo le regole del servizio. Comunica il successo soltanto dopo averlo confermato. Un errore come «data di consegna non disponibile» può suggerire un percorso alternativo utile. Scrivere «operazione riuscita» soltanto perché il modello si aspettava un successo non offre alcuna garanzia.
-
-## Domanda di verifica
-
-Claude restituisce due chiamate. Il dispatcher ne esegue soltanto una e aggiunge il risultato come testo dell'assistente. Cosa va cambiato? Occorre scorrere tutti i blocchi `tool_use`, conservare il messaggio originale, eseguire le chiamate autorizzate, restituire i risultati con gli ID corrispondenti in un messaggio `user` e continuare il ciclo. Il difetto riguarda il protocollo implementato dall'applicazione.
-
-## Fonti
-
-[tool schemas](https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Building%20with%20the%20Claude%20API/06-tool-use-with-claude/034-tool-schemas.md) · [handling message blocks](https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Building%20with%20the%20Claude%20API/06-tool-use-with-claude/035-handling-message-blocks.md) · [sending tool results](https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Building%20with%20the%20Claude%20API/06-tool-use-with-claude/036-sending-tool-results.md) · [implementing multiple turns](https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Building%20with%20the%20Claude%20API/06-tool-use-with-claude/038-implementing-multiple-turns.md) · [fine grained tool calling](https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Building%20with%20the%20Claude%20API/06-tool-use-with-claude/040-fine-grained-tool-calling.md) · [the text edit tool](https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Building%20with%20the%20Claude%20API/06-tool-use-with-claude/041-the-text-edit-tool.md) · [the web search tool](https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Building%20with%20the%20Claude%20API/06-tool-use-with-claude/042-the-web-search-tool.md) · [the batch tool](https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Claude%20on%20Google%20Cloud/06-tool-use-with-claude/041-the-batch-tool.md)
-
-Le pagine delle lezioni includono sottotitoli e riferimenti temporali, dove disponibili.
 
 # 4. RAG, ricerca ibrida e qualità del contesto
 

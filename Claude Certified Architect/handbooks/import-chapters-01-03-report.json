@@ -1,0 +1,1328 @@
+{
+  "sources": [
+    {
+      "source": "Claude_Architect_Chapter_01_IT.pdf",
+      "source_sha256": "93dc10052312c2f6b0efb204fad6ce9f571e7367a423a5be9fc1108a289d7fd7",
+      "pages": [
+        {
+          "page": 1,
+          "body_lines": 24,
+          "lines_as_text": 13,
+          "lines_in_tables_or_figures": 11,
+          "tables": 1,
+          "vector_figures": [
+            1
+          ],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 2,
+          "body_lines": 32,
+          "lines_as_text": 26,
+          "lines_in_tables_or_figures": 6,
+          "tables": 1,
+          "vector_figures": [],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 3,
+          "body_lines": 49,
+          "lines_as_text": 43,
+          "lines_in_tables_or_figures": 6,
+          "tables": 0,
+          "vector_figures": [
+            2
+          ],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 4,
+          "body_lines": 27,
+          "lines_as_text": 13,
+          "lines_in_tables_or_figures": 14,
+          "tables": 2,
+          "vector_figures": [
+            3
+          ],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 5,
+          "body_lines": 50,
+          "lines_as_text": 50,
+          "lines_in_tables_or_figures": 0,
+          "tables": 0,
+          "vector_figures": [],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 6,
+          "body_lines": 35,
+          "lines_as_text": 29,
+          "lines_in_tables_or_figures": 6,
+          "tables": 0,
+          "vector_figures": [
+            4
+          ],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 7,
+          "body_lines": 25,
+          "lines_as_text": 14,
+          "lines_in_tables_or_figures": 11,
+          "tables": 1,
+          "vector_figures": [
+            5,
+            6
+          ],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 8,
+          "body_lines": 33,
+          "lines_as_text": 27,
+          "lines_in_tables_or_figures": 6,
+          "tables": 1,
+          "vector_figures": [],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 9,
+          "body_lines": 28,
+          "lines_as_text": 18,
+          "lines_in_tables_or_figures": 10,
+          "tables": 0,
+          "vector_figures": [
+            7,
+            8,
+            9
+          ],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 10,
+          "body_lines": 35,
+          "lines_as_text": 25,
+          "lines_in_tables_or_figures": 10,
+          "tables": 1,
+          "vector_figures": [
+            10
+          ],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 11,
+          "body_lines": 24,
+          "lines_as_text": 13,
+          "lines_in_tables_or_figures": 11,
+          "tables": 1,
+          "vector_figures": [
+            11
+          ],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 12,
+          "body_lines": 20,
+          "lines_as_text": 15,
+          "lines_in_tables_or_figures": 5,
+          "tables": 1,
+          "vector_figures": [
+            12
+          ],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 13,
+          "body_lines": 28,
+          "lines_as_text": 19,
+          "lines_in_tables_or_figures": 9,
+          "tables": 1,
+          "vector_figures": [
+            13
+          ],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 14,
+          "body_lines": 37,
+          "lines_as_text": 31,
+          "lines_in_tables_or_figures": 6,
+          "tables": 1,
+          "vector_figures": [],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 15,
+          "body_lines": 26,
+          "lines_as_text": 17,
+          "lines_in_tables_or_figures": 9,
+          "tables": 1,
+          "vector_figures": [
+            14
+          ],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 16,
+          "body_lines": 24,
+          "lines_as_text": 19,
+          "lines_in_tables_or_figures": 5,
+          "tables": 1,
+          "vector_figures": [
+            15
+          ],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 17,
+          "body_lines": 57,
+          "lines_as_text": 57,
+          "lines_in_tables_or_figures": 0,
+          "tables": 0,
+          "vector_figures": [],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 18,
+          "body_lines": 50,
+          "lines_as_text": 44,
+          "lines_in_tables_or_figures": 6,
+          "tables": 0,
+          "vector_figures": [
+            16,
+            17
+          ],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 19,
+          "body_lines": 46,
+          "lines_as_text": 37,
+          "lines_in_tables_or_figures": 9,
+          "tables": 1,
+          "vector_figures": [
+            18
+          ],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 20,
+          "body_lines": 33,
+          "lines_as_text": 26,
+          "lines_in_tables_or_figures": 7,
+          "tables": 1,
+          "vector_figures": [],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 21,
+          "body_lines": 27,
+          "lines_as_text": 20,
+          "lines_in_tables_or_figures": 7,
+          "tables": 0,
+          "vector_figures": [
+            19,
+            20
+          ],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 22,
+          "body_lines": 34,
+          "lines_as_text": 34,
+          "lines_in_tables_or_figures": 0,
+          "tables": 0,
+          "vector_figures": [],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 23,
+          "body_lines": 27,
+          "lines_as_text": 12,
+          "lines_in_tables_or_figures": 15,
+          "tables": 1,
+          "vector_figures": [
+            22
+          ],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 24,
+          "body_lines": 47,
+          "lines_as_text": 44,
+          "lines_in_tables_or_figures": 3,
+          "tables": 0,
+          "vector_figures": [
+            23
+          ],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 25,
+          "body_lines": 25,
+          "lines_as_text": 21,
+          "lines_in_tables_or_figures": 4,
+          "tables": 1,
+          "vector_figures": [],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 26,
+          "body_lines": 39,
+          "lines_as_text": 37,
+          "lines_in_tables_or_figures": 2,
+          "tables": 0,
+          "vector_figures": [
+            25
+          ],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 27,
+          "body_lines": 53,
+          "lines_as_text": 46,
+          "lines_in_tables_or_figures": 7,
+          "tables": 1,
+          "vector_figures": [],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 28,
+          "body_lines": 55,
+          "lines_as_text": 43,
+          "lines_in_tables_or_figures": 12,
+          "tables": 1,
+          "vector_figures": [
+            27,
+            28
+          ],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 29,
+          "body_lines": 59,
+          "lines_as_text": 54,
+          "lines_in_tables_or_figures": 5,
+          "tables": 1,
+          "vector_figures": [],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 30,
+          "body_lines": 45,
+          "lines_as_text": 34,
+          "lines_in_tables_or_figures": 11,
+          "tables": 1,
+          "vector_figures": [],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 31,
+          "body_lines": 46,
+          "lines_as_text": 34,
+          "lines_in_tables_or_figures": 12,
+          "tables": 2,
+          "vector_figures": [],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 32,
+          "body_lines": 30,
+          "lines_as_text": 22,
+          "lines_in_tables_or_figures": 8,
+          "tables": 1,
+          "vector_figures": [],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 33,
+          "body_lines": 27,
+          "lines_as_text": 7,
+          "lines_in_tables_or_figures": 20,
+          "tables": 2,
+          "vector_figures": [],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 34,
+          "body_lines": 40,
+          "lines_as_text": 40,
+          "lines_in_tables_or_figures": 0,
+          "tables": 0,
+          "vector_figures": [],
+          "all_lines_accounted_for": true
+        }
+      ],
+      "code_lines_exactly_preserved": 605
+    },
+    {
+      "source": "Capitolo_02_Prompt_Engineering_Evaluation_IT.docx",
+      "source_sha256": "3d199210249525bb2f6eaa297c05bf5f714fefeabd0dd1260a5414862d3dcb8e",
+      "paragraphs_including_cells": 476,
+      "tables": 20,
+      "images": 11,
+      "paragraphs_exact": true,
+      "image_bytes_exact": true,
+      "all_paragraphs_found_in_markdown": true
+    },
+    {
+      "source": "Capitolo_03_Tool_Use_IT.docx",
+      "source_sha256": "d7cb320d121aa95fc96857e1b675b4936b6ccba6955fd4e63f337091656bfc06",
+      "paragraphs_including_cells": 502,
+      "tables": 19,
+      "images": 13,
+      "paragraphs_exact": true,
+      "image_bytes_exact": true,
+      "all_paragraphs_found_in_markdown": true
+    },
+    {
+      "source": "Claude_Architect_Chapter_01_EN.pdf",
+      "source_sha256": "58ca61a5b996a719ffee5d923d32174b4d24644bc756d08a599e4b4f1f45ef91",
+      "pages": [
+        {
+          "page": 1,
+          "body_lines": 24,
+          "lines_as_text": 13,
+          "lines_in_tables_or_figures": 11,
+          "tables": 1,
+          "vector_figures": [
+            1
+          ],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 2,
+          "body_lines": 32,
+          "lines_as_text": 26,
+          "lines_in_tables_or_figures": 6,
+          "tables": 1,
+          "vector_figures": [],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 3,
+          "body_lines": 50,
+          "lines_as_text": 44,
+          "lines_in_tables_or_figures": 6,
+          "tables": 0,
+          "vector_figures": [
+            2
+          ],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 4,
+          "body_lines": 27,
+          "lines_as_text": 13,
+          "lines_in_tables_or_figures": 14,
+          "tables": 2,
+          "vector_figures": [
+            3
+          ],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 5,
+          "body_lines": 50,
+          "lines_as_text": 50,
+          "lines_in_tables_or_figures": 0,
+          "tables": 0,
+          "vector_figures": [],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 6,
+          "body_lines": 35,
+          "lines_as_text": 29,
+          "lines_in_tables_or_figures": 6,
+          "tables": 0,
+          "vector_figures": [
+            4
+          ],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 7,
+          "body_lines": 24,
+          "lines_as_text": 13,
+          "lines_in_tables_or_figures": 11,
+          "tables": 1,
+          "vector_figures": [
+            5,
+            6
+          ],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 8,
+          "body_lines": 33,
+          "lines_as_text": 27,
+          "lines_in_tables_or_figures": 6,
+          "tables": 1,
+          "vector_figures": [],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 9,
+          "body_lines": 28,
+          "lines_as_text": 18,
+          "lines_in_tables_or_figures": 10,
+          "tables": 0,
+          "vector_figures": [
+            7,
+            8,
+            9
+          ],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 10,
+          "body_lines": 35,
+          "lines_as_text": 25,
+          "lines_in_tables_or_figures": 10,
+          "tables": 1,
+          "vector_figures": [
+            10
+          ],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 11,
+          "body_lines": 24,
+          "lines_as_text": 13,
+          "lines_in_tables_or_figures": 11,
+          "tables": 1,
+          "vector_figures": [
+            11
+          ],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 12,
+          "body_lines": 19,
+          "lines_as_text": 14,
+          "lines_in_tables_or_figures": 5,
+          "tables": 1,
+          "vector_figures": [
+            12
+          ],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 13,
+          "body_lines": 28,
+          "lines_as_text": 19,
+          "lines_in_tables_or_figures": 9,
+          "tables": 1,
+          "vector_figures": [
+            13
+          ],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 14,
+          "body_lines": 37,
+          "lines_as_text": 31,
+          "lines_in_tables_or_figures": 6,
+          "tables": 1,
+          "vector_figures": [],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 15,
+          "body_lines": 25,
+          "lines_as_text": 16,
+          "lines_in_tables_or_figures": 9,
+          "tables": 1,
+          "vector_figures": [
+            14
+          ],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 16,
+          "body_lines": 24,
+          "lines_as_text": 19,
+          "lines_in_tables_or_figures": 5,
+          "tables": 1,
+          "vector_figures": [
+            15
+          ],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 17,
+          "body_lines": 57,
+          "lines_as_text": 57,
+          "lines_in_tables_or_figures": 0,
+          "tables": 0,
+          "vector_figures": [],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 18,
+          "body_lines": 51,
+          "lines_as_text": 45,
+          "lines_in_tables_or_figures": 6,
+          "tables": 0,
+          "vector_figures": [
+            16,
+            17
+          ],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 19,
+          "body_lines": 46,
+          "lines_as_text": 37,
+          "lines_in_tables_or_figures": 9,
+          "tables": 1,
+          "vector_figures": [
+            18
+          ],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 20,
+          "body_lines": 32,
+          "lines_as_text": 25,
+          "lines_in_tables_or_figures": 7,
+          "tables": 1,
+          "vector_figures": [],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 21,
+          "body_lines": 26,
+          "lines_as_text": 19,
+          "lines_in_tables_or_figures": 7,
+          "tables": 0,
+          "vector_figures": [
+            19,
+            20
+          ],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 22,
+          "body_lines": 34,
+          "lines_as_text": 34,
+          "lines_in_tables_or_figures": 0,
+          "tables": 0,
+          "vector_figures": [],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 23,
+          "body_lines": 27,
+          "lines_as_text": 12,
+          "lines_in_tables_or_figures": 15,
+          "tables": 1,
+          "vector_figures": [
+            22
+          ],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 24,
+          "body_lines": 46,
+          "lines_as_text": 43,
+          "lines_in_tables_or_figures": 3,
+          "tables": 0,
+          "vector_figures": [
+            23
+          ],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 25,
+          "body_lines": 25,
+          "lines_as_text": 21,
+          "lines_in_tables_or_figures": 4,
+          "tables": 1,
+          "vector_figures": [],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 26,
+          "body_lines": 40,
+          "lines_as_text": 38,
+          "lines_in_tables_or_figures": 2,
+          "tables": 0,
+          "vector_figures": [
+            25
+          ],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 27,
+          "body_lines": 52,
+          "lines_as_text": 45,
+          "lines_in_tables_or_figures": 7,
+          "tables": 1,
+          "vector_figures": [],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 28,
+          "body_lines": 54,
+          "lines_as_text": 42,
+          "lines_in_tables_or_figures": 12,
+          "tables": 1,
+          "vector_figures": [
+            27,
+            28
+          ],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 29,
+          "body_lines": 59,
+          "lines_as_text": 54,
+          "lines_in_tables_or_figures": 5,
+          "tables": 1,
+          "vector_figures": [],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 30,
+          "body_lines": 44,
+          "lines_as_text": 33,
+          "lines_in_tables_or_figures": 11,
+          "tables": 1,
+          "vector_figures": [],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 31,
+          "body_lines": 45,
+          "lines_as_text": 33,
+          "lines_in_tables_or_figures": 12,
+          "tables": 2,
+          "vector_figures": [],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 32,
+          "body_lines": 29,
+          "lines_as_text": 21,
+          "lines_in_tables_or_figures": 8,
+          "tables": 1,
+          "vector_figures": [],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 33,
+          "body_lines": 27,
+          "lines_as_text": 7,
+          "lines_in_tables_or_figures": 20,
+          "tables": 2,
+          "vector_figures": [],
+          "all_lines_accounted_for": true
+        },
+        {
+          "page": 34,
+          "body_lines": 40,
+          "lines_as_text": 40,
+          "lines_in_tables_or_figures": 0,
+          "tables": 0,
+          "vector_figures": [],
+          "all_lines_accounted_for": true
+        }
+      ],
+      "code_lines_exactly_preserved": 606
+    },
+    {
+      "source": "Chapter_02_Prompt_Engineering_Evaluation_EN.docx",
+      "source_sha256": "96a48a3bce0d250eba3d23946d10b67f5de7c689b1a4f846e7368f2f7984e3d9",
+      "paragraphs_including_cells": 476,
+      "tables": 20,
+      "images": 11,
+      "paragraphs_exact": true,
+      "image_bytes_exact": true,
+      "all_paragraphs_found_in_markdown": true
+    },
+    {
+      "source": "Chapter_03_Tool_Use_EN.docx",
+      "source_sha256": "efaecc932705a356b40ced4d5fe3b73dff6e62200b708d8a1f5fd71a2f63dd2f",
+      "paragraphs_including_cells": 502,
+      "tables": 19,
+      "images": 13,
+      "paragraphs_exact": true,
+      "image_bytes_exact": true,
+      "all_paragraphs_found_in_markdown": true
+    }
+  ],
+  "chapters_04_onward_unchanged": true,
+  "existing_italian_image_references_preserved": true,
+  "previous_markdown_sha256": "a15eac807d995ca1ad5fd498d853f5f42ddb5abe8830a46d42f2b0673124bd2b",
+  "outputs": {
+    "Architect-Foundations-Study-Handbook-IT.md": "073101248a77c36fdcf30ef60453acab7e9903d92caf0c5557c4ec4a72828fd0",
+    "Architect-Foundations-Study-Handbook-EN.md": "db2f3441b75b37dbfc9704c6e7ba82b051ddb5f3c44613fb695a59407b94ed20"
+  },
+  "complete_english_handbook": {
+    "base_pdf": "Claude-notes\\Claude Certified Architect\\output\\pdf\\Architect-Foundations-Study-Handbook-updated.pdf",
+    "base_pdf_sha256": "7d54dcfaec432f1945e182bbbf5801b4c10c42eceef8dc6ca54af303015a85e2",
+    "preserved_original_pages": [
+      1,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "pages": [
+      {
+        "page": 1,
+        "source_body_lines": 13,
+        "lines_as_text": 13,
+        "lines_in_tables_or_images": 0,
+        "all_lines_accounted_for": true
+      },
+      {
+        "page": 15,
+        "source_body_lines": 24,
+        "lines_as_text": 24,
+        "lines_in_tables_or_images": 0,
+        "all_lines_accounted_for": true
+      },
+      {
+        "page": 16,
+        "source_body_lines": 23,
+        "lines_as_text": 12,
+        "lines_in_tables_or_images": 11,
+        "all_lines_accounted_for": true
+      },
+      {
+        "page": 17,
+        "source_body_lines": 23,
+        "lines_as_text": 23,
+        "lines_in_tables_or_images": 0,
+        "all_lines_accounted_for": true
+      },
+      {
+        "page": 18,
+        "source_body_lines": 44,
+        "lines_as_text": 33,
+        "lines_in_tables_or_images": 11,
+        "all_lines_accounted_for": true
+      },
+      {
+        "page": 19,
+        "source_body_lines": 9,
+        "lines_as_text": 9,
+        "lines_in_tables_or_images": 0,
+        "all_lines_accounted_for": true
+      },
+      {
+        "page": 20,
+        "source_body_lines": 15,
+        "lines_as_text": 15,
+        "lines_in_tables_or_images": 0,
+        "all_lines_accounted_for": true
+      },
+      {
+        "page": 21,
+        "source_body_lines": 53,
+        "lines_as_text": 27,
+        "lines_in_tables_or_images": 26,
+        "all_lines_accounted_for": true
+      },
+      {
+        "page": 22,
+        "source_body_lines": 31,
+        "lines_as_text": 31,
+        "lines_in_tables_or_images": 0,
+        "all_lines_accounted_for": true
+      },
+      {
+        "page": 23,
+        "source_body_lines": 30,
+        "lines_as_text": 30,
+        "lines_in_tables_or_images": 0,
+        "all_lines_accounted_for": true
+      },
+      {
+        "page": 24,
+        "source_body_lines": 23,
+        "lines_as_text": 12,
+        "lines_in_tables_or_images": 11,
+        "all_lines_accounted_for": true
+      },
+      {
+        "page": 25,
+        "source_body_lines": 42,
+        "lines_as_text": 42,
+        "lines_in_tables_or_images": 0,
+        "all_lines_accounted_for": true
+      },
+      {
+        "page": 26,
+        "source_body_lines": 19,
+        "lines_as_text": 19,
+        "lines_in_tables_or_images": 0,
+        "all_lines_accounted_for": true
+      },
+      {
+        "page": 27,
+        "source_body_lines": 23,
+        "lines_as_text": 23,
+        "lines_in_tables_or_images": 0,
+        "all_lines_accounted_for": true
+      },
+      {
+        "page": 28,
+        "source_body_lines": 24,
+        "lines_as_text": 24,
+        "lines_in_tables_or_images": 0,
+        "all_lines_accounted_for": true
+      },
+      {
+        "page": 29,
+        "source_body_lines": 22,
+        "lines_as_text": 22,
+        "lines_in_tables_or_images": 0,
+        "all_lines_accounted_for": true
+      },
+      {
+        "page": 30,
+        "source_body_lines": 46,
+        "lines_as_text": 29,
+        "lines_in_tables_or_images": 17,
+        "all_lines_accounted_for": true
+      },
+      {
+        "page": 31,
+        "source_body_lines": 10,
+        "lines_as_text": 10,
+        "lines_in_tables_or_images": 0,
+        "all_lines_accounted_for": true
+      },
+      {
+        "page": 32,
+        "source_body_lines": 34,
+        "lines_as_text": 20,
+        "lines_in_tables_or_images": 14,
+        "all_lines_accounted_for": true
+      },
+      {
+        "page": 33,
+        "source_body_lines": 21,
+        "lines_as_text": 10,
+        "lines_in_tables_or_images": 11,
+        "all_lines_accounted_for": true
+      },
+      {
+        "page": 34,
+        "source_body_lines": 45,
+        "lines_as_text": 29,
+        "lines_in_tables_or_images": 16,
+        "all_lines_accounted_for": true
+      },
+      {
+        "page": 35,
+        "source_body_lines": 46,
+        "lines_as_text": 46,
+        "lines_in_tables_or_images": 0,
+        "all_lines_accounted_for": true
+      },
+      {
+        "page": 36,
+        "source_body_lines": 2,
+        "lines_as_text": 2,
+        "lines_in_tables_or_images": 0,
+        "all_lines_accounted_for": true
+      },
+      {
+        "page": 37,
+        "source_body_lines": 34,
+        "lines_as_text": 34,
+        "lines_in_tables_or_images": 0,
+        "all_lines_accounted_for": true
+      },
+      {
+        "page": 38,
+        "source_body_lines": 25,
+        "lines_as_text": 12,
+        "lines_in_tables_or_images": 13,
+        "all_lines_accounted_for": true
+      },
+      {
+        "page": 39,
+        "source_body_lines": 25,
+        "lines_as_text": 14,
+        "lines_in_tables_or_images": 11,
+        "all_lines_accounted_for": true
+      }
+    ],
+    "images": [
+      {
+        "page": 3,
+        "markdown_image": "../study-diagrams/full-course/images/02-foundations-api-state-and-budgets.png",
+        "pixels_exact": true
+      },
+      {
+        "page": 8,
+        "markdown_image": "../study-diagrams/full-course/images/03-foundations-prompting-and-evaluation.png",
+        "pixels_exact": true
+      },
+      {
+        "page": 12,
+        "markdown_image": "../study-diagrams/full-course/images/04-foundations-tool-loop.png",
+        "pixels_exact": true
+      },
+      {
+        "page": 16,
+        "markdown_image": "../study-diagrams/full-course/images/05-foundations-rag-pipeline-and-chunking.png",
+        "pixels_exact": true
+      },
+      {
+        "page": 17,
+        "markdown_image": "../study-diagrams/full-course/images/06-foundations-hybrid-retrieval-and-diagnosis.png",
+        "pixels_exact": true
+      },
+      {
+        "page": 20,
+        "markdown_image": "../study-diagrams/full-course/images/07-foundations-workflows-and-agents.png",
+        "pixels_exact": true
+      },
+      {
+        "page": 24,
+        "markdown_image": "../study-diagrams/full-course/images/08-foundations-mcp-primitives.png",
+        "pixels_exact": true
+      },
+      {
+        "page": 26,
+        "markdown_image": "../study-diagrams/full-course/images/09-foundations-models-and-thinking.png",
+        "pixels_exact": true
+      },
+      {
+        "page": 27,
+        "markdown_image": "../study-diagrams/full-course/images/10-foundations-prompt-caching.png",
+        "pixels_exact": true
+      },
+      {
+        "page": 28,
+        "markdown_image": "../study-diagrams/full-course/images/11-foundations-multimodal-files-and-code.png",
+        "pixels_exact": true
+      },
+      {
+        "page": 29,
+        "markdown_image": "../study-diagrams/full-course/images/12-foundations-provider-boundaries.png",
+        "pixels_exact": true
+      },
+      {
+        "page": 33,
+        "markdown_image": "../study-diagrams/full-course/images/13-foundations-claude-code-controls.png",
+        "pixels_exact": true
+      }
+    ],
+    "hyperlinks_preserved": [
+      {
+        "page": 1,
+        "label": "online study guide",
+        "url": "https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Study%20guide/README.md"
+      },
+      {
+        "page": 19,
+        "label": "Introducing Retrieval Augmented Generation",
+        "url": "https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Building%20with%20the%20Claude%20API/07-rag-and-agentic-search/044-introducing-retrieval-augmented-generation.md"
+      },
+      {
+        "page": 19,
+        "label": "Text chunking strategies",
+        "url": "https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Building%20with%20the%20Claude%20API/07-rag-and-agentic-search/045-text-chunking-strategies.md"
+      },
+      {
+        "page": 19,
+        "label": "Text embeddings",
+        "url": "https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Building%20with%20the%20Claude%20API/07-rag-and-agentic-search/046-text-embeddings.md"
+      },
+      {
+        "page": 19,
+        "label": "BM25 lexical search",
+        "url": "https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Building%20with%20the%20Claude%20API/07-rag-and-agentic-search/049-bm25-lexical-search.md"
+      },
+      {
+        "page": 19,
+        "label": "A Multi-Index RAG pipeline",
+        "url": "https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Building%20with%20the%20Claude%20API/07-rag-and-agentic-search/050-a-multi-index-rag-pipeline.md"
+      },
+      {
+        "page": 19,
+        "label": "Reranking results",
+        "url": "https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Claude%20on%20Google%20Cloud/07-retrieval-augmented-generation/053-reranking-results.md"
+      },
+      {
+        "page": 19,
+        "label": "Contextual retrieval",
+        "url": "https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Claude%20on%20Google%20Cloud/07-retrieval-augmented-generation/054-contextual-retrieval.md"
+      },
+      {
+        "page": 22,
+        "label": "Agents and workflows",
+        "url": "https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Building%20with%20the%20Claude%20API/11-agents-and-workflows/076-agents-and-workflows.md"
+      },
+      {
+        "page": 22,
+        "label": "Parallelization workflows",
+        "url": "https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Building%20with%20the%20Claude%20API/11-agents-and-workflows/077-parallelization-workflows.md"
+      },
+      {
+        "page": 22,
+        "label": "Chaining workflows",
+        "url": "https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Building%20with%20the%20Claude%20API/11-agents-and-workflows/078-chaining-workflows.md"
+      },
+      {
+        "page": 22,
+        "label": "Routing work-",
+        "url": "https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Building%20with%20the%20Claude%20API/11-agents-and-workflows/079-routing-workflows.md"
+      },
+      {
+        "page": 22,
+        "label": "flows",
+        "url": "https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Building%20with%20the%20Claude%20API/11-agents-and-workflows/079-routing-workflows.md"
+      },
+      {
+        "page": 22,
+        "label": "Agents and tools",
+        "url": "https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Building%20with%20the%20Claude%20API/11-agents-and-workflows/080-agents-and-tools.md"
+      },
+      {
+        "page": 22,
+        "label": "Environment inspection",
+        "url": "https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Building%20with%20the%20Claude%20API/11-agents-and-workflows/081-environment-inspection.md"
+      },
+      {
+        "page": 22,
+        "label": "Workflows vs agents",
+        "url": "https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Building%20with%20the%20Claude%20API/11-agents-and-workflows/082-workflows-vs-agents.md"
+      },
+      {
+        "page": 22,
+        "label": "How Computer",
+        "url": "https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Claude%20with%20Amazon%20Bedrock/09-agents/080-how-computer-use-works.md"
+      },
+      {
+        "page": 22,
+        "label": "Use works",
+        "url": "https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Claude%20with%20Amazon%20Bedrock/09-agents/080-how-computer-use-works.md"
+      },
+      {
+        "page": 22,
+        "label": "Qualities of agents",
+        "url": "https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Claude%20with%20Amazon%20Bedrock/09-agents/081-qualities-of-agents.md"
+      },
+      {
+        "page": 25,
+        "label": "Introducing MCP",
+        "url": "https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Introduction%20to%20Model%20Context%20Protocol/01-introduction/002-introducing-mcp.md"
+      },
+      {
+        "page": 25,
+        "label": "MCP clients",
+        "url": "https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Introduction%20to%20Model%20Context%20Protocol/01-introduction/003-mcp-clients.md"
+      },
+      {
+        "page": 25,
+        "label": "Defining tools with MCP",
+        "url": "https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Introduction%20to%20Model%20Context%20Protocol/02-hands-on-with-mcp-servers/005-defining-tools-with-mcp.md"
+      },
+      {
+        "page": 25,
+        "label": "The server inspector",
+        "url": "https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Introduction%20to%20Model%20Context%20Protocol/02-hands-on-with-mcp-servers/006-the-server-inspector.md"
+      },
+      {
+        "page": 25,
+        "label": "Defining",
+        "url": "https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Introduction%20to%20Model%20Context%20Protocol/03-connecting-with-mcp-clients/009-defining-resources.md"
+      },
+      {
+        "page": 25,
+        "label": "resources",
+        "url": "https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Introduction%20to%20Model%20Context%20Protocol/03-connecting-with-mcp-clients/009-defining-resources.md"
+      },
+      {
+        "page": 25,
+        "label": "Defining prompts",
+        "url": "https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Introduction%20to%20Model%20Context%20Protocol/03-connecting-with-mcp-clients/011-defining-prompts.md"
+      },
+      {
+        "page": 25,
+        "label": "MCP review",
+        "url": "https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Introduction%20to%20Model%20Context%20Protocol/04-assessment-and-wrap-up/014-mcp-review.md"
+      },
+      {
+        "page": 31,
+        "label": "Overview of Claude models",
+        "url": "https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Building%20with%20the%20Claude%20API/02-anthropic-overview/002-overview-of-claude-models.md"
+      },
+      {
+        "page": 31,
+        "label": "Extended thinking",
+        "url": "https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Building%20with%20the%20Claude%20API/08-features-of-claude/051-extended-thinking.md"
+      },
+      {
+        "page": 31,
+        "label": "Image support",
+        "url": "https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Building%20with%20the%20Claude%20API/08-features-of-claude/052-image-support.md"
+      },
+      {
+        "page": 31,
+        "label": "PDF support",
+        "url": "https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Building%20with%20the%20Claude%20API/08-features-of-claude/053-pdf-support.md"
+      },
+      {
+        "page": 31,
+        "label": "Citations",
+        "url": "https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Building%20with%20the%20Claude%20API/08-features-of-claude/054-citations.md"
+      },
+      {
+        "page": 31,
+        "label": "Rules of prompt caching",
+        "url": "https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Building%20with%20the%20Claude%20API/08-features-of-claude/056-rules-of-prompt-caching.md"
+      },
+      {
+        "page": 31,
+        "label": "Prompt caching in action",
+        "url": "https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Building%20with%20the%20Claude%20API/08-features-of-claude/057-prompt-caching-in-action.md"
+      },
+      {
+        "page": 31,
+        "label": "Code execution and the Files API",
+        "url": "https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Building%20with%20the%20Claude%20API/08-features-of-claude/058-code-execution-and-the-files-api.md"
+      },
+      {
+        "page": 31,
+        "label": "Vertex AI Setup",
+        "url": "https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Claude%20on%20Google%20Cloud/03-accessing-claude-with-the-api/004-vertex-ai-setup.md"
+      },
+      {
+        "page": 31,
+        "label": "Making a request",
+        "url": "https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Claude%20on%20Google%20Cloud/03-accessing-claude-with-the-api/005-making-a-request.md"
+      },
+      {
+        "page": 31,
+        "label": "Making a request",
+        "url": "https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Claude%20with%20Amazon%20Bedrock/02-working-with-the-api/004-making-a-request.md"
+      },
+      {
+        "page": 35,
+        "label": "Steering Long Sessions",
+        "url": "https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Claude%20Code%20in%20Action/01-steer-the-work/001-steering-long-sessions.md"
+      },
+      {
+        "page": 35,
+        "label": "A CLAUDE.md That Follows",
+        "url": "https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Claude%20Code%20in%20Action/02-configure-claude/002-a-claude-md-that-follows.md"
+      },
+      {
+        "page": 35,
+        "label": "Verification Skills",
+        "url": "https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Claude%20Code%20in%20Action/02-configure-claude/003-verification-skills.md"
+      },
+      {
+        "page": 35,
+        "label": "Permission",
+        "url": "https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Claude%20Code%20in%20Action/02-configure-claude/004-permission-modes.md"
+      },
+      {
+        "page": 35,
+        "label": "Modes",
+        "url": "https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Claude%20Code%20in%20Action/02-configure-claude/004-permission-modes.md"
+      },
+      {
+        "page": 35,
+        "label": "Hooks",
+        "url": "https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Claude%20Code%20in%20Action/02-configure-claude/005-hooks.md"
+      },
+      {
+        "page": 35,
+        "label": "Scheduled tasks and headless",
+        "url": "https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Claude%20Code%20in%20Action/03-automate-repeat-work/006-scheduled-tasks-and-headless.md"
+      },
+      {
+        "page": 35,
+        "label": "GitHub Actions and Code Review",
+        "url": "https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Claude%20Code%20in%20Action/03-automate-repeat-work/007-github-actions-and-code-review.md"
+      },
+      {
+        "page": 35,
+        "label": "Trust",
+        "url": "https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Claude%20Code%20in%20Action/04-verify-and-share/008-trust-it-verifying-unsupervised-runs.md"
+      },
+      {
+        "page": 36,
+        "label": "It: Verifying Unsupervised Runs",
+        "url": "https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Claude%20Code%20in%20Action/04-verify-and-share/008-trust-it-verifying-unsupervised-runs.md"
+      },
+      {
+        "page": 36,
+        "label": "Plugins",
+        "url": "https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Claude%20Code%20in%20Action/04-verify-and-share/009-plugins.md"
+      },
+      {
+        "page": 36,
+        "label": "Supplementary notes from the official export",
+        "url": "https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Corso%20preparatorio/Building%20with%20the%20Claude%20API/APPUNTI-AGGIUNTIVI.md"
+      },
+      {
+        "page": 37,
+        "label": "Architect decision matrix",
+        "url": "https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/DECISIONS.md"
+      },
+      {
+        "page": 37,
+        "label": "Foundations scenarios",
+        "url": "https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Foundations/Study%20guide/SCENARIOS.md"
+      },
+      {
+        "page": 37,
+        "label": "Architect study path",
+        "url": "https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/STUDY-PATH.md"
+      },
+      {
+        "page": 38,
+        "label": "Claude Architect learning",
+        "url": "https://anthropic-partners.skilljar.com/path/claude-architect"
+      },
+      {
+        "page": 38,
+        "label": "path",
+        "url": "https://anthropic-partners.skilljar.com/path/claude-architect"
+      },
+      {
+        "page": 39,
+        "label": "Claude Certified Architect - Professional Prep Course",
+        "url": "https://anthropic-partners.skilljar.com/path/claude-certified-architect-professional"
+      }
+    ],
+    "new_english_chapters_01_03_unchanged": true,
+    "italian_handbook_unchanged_this_pass": true,
+    "imported_english_chapters_archive": "archive\\Architect-Foundations-Study-Handbook-EN-Chapters-01-03.md"
+  }
+}
