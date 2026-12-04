@@ -27,6 +27,8 @@ I capitoli rielaborano la guida Foundations del repository. Gli esempi svolti e 
 - [Integrazione 1. Il percorso ufficiale Claude Architect](#integrazione-1-il-percorso-ufficiale-claude-architect)
 - [Integrazione 2. Prepararsi all'esame Professional](#integrazione-2-prepararsi-allesame-professional)
 
+- [Ripasso visivo rapido](#ripasso-visivo-rapido)
+
 <!-- /contents -->
 
 # 1. API, contesto e output strutturato
@@ -7709,3 +7711,165 @@ Tutti i cinque moduli del [Claude Certified Architect - Professional Prep Course
 4. Riprendi le decisioni sbagliate e controlla nella documentazione ufficiale aggiornata i dettagli di prodotto soggetti a cambiamento.
 
 Per l'esame del 6 dicembre 2026, il repository fa riferimento all'Exam Guide v1.1, in vigore da novembre 2026. I moduli del corso aiutano nella preparazione, ma non stabiliscono il peso delle aree d'esame. Consulta le [priorità di ripasso](https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Professional/03-revision-priorities.md) e gli [appunti del corso ufficiale](https://github.com/pietrodileo/Claude-notes/blob/main/Claude%20Certified%20Architect/Professional/07-official-course-notes.md), nei file `Claude Certified Architect/Professional/03-revision-priorities.md` e `07-official-course-notes.md`, per il collegamento al programma d'esame e lo stato del materiale esaminato.
+
+<!-- visual-recap-appendix -->
+
+# Ripasso visivo rapido
+
+![Chapter 1 recap 1: MESSAGES, MEMORY AND VERIFIED STATE](../study-diagrams/handbook-recaps/images/ch01-01-messages-memory-and-verified-state.png)
+
+<!-- pagebreak -->
+
+![Chapter 1 recap 2: PROMPT CACHING REUSES PREFIX COMPUTATION](../study-diagrams/handbook-recaps/images/ch01-02-prompt-caching-reuses-prefix-computation.png)
+
+<!-- pagebreak -->
+
+![Chapter 1 recap 3: CACHE LIFETIME, COST AND CONTEXT STRATEGY](../study-diagrams/handbook-recaps/images/ch01-03-cache-lifetime-cost-and-context-strategy.png)
+
+<!-- pagebreak -->
+
+![Chapter 1 recap 4: CONTENT BLOCKS, BUDGETS AND SAMPLING](../study-diagrams/handbook-recaps/images/ch01-04-content-blocks-budgets-and-sampling.png)
+
+<!-- pagebreak -->
+
+![Chapter 1 recap 5: TOOL USE, MCP AND DYNAMIC EXPOSURE](../study-diagrams/handbook-recaps/images/ch01-05-tool-use-mcp-and-dynamic-exposure.png)
+
+<!-- pagebreak -->
+
+![Chapter 1 recap 6: STREAM EVENTS INTO A COMPLETE MESSAGE](../study-diagrams/handbook-recaps/images/ch01-06-stream-events-into-a-complete-message.png)
+
+<!-- pagebreak -->
+
+![Chapter 1 recap 7: STRUCTURED OUTPUTS AND INDEPENDENT CONTROLS](../study-diagrams/handbook-recaps/images/ch01-07-structured-outputs-and-independent-controls.png)
+
+<!-- pagebreak -->
+
+![Chapter 2 recap 1: WRITE A CLEAR PROMPT AND OUTPUT CONTRACT](../study-diagrams/handbook-recaps/images/ch02-01-write-a-clear-prompt-and-output-contract.png)
+
+<!-- pagebreak -->
+
+![Chapter 2 recap 2: BUILD A REPEATABLE EVALUATION PIPELINE](../study-diagrams/handbook-recaps/images/ch02-02-build-a-repeatable-evaluation-pipeline.png)
+
+<!-- pagebreak -->
+
+![Chapter 2 recap 3: GATE RELEASES AND DIAGNOSE ERRORS](../study-diagrams/handbook-recaps/images/ch02-03-gate-releases-and-diagnose-errors.png)
+
+<!-- pagebreak -->
+
+![Chapter 2 recap 4: AI FLUENCY AND END-TO-END VERIFICATION](../study-diagrams/handbook-recaps/images/ch02-04-ai-fluency-and-end-to-end-verification.png)
+
+<!-- pagebreak -->
+
+![Chapter 3 recap 1: TOOL CONTRACTS AND THE COMPLETE LOOP](../study-diagrams/handbook-recaps/images/ch03-01-tool-contracts-and-the-complete-loop.png)
+
+<!-- pagebreak -->
+
+![Chapter 3 recap 2: TOOL CHOICE, PARALLELISM AND BATCHING](../study-diagrams/handbook-recaps/images/ch03-02-tool-choice-parallelism-and-batching.png)
+
+<!-- pagebreak -->
+
+![Chapter 3 recap 3: TOOL ERRORS, SAFE RETRIES AND AUTHORIZATION](../study-diagrams/handbook-recaps/images/ch03-03-tool-errors-safe-retries-and-authorization.png)
+
+<!-- pagebreak -->
+
+![Chapter 3 recap 4: EXECUTION RUNTIMES AND END-TO-END TOOLS](../study-diagrams/handbook-recaps/images/ch03-04-execution-runtimes-and-end-to-end-tools.png)
+
+<!-- pagebreak -->
+
+![Chapter 4 recap 1: RAG INGESTION, CHUNKING AND VECTOR SEARCH](../study-diagrams/handbook-recaps/images/ch04-01-rag-ingestion-chunking-and-vector-search.png)
+
+<!-- pagebreak -->
+
+![Chapter 4 recap 2: LEXICAL, HYBRID AND CONTEXTUAL RETRIEVAL](../study-diagrams/handbook-recaps/images/ch04-02-lexical-hybrid-and-contextual-retrieval.png)
+
+<!-- pagebreak -->
+
+![Chapter 4 recap 3: RAG, AGENTIC SEARCH AND EVIDENCE METRICS](../study-diagrams/handbook-recaps/images/ch04-03-rag-agentic-search-and-evidence-metrics.png)
+
+<!-- pagebreak -->
+
+![Chapter 4 recap 4: TOP-K, ACCESS AND THE INDEX LIFECYCLE](../study-diagrams/handbook-recaps/images/ch04-04-top-k-access-and-the-index-lifecycle.png)
+
+<!-- pagebreak -->
+
+![Chapter 5 recap 1: WORKFLOW PATTERNS AND CONTROL FLOW](../study-diagrams/handbook-recaps/images/ch05-01-workflow-patterns-and-control-flow.png)
+
+<!-- pagebreak -->
+
+![Chapter 5 recap 2: EVALUATOR-OPTIMIZER AND AGENT LOOPS](../study-diagrams/handbook-recaps/images/ch05-02-evaluator-optimizer-and-agent-loops.png)
+
+<!-- pagebreak -->
+
+![Chapter 5 recap 3: TURN COMPLETION, RUN STATES AND STOP CONDITIONS](../study-diagrams/handbook-recaps/images/ch05-03-turn-completion-run-states-and-stop-conditions.png)
+
+<!-- pagebreak -->
+
+![Chapter 5 recap 4: HYBRID ARCHITECTURES AND COORDINATED WORKERS](../study-diagrams/handbook-recaps/images/ch05-04-hybrid-architectures-and-coordinated-workers.png)
+
+<!-- pagebreak -->
+
+![Chapter 6 recap 1: MCP HOSTS, CLIENTS AND MESSAGE FLOW](../study-diagrams/handbook-recaps/images/ch06-01-mcp-hosts-clients-and-message-flow.png)
+
+<!-- pagebreak -->
+
+![Chapter 6 recap 2: MCP TOOLS, RESOURCES AND PROMPTS](../study-diagrams/handbook-recaps/images/ch06-02-mcp-tools-resources-and-prompts.png)
+
+<!-- pagebreak -->
+
+![Chapter 6 recap 3: IMPLEMENT, TEST AND SECURE AN MCP SERVER](../study-diagrams/handbook-recaps/images/ch06-03-implement-test-and-secure-an-mcp-server.png)
+
+<!-- pagebreak -->
+
+![Chapter 6 recap 4: MCP IN THE COMPLETE APPLICATION](../study-diagrams/handbook-recaps/images/ch06-04-mcp-in-the-complete-application.png)
+
+<!-- pagebreak -->
+
+![Chapter 7 recap 1: MODEL SELECTION AND EXTENDED THINKING](../study-diagrams/handbook-recaps/images/ch07-01-model-selection-and-extended-thinking.png)
+
+<!-- pagebreak -->
+
+![Chapter 7 recap 2: DESIGN AND MEASURE PROMPT CACHING](../study-diagrams/handbook-recaps/images/ch07-02-design-and-measure-prompt-caching.png)
+
+<!-- pagebreak -->
+
+![Chapter 7 recap 3: DOCUMENTS, CITATIONS, FILES AND CODE EXECUTION](../study-diagrams/handbook-recaps/images/ch07-03-documents-citations-files-and-code-execution.png)
+
+<!-- pagebreak -->
+
+![Chapter 7 recap 4: DEPLOYMENT PROVIDERS AND INTEGRATED DESIGN](../study-diagrams/handbook-recaps/images/ch07-04-deployment-providers-and-integrated-design.png)
+
+<!-- pagebreak -->
+
+![Chapter 8 recap 1: CLAUDE CODE INSTRUCTIONS, SKILLS AND PLUGINS](../study-diagrams/handbook-recaps/images/ch08-01-claude-code-instructions-skills-and-plugins.png)
+
+<!-- pagebreak -->
+
+![Chapter 8 recap 2: HOOKS, PERMISSIONS AND REAL ISOLATION](../study-diagrams/handbook-recaps/images/ch08-02-hooks-permissions-and-real-isolation.png)
+
+<!-- pagebreak -->
+
+![Chapter 8 recap 3: LONG SESSIONS, COMPACTION AND REWIND](../study-diagrams/handbook-recaps/images/ch08-03-long-sessions-compaction-and-rewind.png)
+
+<!-- pagebreak -->
+
+![Chapter 8 recap 4: WORKTREES, MERGING AND AGENT COORDINATION](../study-diagrams/handbook-recaps/images/ch08-04-worktrees-merging-and-agent-coordination.png)
+
+<!-- pagebreak -->
+
+![Chapter 8 recap 5: HEADLESS, BARE AND AUTOMATED VERIFICATION](../study-diagrams/handbook-recaps/images/ch08-05-headless-bare-and-automated-verification.png)
+
+<!-- pagebreak -->
+
+![Chapter 9 recap 1: DESIGN THE SUPPORT ASSISTANT AND ITS EVIDENCE](../study-diagrams/handbook-recaps/images/ch09-01-design-the-support-assistant-and-its-evidence.png)
+
+<!-- pagebreak -->
+
+![Chapter 9 recap 2: TOOLS, BUSINESS RULES AND APPROVED ACTIONS](../study-diagrams/handbook-recaps/images/ch09-02-tools-business-rules-and-approved-actions.png)
+
+<!-- pagebreak -->
+
+![Chapter 9 recap 3: RELIABILITY, RELEASE GATES AND COST](../study-diagrams/handbook-recaps/images/ch09-03-reliability-release-gates-and-cost.png)
+
+<!-- pagebreak -->
+
+![Chapter 9 recap 4: DIAGNOSE THE FAILING LAYER AND RELEASE SAFELY](../study-diagrams/handbook-recaps/images/ch09-04-diagnose-the-failing-layer-and-release-safely.png)

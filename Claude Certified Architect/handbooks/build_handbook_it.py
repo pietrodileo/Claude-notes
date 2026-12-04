@@ -200,6 +200,9 @@ def build() -> None:
             toc.dotsMinLevel = 0
             story.append(toc)
             i = end + 1
+        elif line == "<!-- pagebreak -->":
+            story.append(PageBreak())
+            i += 1
         elif line.startswith("<!--") and line.endswith("-->"):
             i += 1
         elif line.startswith("# "):
