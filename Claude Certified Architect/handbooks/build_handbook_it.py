@@ -1,4 +1,4 @@
-"""Build the Italian handbook from the editable Markdown and existing study cards.
+"""Build the English or Italian handbook from editable Markdown and study cards.
 
 Run with a Python environment containing reportlab and Pillow. Calibri is read
 from Windows Fonts; override HANDBOOK_FONT_DIR to use a directory with the same
@@ -7,9 +7,11 @@ font files on another platform.
 
 from __future__ import annotations
 
+import argparse
 import html
 import os
 import re
+import tempfile
 from pathlib import Path
 
 from PIL import Image as PILImage
@@ -29,8 +31,14 @@ from reportlab.platypus.tableofcontents import TableOfContents
 rl_config.useA85 = False
 
 HERE = Path(__file__).resolve().parent
-SOURCE = HERE / "Architect-Foundations-Study-Handbook-IT.md"
-OUTPUT = HERE.parent / "output/pdf/Architect-Foundations-Study-Handbook-IT-aggiornato.pdf"
+parser = argparse.ArgumentParser(description="Build the Architect Foundations handbook.")
+parser.add_argument("--language", choices=["IT", "EN"], default="IT")
+LANGUAGE = parser.parse_args().language
+SOURCE = HERE / f"Architect-Foundations-Study-Handbook-{LANGUAGE}.md"
+OUTPUT = HERE.parent / "output/pdf" / (
+    "Architect-Foundations-Study-Handbook-IT-aggiornato.pdf"
+    if LANGUAGE == "IT" else "Architect-Foundations-Study-Handbook-updated.pdf"
+)
 FONT_DIR = Path(os.environ.get("HANDBOOK_FONT_DIR", "C:/Windows/Fonts"))
 for name, filename in (
     ("Body", "calibri.ttf"), ("BodyBold", "calibrib.ttf"),
@@ -97,7 +105,7 @@ def inline(text: str) -> str:
 
 
 def para(text: str, style: str = "TextIT") -> Paragraph:
-    return Paragraph(inline(text), styles[style])
+    return Paragraph(inline(text).replace("&lt;br&gt;", "<br/>") if style in {"CellIT", "HeadCellIT"} else inline(text), styles[style])
 
 
 class Handbook(BaseDocTemplate):
@@ -105,7 +113,8 @@ class Handbook(BaseDocTemplate):
         super().__init__(str(OUTPUT), pagesize=A4,
                          leftMargin=MARGIN, rightMargin=MARGIN,
                          topMargin=55, bottomMargin=48,
-                         title="Claude Certified Architect - Guida ai fondamenti",
+                         title=("Claude Certified Architect - Guida ai fondamenti" if LANGUAGE == "IT"
+                                else "Claude Certified Architect - Foundations"),
                          author="Claude-notes", pageCompression=1)
         frame = Frame(MARGIN, 48, WIDTH, PAGE_H - 103,
                       leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
@@ -134,7 +143,7 @@ class Handbook(BaseDocTemplate):
 
 
 def make_table(lines: list[str]) -> Table:
-    rows = [[c.strip() for c in line.strip().strip("|").split("|")]
+    rows = [[c.strip().replace(r"\|", "|") for c in re.split(r"(?<!\\)\|", line.strip()[1:-1])]
             for line in lines]
     rows.pop(1)
     n = len(rows[0])
@@ -146,10 +155,12 @@ def make_table(lines: list[str]) -> Table:
             proportions = [0.17, 0.33, 0.50]
         elif rows[0][0] == "Modulo":
             proportions = [0.10, 0.34, 0.56]
-    else:
+    elif n == 4:
         proportions = [0.19, 0.27, 0.27, 0.27]
         if rows[0][0] == "Primitiva":
             proportions = [0.15, 0.23, 0.31, 0.31]
+    else:
+        proportions = [1 / n] * n
     data = [[para(cell, "HeadCellIT" if i == 0 else "CellIT") for cell in row]
             for i, row in enumerate(rows)]
     table = Table(data, colWidths=[WIDTH * p for p in proportions],
@@ -174,24 +185,30 @@ def build() -> None:
     i = 0
     section = ""
     chapter_count = 0
+    image_cache = tempfile.TemporaryDirectory(prefix="architect-handbook-")
     while i < len(lines):
         line = lines[i].strip()
         if not line:
             i += 1
             continue
         if line == "<!-- contents -->":
-            story.extend([PageBreak(), para("Indice", "ChapterIT")])
+            end = lines.index("<!-- /contents -->", i + 1)
+            title = next(row[3:] for row in lines[i + 1:end] if row.startswith("## "))
+            story.extend([PageBreak(), para(title, "ChapterIT")])
             toc = TableOfContents()
             toc.levelStyles = [styles["TocIT"]]
             toc.dotsMinLevel = 0
             story.append(toc)
+            i = end + 1
+        elif line.startswith("<!--") and line.endswith("-->"):
             i += 1
         elif line.startswith("# "):
             title = line[2:]
             if chapter_count == 0:
                 story.extend([
                     Spacer(1, 66),
-                    Paragraph("MANUALE DI STUDIO | FOUNDATIONS",
+                    Paragraph("MANUALE DI STUDIO | FOUNDATIONS" if LANGUAGE == "IT"
+                              else "STUDY HANDBOOK | FOUNDATIONS",
                               styles["SectionIT"]),
                     Spacer(1, 15),
                     Paragraph("Claude Certified<br/>Architect",
@@ -206,20 +223,24 @@ def build() -> None:
             chapter_count += 1
             section = ""
             i += 1
-        elif line.startswith("## "):
-            section = line[3:]
+        elif re.match(r"^#{2,6} ", line):
+            section = line.lstrip("# ")
             story.append(para(section, "SectionIT"))
             i += 1
         elif line.startswith("!["):
-            match = re.fullmatch(r"!\[([^]]+)\]\(([^)]+)\)", line)
+            match = re.fullmatch(r"!\[([^]]*)\]\(([^)]+)\)", line)
             caption, relpath = match.groups()
             imgpath = (HERE / relpath).resolve()
-            with PILImage.open(imgpath) as img:
+            display_path = imgpath
+            if "handbook-recaps/images/" in relpath:
+                display_path = Path(image_cache.name) / f"{imgpath.stem}.jpg"
+                with PILImage.open(imgpath) as img:
+                    img.convert("RGB").save(display_path, "JPEG", quality=95, optimize=True)
+            with PILImage.open(display_path) as img:
                 w, h = img.size
-            story.append(KeepTogether([
-                Image(str(imgpath), width=WIDTH, height=WIDTH * h / w),
-                para(caption, "CaptionIT"),
-            ]))
+            scale = min(WIDTH / w, (PAGE_H - 160) / h)
+            figure = Image(str(display_path), width=w * scale, height=h * scale)
+            story.append(KeepTogether([figure, para(caption, "CaptionIT")]) if caption else figure)
             i += 1
         elif line.startswith("```"):
             code = []
@@ -227,7 +248,7 @@ def build() -> None:
             while i < len(lines) and not lines[i].startswith("```"):
                 code.append(lines[i])
                 i += 1
-            story.append(Preformatted("\n".join(code), styles["CodeIT"]))
+            story.append(Preformatted("\n".join(code), styles["CodeIT"], maxLineLength=int(WIDTH / pdfmetrics.stringWidth("M", "Mono", 8.1))))
             i += 1
         elif line.startswith("|"):
             table_lines = []
