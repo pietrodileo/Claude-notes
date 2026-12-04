@@ -8,6 +8,8 @@ Follow the [canonical step-by-step study path](../STUDY-PATH.md). This page is a
 
 | Material | Purpose |
 | --- | --- |
+| Study handbooks | [Italian Markdown](../handbooks/Architect-Professional-Study-Handbook-IT.md) · [English Markdown](../handbooks/Architect-Professional-Study-Handbook-EN.md) |
+| Illustrated PDFs | [Italian](../output/pdf/Architect-Professional-Study-Handbook-IT.pdf) · [English](../output/pdf/Architect-Professional-Study-Handbook-EN.pdf) |
 | [Thematic guide](01-guide.md) | 16 concepts: mechanisms, decisions, alternatives, constraints, and failure modes |
 | [Shared decision matrix](../DECISIONS.md) | Consolidated Foundations and Professional choices with links to both layers |
 | [Revision priorities](03-revision-priorities.md) | Essential topics, further study, and targeted prerequisites |
