@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="670" viewBox="0 0 1200 670">
+<rect width="1200" height="670" fill="#ffffff"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#64748b"/></marker></defs>
+<g font-family="Arial, sans-serif" fill="#172a38">
+<text x="40" y="46" font-size="29" font-weight="bold">DAL BISOGNO AL VALORE</text>
+<text x="40" y="73" font-size="17" fill="#526579">Professional • Capitolo 1 | Mappa di ripasso</text>
+<rect x="40" y="105" width="244" height="150" rx="12" fill="#eef7f5" stroke="#168578" stroke-width="2"/>
+<text x="56" y="140" font-size="19" font-weight="bold">01  Discovery</text>
+<text x="56" y="173" font-size="14">Ascolta, traduci, documenta</text>
+<text x="56" y="208" font-size="14">Problema e obiettivi</text>
+<rect x="332" y="105" width="244" height="150" rx="12" fill="#eef7f5" stroke="#168578" stroke-width="2"/>
+<text x="348" y="140" font-size="19" font-weight="bold">02  Requirements</text>
+<text x="348" y="173" font-size="14">Criteri misurabili e vincoli</text>
+<text x="348" y="208" font-size="14">Escludi design non ammissibili</text>
+<rect x="624" y="105" width="244" height="150" rx="12" fill="#eef7f5" stroke="#168578" stroke-width="2"/>
+<text x="640" y="140" font-size="19" font-weight="bold">03  Feasibility</text>
+<text x="640" y="173" font-size="14">PoC, baseline, casi difficili</text>
+<text x="640" y="208" font-size="14">Verdetto basato su evidenze</text>
+<rect x="916" y="105" width="244" height="150" rx="12" fill="#eef7f5" stroke="#168578" stroke-width="2"/>
+<text x="932" y="140" font-size="19" font-weight="bold">04  Pattern selection</text>
+<text x="932" y="173" font-size="14">Augmented LLM / Workflow /</text>
+<text x="932" y="191" font-size="14">Agent</text>
+<text x="932" y="208" font-size="14">Minima autonomia necessaria</text>
+<rect x="916" y="310" width="244" height="150" rx="12" fill="#eef7f5" stroke="#168578" stroke-width="2"/>
+<text x="932" y="345" font-size="19" font-weight="bold">05  Task decomposition</text>
+<text x="932" y="378" font-size="14">Delega e parallelismo se utili</text>
+<text x="932" y="413" font-size="14">Scope, budget, evidenze</text>
+<rect x="624" y="310" width="244" height="150" rx="12" fill="#eef7f5" stroke="#168578" stroke-width="2"/>
+<text x="640" y="345" font-size="19" font-weight="bold">06  Model &amp; context</text>
+<text x="640" y="378" font-size="14">Evaluation, routing, discovery</text>
+<text x="640" y="413" font-size="14">Diagnosi prima dell’upgrade</text>
+<rect x="332" y="310" width="244" height="150" rx="12" fill="#fff6e8" stroke="#bb7929" stroke-width="2"/>
+<text x="348" y="345" font-size="19" font-weight="bold">07  Business case</text>
+<text x="348" y="378" font-size="14">Adozione, TCO, capacità</text>
+<text x="348" y="396" font-size="14">liberata</text>
+<text x="348" y="413" font-size="14">Valore per esito corretto</text>
+<rect x="40" y="310" width="244" height="150" rx="12" fill="#fff6e8" stroke="#bb7929" stroke-width="2"/>
+<text x="56" y="345" font-size="19" font-weight="bold">08  Decision</text>
+<text x="56" y="378" font-size="14">Mantieni, migliora o rivedi</text>
+<text x="56" y="413" font-size="14">Responsabilità e misure</text>
+<path d="M284 180 H324" stroke="#64748b" stroke-width="2" marker-end="url(#a)" fill="none"/>
+<path d="M576 180 H616" stroke="#64748b" stroke-width="2" marker-end="url(#a)" fill="none"/>
+<path d="M868 180 H908" stroke="#64748b" stroke-width="2" marker-end="url(#a)" fill="none"/>
+<path d="M1038 255 V302" stroke="#64748b" stroke-width="2" marker-end="url(#a)" fill="none"/>
+<path d="M916 385 H876" stroke="#64748b" stroke-width="2" marker-end="url(#a)" fill="none"/>
+<path d="M624 385 H584" stroke="#64748b" stroke-width="2" marker-end="url(#a)" fill="none"/>
+<path d="M332 385 H292" stroke="#64748b" stroke-width="2" marker-end="url(#a)" fill="none"/>
+<path d="M40 385 H18 V180 H32" stroke="#64748b" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#a)" fill="none"/>
+<text x="40" y="490" font-size="16" fill="#526579">Feedback: nuove evidenze possono richiedere una nuova Discovery.</text>
+<rect x="40" y="515" width="1120" height="113" rx="12" fill="#eef2f6" stroke="#64748b"/>
+<text x="60" y="549" font-size="19" font-weight="bold">Controlli trasversali — sempre attivi</text>
+<text x="60" y="580" font-size="17">Identità e tenant isolation  •  Least Privilege  •  Validazione  •  Human oversight  •  Audit</text>
+<text x="60" y="607" font-size="16" fill="#526579">Il modello propone; il runtime applica i vincoli. Le misure guidano le decisioni.</text>
+</g></svg>

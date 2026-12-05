@@ -1,0 +1,914 @@
+{
+  "status": "Images generated and manually reviewed; inserted in both handbooks; both PDFs rebuilt and verified.",
+  "prepared_date": "2026-12-05",
+  "reference_edition": "Handbooks using Professional Exam Guide v1.1, November 2026; later blueprint not audited",
+  "image_language": "English",
+  "aspect_ratio": "3:2",
+  "preferred_size": [
+    3072,
+    2048
+  ],
+  "total_cards": 36,
+  "cards_per_chapter": {
+    "1": 5,
+    "2": 8,
+    "3": 7,
+    "4": 9,
+    "5": 7
+  },
+  "cards": [
+    {
+      "id": "ch01-01-discovery-requirements-feasibility",
+      "chapter": 1,
+      "position": 1,
+      "total_in_chapter": 5,
+      "overall": 1,
+      "title": "START WITH THE PROBLEM AND PROVE FEASIBILITY",
+      "prompt": "prompts/ch01-01-discovery-requirements-feasibility.md",
+      "planned_image": "images/ch01-01-discovery-requirements-feasibility.png",
+      "source_sections": [
+        "1.3",
+        "1.4",
+        "1.5"
+      ],
+      "visible_word_count": 167,
+      "generation_status": "generated",
+      "visual_verification": "passed_manual_visual_review",
+      "visual_notes": "Manually reviewed against the approved copy, mapped source passages, labels and relationships; no material defect found.",
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "id": "ch01-02-augmented-workflow-bounded-agent",
+      "chapter": 1,
+      "position": 2,
+      "total_in_chapter": 5,
+      "overall": 2,
+      "title": "CHOOSE THE SIMPLEST PATTERN THAT FITS",
+      "prompt": "prompts/ch01-02-augmented-workflow-bounded-agent.md",
+      "planned_image": "images/ch01-02-augmented-workflow-bounded-agent.png",
+      "source_sections": [
+        "1.6",
+        "1.16",
+        "1.10",
+        "1.15"
+      ],
+      "visible_word_count": 161,
+      "generation_status": "generated",
+      "visual_verification": "passed_manual_visual_review",
+      "visual_notes": "Manually reviewed against the approved copy, mapped source passages, labels and relationships; no material defect found.",
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "id": "ch01-03-decomposition-delegation-contracts",
+      "chapter": 1,
+      "position": 3,
+      "total_in_chapter": 5,
+      "overall": 3,
+      "title": "SPLIT WORK ONLY WHEN DELEGATION PAYS",
+      "prompt": "prompts/ch01-03-decomposition-delegation-contracts.md",
+      "planned_image": "images/ch01-03-decomposition-delegation-contracts.png",
+      "source_sections": [
+        "1.7"
+      ],
+      "visible_word_count": 166,
+      "generation_status": "generated",
+      "visual_verification": "passed_manual_visual_review",
+      "visual_notes": "Manually reviewed against the approved copy, mapped source passages, labels and relationships; no material defect found.",
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "id": "ch01-04-model-context-reuse",
+      "chapter": 1,
+      "position": 4,
+      "total_in_chapter": 5,
+      "overall": 4,
+      "title": "SELECT MODELS, CONTEXT AND REUSE BY TASK",
+      "prompt": "prompts/ch01-04-model-context-reuse.md",
+      "planned_image": "images/ch01-04-model-context-reuse.png",
+      "source_sections": [
+        "1.8"
+      ],
+      "visible_word_count": 157,
+      "generation_status": "generated",
+      "visual_verification": "passed_manual_visual_review",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visual_notes": "Manually reviewed against the approved copy, mapped source passages, labels and relationships; no material defect found."
+    },
+    {
+      "id": "ch01-05-business-value-roi-tco",
+      "chapter": 1,
+      "position": 5,
+      "total_in_chapter": 5,
+      "overall": 5,
+      "title": "MEASURE BUSINESS VALUE BEYOND TOKEN COST",
+      "prompt": "prompts/ch01-05-business-value-roi-tco.md",
+      "planned_image": "images/ch01-05-business-value-roi-tco.png",
+      "source_sections": [
+        "1.9",
+        "1.12"
+      ],
+      "visible_word_count": 171,
+      "generation_status": "generated",
+      "visual_verification": "passed_manual_visual_review",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visual_notes": "Manually reviewed against the approved copy, mapped source passages, labels and relationships; no material defect found."
+    },
+    {
+      "id": "ch02-01-api-cli-mcp-a2a",
+      "chapter": 2,
+      "position": 1,
+      "total_in_chapter": 8,
+      "overall": 6,
+      "title": "MATCH THE INTERFACE TO OWNERSHIP",
+      "prompt": "prompts/ch02-01-api-cli-mcp-a2a.md",
+      "planned_image": "images/ch02-01-api-cli-mcp-a2a.png",
+      "source_sections": [
+        "2.2",
+        "2.3"
+      ],
+      "visible_word_count": 168,
+      "generation_status": "generated",
+      "visual_verification": "passed_manual_visual_review",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visual_notes": "Manually reviewed against the approved copy, mapped source passages, labels and relationships; no material defect found."
+    },
+    {
+      "id": "ch02-02-identity-authorization-least-privilege",
+      "chapter": 2,
+      "position": 2,
+      "total_in_chapter": 8,
+      "overall": 7,
+      "title": "IDENTITY AND AUTHORITY BELONG IN THE BACKEND",
+      "prompt": "prompts/ch02-02-identity-authorization-least-privilege.md",
+      "planned_image": "images/ch02-02-identity-authorization-least-privilege.png",
+      "source_sections": [
+        "2.4",
+        "2.5",
+        "2.6"
+      ],
+      "visible_word_count": 180,
+      "generation_status": "generated",
+      "visual_verification": "passed_manual_visual_review",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visual_notes": "Regenerated after visual review; backend authorization now ends in an explicit terminal denial, with no cross-tenant data path."
+    },
+    {
+      "id": "ch02-03-progressive-discovery-tool-search",
+      "chapter": 2,
+      "position": 3,
+      "total_in_chapter": 8,
+      "overall": 8,
+      "title": "DISCOVER CAPABILITIES WITHOUT LOSING RECALL",
+      "prompt": "prompts/ch02-03-progressive-discovery-tool-search.md",
+      "planned_image": "images/ch02-03-progressive-discovery-tool-search.png",
+      "source_sections": [
+        "2.7",
+        "2.8",
+        "2.9"
+      ],
+      "visible_word_count": 174,
+      "generation_status": "generated",
+      "visual_verification": "passed_manual_visual_review",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visual_notes": "Manually reviewed against the approved copy, mapped source passages, labels and relationships; no material defect found."
+    },
+    {
+      "id": "ch02-04-retrieval-policy-applicability",
+      "chapter": 2,
+      "position": 4,
+      "total_in_chapter": 8,
+      "overall": 9,
+      "title": "RETRIEVE THE RIGHT FACT AND THE RIGHT VERSION",
+      "prompt": "prompts/ch02-04-retrieval-policy-applicability.md",
+      "planned_image": "images/ch02-04-retrieval-policy-applicability.png",
+      "source_sections": [
+        "2.10",
+        "2.11",
+        "2.12"
+      ],
+      "visible_word_count": 181,
+      "generation_status": "generated",
+      "visual_verification": "passed_manual_visual_review",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visual_notes": "Manually reviewed against the approved copy, mapped source passages, labels and relationships; no material defect found."
+    },
+    {
+      "id": "ch02-05-index-generations-isolation",
+      "chapter": 2,
+      "position": 5,
+      "total_in_chapter": 8,
+      "overall": 10,
+      "title": "VERSION THE INDEX AND PROTECT EVERY DATA PATH",
+      "prompt": "prompts/ch02-05-index-generations-isolation.md",
+      "planned_image": "images/ch02-05-index-generations-isolation.png",
+      "source_sections": [
+        "2.13"
+      ],
+      "visible_word_count": 183,
+      "generation_status": "generated",
+      "visual_verification": "passed_manual_visual_review",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visual_notes": "Manually reviewed against the approved copy, mapped source passages, labels and relationships; no material defect found."
+    },
+    {
+      "id": "ch02-06-latency-capacity-limits",
+      "chapter": 2,
+      "position": 6,
+      "total_in_chapter": 8,
+      "overall": 11,
+      "title": "PLAN CAPACITY FROM END-TO-END MEASUREMENTS",
+      "prompt": "prompts/ch02-06-latency-capacity-limits.md",
+      "planned_image": "images/ch02-06-latency-capacity-limits.png",
+      "source_sections": [
+        "2.14",
+        "2.15",
+        "2.16"
+      ],
+      "visible_word_count": 200,
+      "generation_status": "generated",
+      "visual_verification": "passed_manual_visual_review",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visual_notes": "Regenerated after visual review; queueing, tools, retries and required review are independent contributors, not a fixed sequence."
+    },
+    {
+      "id": "ch02-07-retry-breaker-safe-fallback",
+      "chapter": 2,
+      "position": 7,
+      "total_in_chapter": 8,
+      "overall": 12,
+      "title": "RECOVER FROM FAILURES WITHOUT WEAKENING CONTROLS",
+      "prompt": "prompts/ch02-07-retry-breaker-safe-fallback.md",
+      "planned_image": "images/ch02-07-retry-breaker-safe-fallback.png",
+      "source_sections": [
+        "2.16",
+        "2.17",
+        "2.18",
+        "2.19",
+        "2.20"
+      ],
+      "visible_word_count": 176,
+      "generation_status": "generated",
+      "visual_verification": "passed_manual_visual_review",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visual_notes": "Regenerated after visual review; circuit-breaker transitions and write-timeout reconciliation are explicit and correctly directed."
+    },
+    {
+      "id": "ch02-08-writes-idempotency-reconciliation-state",
+      "chapter": 2,
+      "position": 8,
+      "total_in_chapter": 8,
+      "overall": 13,
+      "title": "TREAT A WRITE TIMEOUT AS AN UNKNOWN OUTCOME",
+      "prompt": "prompts/ch02-08-writes-idempotency-reconciliation-state.md",
+      "planned_image": "images/ch02-08-writes-idempotency-reconciliation-state.png",
+      "source_sections": [
+        "2.20",
+        "2.24",
+        "2.21",
+        "2.22",
+        "2.23",
+        "2.25"
+      ],
+      "visible_word_count": 185,
+      "generation_status": "generated",
+      "visual_verification": "passed_manual_visual_review",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visual_notes": "Manually reviewed against the approved copy, mapped source passages, labels and relationships; no material defect found."
+    },
+    {
+      "id": "ch03-01-evaluation-harness-datasets",
+      "chapter": 3,
+      "position": 1,
+      "total_in_chapter": 7,
+      "overall": 14,
+      "title": "COMPARE VERSIONED SYSTEMS ON REPRESENTATIVE CASES",
+      "prompt": "prompts/ch03-01-evaluation-harness-datasets.md",
+      "planned_image": "images/ch03-01-evaluation-harness-datasets.png",
+      "source_sections": [
+        "3.2",
+        "3.3",
+        "3.4",
+        "3.8",
+        "3.6"
+      ],
+      "visible_word_count": 176,
+      "generation_status": "generated",
+      "visual_verification": "passed_manual_visual_review",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visual_notes": "Manually reviewed against the approved copy, mapped source passages, labels and relationships; no material defect found."
+    },
+    {
+      "id": "ch03-02-trajectory-reliability-release-gates",
+      "chapter": 3,
+      "position": 2,
+      "total_in_chapter": 7,
+      "overall": 15,
+      "title": "JUDGE THE PATH, CONSISTENCY AND HARD GATES",
+      "prompt": "prompts/ch03-02-trajectory-reliability-release-gates.md",
+      "planned_image": "images/ch03-02-trajectory-reliability-release-gates.png",
+      "source_sections": [
+        "3.5",
+        "3.7",
+        "3.8"
+      ],
+      "visible_word_count": 181,
+      "generation_status": "generated",
+      "visual_verification": "passed_manual_visual_review",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visual_notes": "Regenerated after visual review; all five release gates appear once, and runtime guardrails remain distinct from release gates."
+    },
+    {
+      "id": "ch03-03-ab-testing-confidence",
+      "chapter": 3,
+      "position": 3,
+      "total_in_chapter": 7,
+      "overall": 16,
+      "title": "DISTINGUISH AN OBSERVED LIFT FROM EVIDENCE",
+      "prompt": "prompts/ch03-03-ab-testing-confidence.md",
+      "planned_image": "images/ch03-03-ab-testing-confidence.png",
+      "source_sections": [
+        "3.9"
+      ],
+      "visible_word_count": 183,
+      "generation_status": "generated",
+      "visual_verification": "passed_manual_visual_review",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visual_notes": "Manually reviewed against the approved copy, mapped source passages, labels and relationships; no material defect found."
+    },
+    {
+      "id": "ch03-04-offline-shadow-canary-ab",
+      "chapter": 3,
+      "position": 4,
+      "total_in_chapter": 7,
+      "overall": 17,
+      "title": "CHOOSE THE TEST FOR THE QUESTION",
+      "prompt": "prompts/ch03-04-offline-shadow-canary-ab.md",
+      "planned_image": "images/ch03-04-offline-shadow-canary-ab.png",
+      "source_sections": [
+        "3.10"
+      ],
+      "visible_word_count": 175,
+      "generation_status": "generated",
+      "visual_verification": "passed_manual_visual_review",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visual_notes": "Manually reviewed against the approved copy, mapped source passages, labels and relationships; no material defect found."
+    },
+    {
+      "id": "ch03-05-logs-metrics-traces",
+      "chapter": 3,
+      "position": 5,
+      "total_in_chapter": 7,
+      "overall": 18,
+      "title": "INSTRUMENT THE SYSTEM WITHOUT EXPOSING DATA",
+      "prompt": "prompts/ch03-05-logs-metrics-traces.md",
+      "planned_image": "images/ch03-05-logs-metrics-traces.png",
+      "source_sections": [
+        "3.11"
+      ],
+      "visible_word_count": 175,
+      "generation_status": "generated",
+      "visual_verification": "passed_manual_visual_review",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visual_notes": "Regenerated after visual review; no unsupported dashboard or log values remain; the trace uses only source-supplied values."
+    },
+    {
+      "id": "ch03-06-root-causes-model-data-drift",
+      "chapter": 3,
+      "position": 6,
+      "total_in_chapter": 7,
+      "overall": 19,
+      "title": "DIAGNOSE THE FAILED STAGE BEFORE CHANGING THE MODEL",
+      "prompt": "prompts/ch03-06-root-causes-model-data-drift.md",
+      "planned_image": "images/ch03-06-root-causes-model-data-drift.png",
+      "source_sections": [
+        "3.12"
+      ],
+      "visible_word_count": 167,
+      "generation_status": "generated",
+      "visual_verification": "passed_manual_visual_review",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visual_notes": "Manually reviewed against the approved copy, mapped source passages, labels and relationships; no material defect found."
+    },
+    {
+      "id": "ch03-07-cost-per-correct-outcome",
+      "chapter": 3,
+      "position": 7,
+      "total_in_chapter": 7,
+      "overall": 20,
+      "title": "OPTIMIZE THE COST OF A CORRECT OUTCOME",
+      "prompt": "prompts/ch03-07-cost-per-correct-outcome.md",
+      "planned_image": "images/ch03-07-cost-per-correct-outcome.png",
+      "source_sections": [
+        "3.13"
+      ],
+      "visible_word_count": 175,
+      "generation_status": "generated",
+      "visual_verification": "passed_manual_visual_review",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visual_notes": "Manually reviewed against the approved copy, mapped source passages, labels and relationships; no material defect found."
+    },
+    {
+      "id": "ch04-01-governance-risk-ownership",
+      "chapter": 4,
+      "position": 1,
+      "total_in_chapter": 9,
+      "overall": 21,
+      "title": "TURN RISKS INTO OWNED CONTROLS AND EVIDENCE",
+      "prompt": "prompts/ch04-01-governance-risk-ownership.md",
+      "planned_image": "images/ch04-01-governance-risk-ownership.png",
+      "source_sections": [
+        "4.2",
+        "4.3"
+      ],
+      "visible_word_count": 165,
+      "generation_status": "generated",
+      "visual_verification": "passed_manual_visual_review",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visual_notes": "Manually reviewed against the approved copy, mapped source passages, labels and relationships; no material defect found."
+    },
+    {
+      "id": "ch04-02-input-action-output-gates",
+      "chapter": 4,
+      "position": 2,
+      "total_in_chapter": 9,
+      "overall": 22,
+      "title": "PUT EACH CONTROL BEFORE THE EFFECT",
+      "prompt": "prompts/ch04-02-input-action-output-gates.md",
+      "planned_image": "images/ch04-02-input-action-output-gates.png",
+      "source_sections": [
+        "4.4",
+        "4.5",
+        "4.6",
+        "4.7",
+        "4.9",
+        "4.8"
+      ],
+      "visible_word_count": 174,
+      "generation_status": "generated",
+      "visual_verification": "passed_manual_visual_review",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visual_notes": "Manually reviewed against the approved copy, mapped source passages, labels and relationships; no material defect found."
+    },
+    {
+      "id": "ch04-03-prompt-injection-trust-boundaries",
+      "chapter": 4,
+      "position": 3,
+      "total_in_chapter": 9,
+      "overall": 23,
+      "title": "KEEP RETRIEVED TEXT FROM BECOMING AUTHORITY",
+      "prompt": "prompts/ch04-03-prompt-injection-trust-boundaries.md",
+      "planned_image": "images/ch04-03-prompt-injection-trust-boundaries.png",
+      "source_sections": [
+        "4.10",
+        "4.24"
+      ],
+      "visible_word_count": 169,
+      "generation_status": "generated",
+      "visual_verification": "passed_manual_visual_review",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visual_notes": "Manually reviewed against the approved copy, mapped source passages, labels and relationships; no material defect found."
+    },
+    {
+      "id": "ch04-04-guardrail-matrix-metrics",
+      "chapter": 4,
+      "position": 4,
+      "total_in_chapter": 9,
+      "overall": 24,
+      "title": "DEFINE POSITIVE BEFORE INTERPRETING ACCURACY",
+      "prompt": "prompts/ch04-04-guardrail-matrix-metrics.md",
+      "planned_image": "images/ch04-04-guardrail-matrix-metrics.png",
+      "source_sections": [
+        "4.11",
+        "4.12",
+        "4.24"
+      ],
+      "visible_word_count": 161,
+      "generation_status": "generated",
+      "visual_verification": "passed_manual_visual_review",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visual_notes": "Manually reviewed against the approved copy, mapped source passages, labels and relationships; no material defect found."
+    },
+    {
+      "id": "ch04-05-thresholds-routing-failure-policy",
+      "chapter": 4,
+      "position": 5,
+      "total_in_chapter": 9,
+      "overall": 25,
+      "title": "TUNE THE DECISION AND DEFINE CONTROL FAILURE",
+      "prompt": "prompts/ch04-05-thresholds-routing-failure-policy.md",
+      "planned_image": "images/ch04-05-thresholds-routing-failure-policy.png",
+      "source_sections": [
+        "4.12",
+        "4.13",
+        "4.14",
+        "4.15"
+      ],
+      "visible_word_count": 184,
+      "generation_status": "generated",
+      "visual_verification": "passed_manual_visual_review",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visual_notes": "Manually reviewed against the approved copy, mapped source passages, labels and relationships; no material defect found."
+    },
+    {
+      "id": "ch04-06-human-approval-binding-capacity",
+      "chapter": 4,
+      "position": 6,
+      "total_in_chapter": 9,
+      "overall": 26,
+      "title": "MAKE HUMAN REVIEW MEANINGFUL AND FEASIBLE",
+      "prompt": "prompts/ch04-06-human-approval-binding-capacity.md",
+      "planned_image": "images/ch04-06-human-approval-binding-capacity.png",
+      "source_sections": [
+        "4.16",
+        "4.17"
+      ],
+      "visible_word_count": 179,
+      "generation_status": "generated",
+      "visual_verification": "passed_manual_visual_review",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visual_notes": "Manually reviewed against the approved copy, mapped source passages, labels and relationships; no material defect found."
+    },
+    {
+      "id": "ch04-07-data-map-minimization-privacy",
+      "chapter": 4,
+      "position": 7,
+      "total_in_chapter": 9,
+      "overall": 27,
+      "title": "FOLLOW THE DATA AND MINIMIZE EACH COPY",
+      "prompt": "prompts/ch04-07-data-map-minimization-privacy.md",
+      "planned_image": "images/ch04-07-data-map-minimization-privacy.png",
+      "source_sections": [
+        "4.18",
+        "4.19"
+      ],
+      "visible_word_count": 181,
+      "generation_status": "generated",
+      "visual_verification": "passed_manual_visual_review",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visual_notes": "Manually reviewed against the approved copy, mapped source passages, labels and relationships; no material defect found."
+    },
+    {
+      "id": "ch04-08-residency-retention-compliance",
+      "chapter": 4,
+      "position": 8,
+      "total_in_chapter": 9,
+      "overall": 28,
+      "title": "VERIFY THE WHOLE DEPLOYMENT BOUNDARY",
+      "prompt": "prompts/ch04-08-residency-retention-compliance.md",
+      "planned_image": "images/ch04-08-residency-retention-compliance.png",
+      "source_sections": [
+        "4.20",
+        "4.21",
+        "4.25"
+      ],
+      "visible_word_count": 191,
+      "generation_status": "generated",
+      "visual_verification": "passed_manual_visual_review",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visual_notes": "Regenerated after visual review; panel numbering appears once and compliance terms and scenario qualifications are legible."
+    },
+    {
+      "id": "ch04-09-fairness-audit-incident-response",
+      "chapter": 4,
+      "position": 9,
+      "total_in_chapter": 9,
+      "overall": 29,
+      "title": "EXPLAIN DECISIONS AND LEARN FROM INCIDENTS",
+      "prompt": "prompts/ch04-09-fairness-audit-incident-response.md",
+      "planned_image": "images/ch04-09-fairness-audit-incident-response.png",
+      "source_sections": [
+        "4.22",
+        "4.23"
+      ],
+      "visible_word_count": 175,
+      "generation_status": "generated",
+      "visual_verification": "passed_manual_visual_review",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visual_notes": "Manually reviewed against the approved copy, mapped source passages, labels and relationships; no material defect found."
+    },
+    {
+      "id": "ch05-01-stakeholders-architecture-decisions",
+      "chapter": 5,
+      "position": 1,
+      "total_in_chapter": 7,
+      "overall": 30,
+      "title": "COMMUNICATE TRADE-OFFS AND PRESERVE THE REASON",
+      "prompt": "prompts/ch05-01-stakeholders-architecture-decisions.md",
+      "planned_image": "images/ch05-01-stakeholders-architecture-decisions.png",
+      "source_sections": [
+        "5.2",
+        "5.7"
+      ],
+      "visible_word_count": 174,
+      "generation_status": "generated",
+      "visual_verification": "passed_manual_visual_review",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visual_notes": "Manually reviewed against the approved copy, mapped source passages, labels and relationships; no material defect found."
+    },
+    {
+      "id": "ch05-02-sli-slo-sla-error-budget",
+      "chapter": 5,
+      "position": 2,
+      "total_in_chapter": 7,
+      "overall": 31,
+      "title": "SEPARATE MEASUREMENT, TARGET AND AGREEMENT",
+      "prompt": "prompts/ch05-02-sli-slo-sla-error-budget.md",
+      "planned_image": "images/ch05-02-sli-slo-sla-error-budget.png",
+      "source_sections": [
+        "5.3",
+        "5.4",
+        "5.6",
+        "5.5"
+      ],
+      "visible_word_count": 206,
+      "generation_status": "generated",
+      "visual_verification": "passed_manual_visual_review",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visual_notes": "Manually reviewed against the approved copy, mapped source passages, labels and relationships; no material defect found."
+    },
+    {
+      "id": "ch05-03-feedback-handoff-runbooks",
+      "chapter": 5,
+      "position": 3,
+      "total_in_chapter": 7,
+      "overall": 32,
+      "title": "TRANSFER THE ABILITY TO OPERATE AND RECOVER",
+      "prompt": "prompts/ch05-03-feedback-handoff-runbooks.md",
+      "planned_image": "images/ch05-03-feedback-handoff-runbooks.png",
+      "source_sections": [
+        "5.8",
+        "5.9",
+        "5.10"
+      ],
+      "visible_word_count": 189,
+      "generation_status": "generated",
+      "visual_verification": "passed_manual_visual_review",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visual_notes": "Manually reviewed against the approved copy, mapped source passages, labels and relationships; no material defect found."
+    },
+    {
+      "id": "ch05-04-claude-code-guidance-effective-controls",
+      "chapter": 5,
+      "position": 4,
+      "total_in_chapter": 7,
+      "overall": 33,
+      "title": "DISTINGUISH SHARED GUIDANCE FROM ENFORCEMENT",
+      "prompt": "prompts/ch05-04-claude-code-guidance-effective-controls.md",
+      "planned_image": "images/ch05-04-claude-code-guidance-effective-controls.png",
+      "source_sections": [
+        "5.11",
+        "5.12"
+      ],
+      "visible_word_count": 167,
+      "generation_status": "generated",
+      "visual_verification": "passed_manual_visual_review",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visual_notes": "Manually reviewed against the approved copy, mapped source passages, labels and relationships; no material defect found."
+    },
+    {
+      "id": "ch05-05-shared-assets-champions-adoption",
+      "chapter": 5,
+      "position": 5,
+      "total_in_chapter": 7,
+      "overall": 34,
+      "title": "DISTRIBUTE VERSIONED PRACTICES AND SUPPORT ADOPTION",
+      "prompt": "prompts/ch05-05-shared-assets-champions-adoption.md",
+      "planned_image": "images/ch05-05-shared-assets-champions-adoption.png",
+      "source_sections": [
+        "5.12",
+        "5.13",
+        "5.14"
+      ],
+      "visible_word_count": 176,
+      "generation_status": "generated",
+      "visual_verification": "passed_manual_visual_review",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visual_notes": "Manually reviewed against the approved copy, mapped source passages, labels and relationships; no material defect found."
+    },
+    {
+      "id": "ch05-06-productivity-code-review-cost",
+      "chapter": 5,
+      "position": 6,
+      "total_in_chapter": 7,
+      "overall": 35,
+      "title": "MEASURE ACCEPTED WORK, NOT GENERATED VOLUME",
+      "prompt": "prompts/ch05-06-productivity-code-review-cost.md",
+      "planned_image": "images/ch05-06-productivity-code-review-cost.png",
+      "source_sections": [
+        "5.15",
+        "5.16"
+      ],
+      "visible_word_count": 195,
+      "generation_status": "generated",
+      "visual_verification": "passed_manual_visual_review",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visual_notes": "Manually reviewed against the approved copy, mapped source passages, labels and relationships; no material defect found."
+    },
+    {
+      "id": "ch05-07-lifecycle-migration-retirement",
+      "chapter": 5,
+      "position": 7,
+      "total_in_chapter": 7,
+      "overall": 36,
+      "title": "GOVERN CHANGE THROUGH MIGRATION AND RETIREMENT",
+      "prompt": "prompts/ch05-07-lifecycle-migration-retirement.md",
+      "planned_image": "images/ch05-07-lifecycle-migration-retirement.png",
+      "source_sections": [
+        "5.17",
+        "5.19"
+      ],
+      "visible_word_count": 171,
+      "generation_status": "generated",
+      "visual_verification": "passed_manual_visual_review",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visual_notes": "Manually reviewed against the approved copy, mapped source passages, labels and relationships; no material defect found."
+    }
+  ],
+  "sources": [
+    {
+      "path": "Claude Certified Architect/handbooks/Architect-Professional-Study-Handbook-EN.md",
+      "sha256": "6057272bebfbf9f92886a58913ed157ce38ecdcbb81eef0d4c5a5eed32485116"
+    },
+    {
+      "path": "Claude Certified Architect/handbooks/Architect-Professional-Study-Handbook-IT.md",
+      "sha256": "9870326d674eaaa8fb999bad16894cc629b011904a75b3f9eede28a76ecc3e96"
+    },
+    {
+      "path": "Claude Certified Architect/Professional/README.md",
+      "sha256": "0129bec8ec39e7b2b87189f63caf5af825e3e4cb77118f8d43013de9bbdafb48"
+    },
+    {
+      "path": "Claude Certified Architect/Professional/01-guide.md",
+      "sha256": "f649f905ba6406eae2fe7302cd51cc570c9ff56d954b86ebda7b2cd78095d90d"
+    },
+    {
+      "path": "Claude Certified Architect/Professional/02-decision-matrix.md",
+      "sha256": "f75401d85a69e76336593b94cdd0ad036108e61647890a83b6205cc19ee4e6cb"
+    },
+    {
+      "path": "Claude Certified Architect/Professional/03-revision-priorities.md",
+      "sha256": "a9f35c7de140087d23a24b0f1693bb31056aea00c7d76d6d330d8cf425a28b88"
+    },
+    {
+      "path": "Claude Certified Architect/Professional/04-exercises.md",
+      "sha256": "d6512be24742f5cd4c5fb2eef8be46a4ea1edc773f6df2a3d9c416c20aeb1410"
+    },
+    {
+      "path": "Claude Certified Architect/Professional/05-sources-and-gaps.md",
+      "sha256": "9ce4baf5bffec78a19d6c53f25de94df2b7373a096118f008b0fc568efb253cc"
+    },
+    {
+      "path": "Claude Certified Architect/Professional/06-skilljar-course-index.md",
+      "sha256": "0cf7c961f6308e926ce760a04c6de15b444eaef2f20baa83eb4c5e61c96449d3"
+    },
+    {
+      "path": "Claude Certified Architect/Professional/07-official-course-notes.md",
+      "sha256": "0057cb322a650201e60ef31163b3a42ada6a59055f9a7e077d17e6a287bfdd87"
+    },
+    {
+      "path": "Claude Certified Architect/handbooks/BUILD-Professional.md",
+      "sha256": "75b25a8a15d6c395f37457f1b7e2c1d1b93d2300b251935be997af645b6addf1"
+    },
+    {
+      "path": "Claude Certified Architect/handbooks/build_professional_handbook.py",
+      "sha256": "8f7d6134dc348c75404bc9522e5c8179b1b787a1991074dab6b023784982eb00"
+    }
+  ],
+  "generated_pngs": 36,
+  "placement_counts": {
+    "IT": 72,
+    "EN": 72
+  },
+  "pdf_verification": {
+    "IT": {
+      "path": "Claude Certified Architect/output/pdf/Architect-Professional-Study-Handbook-IT.pdf",
+      "pages": 189,
+      "final_collection_pages": [
+        154,
+        189
+      ],
+      "one_image_per_final_page": true
+    },
+    "EN": {
+      "path": "Claude Certified Architect/output/pdf/Architect-Professional-Study-Handbook-EN.pdf",
+      "pages": 183,
+      "final_collection_pages": [
+        148,
+        183
+      ],
+      "one_image_per_final_page": true
+    },
+    "bookmarks_per_pdf": 8,
+    "contents_links_per_pdf": 8,
+    "blank_pages": 0,
+    "same_embedded_image_data_for_all_36_cards": true
+  }
+}

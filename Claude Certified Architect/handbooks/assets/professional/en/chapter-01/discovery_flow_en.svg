@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="240" viewBox="0 0 1200 240">
+<style>
+.box{fill:#f8fafc;stroke:#475569;stroke-width:2;rx:10;ry:10}.teal{fill:#ecfeff;stroke:#0f766e}.amber{fill:#fffbeb;stroke:#b45309}.gray{fill:#f1f5f9;stroke:#64748b}.t{font: 18px Arial, sans-serif; fill:#0f172a}.s{font: 14px Arial, sans-serif; fill:#334155}.a{stroke:#64748b;stroke-width:2;fill:none;marker-end:url(#m)}</style>
+<defs><marker id="m" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/></marker></defs>
+<rect class="box amber" x="20" y="72" width="180" height="90"/><text class="t" x="110" y="105" text-anchor="middle">Stakeholder</text><text class="t" x="110" y="129" text-anchor="middle">request</text><text class="s" x="110" y="151" text-anchor="middle">"We need an autonomous agent"</text>
+<rect class="box teal" x="255" y="40" width="150" height="60"/><text class="t" x="330" y="76" text-anchor="middle">Listen</text>
+<rect class="box teal" x="255" y="130" width="150" height="60"/><text class="t" x="330" y="166" text-anchor="middle">Translate</text>
+<rect class="box teal" x="460" y="85" width="170" height="60"/><text class="t" x="545" y="121" text-anchor="middle">Document</text>
+<rect class="box gray" x="690" y="40" width="220" height="60"/><text class="t" x="800" y="76" text-anchor="middle">Architectural problem</text>
+<rect class="box gray" x="690" y="130" width="220" height="60"/><text class="t" x="800" y="157" text-anchor="middle">Reduce ticket handling time</text><text class="s" x="800" y="177" text-anchor="middle">without losing quality and security</text>
+<rect class="box amber" x="970" y="85" width="210" height="60"/><text class="t" x="1075" y="112" text-anchor="middle">Architecture choice</text><text class="s" x="1075" y="132" text-anchor="middle">Augmented LLM / Workflow / Agent</text>
+<path class="a" d="M200 117 H245"/><path class="a" d="M405 70 H450"/><path class="a" d="M405 160 H450"/><path class="a" d="M630 115 H680"/><path class="a" d="M910 115 H960"/>
+</svg>

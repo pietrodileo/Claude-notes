@@ -1,0 +1,47 @@
+{
+  "prompts": 36,
+  "panels": 145,
+  "examples": 36,
+  "reminders": 36,
+  "generated_pngs": 36,
+  "dimensions": [
+    1536,
+    1024
+  ],
+  "aspect_ratio": "3:2",
+  "manually_reviewed": 36,
+  "regenerated_after_review": 6,
+  "markdown_recap_placements_per_edition": {
+    "inline": 36,
+    "final_collection": 36
+  },
+  "verified_markdown_image_links": 144,
+  "pdf_review": {
+    "status": "passed",
+    "IT": {
+      "pages": 189,
+      "final_collection_pages": [
+        154,
+        189
+      ],
+      "final_collection_cards": 36,
+      "one_image_per_page": true
+    },
+    "EN": {
+      "pages": 183,
+      "final_collection_pages": [
+        148,
+        183
+      ],
+      "final_collection_cards": 36,
+      "one_image_per_page": true
+    },
+    "chapter_bookmarks_per_pdf": 8,
+    "contents_links_per_pdf": 8,
+    "blank_pages": 0,
+    "same_embedded_image_data_for_all_36_cards": true,
+    "visual_review": "Rendered samples of covers, contents, chapter transitions, code/figure pages, inline recap groups and selected final collection pages in both editions; all 36 source PNGs visually reviewed."
+  },
+  "source_limit": "Images use only the prepared handbook copy and source mappings; no external enrichment.",
+  "known_limit": "Professional Exam Guide revision effective 7 December 2026 has not been independently audited."
+}

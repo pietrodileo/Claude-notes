@@ -11,7 +11,7 @@ python build_professional_handbook.py --language EN
 
 Run from this directory, or pass the script's full path. Outputs are written to `../output/pdf/Architect-Professional-Study-Handbook-IT.pdf` and `../output/pdf/Architect-Professional-Study-Handbook-EN.pdf`.
 
-The builder preserves the Foundations renderer's A4 page geometry, colours, typography sizes, tables, code styling, chapter bookmarks and linked contents. It generates a cover, a separate introduction and a table of contents. Relative study-source links become repository URLs so they remain usable in a standalone PDF.
+The builder preserves the Foundations renderer's A4 page geometry, colours, typography sizes, tables, code styling, chapter bookmarks and linked contents. It generates a cover, a separate introduction and a table of contents. Relative study-source links become repository URLs so they remain usable in a standalone PDF. The Markdown comment `<!-- pagebreak -->` starts a new page and is used between final recap cards. Fenced code blocks are parsed before Markdown headings so example headings remain code.
 
 The current Foundations PDFs embed Arial and Courier New. On macOS, the Professional builder reads these fonts from `/System/Library/Fonts/Supplemental`. On another system, set `HANDBOOK_FONT_DIR` to a directory containing one complete set:
 

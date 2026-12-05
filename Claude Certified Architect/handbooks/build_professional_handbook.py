@@ -196,6 +196,10 @@ def build() -> None:
     chapter_count = 0
     while i < len(lines):
         line = lines[i].strip()
+        if line == "<!-- pagebreak -->":
+            story.append(PageBreak())
+            i += 1
+            continue
         if line.startswith("<!--"):
             if line == "<!-- contents -->":
                 pass
@@ -221,6 +225,14 @@ def build() -> None:
             toc.dotsMinLevel = 0
             story.append(toc)
             i = end + 1
+        elif line.startswith("```"):
+            code = []
+            i += 1
+            while i < len(lines) and not lines[i].startswith("```"):
+                code.append(lines[i])
+                i += 1
+            story.append(Preformatted("\n".join(code), styles["CodeIT"], maxLineLength=int(WIDTH / pdfmetrics.stringWidth("M", "Mono", 8.1))))
+            i += 1
         elif line.startswith("# "):
             title = line[2:]
             if chapter_count == 0:
@@ -255,14 +267,6 @@ def build() -> None:
             scale = min(WIDTH / w, (PAGE_H - 160) / h)
             figure = Image(str(imgpath), width=w * scale, height=h * scale)
             story.append(KeepTogether([figure, para(caption, "CaptionIT")]) if caption else figure)
-            i += 1
-        elif line.startswith("```"):
-            code = []
-            i += 1
-            while i < len(lines) and not lines[i].startswith("```"):
-                code.append(lines[i])
-                i += 1
-            story.append(Preformatted("\n".join(code), styles["CodeIT"], maxLineLength=int(WIDTH / pdfmetrics.stringWidth("M", "Mono", 8.1))))
             i += 1
         elif line.startswith("|"):
             table_lines = []
